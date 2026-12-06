@@ -4,6 +4,30 @@ Standalone **Three-Layer Virtual Geometry Macro-DAG (`VGM` / `VGM2`) compiler**,
 
 > This sort of grew out of endless agent iterations when building a stop-motion Blender studio for my son and stop-motion book illustration out of Blender for my wife, which led towards building 3D shooters for my son out of historical paintings, which led to compiling large datasets for more accurate generation, to throwing entire LiDAR datasets at Forma. Big thanks to [ericflo/webgpu-virtual-mesh](https://github.com/ericflo/webgpu-virtual-mesh) and [wrong-nebula/forma](https://github.com/wrong-nebula/forma) for high-speed compiling and near-instant data visualization.
 
+## Showcase
+
+### Chavín de Huántar — Real-Time Godot 4.7 VGM2 (8.08M Tris, 12 cm → 3.5 cm → 8 mm)
+Immutable ray-carved TLS skeleton (`ray_tsdf` + `vgm_forge` + `libvgm2_native.so`) vs. post-facto photoreal living world (43,500 LiDAR-anchored flora/rubble instances, Black & White Portal at 3.5 cm, and the 4.53 m Lanzón Monolith at 8 mm). *Derived from OpenHeritage3D / CyArk TLS (`doi:10.26301/w54r-pb82`, CC-BY-NC-SA).*
+
+![Chavín de Huántar — Immutable LiDAR Skeleton vs. Photoreal Living World](docs/images/chavin_photoreal_vs_skeleton.jpg)
+
+### Skull Cave Lava Tube — Out-of-Core TLS & Non-Destructive 1-Bit Cutaway
+Side-by-side comparison of legacy static meshes vs. native `las_to_tsdf` + `vgm_forge` Macro-Cluster DAG (OpenTopography 1 m airborne LAZ + NASA TubeX 0.15 m Riegl VZ-400 TLS, 1.73M tris, 69 µs non-destructive geological cutaway).
+
+![Skull Cave — Side A Static vs. Side B VGM Macro-DAG](docs/images/skull_cave_vgm_ab.jpg)
+
+### Maya Lowlands — Bare-Earth LiDAR Prospection & 44 km² Multi-Scale VGM2 *(Locations Redacted)*
+Deterministic bare-earth morphology detection under virgin forest canopy (left: 5 m DTM hillshade + LRM; right: co-registered satellite canopy; coordinates and sheet IDs redacted) compiled straight into a 7.20M-triangle, three-layer VGM2 landscape with togglable Forma structures and 24k real-CHM trees.
+
+![Maya Lowlands Verified Sites — Locations Redacted](docs/images/maya_lidar_finds_redacted.jpg)
+
+![Maya Lowlands Multi-Scale VGM2 Three-Layer Landscape](docs/images/maya_vgm2_3d_landscape.jpg)
+
+### Text-to-3D — Poe's *The Fall of the House of Usher* (Jev-Mined Prose → Forma → VGM2)
+The same three-layer compiler driven purely by literature: Gutenberg text mined into a spatial constraint graph, compiled into a watertight 10-room Gothic manor in Forma 0.4+ with a 1-bit animated fissure state, and streamed in Godot/vork.
+
+![The Fall of the House of Usher — Three-Layer VGM2 + Forma Showcase](docs/images/house_of_usher_vgm2.jpg)
+
 ## Quickstart
 
 ### Requirements
@@ -79,6 +103,7 @@ Raw scans and non-commercial data are **not redistributed** in this repository. 
 | **Balcony House TLS** (Mesa Verde National Park, Z+F 5010C) | OpenHeritage3D / CyArk · [doi:10.26301/az9d-mx47](https://doi.org/10.26301/az9d-mx47) ([Project](https://openheritage3d.org/project.php?id=az9d-mx47)) | CC-BY-NC-SA *(not redistributed)* | Thin-wall preflight (`<= 0.50 m`) & tubular viga/foliage extraction |
 | **Subterranean Mine Tunnel Benchmark** | Zenodo · [doi:10.5281/zenodo.18835599](https://doi.org/10.5281/zenodo.18835599) | CC-BY-4.0 | Subterranean tunnel meshing & multi-LOD benchmark |
 | **Maya Lowlands Bare-Earth LiDAR** | OpenTopography `MX19_Inomata` (Aguada Fénix, Pomona, Moral-Reforma), NASA Goddard G-LiHT (`MX13E_Britton` / `MX13W_Britton`), INEGI 1:10,000 5 m *Terreno*, Copernicus GLO-30, UMD Hansen GFC-2024-v1.12, OpenStreetMap | Respective open/public data licenses | Bare-earth morphological detection, resolution scaling & falsification bounds |
+| **Pol Box Pre-LiDAR Ground Survey** | Octavio Q. Esparza Olguín & Vania E. Pérez Gutiérrez (2009), *"Archaeological and Epigraphic Studies in Pol Box, Quintana Roo,"* *The PARI Journal* IX(3):1–16 ([Mesoweb](https://www.mesoweb.com/pari/journal/0903)); Octavio Q. Esparza Olguín, *"Pol Box: estudio preliminar del patrón de asentamiento de un sitio maya del sur de Quintana Roo,"* *VI Coloquio Pedro Bosch Gimpera* (UNAM/IIA), pp. 473–487 | Published archaeological literature *(cited; PDFs not redistributed)* | Ground-truth fine-tuning & 5 m detection-limit calibration (~154 mapped structures, *albarradas*, and Sacbeob 1–3 under canopy) |
 
 ## License
 

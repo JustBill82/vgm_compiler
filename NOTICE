@@ -101,3 +101,15 @@ validated against the following public/open-heritage datasets:
     *Terreno* LiDAR catalog
   - Copernicus GLO-30 DEM, USGS 10 m DEM, UMD Hansen Global Forest Change
     (`GFC-2024-v1.12`), and OpenStreetMap infrastructure layers
+
+- Pol Box Pre-LiDAR Ground-Truth Calibration Literature (ENAH / INAH / UNAM)
+  - Octavio Q. Esparza Olguín and Vania E. Pérez Gutiérrez (2009),
+    "Archaeological and Epigraphic Studies in Pol Box, Quintana Roo,"
+    The PARI Journal, Vol. IX, No. 3, Winter 2009, pp. 1-16 (ISSN 1531-5398),
+    https://www.mesoweb.com/pari/journal/0903
+  - Octavio Quetzalcóatl Esparza Olguín, "Pol Box: estudio preliminar del
+    patrón de asentamiento de un sitio maya del sur de Quintana Roo,"
+    VI Coloquio Pedro Bosch Gimpera (UNAM / IIA), pp. 473-487.
+  Used as pre-LiDAR ground-truth calibration (~154 canopy-mapped structures,
+  albarrada walls, and Sacbeob 1-3) for tuning the Maya V2 bare-earth detector;
+  source PDFs are not redistributed in this repository.

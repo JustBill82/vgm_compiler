@@ -90,6 +90,8 @@ projects/lovecraft_cyclopean/source/
 *.jpg
 *.jpeg
 *.webp
+!docs/images/*.jpg
+!docs/images/*.png
 *.pdf
 *.epub
 *.zip
