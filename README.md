@@ -1,6 +1,6 @@
 # VGM Compiler
 
-Standalone **Three-Layer Virtual Geometry Macro-DAG (`VGM` / `VGM2`) compiler**, **out-of-core C++20/OpenMP LiDAR → TSDF meshers**, **native Godot 4.7 GDExtension streamer**, **Archaeological LiDAR Detection & Falsification Engine**, and **[Forma](https://github.com/wrong-nebula/forma) 0.4+ / [vork](https://pypi.org/project/vork/) 0.6+ engine wrappers**.
+**Three-Layer Virtual Geometry Macro-DAG (`VGM` / `VGM2`) compiler**, **out-of-core C++20/OpenMP LiDAR → TSDF meshers**, **native Godot 4.7 GDExtension streamer**, **Archaeological LiDAR Detection & Falsification Engine**, and **[Forma](https://github.com/wrong-nebula/forma) 0.4+ / [vork](https://pypi.org/project/vork/) 0.6+ engine wrappers**.
 
 > This sort of grew out of endless agent iterations when building a stop-motion Blender studio for my son and stop-motion book illustration out of Blender for my wife, which led towards building 3D shooters for my son out of historical paintings, which led to compiling large datasets for more accurate generation, to throwing entire LiDAR datasets at Forma. Big thanks to [ericflo/webgpu-virtual-mesh](https://github.com/ericflo/webgpu-virtual-mesh) and [wrong-nebula/forma](https://github.com/wrong-nebula/forma) for high-speed compiling and near-instant data visualization.
 
