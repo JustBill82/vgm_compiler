@@ -36,6 +36,12 @@ from transformers import (
     DepthProForDepthEstimation,
 )
 
+import sys
+STUDIO_ROOT = Path("/home/bill/Documents/Projects/vgm_compiler")
+if str(STUDIO_ROOT) not in sys.path:
+    sys.path.insert(0, str(STUDIO_ROOT))
+import vgm_core.photo_sensor as PS
+
 EXP_DIR = Path(
     "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp"
 )
@@ -44,17 +50,8 @@ OUT_DIR = EXP_DIR / "out"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def srgb_to_linear(img_01: np.ndarray) -> np.ndarray:
-    """Exact IEC 61966-2-1 inverse sRGB EOTF."""
-    x = np.clip(img_01.astype(np.float32), 0.0, 1.0)
-    return np.where(x <= 0.04045, x / 12.92, np.power((x + 0.055) / 1.055, 2.4)).astype(np.float32)
-
-
-def linear_to_srgb(img_lin: np.ndarray) -> np.ndarray:
-    x = np.clip(img_lin.astype(np.float32), 0.0, 1.0)
-    return np.where(x <= 0.0031308, 12.92 * x, 1.055 * np.power(np.maximum(x, 1e-8), 1.0 / 2.4) - 0.055).astype(
-        np.float32
-    )
+srgb_to_linear = PS.srgb_to_linear
+linear_to_srgb = PS.linear_to_srgb
 
 
 def run_depth_models(im_pil: Image.Image) -> dict[str, Any]:
@@ -525,7 +522,10 @@ def main() -> None:
 
     # 1. Vision foundation front-end (DepthPro + DepthAnythingV2-Metric-Outdoor-Large)
     dm = run_depth_models(im_pil)
-    fx = fy = float(dm["f_px"])
+    fx, fx_meta = PS.sanitize_monocular_focal_px(float(dm["f_px"]), W, fov_bounds_deg=(25.0, 90.0))
+    fy = fx
+    if fx_meta["clamped"]:
+        print(f"  [Focal Guard] Clamped DepthPro fx={fx_meta['fx_raw']} px -> {fx_meta['fx_used']} px (FOV={fx_meta['fov_h_deg']} deg)", flush=True)
     cx, cy = W * 0.5, H * 0.5
     K = np.array([[fx, 0.0, cx], [0.0, fy, cy], [0.0, 0.0, 1.0]], dtype=np.float64)
 
@@ -542,7 +542,7 @@ def main() -> None:
     dz_v = np.gradient(z_pois, axis=0)
     rel_grad = np.hypot(dz_u, dz_v) / np.maximum(z_pois, 1.0)
     uu, vv = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
-    ray = np.stack([(uu - cx) / fx, (vv - cy) / fy, np.ones_like(uu)], axis=-1)
+    ray = np.stack([((uu + 0.5) - cx) / fx, ((vv + 0.5) - cy) / fy, np.ones_like(uu)], axis=-1)
     ray /= np.maximum(np.linalg.norm(ray, axis=-1, keepdims=True), 1e-8)
     cos_inc = np.abs(np.sum(ray * n_final, axis=-1))
     sil_mask = (rel_grad > 0.045) | (cos_inc < 0.14)
@@ -551,10 +551,10 @@ def main() -> None:
     # 5. Intrinsic light-transport separation
     albedo, irrad, light_info = intrinsic_light_separation(i_lin, n_final, tree_mask)
 
-    # 6. Sparse harmonic PDE inpainting of cliff rock behind stripped Layer 3 trees
+    # 6. Sparse harmonic PDE inpainting of cliff rock behind stripped Layer 3 trees (mask-normalized!)
     t_inp = time.perf_counter()
-    z_inpainted = np.exp(harmonic_inpaint_2d(np.log(np.clip(z_pois, 1.0, 500.0)), inpaint_mask, scale_div=2)).astype(np.float32)
-    albedo_inpainted = np.clip(harmonic_inpaint_2d(albedo, inpaint_mask, scale_div=2), 0.015, 0.96).astype(np.float32)
+    z_inpainted = np.exp(PS.harmonic_inpaint_2d(np.log(np.clip(z_pois, 1.0, 500.0)), inpaint_mask, scale_div=2)).astype(np.float32)
+    albedo_inpainted = np.clip(PS.harmonic_inpaint_2d(albedo, inpaint_mask, scale_div=2), 0.015, 0.96).astype(np.float32)
     print(f"  [Harmonic Inpaint] Filled occluded cliff behind {len(trees)} trees in {time.perf_counter()-t_inp:.2f}s", flush=True)
 
     bundle_path = OUT_DIR / "optical_sensor_bundle.npz"

@@ -9,11 +9,18 @@ following third-party works, external tools, and scientific LiDAR/TLS datasets:
 ===============================================================================
 
 - webgpu-virtual-mesh (Apache License 2.0)
-  Eric Florenzano, `ericflo/webgpu-virtual-mesh`
+  Eric Florenzano, `ericflo/webgpu-virtual-mesh` (pinned reference `563e2b04bd`)
   https://github.com/ericflo/webgpu-virtual-mesh
-  Portions of the Macro-Cluster DAG architecture and virtual-geometry concepts
-  in `tools/vgm/vgm_forge.cpp` are adapted from and extend this work under the
-  Apache License, Version 2.0.
+  Portions of the Macro-Cluster DAG architecture, Ritter + Bouncing-Bubble
+  bounding spheres, and virtual-geometry concepts in `tools/vgm/vgm_forge.cpp`
+  are adapted from and extend this work under the Apache License, Version 2.0.
+
+- colossus (MIT License)
+  `apollo-2006/colossus` (pinned reference `ea541e7bbe`)
+  https://github.com/apollo-2006/colossus
+  Convexity + 1-Lipschitz certified Hausdorff deviation upper-bound algorithm
+  in `tools/vgm/vgm_forge.cpp` and cut-invariant auditing concepts in
+  `tools/test_vgm_engine.py` are adapted from this work under the MIT License.
 
 - Godot Engine GDExtension Interface (MIT License)
   https://godotengine.org

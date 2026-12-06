@@ -30,6 +30,12 @@ var mats: Array[ShaderMaterial] = []
 var cached_meshes: Array = []
 var cached_rids: Array = []
 var planes_buf := PackedFloat32Array()
+var cached_scenario: RID = RID()
+var mask_synth_closure_bit: int = 0
+var last_cam_xform: Transform3D = Transform3D()
+var last_cam_fov: float = -1.0
+var last_vp_h: float = -1.0
+var hud_accum_sec: float = 0.0
 
 var cam: Camera3D
 var sun: DirectionalLight3D
@@ -114,7 +120,17 @@ func zup_to_godot(x: float, y: float, z: float) -> Vector3:
 
 # ---------------------------------------------------------------- materials
 func _make_epistemic_mat(voxel_res_m: float, dl_s: float, deshadow_s: float, rough_bias: float, clip_boxes: Array) -> ShaderMaterial:
-	var sh: Shader = load("res://balcony_swir_sandstone.gdshader")
+	var base_sh: Shader = load("res://balcony_swir_sandstone.gdshader")
+	var sh: Shader = base_sh
+	if clip_boxes.is_empty():
+		# Strip `discard;` from leaf tiers (e.g. Hero 2cm) to restore hardware Early-Z / Hi-Z!
+		var code: String = base_sh.code
+		var p0: int = code.find("/*CHILD_CLIP_BEGIN*/")
+		var p1: int = code.find("/*CHILD_CLIP_END*/")
+		if p0 >= 0 and p1 > p0:
+			var leaf_sh := Shader.new()
+			leaf_sh.code = code.substr(0, p0) + code.substr(p1 + 18)
+			sh = leaf_sh
 	var mat := ShaderMaterial.new()
 	mat.shader = sh
 	mat.set_shader_parameter("u_audit_mode", float(audit_mode))
@@ -192,7 +208,7 @@ func _basis_aligning(local_axis: Vector3, world_axis: Vector3, scale_along: floa
 	var b1: Vector3 = helper.cross(ax).normalized()
 	var b2: Vector3 = ax.cross(b1).normalized()
 	if local_axis == Vector3.UP:
-		return Basis(b1 * scale_across, ax * scale_along, b2 * scale_across)
+		return Basis(b2 * scale_across, ax * scale_along, b1 * scale_across)
 	elif local_axis == Vector3.BACK:
 		return Basis(b1 * scale_across, b2 * scale_across, ax * scale_along)
 	return Basis(ax * scale_along, b1 * scale_across, b2 * scale_across)
@@ -476,22 +492,23 @@ func _ready() -> void:
 
 	var t0 := Time.get_ticks_usec()
 	# Archive table: [filename, max_dist_m, bmin_zup, bmax_zup, res_m, delight, deshadow, rough_bias, clip_boxes_godot]
+	# Nested cutout tiers use max_dist=9999.0 so the VGM DAG itself collapses distant tiers to 1 root cluster with ZERO cutout holes!
 	var specs := [
 		[
 			"balcony_alcove_008m.vgm_macro", 9999.0,
-			Vector3(-26.0, -16.0, -33.0), Vector3(13.0, 9.0, 39.0),
+			Vector3(-26.0, -33.0, -16.0), Vector3(13.0, 39.0, 9.0),
 			0.08, 0.40, 0.36, 0.00,
 			[[Vector3(-9.7, -10.7, -16.7), Vector3(10.2, 6.2, 20.2)]],
 		],
 		[
-			"balcony_core_0035m.vgm_macro", 32.0,
-			Vector3(-10.0, -11.0, -20.5), Vector3(10.5, 6.5, 17.0),
+			"balcony_core_0035m.vgm_macro", 9999.0,
+			Vector3(-10.0, -20.5, -11.0), Vector3(10.5, 17.0, 6.5),
 			0.035, 0.38, 0.34, -0.01,
 			[[Vector3(-2.8, -4.8, -0.8), Vector3(5.8, 5.8, 9.8)]],
 		],
 		[
-			"balcony_hero_002m.vgm_macro", 16.0,
-			Vector3(-3.0, -5.0, -10.0), Vector3(6.0, 6.0, 1.0),
+			"balcony_hero_002m.vgm_macro", 9999.0,
+			Vector3(-3.0, -10.0, -5.0), Vector3(6.0, 1.0, 6.0),
 			0.02, 0.32, 0.30, -0.03,
 			[],
 		],
@@ -504,13 +521,14 @@ func _ready() -> void:
 		cached_meshes.append({})
 		cached_rids.append({})
 	startup_header_ms = float(Time.get_ticks_usec() - t0) / 1000.0
+	mask_synth_closure_bit = int(kernel.call("get_mask_synthetic_closure"))
+	cached_scenario = get_world_3d().scenario
 
 	# Pre-warm every coarse root cluster so frame 0 and every cold teleport have ZERO holes.
 	var roots: PackedInt32Array = kernel.call("get_root_clusters")
 	root_count_total = roots.size() >> 1
-	var scenario_init: RID = get_world_3d().scenario
 	for rk in range(0, roots.size(), 2):
-		_upload_cluster(roots[rk], roots[rk + 1], false, scenario_init)
+		_upload_cluster(roots[rk], roots[rk + 1], false, cached_scenario)
 	print("[BALCONY-VGM2-C++20] mmap 3 VGM2 tiers (0.08/0.035/0.02 m) + %d resident roots in %.2f ms" % [
 		root_count_total, startup_header_ms
 	])
@@ -644,22 +662,27 @@ func _input(ev: InputEvent) -> void:
 # ---------------------------------------------------------------- native step
 func _step_vgm2_native() -> Dictionary:
 	var t0 := Time.get_ticks_usec()
-	var cam_g: Vector3 = cam.global_position
+	var cam_xf: Transform3D = cam.global_transform
+	var cam_g: Vector3 = cam_xf.origin
 	var vp_h: float = maxf(float(get_viewport().get_visible_rect().size.y), 720.0)
-	var proj_scale: float = vp_h / (2.0 * tan(deg_to_rad(cam.fov * 0.5)))
-	var planes: Array[Plane] = cam.get_frustum()
-	for p in range(6):
-		var pl: Plane = planes[p]
-		planes_buf[p * 4 + 0] = pl.normal.x
-		planes_buf[p * 4 + 1] = pl.normal.y
-		planes_buf[p * 4 + 2] = pl.normal.z
-		planes_buf[p * 4 + 3] = pl.d
+	var proj_scale: float = cam.get_camera_projection()[1][1] * vp_h * 0.5
+	if last_vp_h != vp_h or last_cam_fov != cam.fov or last_cam_xform != cam_xf:
+		var planes: Array[Plane] = cam.get_frustum()
+		for p in range(6):
+			var pl: Plane = planes[p]
+			planes_buf[p * 4 + 0] = pl.normal.x
+			planes_buf[p * 4 + 1] = pl.normal.y
+			planes_buf[p * 4 + 2] = pl.normal.z
+			planes_buf[p * 4 + 3] = pl.d
+		last_cam_xform = cam_xf
+		last_cam_fov = cam.fov
+		last_vp_h = vp_h
 
 	# exclude_mask bit 0 == the compiled `--mask-box` footprint of CORE_CUTOUT (tier 1) and
 	# HERO_CUTOUT (tier 2); the shader's union-AABB child clip still seals the partial-overlap seam.
 	var ex_mask: int = exclude_mask
 	if hide_synthetic_closure:
-		ex_mask = ex_mask | int(kernel.call("get_mask_synthetic_closure"))
+		ex_mask = ex_mask | mask_synth_closure_bit
 	var res: Dictionary = kernel.call("step_cut", cam_g.x, -cam_g.z, cam_g.y, proj_scale, TAU_PX, planes_buf, ex_mask, false)
 	var added: PackedInt32Array = res["added"]
 	var removed: PackedInt32Array = res["removed"]
@@ -681,21 +704,22 @@ func _step_vgm2_native() -> Dictionary:
 	var t_up0: int = Time.get_ticks_usec()
 	var bytes_this_frame: int = 0
 	var n_stream: int = mini(max_stream_clusters_per_frame, stream_q.size() >> 1)
-	var scenario: RID = get_world_3d().scenario
 	for k in range(n_stream):
-		bytes_this_frame += _upload_cluster(stream_q[k * 2], stream_q[k * 2 + 1], false, scenario)
+		bytes_this_frame += _upload_cluster(stream_q[k * 2], stream_q[k * 2 + 1], false, cached_scenario)
 	var upload_us: int = Time.get_ticks_usec() - t_up0
 
-	var ev: PackedInt32Array = kernel.call("evict_lru", max_cached_rids)
-	for k in range(0, ev.size(), 2):
-		var e_ai: int = ev[k]
-		var e_ci: int = ev[k + 1]
-		var rids_e: Dictionary = cached_rids[e_ai]
-		if rids_e.has(e_ci):
-			RenderingServer.free_rid(rids_e[e_ci])
-			rids_e.erase(e_ci)
-			cached_meshes[e_ai].erase(e_ci)
-			evicted_rids_total += 1
+	if n_stream > 0 or not bool(res["idle_hit"]):
+		var ev: PackedInt32Array = kernel.call("evict_lru", max_cached_rids)
+		for k in range(0, ev.size(), 2):
+			var e_ai: int = ev[k]
+			var e_ci: int = ev[k + 1]
+			var rids_e: Dictionary = cached_rids[e_ai]
+			if rids_e.has(e_ci):
+				RenderingServer.free_rid(rids_e[e_ci])
+				rids_e.erase(e_ci)
+				cached_meshes[e_ai].erase(e_ci)
+				evicted_rids_total += 1
+				rids_freed_total += 1
 
 	var full_ms := float(Time.get_ticks_usec() - t0) / 1000.0
 	var total_ms := float((Time.get_ticks_usec() - t0) - upload_us) / 1000.0
@@ -841,7 +865,9 @@ func _process(delta: float) -> void:
 		cam.position += dir.normalized() * (move_speed * mult) * delta
 
 	var st_live: Dictionary = _step_vgm2_native()
-	if hud != null and hud_visible:
+	hud_accum_sec += delta
+	if hud != null and hud_visible and hud_accum_sec >= 0.10:
+		hud_accum_sec = 0.0
 		hud.text = (
 			"Balcony House az9d-mx47 VGM2 (3 tiers) | %s | Drawn: %dk tris (%d cls) | Cut: %.0f us | FPS: %d\n"
 			+ "1-5 Vistas | M Audit:%s | [/] Detail:%.2f | P SynthMask:%s | F Lamp:%s | L Sun:%s | H HUD"

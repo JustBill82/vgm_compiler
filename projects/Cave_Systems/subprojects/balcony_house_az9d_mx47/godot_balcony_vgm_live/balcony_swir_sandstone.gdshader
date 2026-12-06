@@ -78,9 +78,12 @@ vec3 hex_highpass_2d(vec2 uv, float aniso_y, float freq_mult) {
 	for (int k = 0; k < 3; k++) {
 		vec2 rnd = hash22(cells[k]);
 		float ang = rnd.x * TAU_2PI;
-		vec2 d1 = vec2(cos(ang), sin(ang) * aniso_y);
-		vec2 d2 = vec2(-sin(ang), cos(ang) * aniso_y) * 2.0;
-		vec2 d3 = vec2(cos(ang + 1.0472), sin(ang + 1.0472) * aniso_y) * 3.0;
+		float ca = cos(ang);
+		float sa = sin(ang);
+		vec2 d1 = vec2(ca, sa * aniso_y);
+		vec2 d2 = vec2(-sa, ca * aniso_y) * 2.0;
+		// Exact angle-addition cos/sin(ang + pi/3) eliminates 2 trig ops per cell
+		vec2 d3 = vec2(0.5 * ca - 0.8660254 * sa, (0.8660254 * ca + 0.5 * sa) * aniso_y) * 3.0;
 		float ph1 = TAU_2PI * (dot(p, d1) + rnd.y);
 		float ph2 = TAU_2PI * (dot(p, d2) + fract(rnd.x * 7.13));
 		float ph3 = TAU_2PI * (dot(p, d3) + fract(rnd.y * 11.71));
@@ -99,9 +102,10 @@ vec4 triplanar_hex_highpass(vec3 lp, vec3 n_w, float base_freq, float aniso_y, f
 	vec3 bw = pow(abs(n_w), vec3(4.0));
 	bw /= max(bw.x + bw.y + bw.z, 1e-5);
 
-	vec3 sx = hex_highpass_2d(lp.zy * base_freq, aniso_y, freq_mult);
-	vec3 sy = hex_highpass_2d(lp.xz * base_freq, 1.0,     freq_mult);
-	vec3 sz = hex_highpass_2d(lp.xy * base_freq, aniso_y, freq_mult);
+	// Skip negligible triplanar axes (2-3x fewer trig ops on walls & floors!)
+	vec3 sx = (bw.x > 0.01) ? hex_highpass_2d(lp.zy * base_freq, aniso_y, freq_mult) : vec3(0.0);
+	vec3 sy = (bw.y > 0.01) ? hex_highpass_2d(lp.xz * base_freq, 1.0,     freq_mult) : vec3(0.0);
+	vec3 sz = (bw.z > 0.01) ? hex_highpass_2d(lp.xy * base_freq, aniso_y, freq_mult) : vec3(0.0);
 
 	float h = bw.x * sx.x + bw.y * sy.x + bw.z * sz.x;
 	// Map 2D tangent gradients back into 3D world space and project orthogonal to macro normal
@@ -112,13 +116,14 @@ vec4 triplanar_hex_highpass(vec3 lp, vec3 n_w, float base_freq, float aniso_y, f
 
 void vertex() {
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	v_world_nrm = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	// Native libvgm2_native.so contract: CUSTOM0.r = cavity, CUSTOM0.g = laser_intensity, UV.y = MASK_SYNTHETIC_CLOSURE
 	v_cav_inten = CUSTOM0.rg;
 	v_synth_closure = UV.y;
 }
 
 void fragment() {
+	/*CHILD_CLIP_BEGIN*/
 	if (child_count > 0 &&
 		all(greaterThanEqual(v_world_pos, child_union_min)) &&
 		all(lessThanEqual(v_world_pos, child_union_max))) {
@@ -129,6 +134,7 @@ void fragment() {
 			}
 		}
 	}
+	/*CHILD_CLIP_END*/
 
 	vec3 raw_rgb = clamp(COLOR.rgb, vec3(0.0), vec3(1.0));
 	float cav = clamp(v_cav_inten.x, 0.05, 1.0);
@@ -198,9 +204,9 @@ void fragment() {
 
 		if (eff_str > 0.002) {
 			// Layer A: Bedrock stratified fracture + quartz sand-grain (anisotropic bedding + fine grain)
-			vec4 d_bed = triplanar_hex_highpass(lp, macro_n, base_freq, 1.85, 1.0);
+			vec4 d_bed = (w_bedrock > 0.01) ? triplanar_hex_highpass(lp, macro_n, base_freq, 1.85, 1.0) : vec4(0.0);
 			// Layer B: Mortar chinking & finger-trowel pore micro-normals (isotropic finer pores)
-			vec4 d_mrt = triplanar_hex_highpass(lp + vec3(17.3, 9.1, 23.7), macro_n, base_freq, 1.0, 1.55);
+			vec4 d_mrt = ((w_mortar_earth + w_organic_moss) > 0.01) ? triplanar_hex_highpass(lp + vec3(17.3, 9.1, 23.7), macro_n, base_freq, 1.0, 1.55) : vec4(0.0);
 			// Layer C: Ultra-fine mineral grain / soot matte micro-speckle
 			vec4 d_fin = triplanar_hex_highpass(lp + vec3(41.9, 3.7, 13.1), macro_n, base_freq, 1.0, 2.65);
 
@@ -209,7 +215,8 @@ void fragment() {
 			       + w_soot_varnish * (0.11 * d_fin.x)
 			       + w_organic_moss * (0.18 * d_mrt.x + 0.06 * d_fin.x);
 
-			float n_scale = 0.16 * u_voxel_res_m; // normalized dimensionless tangent slope
+			// g in hex_highpass_2d is already dimensionless -> scale-invariant across 0.08m / 0.035m / 0.02m tiers!
+			float n_scale = 0.16;
 			hp_dn = (w_bedrock * (0.38 * d_bed.yzw + 0.12 * d_fin.yzw)
 			       + w_mortar_earth * (0.44 * d_mrt.yzw + 0.14 * d_fin.yzw)
 			       + w_soot_varnish * (0.16 * d_fin.yzw)
@@ -218,10 +225,12 @@ void fragment() {
 			hp_rough_var = 0.045 * d_fin.x + 0.035 * d_mrt.x;
 		}
 
-		// Gentle de-shadowing + active laser de-lighting assist (hue-preserving luminance gain)
-		float delight_gain = clamp(((1.0 - u_delight_strength) * max(luma, 0.05) + u_delight_strength * inten) / max(luma, 0.05), 0.62, 1.48);
+		// Gentle de-shadowing + active laser de-lighting assist in linear light (hue-preserving, zero sRGB gamma distortion)
+		vec3 raw_lin = pow(raw_rgb, vec3(u_srgb_gamma));
+		float luma_lin = dot(raw_lin, vec3(0.2126, 0.7152, 0.0722));
+		float delight_gain = clamp(((1.0 - u_delight_strength) * max(luma_lin, 0.01) + u_delight_strength * inten) / max(luma_lin, 0.01), 0.62, 1.48);
 		float deshadow_gain = mix(1.0, 1.0 / clamp(0.64 + 0.36 * cav, 0.64, 1.0), u_deshadow_strength);
-		vec3 macro_lin = pow(clamp(raw_rgb * delight_gain * deshadow_gain, vec3(0.0), vec3(1.0)), vec3(u_srgb_gamma));
+		vec3 macro_lin = clamp(raw_lin * (delight_gain * deshadow_gain), vec3(0.0), vec3(1.0));
 
 		// Strict Zero-Mean High-Pass Radiometric Conservation with exact 2nd-order Jensen variance offset:
 		// E[exp2(eff_str * hp_val - 0.5 * ln2 * Var)] == 1.0000 in linear RGB space!
@@ -229,7 +238,8 @@ void fragment() {
 		float jensen_comp = 0.5 * LN2 * (amp * amp * 0.19);
 		ALBEDO = macro_lin * exp2(eff_str * hp_val - jensen_comp);
 
-		vec3 pert_n = normalize(macro_n + eff_str * hp_dn);
+		// For displaced height +h, perturbed surface normal is normalize(n - grad_T h)
+		vec3 pert_n = normalize(macro_n - eff_str * hp_dn);
 		NORMAL = normalize((VIEW_MATRIX * vec4(pert_n, 0.0)).xyz);
 
 		// Matte high-roughness (0.90-0.99, SPECULAR = 0.08) kills Marching Cubes "wet plastic" blobs!

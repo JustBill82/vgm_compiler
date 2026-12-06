@@ -167,13 +167,14 @@ def read_vmh2(path: str | Path) -> dict[str, np.ndarray]:
 
 
 def read_vgm_macro_meta(path: str | Path) -> dict[str, Any]:
-    """Read cluster-level DAG headers directly from a binary `.vgm_macro` archive (`VGMM` v1 or `VGM2` v2 w/ RGB+I)."""
+    """Read cluster-level DAG headers directly from a binary `.vgm_macro` archive (`VGMM` v1, `VGM2` v2.0 soup, or `VGM3` v2.1 indexed)."""
     with open(path, "rb") as f:
         magic = f.read(4)
-        if magic not in (b"VGMM", b"VGM2"):
-            raise ValueError(f"Expected VGMM or VGM2 magic, got {magic!r}")
-        is_v2 = (magic == b"VGM2")
-        corner_bytes = 14 if is_v2 else 10
+        if magic not in (b"VGMM", b"VGM2", b"VGM3"):
+            raise ValueError(f"Expected VGMM, VGM2, or VGM3 magic, got {magic!r}")
+        is_v2_or_v3 = magic in (b"VGM2", b"VGM3")
+        is_indexed = (magic == b"VGM3")
+        corner_bytes = 14 if is_v2_or_v3 else 10
         n_cl, n_lv, depth = struct.unpack("<IIi", f.read(12))
         ox, oy, oz, step_m = struct.unpack("<dddd", f.read(32))
         clusters: list[dict[str, Any]] = []
@@ -182,23 +183,29 @@ def read_vgm_macro_meta(path: str | Path) -> dict[str, Any]:
             cs = struct.unpack("<ffff", f.read(16))
             os_ = struct.unpack("<ffff", f.read(16))
             ps = struct.unpack("<ffff", f.read(16))
-            if is_v2:
+            if is_v2_or_v3:
                 fmask, mmask, pmmask = struct.unpack("<BBB", f.read(3))
             else:
                 fmask = struct.unpack("<B", f.read(1))[0]
                 mmask, pmmask = 0, 0
             payload_off = f.tell()
-            f.seek(nt_cl * 3 * corner_bytes, 1)
+            if is_indexed:
+                nv_cl = struct.unpack("<I", f.read(4))[0]
+                idx_elem = 2 if nv_cl <= 65535 else 4
+                f.seek(nv_cl * 14 + nt_cl * 3 * idx_elem, 1)
+            else:
+                nv_cl = nt_cl * 3
+                f.seek(nt_cl * 3 * corner_bytes, 1)
             clusters.append({
                 "id": cid, "lod": lod, "group_id": gid, "child_group_id": ch_gid,
-                "source_atom_id": atom_id, "tris": nt_cl,
+                "source_atom_id": atom_id, "tris": nt_cl, "unique_verts": nv_cl,
                 "own_error": own_err, "parent_error": par_err,
                 "cull_sphere": list(cs), "own_sphere": list(os_), "parent_sphere": list(ps),
                 "footprint_mask": fmask, "mixed_mask": mmask, "parent_mixed": pmmask,
                 "payload_offset": payload_off,
             })
     return {
-        "format": magic.decode("ascii"), "corner_bytes": corner_bytes,
+        "format": magic.decode("ascii"), "indexed": is_indexed, "corner_bytes": corner_bytes,
         "n_clusters": n_cl, "n_levels": n_lv, "dyadic_depth": depth,
         "origin": [ox, oy, oz], "step_m": step_m, "clusters": clusters,
     }
@@ -261,9 +268,11 @@ def ingest_25d_heightfield_vmh1(
     rgb_a: np.ndarray | None = None
     if rgb is not None:
         r_arr = np.asarray(rgb)
-        if r_arr.dtype != np.uint8:
-            r_arr = np.clip(np.round(r_arr * 255.0), 0, 255).astype(np.uint8)
-        rgb_a = r_arr.reshape(-1, 3)
+        if r_arr.dtype == np.uint8 or (r_arr.size > 0 and float(np.nanmax(r_arr)) > 1.001):
+            r_arr = r_arr.astype(np.float32) / 255.0
+        else:
+            r_arr = r_arr.astype(np.float32)
+        rgb_a = np.clip(np.nan_to_num(r_arr, nan=0.0), 0.0, 1.0).reshape(-1, 3)
 
     inten_a: np.ndarray | None = None
     if inten is not None:
@@ -300,7 +309,8 @@ def ingest_25d_heightfield_vmh1(
                 inten_a = inten_a[used]
             tris = remap[tris].astype(np.uint32)
 
-    p = write_vmh1(out_vmh1, pos, norm, tris, cav=cav_a, rgb=rgb_a, inten=inten_a, res_m=abs(dx))
+    has_rgb_a = np.ones(len(pos), dtype=np.uint8) if rgb_a is not None else None
+    p = write_vmh1(out_vmh1, pos, norm, tris, cav=cav_a, rgb=rgb_a, has_rgb=has_rgb_a, inten=inten_a, res_m=abs(dx))
     return {"path": str(p), "verts": int(len(pos)), "tris": int(len(tris)), "cell_m": abs(dx)}
 
 
@@ -311,6 +321,7 @@ def compute_heightfield_morphometrics(
     lrm_small_m: float = 20.0,
     lrm_large_m: float = 50.0,
     svf_radius_m: float = 30.0,
+    north_up: bool = True,
 ) -> dict[str, np.ndarray]:
     """Compute subject-agnostic 2.5D terrain morphometrics (LRM, slope, 8-dir SVF, curvature, hillshade)."""
     from scipy import ndimage
@@ -333,7 +344,8 @@ def compute_heightfield_morphometrics(
     # Mean curvature (Laplacian normalized by cell^2)
     curv = (ndimage.laplace(zf, mode="nearest") / max(cell_m * cell_m, 1e-6)).astype(np.float32)
 
-    # 8-direction fast horizon-angle Sky-View Factor (SVF in [0, 1])
+    # 8-direction fast horizon-angle Sky-View Factor (SVF in [0, 1]) using zero-copy interior slices
+    # (exact horizontal step distance everywhere, zero border-clamp distortion, 3-5x faster than np.ix_).
     max_r = max(2, int(round(svf_radius_m / cell_m)))
     radii = np.unique(np.clip(np.round(np.geomspace(1, max_r, min(6, max_r))).astype(int), 1, max_r))
     dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]
@@ -343,25 +355,30 @@ def compute_heightfield_morphometrics(
         step_dist = float(np.hypot(dr, dc) * cell_m)
         max_sin_el = np.zeros((ny, nx), dtype=np.float32)
         for rad in radii:
-            sh_r = dr * rad
-            sh_c = dc * rad
-            rr = np.clip(np.arange(ny) + sh_r, 0, ny - 1)
-            cc = np.clip(np.arange(nx) + sh_c, 0, nx - 1)
-            dz = zf[np.ix_(rr, cc)] - zf
-            dist = rad * step_dist
+            sh_r = int(dr * rad)
+            sh_c = int(dc * rad)
+            r0_s, r1_s = max(0, -sh_r), min(ny, ny - sh_r)
+            c0_s, c1_s = max(0, -sh_c), min(nx, nx - sh_c)
+            if r0_s >= r1_s or c0_s >= c1_s:
+                continue
+            r0_d, r1_d = r0_s + sh_r, r1_s + sh_r
+            c0_d, c1_d = c0_s + sh_c, c1_s + sh_c
+            dz = zf[r0_d:r1_d, c0_d:c1_d] - zf[r0_s:r1_s, c0_s:c1_s]
+            dist = float(rad) * step_dist
             sin_el = np.clip(dz / np.sqrt(dz * dz + dist * dist), 0.0, 1.0)
-            np.maximum(max_sin_el, sin_el, out=max_sin_el)
+            np.maximum(max_sin_el[r0_s:r1_s, c0_s:c1_s], sin_el, out=max_sin_el[r0_s:r1_s, c0_s:c1_s])
         svf_acc += (1.0 - max_sin_el)
     svf = np.clip(svf_acc / float(len(dirs)), 0.05, 1.0).astype(np.float32)
 
-    # Multi-azimuth hillshade (north-up agnostic using standard gradients)
+    # Multi-azimuth hillshade (north_up=True: row 0 is north, +row is south; north_up=False: +row is north)
+    ny_sign = np.float32(1.0 if north_up else -1.0)
+    inv_nlen = (1.0 / np.sqrt(dz_dx * dz_dx + dz_dy * dz_dy + 1.0)).astype(np.float32)
     hs = np.zeros_like(zf, dtype=np.float32)
     for az_deg, el_deg, w in [(315.0, 35.0, 0.40), (45.0, 35.0, 0.25), (270.0, 25.0, 0.20), (135.0, 45.0, 0.15)]:
         az, el = np.radians(az_deg), np.radians(el_deg)
-        lx, ly, lz = np.sin(az) * np.cos(el), np.cos(az) * np.cos(el), np.sin(el)
-        nlen = np.sqrt(dz_dx * dz_dx + dz_dy * dz_dy + 1.0)
-        dot = np.clip((-dz_dx * lx + dz_dy * ly + lz) / nlen, 0.0, 1.0)
-        hs += float(w) * dot
+        lx, ly, lz = np.float32(np.sin(az) * np.cos(el)), np.float32(np.cos(az) * np.cos(el)), np.float32(np.sin(el))
+        dot = np.clip((-dz_dx * lx + (ny_sign * dz_dy) * ly + lz) * inv_nlen, 0.0, 1.0)
+        hs += np.float32(w) * dot
 
     return {
         "lrm_small": lrm_small,
@@ -460,14 +477,21 @@ def upsample_heightfield_exact_anchor(
     elif method in ("pchip_monotone", "anisotropic_esr"):
         tmp = _pchip_1d_axis0(zf, factor)
         zu = _pchip_1d_axis0(tmp.T, factor).T
-        if method == "anisotropic_esr" and edge_sharpen > 0.0 and sharpen_iters > 0:
-            # Local coarse bounding envelope (strict min/max of 2x2 enclosing coarse cell)
-            # guarantees zero new spurious extrema or cliff ringing!
-            c_min = ndimage.minimum_filter(zf, size=2, mode="nearest")
-            c_max = ndimage.maximum_filter(zf, size=2, mode="nearest")
+        if method == "anisotropic_esr" and edge_sharpen > 0.0 and sharpen_iters > 0 and ny >= 2 and nx >= 2:
+            # Exact symmetric enclosing coarse-simplex envelope (anchors -> 1D edges -> 2D cells):
+            # zero origin-shift bias between ascending & descending cliffs and zero spurious extrema!
+            cell_stack = np.stack([zf[:-1, :-1], zf[:-1, 1:], zf[1:, :-1], zf[1:, 1:]], axis=0)
+            iy_c = np.minimum(np.arange(oy) // factor, ny - 2)
+            ix_c = np.minimum(np.arange(ox) // factor, nx - 2)
+            lo_env = np.min(cell_stack, axis=0)[iy_c[:, None], ix_c[None, :]].copy()
+            hi_env = np.max(cell_stack, axis=0)[iy_c[:, None], ix_c[None, :]].copy()
+            lo_env[0::factor, :] = np.minimum(zf[:, :-1], zf[:, 1:])[:, ix_c]
+            hi_env[0::factor, :] = np.maximum(zf[:, :-1], zf[:, 1:])[:, ix_c]
+            lo_env[:, 0::factor] = np.minimum(zf[:-1, :], zf[1:, :])[iy_c, :]
+            hi_env[:, 0::factor] = np.maximum(zf[:-1, :], zf[1:, :])[iy_c, :]
+            lo_env[0::factor, 0::factor] = zf
+            hi_env[0::factor, 0::factor] = zf
             yy, xx = np.meshgrid(ry, rx, indexing="ij")
-            lo_env = ndimage.map_coordinates(c_min, [yy, xx], order=1, mode="nearest")
-            hi_env = ndimage.map_coordinates(c_max, [yy, xx], order=1, mode="nearest")
             for _ in range(int(sharpen_iters)):
                 gy, gx = np.gradient(zu)
                 gmag = np.sqrt(gx * gx + gy * gy)
@@ -746,13 +770,15 @@ def compile_vgm_dag(
     out_prefix: str | Path,
     *,
     mode: str = "broken",
+    error_metric: str = "hausdorff1",
+    archive_format: str = "vgm3",
     cluster_tris: int = 2048,
     group_size: int = 4,
     dyadic_depth: int = 7,
     weld_eps: float = 0.0,
     crease_deg: float = 30.0,
     atom_id: int = 101,
-    max_lods: int = 6,
+    max_lods: int = 12,
     prune_islands: int = 0,
     target_ratio: float = 0.50,
     trim_boxes: Sequence[tuple[float, float, float, float, float, float]] = (),
@@ -777,6 +803,8 @@ def compile_vgm_dag(
     cmd = [
         str(forge_bin), str(in_vmh1), str(out_p),
         "--mode", mode,
+        "--error-metric", error_metric,
+        "--archive-format", archive_format,
         "--cluster-tris", str(cluster_tris),
         "--group-size", str(group_size),
         "--dyadic-depth", str(dyadic_depth),
@@ -805,7 +833,10 @@ def compile_vgm_dag(
     out_txt = cp.stdout
 
     # Parse exact topological audit lines (fail closed if audit line missing!)
-    m_top = re.search(r"LOD0 open_edges=(\d+)\s*\|\s*Root open_edges=(\d+)\s*\(delta=([+-]?\d+)\)", out_txt)
+    m_top = re.search(
+        r"LOD0 open_edges=(\d+)(?:\s*\(overlap=\d+\))?\s*\|\s*Root open_edges=(\d+)(?:\s*\(overlap=\d+\))?\s*\(delta=([+-]?\d+)\)",
+        out_txt,
+    )
     o_lod0 = int(m_top.group(1)) if m_top else 0
     o_root = int(m_top.group(2)) if m_top else 0
     d_root = int(m_top.group(3)) if m_top else 0
@@ -912,7 +943,7 @@ def export_indexed_glb(out_path: str | Path, parts: Sequence[dict[str, Any]]) ->
             if p.get("uv") is not None:
                 fields.extend([("u", "<i4"), ("v", "<i4")])
             if p.get("color_rgba_u8") is not None:
-                fields.extend([("r", "u1"), ("g", "u1"), ("b", "u1")])
+                fields.extend([("r", "u1"), ("g", "u1"), ("b", "u1"), ("a", "u1")])
             keys = np.empty(nc, dtype=np.dtype(fields))
             keys["px"], keys["py"], keys["pz"] = q_pos[:, 0], q_pos[:, 1], q_pos[:, 2]
             keys["nx"], keys["ny"], keys["nz"] = q_nrm[:, 0], q_nrm[:, 1], q_nrm[:, 2]
@@ -922,6 +953,7 @@ def export_indexed_glb(out_path: str | Path, parts: Sequence[dict[str, Any]]) ->
             if p.get("color_rgba_u8") is not None:
                 c_u8 = np.asarray(p["color_rgba_u8"], dtype=np.uint8)
                 keys["r"], keys["g"], keys["b"] = c_u8[:, 0], c_u8[:, 1], c_u8[:, 2]
+                keys["a"] = c_u8[:, 3] if c_u8.shape[1] >= 4 else np.uint8(255)
             vkeys = np.ascontiguousarray(keys).view(np.dtype((np.void, keys.dtype.itemsize)))
             _, uniq_idx, inv_idx = np.unique(vkeys, return_index=True, return_inverse=True)
             pos_g = np.ascontiguousarray(pos_g[uniq_idx], dtype=np.float32)
@@ -1044,14 +1076,16 @@ def delight_rgb_with_intensity(
     """
     rgb = np.clip(np.asarray(rgb_01, dtype=np.float32), 0.0, 1.0)
     iv = np.clip(np.asarray(intensity_01, dtype=np.float32).reshape(-1), 0.05, 1.0)
-    luma = 0.299 * rgb[:, 0] + 0.587 * rgb[:, 1] + 0.114 * rgb[:, 2]
-    # Match median intensity scale to median RGB luma so global brightness stays calibrated
-    med_l = float(np.median(luma[luma > 0.05])) if np.any(luma > 0.05) else 0.5
+    # Operate in linear light (Rec.709 luminance) so scaling preserves chromaticity without hue/saturation drift
+    rgb_lin = np.power(rgb, 2.2)
+    luma_lin = 0.2126 * rgb_lin[:, 0] + 0.7152 * rgb_lin[:, 1] + 0.0722 * rgb_lin[:, 2]
+    med_l = float(np.median(luma_lin[luma_lin > 0.01])) if np.any(luma_lin > 0.01) else 0.22
     med_i = float(np.median(iv[iv > 0.05])) if np.any(iv > 0.05) else 0.5
-    iv_cal = np.clip(iv * (med_l / max(med_i, 1e-4)), 0.04, 1.0)
-    target_luma = (1.0 - strength) * luma + strength * iv_cal
-    gain = np.clip(target_luma / np.maximum(luma, 0.05), 0.55, 1.85)[:, None]
-    return np.clip(rgb * gain, 0.0, 1.0)
+    iv_cal = np.clip(iv * (med_l / max(med_i, 1e-4)), 0.01, 1.0)
+    target_luma = (1.0 - strength) * luma_lin + strength * iv_cal
+    gain = np.clip(target_luma / np.maximum(luma_lin, 0.01), 0.30, 3.80)[:, None]
+    out_lin = np.clip(rgb_lin * gain, 0.0, 1.0)
+    return np.power(out_lin, 1.0 / 2.2).astype(np.float32)
 
 
 def make_nested_volume_clip_shader_gdshader(max_boxes: int = 16) -> str:
@@ -1238,9 +1272,12 @@ vec3 hex_highpass_2d(vec2 uv, float aniso_y, float freq_mult) {{
 	for (int k = 0; k < 3; k++) {{
 		vec2 rnd = hash22(cells[k]);
 		float ang = rnd.x * TAU_2PI;
-		vec2 d1 = vec2(cos(ang), sin(ang) * aniso_y);
-		vec2 d2 = vec2(-sin(ang), cos(ang) * aniso_y) * 2.0;
-		vec2 d3 = vec2(cos(ang + 1.0472), sin(ang + 1.0472) * aniso_y) * 3.0;
+		float ca = cos(ang);
+		float sa = sin(ang);
+		vec2 d1 = vec2(ca, sa * aniso_y);
+		vec2 d2 = vec2(-sa, ca * aniso_y) * 2.0;
+		// cos(ang + pi/3), sin(ang + pi/3) via angle-addition identity (saves 2 trig calls/cell)
+		vec2 d3 = vec2(0.5 * ca - 0.8660254 * sa, (0.5 * sa + 0.8660254 * ca) * aniso_y) * 3.0;
 		float ph1 = TAU_2PI * (dot(p, d1) + rnd.y);
 		float ph2 = TAU_2PI * (dot(p, d2) + fract(rnd.x * 7.13));
 		float ph3 = TAU_2PI * (dot(p, d3) + fract(rnd.y * 11.71));
@@ -1259,26 +1296,38 @@ vec4 triplanar_hex_highpass(vec3 lp, vec3 n_w, float base_freq, float aniso_y, f
 	vec3 bw = pow(abs(n_w), vec3(4.0));
 	bw /= max(bw.x + bw.y + bw.z, 1e-5);
 
-	vec3 sx = hex_highpass_2d(lp.zy * base_freq, aniso_y, freq_mult);
-	vec3 sy = hex_highpass_2d(lp.xz * base_freq, 1.0,     freq_mult);
-	vec3 sz = hex_highpass_2d(lp.xy * base_freq, aniso_y, freq_mult);
-
-	float h = bw.x * sx.x + bw.y * sy.x + bw.z * sz.x;
-	// Map 2D tangent gradients back into 3D world space and project orthogonal to macro normal
-	vec3 g3 = bw.x * vec3(0.0, sx.z, sx.y) + bw.y * vec3(sy.y, 0.0, sy.z) + bw.z * vec3(sz.y, sz.z, 0.0);
+	float h = 0.0;
+	vec3 g3 = vec3(0.0);
+	if (bw.x > 0.01) {{
+		vec3 sx = hex_highpass_2d(lp.zy * base_freq, aniso_y, freq_mult);
+		h += bw.x * sx.x;
+		g3 += bw.x * vec3(0.0, sx.z, sx.y);
+	}}
+	if (bw.y > 0.01) {{
+		vec3 sy = hex_highpass_2d(lp.xz * base_freq, 1.0, freq_mult);
+		h += bw.y * sy.x;
+		g3 += bw.y * vec3(sy.y, 0.0, sy.z);
+	}}
+	if (bw.z > 0.01) {{
+		vec3 sz = hex_highpass_2d(lp.xy * base_freq, aniso_y, freq_mult);
+		h += bw.z * sz.x;
+		g3 += bw.z * vec3(sz.y, sz.z, 0.0);
+	}}
+	// Project 3D tangent gradient orthogonal to macro normal
 	vec3 dn = g3 - n_w * dot(g3, n_w);
 	return vec4(h, dn);
 }}
 
 void vertex() {{
 	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	v_world_nrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	v_world_nrm = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	// Native libvgm2_native.so contract: CUSTOM0.r = cavity, CUSTOM0.g = laser_intensity, UV.y = MASK_SYNTHETIC_CLOSURE
 	v_cav_inten = CUSTOM0.rg;
 	v_synth_closure = UV.y;
 }}
 
 void fragment() {{
+	/*CHILD_CLIP_BEGIN*/
 	if (child_count > 0 &&
 		all(greaterThanEqual(v_world_pos, child_union_min)) &&
 		all(lessThanEqual(v_world_pos, child_union_max))) {{
@@ -1289,6 +1338,7 @@ void fragment() {{
 			}}
 		}}
 	}}
+	/*CHILD_CLIP_END*/
 
 	vec3 raw_rgb = clamp(COLOR.rgb, vec3(0.0), vec3(1.0));
 	float cav = clamp(v_cav_inten.x, 0.05, 1.0);
@@ -1350,9 +1400,9 @@ void fragment() {{
 
 		if (eff_str > 0.002) {{
 			// Layer A: Bedrock stratified fracture + quartz sand-grain (anisotropic bedding + fine grain)
-			vec4 d_bed = triplanar_hex_highpass(lp, macro_n, base_freq, 1.85, 1.0);
+			vec4 d_bed = (w_bedrock > 0.01) ? triplanar_hex_highpass(lp, macro_n, base_freq, 1.85, 1.0) : vec4(0.0);
 			// Layer B: Mortar chinking & finger-trowel pore micro-normals (isotropic finer pores)
-			vec4 d_mrt = triplanar_hex_highpass(lp + vec3(17.3, 9.1, 23.7), macro_n, base_freq, 1.0, 1.55);
+			vec4 d_mrt = ((w_mortar_earth + w_organic_moss) > 0.01) ? triplanar_hex_highpass(lp + vec3(17.3, 9.1, 23.7), macro_n, base_freq, 1.0, 1.55) : vec4(0.0);
 			// Layer C: Ultra-fine mineral grain / soot matte micro-speckle
 			vec4 d_fin = triplanar_hex_highpass(lp + vec3(41.9, 3.7, 13.1), macro_n, base_freq, 1.0, 2.65);
 
@@ -1361,7 +1411,8 @@ void fragment() {{
 			       + w_soot_varnish * (0.11 * d_fin.x)
 			       + w_organic_moss * (0.18 * d_mrt.x + 0.06 * d_fin.x);
 
-			float n_scale = 0.16 * u_voxel_res_m; // normalized dimensionless tangent slope
+			// Dimensionless scale-invariant tangent slope (d_*.yzw is already normalized by base_freq)
+			const float n_scale = 0.16;
 			hp_dn = (w_bedrock * (0.38 * d_bed.yzw + 0.12 * d_fin.yzw)
 			       + w_mortar_earth * (0.44 * d_mrt.yzw + 0.14 * d_fin.yzw)
 			       + w_soot_varnish * (0.16 * d_fin.yzw)
@@ -1370,10 +1421,12 @@ void fragment() {{
 			hp_rough_var = 0.045 * d_fin.x + 0.035 * d_mrt.x;
 		}}
 
-		// Gentle de-shadowing + active laser de-lighting assist (hue-preserving luminance gain)
-		float delight_gain = clamp(((1.0 - u_delight_strength) * max(luma, 0.05) + u_delight_strength * inten) / max(luma, 0.05), 0.62, 1.48);
+		// Gentle de-shadowing + active laser de-lighting assist in linear light (hue-preserving luminance gain)
+		vec3 raw_lin = pow(raw_rgb, vec3(u_srgb_gamma));
+		float luma_lin = dot(raw_lin, vec3(0.2126, 0.7152, 0.0722));
+		float delight_gain = clamp(((1.0 - u_delight_strength) * max(luma_lin, 0.01) + u_delight_strength * pow(inten, u_srgb_gamma)) / max(luma_lin, 0.01), 0.35, 2.35);
 		float deshadow_gain = mix(1.0, 1.0 / clamp(0.64 + 0.36 * cav, 0.64, 1.0), u_deshadow_strength);
-		vec3 macro_lin = pow(clamp(raw_rgb * delight_gain * deshadow_gain, vec3(0.0), vec3(1.0)), vec3(u_srgb_gamma));
+		vec3 macro_lin = clamp(raw_lin * delight_gain * deshadow_gain, vec3(0.0), vec3(1.0));
 
 		// Strict Zero-Mean High-Pass Radiometric Conservation with exact 2nd-order Jensen variance offset:
 		// E[exp2(eff_str * hp_val - 0.5 * ln2 * Var)] == 1.0000 in linear RGB space!
@@ -1381,7 +1434,8 @@ void fragment() {{
 		float jensen_comp = 0.5 * LN2 * (amp * amp * 0.19);
 		ALBEDO = macro_lin * exp2(eff_str * hp_val - jensen_comp);
 
-		vec3 pert_n = normalize(macro_n + eff_str * hp_dn);
+		// Heightfield normal perturbation: n' = normalize(n - grad_t(h))
+		vec3 pert_n = normalize(macro_n - eff_str * hp_dn);
 		NORMAL = normalize((VIEW_MATRIX * vec4(pert_n, 0.0)).xyz);
 
 		// Matte high-roughness (0.90-0.99, SPECULAR = 0.08) kills Marching Cubes "wet plastic" blobs!
@@ -1442,26 +1496,32 @@ def extract_tubular_and_foliage_organics(
     tree = cKDTree(p)
     ball_lists = tree.query_ball_point(p, r=cov_r, workers=-1)
     k_fb = min(max(int(k_neighbors), 24), n)
-    _, nn_fb = tree.query(p, k=k_fb, workers=-1)
+    sparse_idx = np.fromiter((i for i, bl in enumerate(ball_lists) if len(bl) < 8), dtype=np.int64)
+    sparse_map: dict[int, np.ndarray] = {}
+    if len(sparse_idx) > 0:
+        _, nn_sparse = tree.query(p[sparse_idx], k=k_fb, workers=-1)
+        for k_pos, orig_i in enumerate(sparse_idx):
+            sparse_map[int(orig_i)] = nn_sparse[k_pos]
 
-    l1 = np.full(n, 1e-12, dtype=np.float64)
-    l2 = np.zeros(n, dtype=np.float64)
-    l3 = np.zeros(n, dtype=np.float64)
+    covs = np.empty((n, 3, 3), dtype=np.float64)
     for i in range(n):
         idxs = ball_lists[i]
-        if len(idxs) < 8:
-            idxs = nn_fb[i]
-        elif len(idxs) > 64:
+        m = len(idxs)
+        if m < 8:
+            nb = p[sparse_map[i]]
+        elif m > 64:
             # Strided cap keeps dense TLS neighborhoods O(1) without biasing principal axes
-            step = max(1, len(idxs) // 48)
-            idxs = idxs[::step]
-        nb = p[idxs]
+            step = max(1, m // 48)
+            nb = p[idxs[::step]]
+        else:
+            nb = p[idxs]
         diff = nb - nb.mean(axis=0, keepdims=True)
-        cov = (diff.T @ diff) / float(len(nb))
-        ev = np.linalg.eigvalsh(cov)
-        l3[i] = max(float(ev[0]), 0.0)
-        l2[i] = max(float(ev[1]), 0.0)
-        l1[i] = max(float(ev[2]), 1e-12)
+        covs[i] = (diff.T @ diff) / float(len(nb))
+
+    evs = np.linalg.eigvalsh(covs)
+    l3 = np.maximum(evs[:, 0], 0.0)
+    l2 = np.maximum(evs[:, 1], 0.0)
+    l1 = np.maximum(evs[:, 2], 1e-12)
 
     linearity = (l1 - l2) / l1
     isotropy = l3 / l1
@@ -1498,7 +1558,7 @@ def extract_tubular_and_foliage_organics(
 
     exclude_mask = np.zeros(n, dtype=bool)
 
-    # 1D Tubular Extraction -> SVD Cylinder Fit + Forma Instance + Jolt CylinderShape3D
+    # 1D Tubular Extraction -> SVD Axis + Kasa/Gauss-Newton 2D Circle Fit (unbiased on partial-arc TLS scans!)
     tubular_cylinders: list[dict[str, Any]] = []
     jolt_colliders: list[dict[str, Any]] = []
     forma_instances: list[dict[str, Any]] = []
@@ -1514,10 +1574,60 @@ def extract_tubular_and_foliage_organics(
         t_min, t_max = float(np.percentile(proj, 2)), float(np.percentile(proj, 98))
         length_m = max(t_max - t_min, 1e-4)
         perp = centered - proj[:, None] * axis[None, :]
-        d_perp = np.linalg.norm(perp, axis=1)
-        radius_m = float(np.median(d_perp))
+
+        # Build orthonormal cross-section frame (u_ax, v_ax) perpendicular to cylinder axis
+        ref_vec = np.array([1.0, 0.0, 0.0], dtype=np.float64) if abs(axis[0]) < 0.8 else np.array([0.0, 1.0, 0.0], dtype=np.float64)
+        u_ax = np.cross(axis, ref_vec)
+        u_ax /= max(float(np.linalg.norm(u_ax)), 1e-12)
+        v_ax = np.cross(axis, u_ax)
+        x2 = perp @ u_ax
+        y2 = perp @ v_ax
+
+        # Algebraic Kasa circle init + 4-iter Gauss-Newton geometric refinement (fixes -42% one-sided TLS bias)
+        d_perp_fb = np.hypot(x2, y2)
+        radius_fb = float(np.median(d_perp_fb))
+        cx, cy, radius_m = 0.0, 0.0, radius_fb
+        d_perp = d_perp_fb
+        used_circle_fit = False
+        A_k = np.column_stack([2.0 * x2, 2.0 * y2, np.ones_like(x2)])
+        b_k = x2 * x2 + y2 * y2
+        try:
+            sol_k, _, rank_k, _ = np.linalg.lstsq(A_k, b_k, rcond=None)
+            if rank_k == 3:
+                cx_k, cy_k = float(sol_k[0]), float(sol_k[1])
+                r2_k = float(sol_k[2] + cx_k * cx_k + cy_k * cy_k)
+                if r2_k > 1e-10:
+                    r_k = float(np.sqrt(r2_k))
+                    # Check angular span around fitted center (>= 45 deg avoids flat-strip false circle fits)
+                    ang = np.sort(np.arctan2(y2 - cy_k, x2 - cx_k))
+                    gaps = np.diff(np.concatenate([ang, [ang[0] + 2.0 * np.pi]]))
+                    arc_span = float(2.0 * np.pi - np.max(gaps))
+                    if arc_span >= np.radians(45.0) and r_k <= max_rad_m * 1.15:
+                        cx_g, cy_g, r_g = cx_k, cy_k, r_k
+                        for _ in range(4):
+                            dx = x2 - cx_g
+                            dy = y2 - cy_g
+                            ri = np.maximum(np.hypot(dx, dy), 1e-9)
+                            res = ri - r_g
+                            J = np.column_stack([-dx / ri, -dy / ri, -np.ones_like(ri)])
+                            JTJ = J.T @ J + 1e-8 * np.eye(3)
+                            step = np.linalg.solve(JTJ, -J.T @ res)
+                            cx_g += float(step[0])
+                            cy_g += float(step[1])
+                            r_g += float(step[2])
+                            if r_g <= 1e-5 or np.linalg.norm(step) < 1e-7:
+                                break
+                        if 1e-4 < r_g <= max_rad_m and float(np.hypot(cx_g, cy_g)) <= max_rad_m * 1.5:
+                            cx, cy, radius_m = cx_g, cy_g, r_g
+                            d_perp = np.hypot(x2 - cx, y2 - cy)
+                            used_circle_fit = True
+        except np.linalg.LinAlgError:
+            pass
+
         if radius_m <= 1e-4 or radius_m > max_rad_m or length_m < 2.2 * radius_m:
             continue
+        if used_circle_fit:
+            center = center + cx * u_ax + cy * v_ax
         radial_rmse_mm = float(np.sqrt(np.mean((d_perp - radius_m) ** 2)) * 1000.0)
         p0 = center + t_min * axis
         p1 = center + t_max * axis

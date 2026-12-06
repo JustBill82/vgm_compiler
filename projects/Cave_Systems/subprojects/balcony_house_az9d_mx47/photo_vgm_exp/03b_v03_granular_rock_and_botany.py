@@ -48,6 +48,7 @@ if str(STUDIO_ROOT) not in sys.path:
     sys.path.insert(0, str(STUDIO_ROOT))
 
 import vgm_core.forma_engine as FE
+import vgm_core.photo_sensor as PS
 import vgm_core.vgm_engine as VGM
 import vgm_core.vork_engine as V
 
@@ -802,25 +803,21 @@ def main() -> None:
     # =========================================================================
     # 1. TIGHT EDGE-AWARE MASK + ELEVATION-BANDED EXEMPLAR SANDSTONE SYNTHESIS
     # =========================================================================
-    r_s, g_s, b_s = img_srgb[..., 0], img_srgb[..., 1], img_srgb[..., 2]
-    luma_s = 0.2126 * r_s + 0.7152 * g_s + 0.0722 * b_s
-    # Tight 4-px core dilation + dark-greenish canopy edge fringe ONLY (reclaims bare ledges between branches!)
-    near6 = ndi.binary_dilation(tree_mask, iterations=6)
-    dark_green_fringe = near6 & (luma_s < 0.25) & (g_s >= r_s * 0.76)
-    veg_tight = ndi.binary_dilation(tree_mask | dark_green_fringe, iterations=3)
-
     tourist_mask = np.zeros((H, W), dtype=bool)
     tourist_mask[500:555, 935:1150] = True
     tourist_mask[495:555, 235:375] = True
-    inpaint_mask_v3 = veg_tight | tourist_mask
+    inpaint_mask_v3 = PS.build_edge_aware_foliage_mask(
+        img_srgb, tree_mask, core_dilate=3, fringe_dilate=6,
+        dark_luma_max=0.25, green_ratio_min=0.76, extra_masks=(tourist_mask,),
+    )
     print(
         f"[v0.3 Edge-Aware Mask] tree={tree_mask.mean()*100:.1f}% -> v0.3 tight={inpaint_mask_v3.mean()*100:.1f}% "
         f"(reclaimed {(57.4 - inpaint_mask_v3.mean()*100):.1f}% bare cliff rock vs v0.2!)",
         flush=True,
     )
 
-    albedo_v3_lin, cliff_nrm_u8, cliff_rough_u8, rock_stats = synthesize_stratigraphic_sandstone(
-        albedo_raw, inpaint_mask_v3, M02B.harmonic_inpaint_2d
+    albedo_v3_lin, cliff_nrm_u8, cliff_rough_u8, rock_stats = PS.synthesize_banded_exemplar_pbr(
+        albedo_raw, inpaint_mask_v3, band_edges=[0, 230, 380, 560, 740, H],
     )
     print(f"[v0.3 Stratigraphic Sandstone Synthesis] {rock_stats}", flush=True)
 
@@ -833,40 +830,21 @@ def main() -> None:
     # =========================================================================
     # 2. METRIC DEPTH + FLAT HORIZONTAL CHAPIN MESA PLATEAU + STRIDE=1 UV MESH
     # =========================================================================
-    z_inp_v3 = np.exp(M02B.harmonic_inpaint_2d(np.log(np.clip(z_pois, 1.0, 500.0)), inpaint_mask_v3, scale_div=2)).astype(np.float32)
-    uu, vv = np.meshgrid(np.arange(W, dtype=np.float64), np.arange(H, dtype=np.float64))
-    xn = (uu - cx) / fx
-    yn = (vv - cy) / fy
-    ray_dirs = fwd[None, None, :] + xn[..., None] * right[None, None, :] - yn[..., None] * up[None, None, :]
-
-    overlap_rock = lidar_valid & (~inpaint_mask_v3)
-    zp_ov = z_inp_v3[overlap_rock].astype(np.float64)
-    zl_ov = z_lidar[overlap_rock].astype(np.float64)
-    q_lo, q_hi = np.percentile(zl_ov, [4, 96])
-    inlier = (zl_ov >= q_lo) & (zl_ov <= q_hi)
-    X_fit = np.column_stack([zp_ov[inlier], xn[overlap_rock][inlier], yn[overlap_rock][inlier], np.ones(int(inlier.sum()))])
-    beta, *_ = np.linalg.lstsq(X_fit, zl_ov[inlier], rcond=None)
-    a_cal = float(np.clip(beta[0], 0.9, 2.5))
-    X_pl = np.column_stack([xn[overlap_rock][inlier], yn[overlap_rock][inlier], np.ones(int(inlier.sum()))])
-    cu_cal, cv_cal, b_cal = [float(x) for x in np.linalg.lstsq(X_pl, zl_ov[inlier] - a_cal * zp_ov[inlier], rcond=None)[0]]
-    z_cal = np.clip(a_cal * z_inp_v3 + cu_cal * xn + cv_cal * yn + b_cal, 32.0, 145.0).astype(np.float32)
-
-    resid_ov = np.where(overlap_rock, np.clip(z_lidar - z_cal, -14.0, 14.0), 0.0).astype(np.float32)
-    resid_smooth = M02.smooth_residual_extrapolate(resid_ov, overlap_rock, scale_div=4, lam_smooth=90.0, lam_decay=0.005)
-    z_metric_raw = np.clip(z_cal + resid_smooth, 30.0, 150.0).astype(np.float32)
+    z_inp_v3 = np.exp(PS.harmonic_inpaint_2d(np.log(np.clip(z_pois, 1.0, 500.0)), inpaint_mask_v3, scale_div=2)).astype(np.float32)
+    ray_dirs, xn, yn, fx = PS.camera_ray_grid(W, H, CAM_POS, CAM_TGT, FOV_H_DEG)
+    z_metric_raw, cal_stats = PS.calibrate_oblique_depth_to_reference(
+        z_inp_v3, xn, yn, z_lidar, lidar_valid,
+        exclude_mask=inpaint_mask_v3, a_bounds=(0.9, 2.5), z_bounds=(30.0, 150.0),
+        smooth_residual=True, resid_clip=14.0, scale_div=4, lam_smooth=90.0, lam_decay=0.005,
+    )
+    print(f"[v0.3 Projective 1/Z Depth Calibration] {cal_stats}", flush=True)
 
     pts_raw = CAM_POS[None, None, :] + z_metric_raw[..., None] * ray_dirs
-    z_world_raw = pts_raw[..., 2]
-    z_brow = 11.2
-    h_cap = 5.2
-    excess = np.maximum(0.0, z_world_raw - z_brow)
-    n_into_mesa = np.array([0.939362, -0.342927, 0.0], dtype=np.float64)
-    pts_world_v3 = pts_raw.copy()
-    pts_world_v3[..., 0] = pts_raw[..., 0] + (1.85 * excess) * n_into_mesa[0]
-    pts_world_v3[..., 1] = pts_raw[..., 1] + (1.85 * excess) * n_into_mesa[1]
-    pts_world_v3[..., 2] = np.where(excess > 0.0, z_brow + h_cap * np.tanh(excess / 7.5), z_world_raw)
-    for c in range(3):
-        pts_world_v3[..., c] = ndi.gaussian_filter(pts_world_v3[..., c], sigma=0.8)
+    n_into_mesa = np.array([0.939362, -0.342927], dtype=np.float64)
+    pts_world_v3 = PS.clamp_horizon_plateau(
+        pts_raw, z_brow=11.2, h_cap=5.2, recede_dir_xy=n_into_mesa,
+        recede_scale=1.85, tanh_scale=7.5, smooth_sigma=0.8,
+    )
 
     # Reuse v0.2 seam-matched cleaned LiDAR Tiers 1-3 (already chromaticity-locked to Cliff House Sandstone!)
     t1_clean_glb = OUT_DIR / "vork_v02/tier1_alcove_seam_v02.glb"
@@ -877,12 +855,12 @@ def main() -> None:
         M02.load_glb_zup(t2_clean_glb),
         M02.load_glb_zup(t3_clean_glb),
     ])
-    _, _, lidar_dense_clean = M02.rasterize_lidar_zbuffer(pts_lidar_clean, CAM_POS, fwd, right, up, fx, W, H)
+    _, _, lidar_dense_clean = PS.rasterize_reference_zbuffer(pts_lidar_clean, CAM_POS, fwd, right, up, fx, W, H)
     alcove_cutout = lidar_dense_clean & (pts_world_v3[..., 2] > -1.8) & (pts_world_v3[..., 2] < 5.6)
     alcove_cutout = ndi.binary_erosion(alcove_cutout, iterations=6)
 
     # Full-resolution stride=1 (~4.8 cm vertex!) silhouette-torn UV cliff mesh!
-    cliff_verts, cliff_tris, cliff_uvs = build_uv_range_mesh(pts_world_v3, alcove_cutout, stride=1, max_edge_ratio=0.055)
+    cliff_verts, cliff_tris, cliff_uvs = PS.build_uv_range_mesh(pts_world_v3, CAM_POS, alcove_cutout, stride=1, max_edge_ratio=0.055)
     print(
         f"[v0.3 Tier 0 Stride=1 UV Mesh] verts={len(cliff_verts):,d} | tris={len(cliff_tris):,d} | "
         f"UV texel footprint=~4.8 cm/px",
@@ -1049,18 +1027,12 @@ def main() -> None:
             flush=True,
         )
         if it < 3:
-            # Pixel-exact full-res UV albedo update STRICTLY on unoccluded bare sandstone rock!
-            im_v_lin = srgb_to_linear(im_v)
-            ratio = np.clip((i_lin_gt + 0.015) / (im_v_lin + 0.015), 0.50, 1.95)
+            # Pixel-exact full-res UV albedo update STRICTLY on unoccluded bare sandstone rock (zero masked-collar halo!)
+            im_v_lin = PS.srgb_to_linear(im_v)
             damping = 0.80 if it == 1 else 0.58
-            upd_w = ndi.gaussian_filter(bare_eval_mask.astype(np.float32), sigma=1.2)[..., None]
-            # Also apply the median bare-rock exposure scale gently to inpainted patches so exposure matches!
-            med_ratio = np.median(ratio[bare_eval_mask], axis=0).astype(np.float32)
-            cur_albedo_lin = np.where(
-                bare_eval_mask[..., None],
-                np.clip(cur_albedo_lin * np.power(ratio, damping), 0.015, 0.96),
-                np.clip(cur_albedo_lin * np.power(med_ratio[None, None, :], damping * 0.55) * (1.0 - upd_w) + cur_albedo_lin * np.power(ratio, damping) * upd_w, 0.015, 0.96),
-            ).astype(np.float32)
+            cur_albedo_lin = PS.closed_loop_albedo_step(
+                cur_albedo_lin, i_lin_gt, im_v_lin, bare_eval_mask, damping=damping
+            )
             save_cliff_albedo(cur_albedo_lin)
         loop_log.append(met)
 

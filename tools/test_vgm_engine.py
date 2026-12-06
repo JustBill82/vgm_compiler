@@ -224,8 +224,8 @@ def test_8_heightfield_exact_anchor_esr_and_rgb(tmp: Path) -> None:
     assert res.ok
     assert res.lod0_vmh2 is None and res.root_vmh2 is None, "Default emit=() must not emit debug .vmh2 files!"
     meta = VGM.read_vgm_macro_meta(res.vgm_macro_path)
-    assert meta["format"] == "VGM2" and meta["corner_bytes"] == 14
-    print(f"  [PASS 8] Exact-anchor ESR/PCHIP (0.000m anchor, 0.00m Gibbs vs bicubic {gibbs_bi:.2f}m) + NaN-safe RGB VGM2 + zero debug VMH2 default verified")
+    assert meta["format"] == "VGM3" and meta["indexed"] and meta["corner_bytes"] == 14
+    print(f"  [PASS 8] Exact-anchor ESR/PCHIP (0.000m anchor, 0.00m Gibbs vs bicubic {gibbs_bi:.2f}m) + NaN-safe RGB VGM3 indexed + zero debug VMH2 default verified")
 
 
 def test_9_round2_hardening_guards(tmp: Path) -> None:
@@ -434,6 +434,530 @@ def test_11_epistemic_organic_cleanup_contract(tmp: Path) -> None:
     )
 
 
+def test_12_reconciled_invariants_n1_n2_n5_b1_a4(tmp: Path) -> None:
+    """Verify N1 (exact bottom-up prune sphere containment), N2 (VGM3 indexed 2x+ compression + VGM2 backward compat),
+    N5 (FEM L2 RGB/intensity transfer), B1 (certified hausdorff1/hausdorff2), and A4 (runtime cover-exactly-once sweep)."""
+    import shutil
+    import subprocess
+
+    # Multi-ridge curved terrain with smooth RGB & intensity gradients (49x49 -> 4,608 tris, multi-LOD)
+    xs = np.linspace(0.0, 48.0, 49, dtype=np.float32)
+    ys = np.linspace(0.0, 48.0, 49, dtype=np.float32)
+    XX, YY = np.meshgrid(xs, ys)
+    zz = 2.5 * np.sin(XX * 0.22) * np.cos(YY * 0.18) + 0.06 * XX + 1.2 * np.exp(-((XX - 24.0) ** 2 + (YY - 24.0) ** 2) / 40.0)
+    rgb = np.stack([
+        np.clip(0.2 + 0.6 * (XX / 48.0), 0.0, 1.0),
+        np.clip(0.8 - 0.5 * (YY / 48.0), 0.0, 1.0),
+        np.clip(0.3 + 0.4 * ((zz - zz.min()) / max(float(zz.max() - zz.min()), 1e-4)), 0.0, 1.0),
+    ], axis=-1).astype(np.float32)
+    inten = np.clip(0.25 + 0.55 * (XX / 48.0), 0.0, 1.0).astype(np.float32)
+    vmh1 = tmp / "ridge.vmh1"
+    VGM.ingest_25d_heightfield_vmh1(xs, ys, zz, vmh1, rgb=rgb, inten=inten)
+
+    r_h1_v3 = VGM.compile_vgm_dag(
+        vmh1, tmp / "ridge_h1_v3",
+        cluster_tris=192, group_size=4, dyadic_depth=8, max_lods=10,
+        error_metric="hausdorff1", archive_format="vgm3", emit=("root",),
+    )
+    r_h2_v3 = VGM.compile_vgm_dag(
+        vmh1, tmp / "ridge_h2_v3",
+        cluster_tris=192, group_size=4, dyadic_depth=8, max_lods=10,
+        error_metric="hausdorff2", archive_format="vgm3",
+    )
+    r_qem_v2 = VGM.compile_vgm_dag(
+        vmh1, tmp / "ridge_qem_v2",
+        cluster_tris=192, group_size=4, dyadic_depth=8, max_lods=10,
+        error_metric="qem", archive_format="vgm2",
+    )
+    assert r_h1_v3.ok and r_h2_v3.ok and r_qem_v2.ok
+    assert "overlap=0" in r_h1_v3.stdout, f"Unexpected overlap in forge audit:\n{r_h1_v3.stdout}"
+
+    # N2: VGM3 indexed payload must be substantially smaller than VGM2 soup
+    sz_v3 = r_h1_v3.vgm_macro_path.stat().st_size
+    sz_v2 = r_qem_v2.vgm_macro_path.stat().st_size
+    ratio_v2_v3 = sz_v2 / max(sz_v3, 1)
+    assert ratio_v2_v3 >= 1.8, f"Expected VGM3 indexed >=1.8x smaller than VGM2 soup, got {ratio_v2_v3:.2f}x ({sz_v2} vs {sz_v3})"
+
+    # B1: Two-sided certified Hausdorff2 >= one-sided Hausdorff1 at root
+    m_h1 = VGM.read_vgm_macro_meta(r_h1_v3.vgm_macro_path)
+    m_h2 = VGM.read_vgm_macro_meta(r_h2_v3.vgm_macro_path)
+    m_v2 = VGM.read_vgm_macro_meta(r_qem_v2.vgm_macro_path)
+    assert m_h1["format"] == "VGM3" and m_v2["format"] == "VGM2"
+    root_err_h1 = max(c["own_error"] for c in m_h1["clusters"] if c["parent_error"] > 1e20)
+    root_err_h2 = max(c["own_error"] for c in m_h2["clusters"] if c["parent_error"] > 1e20)
+    assert root_err_h1 > 0.0 and root_err_h2 >= root_err_h1 - 1e-5, f"Hausdorff bound order violated: h1={root_err_h1}, h2={root_err_h2}"
+
+    # N5: Root FEM L2 RGB & intensity remain faithful to input linear ramps
+    root_m = VGM.read_vmh2(r_h1_v3.root_vmh2)
+    rx = root_m["pos"][:, 0]
+    exp_r = np.clip(0.2 + 0.6 * (rx / 48.0), 0.0, 1.0)
+    exp_i = np.clip(0.25 + 0.55 * (rx / 48.0), 0.0, 1.0)
+    rgb_mae = float(np.mean(np.abs(root_m["rgb"][:, 0] - exp_r)))
+    int_mae = float(np.mean(np.abs(root_m["inten"] - exp_i)))
+    assert rgb_mae < 0.03 and int_mae < 0.03, f"N5 FEM L2 RGB/inten drift too high: rgb_mae={rgb_mae:.4f}, int_mae={int_mae:.4f}"
+
+    godot_bin = shutil.which("godot")
+    so_path = STUDIO_ROOT / "tools" / "vgm" / "libvgm2_native.so"
+    if not godot_bin or not so_path.is_file():
+        print(f"  [PASS 12] N2 ({ratio_v2_v3:.2f}x smaller), N5 (rgb_mae={rgb_mae:.4f}), B1 (h1={root_err_h1:.4f}m, h2={root_err_h2:.4f}m) verified (Godot skipped)")
+        return
+
+    # Build child->group map for exact cover-exactly-once verification of VGM3 archive inside Godot!
+    import json
+    dag_json = tmp / "ridge_h1_dag.json"
+    dag_json.write_text(json.dumps({
+        "n_clusters": m_h1["n_clusters"],
+        "clusters": [
+            {"lod": c["lod"], "gid": c["group_id"], "cgid": c["child_group_id"]}
+            for c in m_h1["clusters"]
+        ],
+    }))
+
+    proj = tmp / "gd_reconciled_test"
+    proj.mkdir()
+    (proj / ".godot").mkdir()
+    (proj / ".godot" / "extension_list.cfg").write_text("res://vgm2_native.gdextension\n")
+    (proj / "project.godot").write_text('[application]\nconfig/name="reconciled_test"\nrun/main_scene="res://main.tscn"\n')
+    (proj / "vgm2_native.gdextension").write_text(
+        f'[configuration]\nentry_symbol = "vgm2_gdext_init"\ncompatibility_minimum = "4.7"\n\n'
+        f'[libraries]\nlinux.x86_64 = "{so_path}"\n'
+    )
+    (proj / "main.tscn").write_text('[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://test.gd" id="1"]\n[node name="T" type="Node3D"]\nscript = ExtResource("1")\n')
+    (proj / "test.gd").write_text(
+        f'''extends Node3D
+func _ready() -> void:
+\tvar k: Object = ClassDB.instantiate("Vgm2NativeKernel")
+\tvar h3: int = k.call("load_archive", "{r_h1_v3.vgm_macro_path}", 1000.0, Vector3(-100,-100,-100), Vector3(100,100,100))
+\tvar h2: int = k.call("load_archive", "{r_qem_v2.vgm_macro_path}", 1000.0, Vector3(-100,-100,-100), Vector3(100,100,100))
+\tassert(h3 == 0 and h2 == 1, "Failed loading VGM3 + legacy VGM2!")
+\tassert(String(k.call("get_archive_format", h3)) == "VGM3")
+\tassert(String(k.call("get_archive_format", h2)) == "VGM2")
+
+\t# N1: Exact bottom-up prune-sphere containment MUST have 0 self and 0 child violations!
+\tvar pv: Dictionary = k.call("verify_prune_containment")
+\tassert(int(pv["checked"]) > 0 and int(pv["self_violations"]) == 0 and int(pv["child_violations"]) == 0, "Prune containment failed: " + str(pv))
+
+\t# Verify VGM3 zero-hash indexed decode produces valid CW ArrayMesh with deduplicated verts
+\tvar roots: PackedInt32Array = k.call("get_root_clusters")
+\tfor i in range(0, roots.size(), 2):
+\t\tk.call("mark_resident", roots[i], roots[i + 1], true)
+\tvar d3: Array = k.call("decode_cluster", h3, 0)
+\tvar d2: Array = k.call("decode_cluster", h2, 0)
+\tassert(int(d3[5]) < int(d3[4]) and int(d3[1]) < int(d2[1]), "VGM3 must be pre-indexed and smaller payload than VGM2!")
+
+\t# Load DAG JSON for exact cover-exactly-once audit on archive 0 (VGM3)
+\tvar jtxt: String = FileAccess.get_file_as_string("{dag_json}")
+\tvar dag: Dictionary = JSON.parse_string(jtxt)
+\tvar cls: Array = dag["clusters"]
+\tvar n_cl: int = int(dag["n_clusters"])
+\tvar grp_members: Dictionary = {{}}
+\tvar cgid_parents: Dictionary = {{}}
+\tvar lod0_ids: Array = []
+\tfor ci in range(n_cl):
+\t\tvar c: Dictionary = cls[ci]
+\t\tvar gid: int = int(c["gid"])
+\t\tvar cgid: int = int(c["cgid"])
+\t\tif not grp_members.has(gid):
+\t\t\tgrp_members[gid] = []
+\t\tgrp_members[gid].append(ci)
+\t\tif cgid != 4294967295 and cgid >= 0:
+\t\t\tif not cgid_parents.has(cgid):
+\t\t\t\tcgid_parents[cgid] = []
+\t\t\tcgid_parents[cgid].append(ci)
+\t\tif int(c["lod"]) == 0:
+\t\t\tlod0_ids.append(ci)
+
+\t# Sweep cameras x taus under BOTH partial residency (streaming) and full residency!
+\tvar planes := PackedFloat32Array()
+\tplanes.resize(24)
+\tvar cams: Array = [
+\t\tVector3(24.0, 24.0, 8.0),
+\t\tVector3(4.0, 4.0, 3.0),
+\t\tVector3(44.0, 24.0, 15.0),
+\t\tVector3(-15.0, 24.0, 25.0),
+\t\tVector3(24.0, 24.0, 90.0),
+\t]
+\tvar taus: Array = [0.5, 1.0, 2.0, 4.0, 8.0]
+\tvar checks: int = 0
+\tfor phase in range(2):
+\t\tif phase == 1:
+\t\t\tfor ci in range(n_cl):
+\t\t\t\tk.call("mark_resident", h3, ci, true)
+\t\tfor cam in cams:
+\t\t\tfor tau in taus:
+\t\t\t\tvar res: Dictionary = k.call("step_cut", cam.x, cam.y, cam.z, 900.0, tau, planes, 0, true)
+\t\t\t\tif int(res["missing_hole_clusters"]) != 0:
+\t\t\t\t\tpush_error("Unexpected hole during cut sweep!")
+\t\t\t\t\tget_tree().quit(1)
+\t\t\t\t\treturn
+\t\t\t\tvar act: PackedInt32Array = k.call("get_active_clusters")
+\t\t\t\tvar act_set: Dictionary = {{}}
+\t\t\t\tfor i in range(0, act.size(), 2):
+\t\t\t\t\tif act[i] == h3:
+\t\t\t\t\t\tact_set[act[i + 1]] = true
+\t\t\t\t# Exact Cluster-DAG Cut Theorem (necessary & sufficient for 0 holes AND 0 overlaps):
+\t\t\t\t# (a) Every cluster u in act_set has NO descendant in act_set (antichain)
+\t\t\t\t# (b) Every LOD0 cluster is reachable from act_set (0 holes)
+\t\t\t\t# (c) For every cluster v reachable ABOVE or IN act_set (non-root), EVERY parent p of v.gid
+\t\t\t\t#     has refined (neither p nor any ancestor of p is in act_set -> 0 cross-group overlap!)
+\t\t\t\tvar covered_l0: Dictionary = {{}}
+\t\t\t\tvar seen_down_g: Dictionary = {{}}
+\t\t\t\tvar below_act: Dictionary = {{}}
+\t\t\t\tfor u_var in act_set.keys():
+\t\t\t\t\tvar u: int = int(u_var)
+\t\t\t\t\tvar u_cgid: int = int(cls[u]["cgid"])
+\t\t\t\t\tif u_cgid == 4294967295 or u_cgid < 0:
+\t\t\t\t\t\tcovered_l0[u] = true
+\t\t\t\t\t\tcontinue
+\t\t\t\t\tvar stack: Array = [u_cgid]
+\t\t\t\t\twhile not stack.is_empty():
+\t\t\t\t\t\tvar g: int = stack.pop_back()
+\t\t\t\t\t\tif seen_down_g.has(g):
+\t\t\t\t\t\t\tcontinue
+\t\t\t\t\t\tseen_down_g[g] = true
+\t\t\t\t\t\tfor ch in grp_members[g]:
+\t\t\t\t\t\t\tif act_set.has(ch):
+\t\t\t\t\t\t\t\tpush_error("Overlap (a): active cluster " + str(ch) + " is descendant of active " + str(u))
+\t\t\t\t\t\t\t\tget_tree().quit(1)
+\t\t\t\t\t\t\t\treturn
+\t\t\t\t\t\t\tbelow_act[ch] = true
+\t\t\t\t\t\t\tvar ch_cgid: int = int(cls[ch]["cgid"])
+\t\t\t\t\t\t\tif ch_cgid == 4294967295 or ch_cgid < 0:
+\t\t\t\t\t\t\t\tcovered_l0[ch] = true
+\t\t\t\t\t\t\telse:
+\t\t\t\t\t\t\t\tstack.append(ch_cgid)
+\t\t\t\t# Check (b): every LOD0 covered (0 holes)
+\t\t\t\tfor l0 in lod0_ids:
+\t\t\t\t\tif not covered_l0.has(l0):
+\t\t\t\t\t\tpush_error("Hole (b): LOD0 cluster " + str(l0) + " uncovered at phase=" + str(phase) + " tau=" + str(tau))
+\t\t\t\t\t\tget_tree().quit(1)
+\t\t\t\t\t\treturn
+\t\t\t\t# Check (c): for every active cluster u, walk UP all parent groups of u.gid; NO ancestor may be in act_set or below_act!
+\t\t\t\tvar seen_up_c: Dictionary = {{}}
+\t\t\t\tvar up_stack: Array = []
+\t\t\t\tfor u_var in act_set.keys():
+\t\t\t\t\tvar u: int = int(u_var)
+\t\t\t\t\tvar ugid: int = int(cls[u]["gid"])
+\t\t\t\t\tif cgid_parents.has(ugid):
+\t\t\t\t\t\tfor p in cgid_parents[ugid]:
+\t\t\t\t\t\t\tup_stack.append(p)
+\t\t\t\twhile not up_stack.is_empty():
+\t\t\t\t\tvar p: int = up_stack.pop_back()
+\t\t\t\t\tif seen_up_c.has(p):
+\t\t\t\t\t\tcontinue
+\t\t\t\t\tseen_up_c[p] = true
+\t\t\t\t\tif act_set.has(p) or below_act.has(p):
+\t\t\t\t\t\tpush_error("Overlap (c): unrefined ancestor " + str(p) + " conflicts with active child cut at phase=" + str(phase) + " tau=" + str(tau))
+\t\t\t\t\t\tget_tree().quit(1)
+\t\t\t\t\t\treturn
+\t\t\t\t\tvar pgid: int = int(cls[p]["gid"])
+\t\t\t\t\tif cgid_parents.has(pgid):
+\t\t\t\t\t\tfor gp in cgid_parents[pgid]:
+\t\t\t\t\t\t\tup_stack.append(gp)
+\t\t\t\tchecks += 1
+\t\t\t\t# Stream a few requested clusters in phase 0 to test mixed partial residency!
+\t\t\t\tif phase == 0:
+\t\t\t\t\tvar sq: PackedInt32Array = res["stream_queue"]
+\t\t\t\t\tfor j in range(0, mini(sq.size(), 8), 2):
+\t\t\t\t\t\tk.call("mark_resident", sq[j], sq[j + 1], true)
+\tprint("RECONCILED_GDEXT_OK checks=", checks, " checked_spheres=", pv["checked"])
+\tget_tree().quit(0)
+'''
+    )
+    cp = subprocess.run([godot_bin, "--headless", "--quit-after", "30", "--path", str(proj)], capture_output=True, text=True, timeout=20)
+    assert cp.returncode == 0 and "RECONCILED_GDEXT_OK" in cp.stdout, f"Reconciled Godot sweep failed:\n{cp.stdout}\n{cp.stderr}"
+    print(
+        f"  [PASS 12] Reconciled invariants: N1 (0 prune violations), N2 (VGM3 {ratio_v2_v3:.2f}x smaller + VGM2 compat), "
+        f"N5 (rgb_mae={rgb_mae:.4f}, int_mae={int_mae:.4f}), B1 (h1={root_err_h1:.4f}m, h2={root_err_h2:.4f}m), "
+        f"A4 (50 camera*tau cuts cover-exactly-once)"
+    )
+
+
+def test_13_round3_eviction_multiarchive_and_vrp_skips(tmp: Path) -> None:
+    """Round-3 regression gate:
+      1) ray_tsdf scan-origin skip, Pass-1 RGB+I skip, Pass-2 0-hit skip, NaN guard & CSR polish parity.
+      2) Godot GDExtension: multi-archive desired_cut_tris == drawn_tris (no 2x..5x over-count),
+         LRU eviction pins traversed ancestor groups (0 LOD-collapse thrash), and corrupt VGM3 nv=0 rejected.
+    """
+    import shutil
+    import struct
+    import subprocess
+
+    # 1) ray_tsdf VRP1 skip + NaN + CSR polish parity test
+    xs = np.linspace(-2.0, 2.0, 45, dtype=np.float32)
+    ys = np.linspace(-2.0, 2.0, 45, dtype=np.float32)
+    XX, YY = np.meshgrid(xs, ys)
+    p0 = np.column_stack([XX.ravel(), YY.ravel(), np.zeros(XX.size, dtype=np.float32)])
+    c0 = np.full((len(p0), 3), [180, 140, 100], dtype=np.uint8)
+    i0 = np.full(len(p0), 0.75, dtype=np.float32)
+
+    # Scan 1: far outside max_range (should be seek-skipped completely!)
+    p_far = p0 + np.array([200.0, 0.0, 0.0], dtype=np.float32)
+    # Scan 2: in-range origin, but all points are outside bbox or NaN (0 hits -> Pass 2 seek-skipped!)
+    p_miss = np.vstack([
+        p0[:200] + np.array([10.0, 0.0, 0.0], dtype=np.float32),
+        np.full((32, 3), np.nan, dtype=np.float32),
+    ])
+    c_miss = np.full((len(p_miss), 3), 255, dtype=np.uint8)
+    i_miss = np.ones(len(p_miss), dtype=np.float32)
+
+    vrp_clean = VGM.write_vrp1(tmp / "r3_clean.vrp1", [((0.0, 0.0, 3.0), p0, c0, i0)])
+    vrp_mixed = VGM.write_vrp1(tmp / "r3_mixed.vrp1", [
+        ((0.0, 0.0, 3.0), p0, c0, i0),
+        ((200.0, 0.0, 3.0), p_far, c0, i0),
+        ((0.0, 0.0, 3.0), p_miss, c_miss, i_miss),
+    ])
+    bbox = (-2.4, 2.4, -2.4, 2.4, -1.0, 1.0)
+    r_c = VGM.ingest_posed_ray_tsdf([vrp_clean], tmp / "r3_clean.vmh1", bbox=bbox, res_m=0.15, max_range_m=12.0, polish_iters=2)
+    r_m = VGM.ingest_posed_ray_tsdf([vrp_mixed], tmp / "r3_mixed.vmh1", bbox=bbox, res_m=0.15, max_range_m=12.0, polish_iters=2)
+    # Compare vertex & triangle counts from VMH1 headers (exact parity!)
+    with open(r_c["path"], "rb") as fc, open(r_m["path"], "rb") as fm:
+        hc = struct.unpack("<4sIIf", fc.read(16))
+        hm = struct.unpack("<4sIIf", fm.read(16))
+    assert hc[1] > 100 and hc[1] == hm[1] and hc[2] == hm[2], f"ray_tsdf skip/NaN mismatch: {hc} vs {hm}"
+
+    # 2) Godot GDExtension multi-archive desired_cut_tris + LRU ancestor-pin + corrupt VGM3 nv=0
+    so_path = VGM.VGM_TOOLS_DIR / "libvgm2_native.so"
+    godot_bin = shutil.which("godot4") or shutil.which("godot")
+    if not (so_path.is_file() and godot_bin):
+        print(f"  [PASS 13] ray_tsdf seek-skip/NaN/CSR-polish parity ({hc[1]} verts, {hc[2]} tris); Godot skipped")
+        return
+
+    # Build two small multi-LOD VGM3 archives (56x56 DEM -> ~6k tris, ~3-4 LODs)
+    xs2 = np.linspace(0.0, 48.0, 49, dtype=np.float32)
+    ys2 = np.linspace(0.0, 48.0, 49, dtype=np.float32)
+    X2, Y2 = np.meshgrid(xs2, ys2)
+    Z2 = (2.5 * np.sin(X2 * 0.14) * np.cos(Y2 * 0.14) + 0.05 * X2).astype(np.float32)
+    VGM.ingest_25d_heightfield_vmh1(xs2, ys2, Z2, tmp / "r3_dem.vmh1")
+    d0 = VGM.compile_vgm_dag(tmp / "r3_dem.vmh1", tmp / "r3_a0", cluster_tris=256, group_size=4, dyadic_depth=7, max_lods=5)
+    d1 = VGM.compile_vgm_dag(tmp / "r3_dem.vmh1", tmp / "r3_a1", cluster_tris=256, group_size=4, dyadic_depth=7, max_lods=5)
+    assert d0.ok and d1.ok
+
+    # Craft corrupt VGM3 with nv_cl == 0 while nt_cl > 0
+    corrupt_v3 = tmp / "r3_corrupt_nv0.vgm_macro"
+    raw = bytearray(d0.vgm_macro_path.read_bytes())
+    # Cluster 0 header is at offset 48..131; VGM3 nv_cl is the u32 at offset 131..135
+    raw[131:135] = struct.pack("<I", 0)
+    corrupt_v3.write_bytes(bytes(raw))
+
+    m0 = VGM.read_vgm_macro_meta(d0.vgm_macro_path)
+    n_cl = m0["n_clusters"]
+
+    proj = tmp / "gd_r3"
+    proj.mkdir(parents=True, exist_ok=True)
+    (proj / ".godot").mkdir()
+    (proj / ".godot" / "extension_list.cfg").write_text("res://vgm2_native.gdextension\n")
+    (proj / "project.godot").write_text('[application]\nconfig/name="r3_test"\nrun/main_scene="res://main.tscn"\n')
+    (proj / "vgm2_native.gdextension").write_text(
+        f'[configuration]\nentry_symbol = "vgm2_gdext_init"\ncompatibility_minimum = "4.7"\n\n'
+        f'[libraries]\nlinux.x86_64 = "{so_path}"\n'
+    )
+    (proj / "main.tscn").write_text('[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://main.gd" id="1"]\n[node name="Main" type="Node"]\nscript = ExtResource("1")\n')
+    (proj / "main.gd").write_text(
+        f'''extends Node
+func _ready() -> void:
+\tvar k: Object = ClassDB.instantiate("Vgm2NativeKernel")
+\t# (a) Corrupt VGM3 (nt > 0, nv == 0) must be rejected cleanly with -1
+\tvar h_bad: int = k.call("load_archive", "{corrupt_v3}", 500.0, Vector3(-10,-10,-10), Vector3(60,60,60))
+\tif h_bad != -1:
+\t\tpush_error("Expected -1 for corrupt VGM3 nv==0, got " + str(h_bad))
+\t\tget_tree().quit(1)
+\t\treturn
+\t# (b) Multi-archive desired_cut_tris == drawn_tris when all resident (catches cumulative over-count bug!)
+\tvar h0: int = k.call("load_archive", "{d0.vgm_macro_path}", 500.0, Vector3(-10,-10,-10), Vector3(60,60,60))
+\tvar h1: int = k.call("load_archive", "{d1.vgm_macro_path}", 500.0, Vector3(-10,-10,-10), Vector3(60,60,60))
+\tfor ci in range({n_cl}):
+\t\tk.call("mark_resident", h0, ci, true)
+\t\tk.call("mark_resident", h1, ci, true)
+\tvar planes := PackedFloat32Array()
+\tplanes.resize(24)
+\tvar r_full: Dictionary = k.call("step_cut", 24.0, 24.0, 6.0, 900.0, 1.0, planes, 0, true)
+\tvar drw: int = int(r_full["drawn_tris"])
+\tvar des: int = int(r_full["desired_cut_tris"])
+\tif drw <= 0 or drw != des:
+\t\tpush_error("Multi-archive desired_cut_tris mismatch: drawn=" + str(drw) + " desired=" + str(des))
+\t\tget_tree().quit(1)
+\t\treturn
+\t# (c) Aggressive LRU eviction with one-sided frustum plane (x <= 24) must evict off-frustum clusters
+\t#     WITHOUT evicting traversed active ancestor groups or collapsing on-frustum LOD!
+\tvar fplanes := PackedFloat32Array()
+\tfplanes.resize(24)
+\t# Plane 0: outward normal (+1, 0, 0), d = 16.0 -> culls clusters with x - 16 > r (right half of DEM)
+\tfplanes[0] = 1.0; fplanes[1] = 0.0; fplanes[2] = 0.0; fplanes[3] = 16.0
+\tvar r_pre: Dictionary = k.call("step_cut", 6.0, 24.0, 4.0, 1200.0, 0.5, fplanes, 0, true)
+\tvar drw_pre: int = int(r_pre["drawn_tris"])
+\t# Advance frame tick via idle step so non-pinned clusters age strictly behind frame_tick
+\tk.call("step_cut", 6.0, 24.0, 4.0, 1200.0, 0.5, fplanes, 0, false)
+\tvar ev: PackedInt32Array = k.call("evict_lru", 4)
+\tif ev.size() == 0:
+\t\tpush_error("Expected evict_lru to evict off-frustum unpinned clusters, got 0!")
+\t\tget_tree().quit(1)
+\t\treturn
+\t# Re-run cut at the SAME camera: active LOD must NOT collapse or re-queue any clusters!
+\tvar r_post: Dictionary = k.call("step_cut", 6.0, 24.0, 4.0, 1200.0, 0.5, fplanes, 0, true)
+\tvar drw_post: int = int(r_post["drawn_tris"])
+\tvar sq_post: PackedInt32Array = r_post["stream_queue"]
+\tif int(r_post["missing_hole_clusters"]) != 0 or drw_post != drw_pre or sq_post.size() != 0:
+\t\tpush_error("LRU ancestor-eviction thrash! pre=" + str(drw_pre) + " post=" + str(drw_post) + " sq=" + str(sq_post.size()))
+\t\tget_tree().quit(1)
+\t\treturn
+\tprint("R3_GDEXT_OK drw=", drw, " des=", des, " evicted=", ev.size() / 2, " pre_post=", drw_pre)
+\tget_tree().quit(0)
+'''
+    )
+    cp = subprocess.run([godot_bin, "--headless", "--quit-after", "30", "--path", str(proj)], capture_output=True, text=True, timeout=20)
+    assert cp.returncode == 0 and "R3_GDEXT_OK" in cp.stdout, f"Round-3 Godot regression test failed:\n{cp.stdout}\n{cp.stderr}"
+    print(f"  [PASS 13] Round-3 gates: ray_tsdf skip/NaN/CSR-polish ({hc[1]} verts), multi-archive desired==drawn, LRU ancestor-pinning (0 thrash), corrupt VGM3 nv=0 rejected")
+
+
+def test_14_round4_math_and_runtime_invariants(tmp: Path) -> None:
+    """Round-4 regression gate:
+      1) One-sided 140-deg TLS cylinder fit recovers R within 3% and axis center within 5 mm (Kasa + GN).
+      2) upsample_heightfield_exact_anchor is reflection-symmetric on ascending vs descending cliffs.
+      3) export_indexed_glb vertex dedup preserves distinct COLOR_0.a values.
+      4) ray_tsdf rejects flag/invalid argv[1] gracefully (exit 1, no SIGABRT).
+      5) Godot Vgm2NativeKernel: exclude_mask=0xFF has zero sentinel collision, and streaming 1 cluster/frame
+         under continuous evict_lru(1) converges cleanly to sq==0 (zero partial-group LRU live-lock).
+    """
+    import shutil
+    import subprocess
+
+    # 1) One-sided 140-deg TLS viga cylinder fit
+    rng = np.random.default_rng(42)
+    r_true = 0.11
+    n_pts = 900
+    t_ax = rng.uniform(-1.0, 1.0, n_pts)
+    ang = rng.uniform(-np.radians(70.0), np.radians(70.0), n_pts)  # 140-deg single-sided scan
+    noise = rng.normal(0.0, 0.0015, (n_pts, 3))
+    pts_cyl = np.column_stack([
+        r_true * np.cos(ang),
+        r_true * np.sin(ang),
+        t_ax,
+    ]) + noise
+    org = VGM.extract_tubular_and_foliage_organics(pts_cyl, None, voxel_res_m=0.08, max_tube_radius_vox=2.5)
+    assert len(org["tubular_cylinders"]) == 1, f"Expected 1 tube, got {len(org['tubular_cylinders'])}"
+    tc = org["tubular_cylinders"][0]
+    r_err_pct = abs(tc["radius_m"] - r_true) / r_true * 100.0
+    xy_shift_mm = float(np.hypot(tc["center"][0], tc["center"][1]) * 1000.0)
+    assert r_err_pct < 3.0 and xy_shift_mm < 5.0, f"Partial-arc tube fit drift: r_err={r_err_pct:.2f}%, xy_shift={xy_shift_mm:.2f}mm"
+
+    # 2) Symmetric ascending vs descending cliff upsampling
+    g_asc = np.zeros((9, 9), dtype=np.float32)
+    g_asc[:, 4:] = 10.0
+    g_asc[4:, :] += 4.0
+    up_asc = VGM.upsample_heightfield_exact_anchor(g_asc, factor=4, method="anisotropic_esr")
+    up_desc = VGM.upsample_heightfield_exact_anchor(g_asc[::-1, ::-1], factor=4, method="anisotropic_esr")
+    sym_err = float(np.max(np.abs(up_asc - up_desc[::-1, ::-1])))
+    assert sym_err < 1e-5, f"anisotropic_esr reflection asymmetry: {sym_err}"
+
+    # 3) export_indexed_glb COLOR_0.a dedup preservation
+    tri_pos = np.array([
+        [0, 0, 0], [1, 0, 0], [0, 1, 0],
+        [0, 0, 0], [1, 0, 0], [0, 1, 0],
+        [2, 0, 0], [3, 0, 0], [2, 1, 0],
+    ], dtype=np.float32)
+    tri_nrm = np.tile(np.array([0, 0, 1], dtype=np.float32), (9, 1))
+    tri_col = np.array([
+        [200, 150, 100, 255], [200, 150, 100, 255], [200, 150, 100, 255],
+        [200, 150, 100, 0],   [200, 150, 100, 0],   [200, 150, 100, 0],
+        [200, 150, 100, 128], [200, 150, 100, 128], [200, 150, 100, 128],
+    ], dtype=np.uint8)
+    glb_res = VGM.export_indexed_glb(tmp / "r4_alpha.glb", [{
+        "name": "alpha_test",
+        "pos_zup": tri_pos,
+        "norm_zup": tri_nrm,
+        "color_rgba_u8": tri_col,
+        "dedup": True,
+    }])
+    assert glb_res["parts"]["alpha_test"]["verts_out"] == 9, f"COLOR_0.a vertices collapsed: {glb_res}"
+
+    # 4) ray_tsdf graceful CLI validation (exit 1, never SIGABRT)
+    cp_cli = subprocess.run([str(VGM.VGM_TOOLS_DIR / "ray_tsdf"), "--out", str(tmp / "nope.vmh1")], capture_output=True, text=True)
+    assert cp_cli.returncode == 1, f"Expected clean exit 1 from ray_tsdf --out, got {cp_cli.returncode}"
+
+    # 5) Godot GDExtension exclude_mask=0xFF + partial-group LRU eviction convergence
+    so_path = VGM.VGM_TOOLS_DIR / "libvgm2_native.so"
+    godot_bin = shutil.which("godot4") or shutil.which("godot")
+    if not (so_path.is_file() and godot_bin):
+        print(f"  [PASS 14] Round-4 Python/CLI gates (r_err={r_err_pct:.2f}%, sym={sym_err:.1e}); Godot skipped")
+        return
+
+    xs2 = np.linspace(0.0, 48.0, 49, dtype=np.float32)
+    ys2 = np.linspace(0.0, 48.0, 49, dtype=np.float32)
+    X2, Y2 = np.meshgrid(xs2, ys2)
+    Z2 = (2.5 * np.sin(X2 * 0.14) * np.cos(Y2 * 0.14) + 0.05 * X2).astype(np.float32)
+    VGM.ingest_25d_heightfield_vmh1(xs2, ys2, Z2, tmp / "r4_dem.vmh1")
+    d0 = VGM.compile_vgm_dag(tmp / "r4_dem.vmh1", tmp / "r4_a0", cluster_tris=256, group_size=4, dyadic_depth=7, max_lods=5)
+    assert d0.ok
+    m0 = VGM.read_vgm_macro_meta(d0.vgm_macro_path)
+    n_cl = m0["n_clusters"]
+
+    proj = tmp / "gd_r4"
+    proj.mkdir(parents=True, exist_ok=True)
+    (proj / ".godot").mkdir()
+    (proj / ".godot" / "extension_list.cfg").write_text("res://vgm2_native.gdextension\n")
+    (proj / "project.godot").write_text('[application]\nconfig/name="r4_test"\nrun/main_scene="res://main.tscn"\n')
+    (proj / "vgm2_native.gdextension").write_text(
+        f'[configuration]\nentry_symbol = "vgm2_gdext_init"\ncompatibility_minimum = "4.7"\n\n'
+        f'[libraries]\nlinux.x86_64 = "{so_path}"\n'
+    )
+    (proj / "main.tscn").write_text('[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://main.gd" id="1"]\n[node name="Main" type="Node"]\nscript = ExtResource("1")\n')
+    (proj / "main.gd").write_text(
+        f'''extends Node
+func _ready() -> void:
+\tvar k: Object = ClassDB.instantiate("Vgm2NativeKernel")
+\tvar h0: int = k.call("load_archive", "{d0.vgm_macro_path}", 500.0, Vector3(-10,-10,-10), Vector3(60,60,60))
+\tvar roots: PackedInt32Array = k.call("get_root_clusters", h0)
+\tfor r in roots:
+\t\tk.call("mark_resident", h0, r, true)
+\tvar planes := PackedFloat32Array()
+\tplanes.resize(24)
+\t# (a) exclude_mask=0xFF must NOT collide with group_ready_mask sentinel (0xFFFF):
+\t#     marking all resident then calling step_cut with exclude_mask=255 must refine cleanly (0 holes, drw==des)
+\tvar h_ff: int = k.call("load_archive", "{d0.vgm_macro_path}", 500.0, Vector3(-10,-10,-10), Vector3(60,60,60))
+\tfor ci in range({n_cl}):
+\t\tk.call("mark_resident", h_ff, ci, true)
+\tvar r_ff: Dictionary = k.call("step_cut", 24.0, 24.0, 6.0, 900.0, 1.0, planes, 255, true)
+\tif int(r_ff["missing_hole_clusters"]) != 0 or int(r_ff["drawn_tris"]) <= 0:
+\t\tpush_error("exclude_mask=0xFF failed! res=" + str(r_ff))
+\t\tget_tree().quit(1)
+\t\treturn
+\t# (b) Partial-group LRU eviction live-lock stress on fresh kernel with only roots pre-loaded:
+\t#     stream only 1 cluster/frame (< group_size=4) while aggressively calling evict_lru(1) every frame
+\t#     -> already-resident siblings of in-flight child groups must stay pinned and converge to sq==0!
+\tvar k2: Object = ClassDB.instantiate("Vgm2NativeKernel")
+\tvar h1: int = k2.call("load_archive", "{d0.vgm_macro_path}", 500.0, Vector3(-10,-10,-10), Vector3(60,60,60))
+\tvar roots1: PackedInt32Array = k2.call("get_root_clusters", h1)
+\tfor r in roots1:
+\t\tk2.call("mark_resident", h1, r, true)
+\tvar converged_frame: int = -1
+\tvar total_evicted: int = 0
+\tfor f in range({n_cl * 3 + 20}):
+\t\tvar res: Dictionary = k2.call("step_cut", 24.0, 24.0, 6.0, 900.0, 1.0, planes, 0, true)
+\t\tif int(res["missing_hole_clusters"]) != 0:
+\t\t\tpush_error("Hole during partial-group LRU stress at frame " + str(f))
+\t\t\tget_tree().quit(1)
+\t\t\treturn
+\t\tvar sq: PackedInt32Array = res["stream_queue"]
+\t\tif sq.size() == 0:
+\t\t\tconverged_frame = f
+\t\t\tbreak
+\t\tk2.call("mark_resident", sq[0], sq[1], true)
+\t\tvar ev: PackedInt32Array = k2.call("evict_lru", 1)
+\t\ttotal_evicted += ev.size() / 2
+\tif converged_frame < 0:
+\t\tpush_error("Partial-group LRU live-lock: failed to converge to sq==0!")
+\t\tget_tree().quit(1)
+\t\treturn
+\tprint("R4_GDEXT_OK converged_frame=", converged_frame, " total_evicted=", total_evicted, " ff_drw=", r_ff["drawn_tris"])
+\tget_tree().quit(0)
+'''
+    )
+    cp = subprocess.run([godot_bin, "--headless", "--quit-after", "30", "--path", str(proj)], capture_output=True, text=True, timeout=20)
+    assert cp.returncode == 0 and "R4_GDEXT_OK" in cp.stdout, f"Round-4 Godot regression test failed:\n{cp.stdout}\n{cp.stderr}"
+    print(f"  [PASS 14] Round-4 gates: 140-deg tube fit (r_err={r_err_pct:.2f}%, xy={xy_shift_mm:.2f}mm), ESR sym ({sym_err:.1e}), GLB alpha dedup, CLI exit=1, GDExt 0xFF & LRU convergence")
+
+
 def main() -> None:
     VGM.ensure_vgm_binaries(force_rebuild=False)
     with tempfile.TemporaryDirectory(prefix="vgm_test_") as td:
@@ -449,6 +973,9 @@ def main() -> None:
         test_9_round2_hardening_guards(tmp)
         test_10_gdextension_abi_bounds_and_coercion(tmp)
         test_11_epistemic_organic_cleanup_contract(tmp)
+        test_12_reconciled_invariants_n1_n2_n5_b1_a4(tmp)
+        test_13_round3_eviction_multiarchive_and_vrp_skips(tmp)
+        test_14_round4_math_and_runtime_invariants(tmp)
     print("\n[ALL VGM ENGINE TESTS PASSED]")
 
 

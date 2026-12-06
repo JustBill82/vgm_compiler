@@ -370,7 +370,7 @@ static bool readLasHeader(const std::string& path, LasHeaderInfo& h) {
 struct VoxAccum {
     uint32_t cnt = 0;
     float sx = 0, sy = 0, sz = 0;
-    float sint = 0;
+    uint64_t sint = 0;
     float sr = 0, sg = 0, sb = 0;
     uint32_t rgbCnt = 0;
 };
@@ -562,7 +562,7 @@ int main(int argc, char** argv) {
                 a.sz += lz - (z0 + iz * res);
                 uint16_t inten;
                 std::memcpy(&inten, ptr + 12, 2);
-                a.sint += static_cast<float>(inten);
+                a.sint += static_cast<uint64_t>(inten);
                 if (hasRgb) {
                     uint16_t r16, g16, b16;
                     std::memcpy(&r16, ptr + rgbOff, 2);
@@ -609,7 +609,7 @@ int main(int argc, char** argv) {
         vPx[id] = (x0 + ix * res) + a.sx * invC;
         vPy[id] = (y0 + iy * res) + a.sy * invC;
         vPz[id] = (z0 + iz * res) + a.sz * invC;
-        vInt[id] = (a.sint * invC) / 65535.0f;
+        vInt[id] = static_cast<float>(static_cast<double>(a.sint) / (static_cast<double>(a.cnt) * 65535.0));
         if (a.rgbCnt > 0) {
             float invR = 1.0f / static_cast<float>(a.rgbCnt);
             vR[id] = a.sr * invR;
@@ -738,51 +738,61 @@ int main(int argc, char** argv) {
         }
     }
 
-    // Seed fine air from ALL empty coarse-air voxels (no 6-neighbor erosion -> keeps East Ice Room wide open!)
+    // Seed fine air from ALL empty coarse-air voxels using packed (ix, iy, iz) queue + L1 coarse LUTs (0 divisions!)
     std::vector<uint8_t> fineAir(nTotal, 0);
     std::vector<uint64_t> bfsQ;
     bfsQ.reserve(nTotal / 5);
 
+    std::vector<size_t> cxLut(nx), cyLut(ny), czLut(nz);
+    for (int x = 0; x < nx; ++x) cxLut[x] = static_cast<size_t>(x / C) * static_cast<size_t>(cny) * static_cast<size_t>(cnz);
+    for (int y = 0; y < ny; ++y) cyLut[y] = static_cast<size_t>(y / C) * static_cast<size_t>(cnz);
+    for (int z = 0; z < nz; ++z) czLut[z] = static_cast<size_t>(z / C);
+    auto packCoord = [](int x, int y, int z) -> uint64_t {
+        return (static_cast<uint64_t>(static_cast<uint32_t>(x)) << 32) |
+               (static_cast<uint64_t>(static_cast<uint32_t>(y)) << 16) |
+                static_cast<uint64_t>(static_cast<uint32_t>(z));
+    };
+
     for (int ix = 1; ix < nx - 1; ++ix) {
-        int cx = ix / C;
+        size_t cxBase = cxLut[ix];
         for (int iy = 1; iy < ny - 1; ++iy) {
-            int cy = iy / C;
+            size_t cxyBase = cxBase + cyLut[iy];
+            size_t fxyBase = (static_cast<size_t>(ix) * ny + iy) * nz;
             for (int iz = 1; iz < nz - 1; ++iz) {
-                int cz = iz / C;
-                size_t idx = (static_cast<size_t>(ix) * ny + iy) * nz + iz;
+                size_t idx = fxyBase + iz;
                 if (voxId[idx] >= 0) continue;
-                size_t ci = (static_cast<size_t>(cx) * cny + cy) * cnz + cz;
+                size_t ci = cxyBase + czLut[iz];
                 if (cAir[ci] && !cShell[ci]) {
                     fineAir[idx] = 1;
-                    bfsQ.push_back(static_cast<uint64_t>(idx));
+                    bfsQ.push_back(packCoord(ix, iy, iz));
                 }
             }
         }
     }
     std::printf("[Air Seed] %zu interior fine air seed voxels\n", bfsQ.size());
 
-    // Expand air strictly up to real fine 0.15m laser voxels (bounded by dilated cAirEnv!)
+    // Expand air strictly up to real fine laser voxels (bounded by dilated cAirEnv, 0 div/mod per voxel!)
     size_t qHead = 0;
     const int64_t sX = static_cast<int64_t>(ny) * nz;
     const int64_t sY = nz;
     const int64_t dirs[6] = { -sX, sX, -sY, sY, -1, 1 };
+    static const int DX[6] = { -1, 1, 0, 0, 0, 0 };
+    static const int DY[6] = { 0, 0, -1, 1, 0, 0 };
+    static const int DZ[6] = { 0, 0, 0, 0, -1, 1 };
     while (qHead < bfsQ.size()) {
-        uint64_t u = bfsQ[qHead++];
-        int ix = static_cast<int>(u / static_cast<uint64_t>(sX));
-        uint64_t rem = u % static_cast<uint64_t>(sX);
-        int iy = static_cast<int>(rem / static_cast<uint64_t>(nz));
-        int iz = static_cast<int>(rem % static_cast<uint64_t>(nz));
+        uint64_t p = bfsQ[qHead++];
+        int ix = static_cast<int>(p >> 32);
+        int iy = static_cast<int>((p >> 16) & 0xFFFFu);
+        int iz = static_cast<int>(p & 0xFFFFu);
         if (ix <= 1 || ix >= nx - 2 || iy <= 1 || iy >= ny - 2 || iz <= 1 || iz >= nz - 2) continue;
+        size_t uIdx = static_cast<size_t>(ix) * static_cast<size_t>(sX) + static_cast<size_t>(iy) * static_cast<size_t>(nz) + static_cast<size_t>(iz);
         for (int d = 0; d < 6; ++d) {
-            uint64_t v = static_cast<uint64_t>(static_cast<int64_t>(u) + dirs[d]);
-            if (fineAir[v] || voxId[v] >= 0) continue;
-            int vx = static_cast<int>(v / static_cast<uint64_t>(sX));
-            uint64_t vrem = v % static_cast<uint64_t>(sX);
-            int vy = static_cast<int>(vrem / static_cast<uint64_t>(nz));
-            int vz = static_cast<int>(vrem % static_cast<uint64_t>(nz));
-            if (!cAirEnv[(static_cast<size_t>(vx / C) * cny + (vy / C)) * cnz + (vz / C)]) continue;
-            fineAir[v] = 1;
-            bfsQ.push_back(v);
+            size_t vIdx = static_cast<size_t>(static_cast<int64_t>(uIdx) + dirs[d]);
+            if (fineAir[vIdx] || voxId[vIdx] >= 0) continue;
+            int vx = ix + DX[d], vy = iy + DY[d], vz = iz + DZ[d];
+            if (!cAirEnv[cxLut[vx] + cyLut[vy] + czLut[vz]]) continue;
+            fineAir[vIdx] = 1;
+            bfsQ.push_back(packCoord(vx, vy, vz));
         }
     }
     std::printf("[Air Flood] Total exact cave-air voxels: %zu (%.0f m^3)\n",
@@ -797,10 +807,29 @@ int main(int argc, char** argv) {
     #pragma omp parallel for schedule(static)
     for (size_t i = 0; i < nTotal; ++i) phiA[i] = fineAir[i] ? -1.0f : 1.0f;
 
-    // 5-tap separable Gaussian kernel (sigma ~ 1.15 fine voxels = 17 cm); mutates src as scratch, writes result to dst.
+    // Fast 2-voxel border shell initializer (avoids 7 serial full-grid std::fill passes!)
+    auto fillBorder2 = [&](std::vector<float>& arr, float val) {
+        #pragma omp parallel for schedule(static)
+        for (int ix = 0; ix < nx; ++ix) {
+            bool bx = (ix < 2 || ix >= nx - 2);
+            for (int iy = 0; iy < ny; ++iy) {
+                size_t base = (static_cast<size_t>(ix) * ny + iy) * nz;
+                if (bx || iy < 2 || iy >= ny - 2) {
+                    for (int iz = 0; iz < nz; ++iz) arr[base + iz] = val;
+                } else {
+                    if (nz > 0) arr[base + 0] = val;
+                    if (nz > 1) arr[base + 1] = val;
+                    if (nz > 2) arr[base + nz - 2] = val;
+                    if (nz > 3) arr[base + nz - 1] = val;
+                }
+            }
+        }
+    };
+
+    // 5-tap separable Gaussian kernel (sigma = 0.99 vox; 2-pass sigma_eff = 1.40 vox); mutates src as scratch.
     const float kw[5] = {0.06136f, 0.24477f, 0.38774f, 0.24477f, 0.06136f};
     auto gaussPass = [&](std::vector<float>& src, std::vector<float>& dst) {
-        std::fill(dst.begin(), dst.end(), 1.0f);
+        fillBorder2(dst, 1.0f);
         // Z pass: src -> dst
         #pragma omp parallel for schedule(static)
         for (int ix = 0; ix < nx; ++ix) {
@@ -812,7 +841,7 @@ int main(int argc, char** argv) {
                 }
             }
         }
-        std::fill(src.begin(), src.end(), 1.0f);
+        fillBorder2(src, 1.0f);
         // Y pass: dst -> src
         #pragma omp parallel for schedule(static)
         for (int ix = 0; ix < nx; ++ix) {
@@ -824,7 +853,7 @@ int main(int argc, char** argv) {
                 }
             }
         }
-        std::fill(dst.begin(), dst.end(), 1.0f);
+        fillBorder2(dst, 1.0f);
         // X pass: src -> dst
         #pragma omp parallel for schedule(static)
         for (int ix = 2; ix < nx - 2; ++ix) {
@@ -838,11 +867,12 @@ int main(int argc, char** argv) {
         }
     };
     gaussPass(phiA, phiB);
-    gaussPass(phiB, phiA); // effective sigma = sqrt(2)*1.15 = 1.62 fine voxels = 0.24m smooth base
+    gaussPass(phiB, phiA);
 
-    // Reuse phiB directly as sdf (zero extra nTotal allocation!)
+    // Reuse phiB directly as sdf (zero extra nTotal allocation, consistent border units res*1.8f!)
     std::vector<float>& sdf = phiB;
-    std::fill(sdf.begin(), sdf.end(), 1.0f);
+    fillBorder2(sdf, res * 1.8f);
+    const float inv2Res2 = 0.5f / (res * res);
     #pragma omp parallel for schedule(dynamic, 8)
     for (int ix = 2; ix < nx - 2; ++ix) {
         float wx = x0 + (ix + 0.5f) * res;
@@ -869,7 +899,7 @@ int main(int argc, char** argv) {
                 }
                 gx /= gl; gy /= gl; gz /= gl;
 
-                // Gaussian-weighted average of real 0.15m Riegl laser centroids inside 3x3x3 neighborhood!
+                // Gaussian-weighted average of real laser centroids inside 3x3x3 neighborhood!
                 float sumW = 0.0f, sumD = 0.0f;
                 for (int dx = -1; dx <= 1; ++dx) {
                     size_t bx = static_cast<size_t>(ix + dx) * ny;
@@ -882,7 +912,7 @@ int main(int argc, char** argv) {
                             float ey = wy - vPy[vid];
                             float ez = wz - vPz[vid];
                             float d2 = ex*ex + ey*ey + ez*ez;
-                            float w = std::exp(-d2 / (2.0f * res * res));
+                            float w = std::exp(-d2 * inv2Res2);
                             float signedPlane = ex*gx + ey*gy + ez*gz;
                             sumW += w;
                             sumD += w * signedPlane;
@@ -891,7 +921,6 @@ int main(int argc, char** argv) {
                 }
                 if (sumW > 0.08f) {
                     float laserSdf = sumD / sumW;
-                    // Blend smoothly by laser confidence (100% real Riegl tangent plane where dense, smooth fallback in shadows!)
                     float alpha = std::clamp((sumW - 0.08f) / 0.45f, 0.0f, 0.85f);
                     sdf[idx] = alpha * laserSdf + (1.0f - alpha) * baseMeters;
                 } else {
@@ -930,59 +959,27 @@ int main(int argc, char** argv) {
     outPos.reserve(3500000 * 3);
     outTris.reserve(7000000 * 3);
 
-    // Pack unique edge key: (ix, iy, iz, axis in {0,1,2})
-    std::unordered_map<uint64_t, uint32_t> edgeVerts;
-    edgeVerts.reserve(2500000);
+    // Rolling 2-Slab MC Edge Cache (O(1) L3-resident vs ~200 MB unordered_map!) + Decoupled OpenMP Color Sampling
+    const size_t slabSz = static_cast<size_t>(ny) * static_cast<size_t>(nz) * 3u;
+    std::vector<uint32_t> slabCur(slabSz, 0xFFFFFFFFu), slabNxt(slabSz, 0xFFFFFFFFu);
 
-    auto getEdgeVert = [&](int ax, int ay, int az, int bx, int by, int bz, float va, float vb) -> uint32_t {
+    auto getEdgeVert = [&](int curIx, int ax, int ay, int az, int bx, int by, int bz, float va, float vb) -> uint32_t {
         if (ax > bx || ay > by || az > bz) {
             std::swap(ax, bx); std::swap(ay, by); std::swap(az, bz);
             std::swap(va, vb);
         }
         int axis = (bx > ax) ? 0 : ((by > ay) ? 1 : 2);
-        uint64_t key = (static_cast<uint64_t>(ax) << 40) | (static_cast<uint64_t>(ay) << 24) |
-                       (static_cast<uint64_t>(az) << 8) | static_cast<uint64_t>(axis);
-        auto it = edgeVerts.find(key);
-        if (it != edgeVerts.end()) return it->second;
+        auto& slab = (ax == curIx) ? slabCur : slabNxt;
+        uint32_t& slot = slab[(static_cast<size_t>(ay) * static_cast<size_t>(nz) + static_cast<size_t>(az)) * 3u + static_cast<size_t>(axis)];
+        if (slot != 0xFFFFFFFFu) return slot;
 
         float denom = vb - va;
         float t = (std::abs(denom) > 1e-9f) ? std::clamp(-va / denom, 0.02f, 0.98f) : 0.5f;
-        float px = x0 + (ax + (bx - ax) * t + 0.5f) * res;
-        float py = y0 + (ay + (by - ay) * t + 0.5f) * res;
-        float pz = z0 + (az + (bz - az) * t + 0.5f) * res;
-
-        // Sample nearest real laser intensity & RGB in 3x3x3 around vertex
-        int cx = std::clamp(static_cast<int>((px - x0) / res), 1, nx - 2);
-        int cy = std::clamp(static_cast<int>((py - y0) / res), 1, ny - 2);
-        int cz = std::clamp(static_cast<int>((pz - z0) / res), 1, nz - 2);
-        float bestD2 = 1e30f;
-        int32_t bestVid = -1;
-        for (int dx = -1; dx <= 1; ++dx)
-            for (int dy = -1; dy <= 1; ++dy)
-                for (int dz = -1; dz <= 1; ++dz) {
-                    int32_t vid = voxId[(static_cast<size_t>(cx + dx) * ny + (cy + dy)) * nz + (cz + dz)];
-                    if (vid < 0) continue;
-                    float ex = px - vPx[vid], ey = py - vPy[vid], ez = pz - vPz[vid];
-                    float d2 = ex * ex + ey * ey + ez * ez;
-                    if (d2 < bestD2) { bestD2 = d2; bestVid = vid; }
-                }
-
         uint32_t vidOut = static_cast<uint32_t>(outPos.size() / 3);
-        outPos.push_back(px);
-        outPos.push_back(py);
-        outPos.push_back(pz);
-        if (bestVid >= 0) {
-            outInt.push_back(vInt[bestVid]);
-            outRgb.push_back(vR[bestVid]);
-            outRgb.push_back(vG[bestVid]);
-            outRgb.push_back(vB[bestVid]);
-            outHasRgb.push_back(vHasRgb[bestVid]);
-        } else {
-            outInt.push_back(0.35f);
-            outRgb.push_back(0.0f); outRgb.push_back(0.0f); outRgb.push_back(0.0f);
-            outHasRgb.push_back(0);
-        }
-        edgeVerts.emplace(key, vidOut);
+        outPos.push_back(x0 + (ax + (bx - ax) * t + 0.5f) * res);
+        outPos.push_back(y0 + (ay + (by - ay) * t + 0.5f) * res);
+        outPos.push_back(z0 + (az + (bz - az) * t + 0.5f) * res);
+        slot = vidOut;
         return vidOut;
     };
 
@@ -1014,6 +1011,7 @@ int main(int argc, char** argv) {
                     if (emask & (1 << e)) {
                         int a = E_CORNERS[e][0], b = E_CORNERS[e][1];
                         ev[e] = getEdgeVert(
+                            ix,
                             ix + C_OFF[a][0], iy + C_OFF[a][1], iz + C_OFF[a][2],
                             ix + C_OFF[b][0], iy + C_OFF[b][1], iz + C_OFF[b][2],
                             val[a], val[b]
@@ -1032,15 +1030,60 @@ int main(int argc, char** argv) {
                 }
             }
         }
+        slabCur.swap(slabNxt);
+        std::fill(slabNxt.begin(), slabNxt.end(), 0xFFFFFFFFu);
     }
+    slabCur.clear(); slabCur.shrink_to_fit();
+    slabNxt.clear(); slabNxt.shrink_to_fit();
 
     const size_t nv = outPos.size() / 3;
     const size_t nt = outTris.size() / 3;
     std::printf("[MC Done] %zu vertices, %zu triangles!\n", nv, nt);
 
-    // Verify inward-into-cave-air winding!
+    // Parallel OpenMP vertex intensity & RGB sampling (100% bit-exact parity!)
+    outInt.resize(nv);
+    outRgb.resize(nv * 3);
+    outHasRgb.resize(nv);
+    const float invRes = 1.0f / res;
+    #pragma omp parallel for schedule(static)
+    for (size_t i = 0; i < nv; ++i) {
+        float px = outPos[i * 3 + 0], py = outPos[i * 3 + 1], pz = outPos[i * 3 + 2];
+        int cx = std::clamp(static_cast<int>((px - x0) * invRes), 1, nx - 2);
+        int cy = std::clamp(static_cast<int>((py - y0) * invRes), 1, ny - 2);
+        int cz = std::clamp(static_cast<int>((pz - z0) * invRes), 1, nz - 2);
+        float bestD2 = 1e30f;
+        int32_t bestVid = -1;
+        for (int dx = -1; dx <= 1; ++dx)
+            for (int dy = -1; dy <= 1; ++dy)
+                for (int dz = -1; dz <= 1; ++dz) {
+                    int32_t vid = voxId[(static_cast<size_t>(cx + dx) * ny + (cy + dy)) * nz + (cz + dz)];
+                    if (vid < 0) continue;
+                    float ex = px - vPx[vid], ey = py - vPy[vid], ez = pz - vPz[vid];
+                    float d2 = ex * ex + ey * ey + ez * ez;
+                    if (d2 < bestD2) { bestD2 = d2; bestVid = vid; }
+                }
+        if (bestVid >= 0) {
+            outInt[i] = vInt[bestVid];
+            outRgb[i * 3 + 0] = vR[bestVid];
+            outRgb[i * 3 + 1] = vG[bestVid];
+            outRgb[i * 3 + 2] = vB[bestVid];
+            outHasRgb[i] = vHasRgb[bestVid];
+        } else {
+            outInt[i] = 0.35f;
+            outRgb[i * 3 + 0] = 0.0f; outRgb[i * 3 + 1] = 0.0f; outRgb[i * 3 + 2] = 0.0f;
+            outHasRgb[i] = 0;
+        }
+    }
+
+    // Symmetric SDF gradient winding probe (safe even in <2.4-voxel narrow passages!)
+    auto sampleSdfNear = [&](float sx, float sy, float sz) -> float {
+        int ix = std::clamp(static_cast<int>(std::floor((sx - x0) * invRes)), 0, nx - 1);
+        int iy = std::clamp(static_cast<int>(std::floor((sy - y0) * invRes)), 0, ny - 1);
+        int iz = std::clamp(static_cast<int>(std::floor((sz - z0) * invRes)), 0, nz - 1);
+        return sdf[(static_cast<size_t>(ix) * ny + iy) * nz + iz];
+    };
     int airHit = 0, airTested = 0;
-    size_t stepT = std::max<size_t>(1, nt / 2000);
+    size_t stepT = std::max<size_t>(1, nt / 4000);
     for (size_t t = 0; t < nt; t += stepT) {
         uint32_t a = outTris[t * 3], b = outTris[t * 3 + 1], c = outTris[t * 3 + 2];
         float ax = outPos[a*3], ay = outPos[a*3+1], az = outPos[a*3+2];
@@ -1053,50 +1096,59 @@ int main(int argc, char** argv) {
         float nz_ = e1x * e2y - e1y * e2x;
         float len = std::sqrt(nx_ * nx_ + ny_ * ny_ + nz_ * nz_);
         if (len < 1e-8f) continue;
-        float mx = (ax + bx + cx) / 3.0f + (nx_ / len) * (res * 1.2f);
-        float my = (ay + by + cy) / 3.0f + (ny_ / len) * (res * 1.2f);
-        float mz = (az + bz + cz) / 3.0f + (nz_ / len) * (res * 1.2f);
-        int pix = std::clamp(static_cast<int>((mx - x0) / res), 0, nx - 1);
-        int piy = std::clamp(static_cast<int>((my - y0) / res), 0, ny - 1);
-        int piz = std::clamp(static_cast<int>((mz - z0) / res), 0, nz - 1);
-        if (fineAir[(static_cast<size_t>(pix) * ny + piy) * nz + piz]) airHit++;
+        float invL = (res * 0.75f) / len;
+        float mx = (ax + bx + cx) * (1.0f / 3.0f);
+        float my = (ay + by + cy) * (1.0f / 3.0f);
+        float mz = (az + bz + cz) * (1.0f / 3.0f);
+        float sp = sampleSdfNear(mx + nx_ * invL, my + ny_ * invL, mz + nz_ * invL);
+        float sm = sampleSdfNear(mx - nx_ * invL, my - ny_ * invL, mz - nz_ * invL);
+        if (std::fabs(sp - sm) < 1e-5f) continue;
+        if (sp < sm) airHit++;
         airTested++;
     }
     float airFrac = airTested > 0 ? (static_cast<float>(airHit) / airTested) : 1.0f;
     if (airFrac < 0.5f) {
         for (size_t t = 0; t < nt; ++t) std::swap(outTris[t * 3 + 1], outTris[t * 3 + 2]);
-        std::printf("[Winding] Flipped to 100%% INWARD into cave air (was %.2f -> now %.2f)\n", airFrac, 1.0f - airFrac);
+        std::printf("[Winding] Flipped to INWARD into cave air (was %.2f -> now %.2f)\n", airFrac, 1.0f - airFrac);
     } else {
         std::printf("[Winding] Verified INWARD into cave air (%.2f)\n", airFrac);
     }
 
-    // Compute smooth area-weighted vertex normals + fast geometric cavity (mean curvature proxy!)
+    // Parallel area-weighted vertex normals + algebraic-halved geometric cavity (3 updates/tri instead of 6!)
     std::vector<float> vNorm(nv * 3, 0.0f);
     std::vector<float> vNbrSum(nv * 3, 0.0f);
     std::vector<uint32_t> vDeg(nv, 0);
+    #pragma omp parallel for schedule(static)
     for (size_t t = 0; t < nt; ++t) {
-        uint32_t a = outTris[t * 3], b = outTris[t * 3 + 1], c = outTris[t * 3 + 2];
-        float ax = outPos[a*3], ay = outPos[a*3+1], az = outPos[a*3+2];
-        float bx = outPos[b*3], by = outPos[b*3+1], bz = outPos[b*3+2];
-        float cx = outPos[c*3], cy = outPos[c*3+1], cz = outPos[c*3+2];
-        float fnx = (by - ay) * (cz - az) - (bz - az) * (cy - ay);
-        float fny = (bz - az) * (cx - ax) - (bx - ax) * (cz - az);
-        float fnz = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-        uint32_t vs[3] = {a, b, c};
-        for (int k = 0; k < 3; ++k) {
-            vNorm[vs[k]*3 + 0] += fnx;
-            vNorm[vs[k]*3 + 1] += fny;
-            vNorm[vs[k]*3 + 2] += fnz;
-        }
-        auto addEdge = [&](uint32_t u, uint32_t v) {
-            vNbrSum[u*3 + 0] += outPos[v*3 + 0];
-            vNbrSum[u*3 + 1] += outPos[v*3 + 1];
-            vNbrSum[u*3 + 2] += outPos[v*3 + 2];
-            vDeg[u]++;
+        uint32_t vs[3] = {outTris[t * 3], outTris[t * 3 + 1], outTris[t * 3 + 2]};
+        float p[3][3] = {
+            {outPos[vs[0]*3], outPos[vs[0]*3+1], outPos[vs[0]*3+2]},
+            {outPos[vs[1]*3], outPos[vs[1]*3+1], outPos[vs[1]*3+2]},
+            {outPos[vs[2]*3], outPos[vs[2]*3+1], outPos[vs[2]*3+2]}
         };
-        addEdge(a, b); addEdge(b, a);
-        addEdge(b, c); addEdge(c, b);
-        addEdge(c, a); addEdge(a, c);
+        float fnx = (p[1][1] - p[0][1]) * (p[2][2] - p[0][2]) - (p[1][2] - p[0][2]) * (p[2][1] - p[0][1]);
+        float fny = (p[1][2] - p[0][2]) * (p[2][0] - p[0][0]) - (p[1][0] - p[0][0]) * (p[2][2] - p[0][2]);
+        float fnz = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]);
+        float sx = p[0][0] + p[1][0] + p[2][0];
+        float sy = p[0][1] + p[1][1] + p[2][1];
+        float sz = p[0][2] + p[1][2] + p[2][2];
+        for (int k = 0; k < 3; ++k) {
+            uint32_t u = vs[k];
+            #pragma omp atomic update
+            vNorm[u*3 + 0] += fnx;
+            #pragma omp atomic update
+            vNorm[u*3 + 1] += fny;
+            #pragma omp atomic update
+            vNorm[u*3 + 2] += fnz;
+            #pragma omp atomic update
+            vNbrSum[u*3 + 0] += sx - p[k][0];
+            #pragma omp atomic update
+            vNbrSum[u*3 + 1] += sy - p[k][1];
+            #pragma omp atomic update
+            vNbrSum[u*3 + 2] += sz - p[k][2];
+            #pragma omp atomic update
+            vDeg[u] += 2u;
+        }
     }
 
     std::vector<float> vCav(nv, 0.5f);

@@ -21,6 +21,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <exception>
 #include <fcntl.h>
 #include <string>
 #include <sys/mman.h>
@@ -197,19 +198,39 @@ static bool variant_to_string(GDExtensionConstVariantPtr v, std::string& out) {
     return true;
 }
 
+static void dict_set_variant_key(GdDictionary* dict, const GdVariant* kv, GDExtensionVariantType val_type, void* val_ptr) {
+    GDExtensionVariantPtr slot = G.dict_idx(dict, const_cast<GdVariant*>(kv));
+    if (slot) {
+        G.variant_destroy(slot);
+        G.variant_from[val_type](slot, val_ptr);
+    }
+}
+
 static void dict_set_variant(GdDictionary* dict, const char* key, GDExtensionVariantType val_type, void* val_ptr) {
     GdString ks{};
     G.string_new(&ks, key);
     GdVariant kv{};
     G.variant_from[GDEXTENSION_VARIANT_TYPE_STRING](&kv, &ks);
-    GDExtensionVariantPtr slot = G.dict_idx(dict, &kv);
-    if (slot) {
-        G.variant_destroy(slot);
-        G.variant_from[val_type](slot, val_ptr);
-    }
+    dict_set_variant_key(dict, &kv, val_type, val_ptr);
     G.variant_destroy(&kv);
     G.dtor_string(&ks);
 }
+
+enum StepCutKeyId {
+    SK_ADDED = 0, SK_REMOVED, SK_STREAM_QUEUE,
+    SK_ACTIVE_TRIS, SK_DRAWN_TRIS, SK_DESIRED_CUT_TRIS,
+    SK_ACTIVE_CLS, SK_MISSING_HOLES, SK_VISITED,
+    SK_RESIDENT_CLS, SK_CUT_US, SK_IDLE_HIT,
+    SK_COUNT
+};
+static const char* kStepCutKeyNames[SK_COUNT] = {
+    "added", "removed", "stream_queue",
+    "active_tris", "drawn_tris", "desired_cut_tris",
+    "active_cls", "missing_hole_clusters", "visited",
+    "resident_clusters", "cut_us", "idle_hit",
+};
+static GdVariant g_step_cut_keys[SK_COUNT];
+static bool g_step_cut_keys_init = false;
 
 static GdPacked make_packed_i32(const std::vector<int32_t>& vec) {
     GdPacked p{};
@@ -226,12 +247,30 @@ static GdPacked make_packed_i32(const std::vector<int32_t>& vec) {
 }
 
 // ============================================================================
-// Native VGM2 Archive + Residency-Aware Crack-Free CSR DAG Engine
+// Native VGM2/VGM3 Archive + Residency-Aware Crack-Free CSR DAG Engine
 // ============================================================================
+static constexpr float VGM_MIN_ERR_DIST_M = 0.5f;
+
+struct SphereY {
+    float x, y, z, r;
+};
+
+static inline SphereY enclose_spheres_y(const SphereY& a, const SphereY& b) {
+    if (a.r <= 0.0f) return b;
+    if (b.r <= 0.0f) return a;
+    float dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+    float d = std::sqrt(dx * dx + dy * dy + dz * dz);
+    if (d + b.r <= a.r) return a;
+    if (d + a.r <= b.r) return b;
+    float nr = 0.5f * (d + a.r + b.r);
+    float t = (d > 1e-12f) ? ((nr - a.r) / d) : 0.5f;
+    return {a.x + dx * t, a.y + dy * t, a.z + dz * t, nr + 1e-5f};
+}
+
 struct NativeArchive {
-    int fd = -1;
     const uint8_t* mmap_ptr = nullptr;
     size_t mmap_len = 0;
+    bool is_indexed = false; // false = VGM2 (v2.0 14B/corner soup), true = VGM3 (v2.1 indexed payload)
 
     double ox = 0.0, oy = 0.0, oz = 0.0, step_m = 0.0;
     float max_dist = 1e9f;
@@ -242,7 +281,10 @@ struct NativeArchive {
 
     // Cache-friendly SoA cluster headers
     std::vector<uint32_t> cid;
+    std::vector<uint32_t> lod;
     std::vector<uint32_t> tris;
+    std::vector<uint32_t> verts_count; // populated for VGM3 indexed payloads
+    std::vector<uint32_t> own_dense_gid;
     std::vector<int32_t> ch_dense_gid;
     std::vector<uint64_t> payload_off;
     std::vector<uint32_t> payload_bytes;
@@ -253,11 +295,18 @@ struct NativeArchive {
     // Sphere centers pre-transformed to Godot Y-up (frustum) + Z-up (distance)
     std::vector<float> csx, csy, csz, csr;
     std::vector<float> osx, osy, osz, osr;
+    // Exact bottom-up subtree prune sphere in Godot Y-up (encloses own, cull, and all descendants!)
     std::vector<float> ogy_x, ogy_y, ogy_z, o_prune_r;
 
     // Residency + Delta + LRU tracking (lockstep with Godot RenderingServer cache!)
     std::vector<uint8_t> resident;
+    std::vector<uint32_t> grp_missing; // O(1) count of non-masked non-resident members per group
+    std::vector<uint8_t> group_ready; // 1 iff all non-masked members resident AND all parent groups ready!
+    std::vector<uint32_t> lod_desc_order; // cluster indices sorted descending by LOD (roots -> LOD0)
+    bool group_ready_dirty = true;
+    uint16_t group_ready_mask = 0xFFFFu;
     std::vector<uint32_t> last_vis_gen;
+    std::vector<uint32_t> last_pinned_gen; // protects traversed ancestor groups from LRU eviction thrash!
     std::vector<uint32_t> last_req_gen;
     std::vector<uint32_t> last_use_tick;
     std::vector<uint32_t> prev_active;
@@ -276,8 +325,6 @@ struct NativeArchive {
         }
         mmap_ptr = nullptr;
         mmap_len = 0;
-        if (fd >= 0) ::close(fd);
-        fd = -1;
     }
     ~NativeArchive() { close_mmap(); }
     NativeArchive() = default;
@@ -287,15 +334,17 @@ struct NativeArchive {
     NativeArchive& operator=(NativeArchive&& o) noexcept {
         if (this != &o) {
             close_mmap();
-            fd = o.fd; o.fd = -1;
             mmap_ptr = o.mmap_ptr; o.mmap_ptr = nullptr;
             mmap_len = o.mmap_len; o.mmap_len = 0;
+            is_indexed = o.is_indexed;
             ox = o.ox; oy = o.oy; oz = o.oz; step_m = o.step_m;
             max_dist = o.max_dist;
             std::memcpy(bmin, o.bmin, sizeof(bmin));
             std::memcpy(bmax, o.bmax, sizeof(bmax));
             n_cl = o.n_cl; total_lod0_tris = o.total_lod0_tris;
-            cid = std::move(o.cid); tris = std::move(o.tris);
+            cid = std::move(o.cid); lod = std::move(o.lod);
+            tris = std::move(o.tris); verts_count = std::move(o.verts_count);
+            own_dense_gid = std::move(o.own_dense_gid);
             ch_dense_gid = std::move(o.ch_dense_gid);
             payload_off = std::move(o.payload_off); payload_bytes = std::move(o.payload_bytes);
             own_err = std::move(o.own_err);
@@ -306,7 +355,13 @@ struct NativeArchive {
             osx = std::move(o.osx); osy = std::move(o.osy); osz = std::move(o.osz); osr = std::move(o.osr);
             ogy_x = std::move(o.ogy_x); ogy_y = std::move(o.ogy_y); ogy_z = std::move(o.ogy_z); o_prune_r = std::move(o.o_prune_r);
             resident = std::move(o.resident);
+            grp_missing = std::move(o.grp_missing);
+            group_ready = std::move(o.group_ready);
+            lod_desc_order = std::move(o.lod_desc_order);
+            group_ready_dirty = o.group_ready_dirty;
+            group_ready_mask = o.group_ready_mask;
             last_vis_gen = std::move(o.last_vis_gen);
+            last_pinned_gen = std::move(o.last_pinned_gen);
             last_req_gen = std::move(o.last_req_gen);
             last_use_tick = std::move(o.last_use_tick);
             prev_active = std::move(o.prev_active);
@@ -330,6 +385,7 @@ struct Vgm2KernelInstance {
     std::vector<NativeArchive> archives;
     std::vector<uint32_t> stack_buf;
     std::vector<uint32_t> ideal_stack;
+    std::vector<uint32_t> cur_active_buf;
     std::vector<int32_t> out_pairs;
     std::vector<int32_t> out_added;
     std::vector<int32_t> out_removed;
@@ -372,24 +428,25 @@ struct Vgm2KernelInstance {
         }
         const size_t flen = static_cast<size_t>(st.st_size);
         void* ptr = mmap(nullptr, flen, PROT_READ, MAP_PRIVATE, fd, 0);
+        ::close(fd); // POSIX mmap holds its own file description reference; close fd immediately!
         if (ptr == MAP_FAILED) {
-            ::close(fd);
             report_err("Vgm2NativeKernel::load_archive mmap failed", "load_archive", __LINE__);
             return -1;
         }
 
         const uint8_t* base = static_cast<const uint8_t*>(ptr);
-        if (std::memcmp(base, "VGM2", 4) != 0) {
+        bool is_vgm3 = (std::memcmp(base, "VGM3", 4) == 0);
+        bool is_vgm2 = (std::memcmp(base, "VGM2", 4) == 0);
+        if (!is_vgm2 && !is_vgm3) {
             munmap(ptr, flen);
-            ::close(fd);
-            report_err("Vgm2NativeKernel::load_archive invalid VGM2 magic", "load_archive", __LINE__);
+            report_err("Vgm2NativeKernel::load_archive invalid VGM2/VGM3 magic", "load_archive", __LINE__);
             return -1;
         }
 
         NativeArchive arc;
-        arc.fd = fd;
         arc.mmap_ptr = base;
         arc.mmap_len = flen;
+        arc.is_indexed = is_vgm3;
         arc.max_dist = max_dist;
         arc.bmin[0] = bmin.x; arc.bmin[1] = bmin.y; arc.bmin[2] = bmin.z;
         arc.bmax[0] = bmax.x; arc.bmax[1] = bmax.y; arc.bmax[2] = bmax.z;
@@ -402,15 +459,19 @@ struct Vgm2KernelInstance {
         std::memcpy(&arc.step_m, base + 40, 8);
 
         // Strict bounds check BEFORE allocating SoA arrays (prevents corrupt header OOM / crash)
+        const uint64_t min_cl_bytes = is_vgm3 ? 87ull : 83ull;
         if (!std::isfinite(arc.step_m) || arc.step_m <= 0.0 ||
-            static_cast<uint64_t>(n_cl) > static_cast<uint64_t>(flen - 48) / 83ull) {
+            static_cast<uint64_t>(n_cl) > static_cast<uint64_t>(flen - 48) / min_cl_bytes) {
             report_err("Vgm2NativeKernel::load_archive corrupt header or n_cl exceeds file bounds", "load_archive", __LINE__);
             return -1; // ~NativeArchive closes mmap & fd cleanly
         }
         arc.n_cl = n_cl;
 
         arc.cid.resize(n_cl);
+        arc.lod.resize(n_cl);
         arc.tris.resize(n_cl);
+        arc.verts_count.assign(n_cl, 0);
+        arc.own_dense_gid.resize(n_cl, 0);
         arc.ch_dense_gid.resize(n_cl, -1);
         arc.payload_off.resize(n_cl);
         arc.payload_bytes.resize(n_cl);
@@ -423,6 +484,7 @@ struct Vgm2KernelInstance {
         arc.ogy_x.resize(n_cl); arc.ogy_y.resize(n_cl); arc.ogy_z.resize(n_cl); arc.o_prune_r.resize(n_cl);
         arc.resident.assign(n_cl, 0);
         arc.last_vis_gen.assign(n_cl, 0);
+        arc.last_pinned_gen.assign(n_cl, 0);
         arc.last_req_gen.assign(n_cl, 0);
         arc.last_use_tick.assign(n_cl, 0);
 
@@ -431,6 +493,7 @@ struct Vgm2KernelInstance {
         std::unordered_map<uint32_t, uint32_t> gid_to_dense;
         gid_to_dense.reserve(n_cl / 2 + 16);
 
+        uint32_t max_lv = 0;
         size_t pos = 48;
         for (uint32_t i = 0; i < n_cl; ++i) {
             if (pos + 83 > flen) {
@@ -453,13 +516,38 @@ struct Vgm2KernelInstance {
             uint8_t mm = h[81];
 
             uint64_t p_off = static_cast<uint64_t>(pos) + 83ull;
-            uint64_t p_bytes = static_cast<uint64_t>(nt_cl) * 42ull;
-            if (p_bytes > flen || p_off > flen - p_bytes) {
-                report_err("Vgm2NativeKernel::load_archive truncated cluster payload", "load_archive", __LINE__);
-                return -1;
+            uint64_t p_bytes = 0;
+            if (!is_vgm3) {
+                p_bytes = static_cast<uint64_t>(nt_cl) * 42ull;
+                if (p_bytes > flen || p_off > flen - p_bytes) {
+                    report_err("Vgm2NativeKernel::load_archive truncated VGM2 cluster payload", "load_archive", __LINE__);
+                    return -1;
+                }
+            } else {
+                if (p_off + 4ull > flen) {
+                    report_err("Vgm2NativeKernel::load_archive truncated VGM3 vertex count", "load_archive", __LINE__);
+                    return -1;
+                }
+                uint32_t nv_cl = 0;
+                std::memcpy(&nv_cl, base + p_off, 4);
+                if (nt_cl > 0 && nv_cl == 0) {
+                    report_err("Vgm2NativeKernel::load_archive corrupt VGM3 cluster (nt > 0 with nv == 0)", "load_archive", __LINE__);
+                    return -1;
+                }
+                uint64_t idx_elem = (nv_cl <= 65535u) ? 2ull : 4ull;
+                uint64_t vert_bytes = static_cast<uint64_t>(nv_cl) * 14ull;
+                uint64_t idx_bytes = static_cast<uint64_t>(nt_cl) * 3ull * idx_elem;
+                p_bytes = 4ull + vert_bytes + idx_bytes;
+                if (vert_bytes > flen || idx_bytes > flen || p_bytes > flen || p_off > flen - p_bytes) {
+                    report_err("Vgm2NativeKernel::load_archive truncated VGM3 cluster payload", "load_archive", __LINE__);
+                    return -1;
+                }
+                arc.verts_count[i] = nv_cl;
             }
 
             arc.cid[i] = c_id;
+            arc.lod[i] = lv;
+            if (lv > max_lv) max_lv = lv;
             arc.tris[i] = nt_cl;
             arc.own_err[i] = oe;
             arc.footprint_mask[i] = fm;
@@ -467,8 +555,8 @@ struct Vgm2KernelInstance {
             // Pre-convert cull sphere to Godot Y-up (x, z, -y)
             arc.csx[i] = c_s[0]; arc.csy[i] = c_s[2]; arc.csz[i] = -c_s[1]; arc.csr[i] = c_s[3];
             arc.osx[i] = o_s[0]; arc.osy[i] = o_s[1]; arc.osz[i] = o_s[2]; arc.osr[i] = o_s[3];
-            arc.ogy_x[i] = o_s[0]; arc.ogy_y[i] = o_s[2]; arc.ogy_z[i] = -o_s[1];
-            arc.o_prune_r[i] = std::max(o_s[3], c_s[3]) * 1.05f;
+            // Temporary own-sphere Godot Y-up; replaced below by exact bottom-up subtree enclosure (N1 fix!)
+            arc.ogy_x[i] = o_s[0]; arc.ogy_y[i] = o_s[2]; arc.ogy_z[i] = -o_s[1]; arc.o_prune_r[i] = o_s[3];
 
             raw_gid[i] = g_id;
             raw_ch_gid[i] = cg_id;
@@ -497,6 +585,7 @@ struct Vgm2KernelInstance {
         std::vector<uint32_t> cur = arc.group_off;
         for (uint32_t i = 0; i < n_cl; ++i) {
             uint32_t d = gid_to_dense[raw_gid[i]];
+            arc.own_dense_gid[i] = d;
             arc.group_members[cur[d]++] = i;
         }
         for (uint32_t i = 0; i < n_cl; ++i) {
@@ -507,6 +596,55 @@ struct Vgm2KernelInstance {
         }
         arc.visited_gen.assign(n_groups, 0);
         arc.ideal_visited_gen.assign(n_groups, 0);
+        arc.grp_missing.assign(n_groups, 0);
+        arc.group_ready.assign(n_groups, 0);
+        arc.group_ready_dirty = true;
+        arc.group_ready_mask = 0xFFFFu;
+
+        // N1 FIX: Exact bottom-up subtree prune-sphere enclosure in ascending LOD order!
+        // Guarantees prune(i) strictly encloses own(i), cull(i), and prune(c) for all children c
+        // (eliminating the 8-10% screen-edge false frustum cull bug with zero archive format change).
+        std::vector<uint32_t> lod_order(n_cl);
+        for (uint32_t i = 0; i < n_cl; ++i) lod_order[i] = i;
+        std::sort(lod_order.begin(), lod_order.end(),
+                  [&](uint32_t a, uint32_t b) { return arc.lod[a] < arc.lod[b]; });
+        arc.lod_desc_order.assign(lod_order.rbegin(), lod_order.rend());
+        for (uint32_t i : lod_order) {
+            SphereY own_g{arc.osx[i], arc.osz[i], -arc.osy[i], arc.osr[i]};
+            SphereY cull_g{arc.csx[i], arc.csy[i], arc.csz[i], arc.csr[i]};
+            SphereY pr = enclose_spheres_y(own_g, cull_g);
+            int32_t cg = arc.ch_dense_gid[i];
+            if (cg >= 0) {
+                uint32_t b = arc.group_off[static_cast<uint32_t>(cg)];
+                uint32_t e = arc.group_off[static_cast<uint32_t>(cg) + 1];
+                for (uint32_t k = b; k < e; ++k) {
+                    uint32_t c = arc.group_members[k];
+                    SphereY cp{arc.ogy_x[c], arc.ogy_y[c], arc.ogy_z[c], arc.o_prune_r[c]};
+                    pr = enclose_spheres_y(pr, cp);
+                }
+            }
+            // Exact analytical post-enclosure guarantee (absorbs float rounding)
+            auto ensure_contains = [&](const SphereY& s) {
+                float dx = s.x - pr.x, dy = s.y - pr.y, dz = s.z - pr.z;
+                float dist_plus_r = std::sqrt(dx * dx + dy * dy + dz * dz) + s.r;
+                float need = dist_plus_r + std::max(1e-5f, dist_plus_r * 1e-6f);
+                if (need > pr.r) pr.r = need;
+            };
+            ensure_contains(own_g);
+            ensure_contains(cull_g);
+            if (cg >= 0) {
+                uint32_t b = arc.group_off[static_cast<uint32_t>(cg)];
+                uint32_t e = arc.group_off[static_cast<uint32_t>(cg) + 1];
+                for (uint32_t k = b; k < e; ++k) {
+                    uint32_t c = arc.group_members[k];
+                    ensure_contains({arc.ogy_x[c], arc.ogy_y[c], arc.ogy_z[c], arc.o_prune_r[c]});
+                }
+            }
+            arc.ogy_x[i] = pr.x;
+            arc.ogy_y[i] = pr.y;
+            arc.ogy_z[i] = pr.z;
+            arc.o_prune_r[i] = pr.r;
+        }
 
         total_lod0_tris += arc.total_lod0_tris;
         total_clusters += n_cl;
@@ -530,6 +668,22 @@ struct Vgm2KernelInstance {
             } else if (total_resident > 0) {
                 total_resident--;
             }
+            // O(1) incremental group completeness tracking: only trigger O(n_cl) upward-closed
+            // propagation when a group's missing count crosses 0 (4x fewer rebuilds during streaming!)
+            if (arc.group_ready_mask != 0xFFFFu) {
+                if ((arc.footprint_mask[ci] & static_cast<uint8_t>(arc.group_ready_mask)) == 0) {
+                    uint32_t g = arc.own_dense_gid[ci];
+                    if (nv) {
+                        if (arc.grp_missing[g] > 0) --arc.grp_missing[g];
+                        if (arc.grp_missing[g] == 0) arc.group_ready_dirty = true;
+                    } else {
+                        if (arc.grp_missing[g] == 0) arc.group_ready_dirty = true;
+                        ++arc.grp_missing[g];
+                    }
+                }
+            } else {
+                arc.group_ready_dirty = true;
+            }
             residency_dirty = true;
         } else if (nv) {
             arc.last_use_tick[ci] = frame_tick;
@@ -548,8 +702,10 @@ struct Vgm2KernelInstance {
             const NativeArchive& arc = archives[ai];
             for (uint32_t ci = 0; ci < arc.n_cl; ++ci) {
                 if (!arc.resident[ci]) continue;
-                // NEVER evict clusters currently in the active cut, freshly streamed this frame, or root fallback clusters!
-                if (arc.is_root[ci] || arc.last_vis_gen[ci] == vis_gen || arc.last_use_tick[ci] >= frame_tick) continue;
+                // NEVER evict root fallbacks, currently drawn clusters, traversed active ancestor groups
+                // (prevents upward-closed group_ready cascade / LOD collapse thrash!), or freshly streamed clusters!
+                if (arc.is_root[ci] || arc.last_vis_gen[ci] == vis_gen ||
+                    arc.last_pinned_gen[ci] == vis_gen || arc.last_use_tick[ci] >= frame_tick) continue;
                 cands.push_back({arc.last_use_tick[ci], static_cast<int32_t>(ai), ci});
             }
         }
@@ -561,7 +717,17 @@ struct Vgm2KernelInstance {
         for (size_t i = 0; i < n_ev; ++i) {
             int32_t ai = cands[i].ai;
             uint32_t ci = cands[i].ci;
-            archives[static_cast<size_t>(ai)].resident[ci] = 0;
+            NativeArchive& arc = archives[static_cast<size_t>(ai)];
+            arc.resident[ci] = 0;
+            if (arc.group_ready_mask != 0xFFFFu) {
+                if ((arc.footprint_mask[ci] & static_cast<uint8_t>(arc.group_ready_mask)) == 0) {
+                    uint32_t g = arc.own_dense_gid[ci];
+                    if (arc.grp_missing[g] == 0) arc.group_ready_dirty = true;
+                    ++arc.grp_missing[g];
+                }
+            } else {
+                arc.group_ready_dirty = true;
+            }
             if (total_resident > 0) total_resident--;
             evicted.push_back(ai);
             evicted.push_back(static_cast<int32_t>(ci));
@@ -607,7 +773,10 @@ struct Vgm2KernelInstance {
 
         vis_gen++;
         if (vis_gen == 0) {
-            for (auto& arc : archives) std::fill(arc.last_vis_gen.begin(), arc.last_vis_gen.end(), 0);
+            for (auto& arc : archives) {
+                std::fill(arc.last_vis_gen.begin(), arc.last_vis_gen.end(), 0);
+                std::fill(arc.last_pinned_gen.begin(), arc.last_pinned_gen.end(), 0);
+            }
             vis_gen = 1;
         }
         const uint32_t prev_vgen = vis_gen - 1;
@@ -629,7 +798,11 @@ struct Vgm2KernelInstance {
 
         for (size_t ai = 0; ai < archives.size(); ++ai) {
             NativeArchive& arc = archives[ai];
-            std::vector<uint32_t> cur_active;
+            cur_active_buf.clear();
+            uint32_t arc_drawn_tris = 0;
+            uint32_t blocked_drawn_tris = 0;
+            bool blocked_unready = false;
+            ideal_stack.clear();
 
             float dx = std::max({arc.bmin[0] - cx, 0.0f, cx - arc.bmax[0]});
             float dy = std::max({arc.bmin[1] - cy, 0.0f, cy - arc.bmax[1]});
@@ -637,6 +810,39 @@ struct Vgm2KernelInstance {
             bool in_range = (dx * dx + dy * dy + dz * dz <= arc.max_dist * arc.max_dist);
 
             if (in_range) {
+                // Recompute upward-closed DAG group_ready ideal ONLY when a group crosses 0 missing or exclude_mask changes!
+                // A group g is ready iff all non-masked members of g are resident AND every non-masked parent group p of g is ready.
+                // This guarantees 100% cover-exactly-once (0 cracks, 0 parent+child overlaps) on alternating-boundary DAGs!
+                if (arc.group_ready_dirty || arc.group_ready_mask != static_cast<uint16_t>(exclude_mask)) {
+                    const uint32_t ng = static_cast<uint32_t>(arc.group_ready.size());
+                    if (arc.group_ready_mask != static_cast<uint16_t>(exclude_mask)) {
+                        for (uint32_t g = 0; g < ng; ++g) {
+                            uint32_t miss = 0;
+                            uint32_t gb = arc.group_off[g], ge = arc.group_off[g + 1];
+                            for (uint32_t k = gb; k < ge; ++k) {
+                                uint32_t m = arc.group_members[k];
+                                if ((arc.footprint_mask[m] & exclude_mask) != 0) continue;
+                                if (!arc.resident[m]) miss++;
+                            }
+                            arc.grp_missing[g] = miss;
+                            arc.group_ready[g] = (miss == 0) ? 1u : 0u;
+                        }
+                        arc.group_ready_mask = static_cast<uint16_t>(exclude_mask);
+                    } else {
+                        for (uint32_t g = 0; g < ng; ++g) {
+                            arc.group_ready[g] = (arc.grp_missing[g] == 0) ? 1u : 0u;
+                        }
+                    }
+                    for (uint32_t u : arc.lod_desc_order) {
+                        if ((arc.footprint_mask[u] & exclude_mask) != 0) continue;
+                        int32_t cg = arc.ch_dense_gid[u];
+                        if (cg >= 0 && !arc.group_ready[arc.own_dense_gid[u]]) {
+                            arc.group_ready[static_cast<uint32_t>(cg)] = 0u;
+                        }
+                    }
+                    arc.group_ready_dirty = false;
+                }
+
                 arc.cur_gen++;
                 if (arc.cur_gen == 0) {
                     std::fill(arc.visited_gen.begin(), arc.visited_gen.end(), 0);
@@ -670,6 +876,18 @@ struct Vgm2KernelInstance {
                 uint32_t* __restrict ivgen = arc.ideal_visited_gen.data();
                 uint32_t* __restrict rgen = arc.last_req_gen.data();
 
+                // Pin every member of cluster i's own group so evict_lru never evicts a traversed ancestor
+                // or its frustum-culled group sibling (which would flip upward-closed group_ready -> 0!)
+                auto pin_own_group = [&](uint32_t i) {
+                    uint32_t g = arc.own_dense_gid[i];
+                    uint32_t gb = goff[g], ge = goff[g + 1];
+                    for (uint32_t k = gb; k < ge; ++k) {
+                        uint32_t m = gmem[k];
+                        arc.last_pinned_gen[m] = vis_gen;
+                        arc.last_use_tick[m] = frame_tick;
+                    }
+                };
+
                 // 1) Residency-aware crack-free cut (NEVER hides a resident parent unless ALL non-masked children are resident!)
                 stack_buf.clear();
                 for (uint32_t r : arc.root_indices) stack_buf.push_back(r);
@@ -702,7 +920,7 @@ struct Vgm2KernelInstance {
                             screen_err = 1e6f;
                         } else {
                             float ddx = osx[i] - cx, ddy = osy[i] - cy, ddz = osz[i] - cz;
-                            float dist = std::max(std::sqrt(ddx * ddx + ddy * ddy + ddz * ddz) - osr[i], 0.5f);
+                            float dist = std::max(std::sqrt(ddx * ddx + ddy * ddy + ddz * ddz) - osr[i], VGM_MIN_ERR_DIST_M);
                             screen_err = (oe * inv_tau_proj) / dist;
                             wants_refine = (screen_err > 1.0f);
                         }
@@ -711,26 +929,37 @@ struct Vgm2KernelInstance {
                     if (wants_refine) {
                         uint32_t ucg = static_cast<uint32_t>(cg);
                         uint32_t b = goff[ucg], e = goff[ucg + 1];
-                        bool all_res = true;
-                        for (uint32_t k = b; k < e; ++k) {
-                            uint32_t child = gmem[k];
-                            if ((fmask[child] & exclude_mask) != 0) continue;
-                            if (!res_arr[child]) {
-                                all_res = false;
-                                if (rgen[child] != gen) {
-                                    rgen[child] = gen;
-                                    stream_reqs.push_back({screen_err, static_cast<int32_t>(ai), static_cast<int32_t>(child)});
-                                }
-                            }
-                        }
-                        if (all_res) {
+                        if (arc.group_ready[ucg]) {
+                            pin_own_group(i);
                             if (vgen[ucg] != gen) {
                                 vgen[ucg] = gen;
-                                for (uint32_t k = b; k < e; ++k) stack_buf.push_back(gmem[k]);
+                                for (uint32_t k = b; k < e; ++k) {
+                                    uint32_t child = gmem[k];
+                                    arc.last_pinned_gen[child] = vis_gen;
+                                    arc.last_use_tick[child] = frame_tick;
+                                    stack_buf.push_back(child);
+                                }
                             }
                             continue;
                         }
-                        // Missing children queued -> keep resident parent i drawn (0 cracks, 0 holes!)
+                        // Pin already-resident siblings of in-flight child group ucg (prevents partial-group
+                        // LRU eviction live-lock when streaming budget < group_size!) & queue missing children.
+                        blocked_unready = true;
+                        if (ivgen[ucg] != gen) {
+                            ivgen[ucg] = gen;
+                            for (uint32_t k = b; k < e; ++k) ideal_stack.push_back(gmem[k]);
+                        }
+                        for (uint32_t k = b; k < e; ++k) {
+                            uint32_t child = gmem[k];
+                            if ((fmask[child] & exclude_mask) != 0) continue;
+                            if (res_arr[child]) {
+                                arc.last_pinned_gen[child] = vis_gen;
+                                arc.last_use_tick[child] = frame_tick;
+                            } else if (rgen[child] != gen) {
+                                rgen[child] = gen;
+                                stream_reqs.push_back({screen_err, static_cast<int32_t>(ai), static_cast<int32_t>(child)});
+                            }
+                        }
                     }
 
                     float cx_g = csx[i], cy_g = csy[i], cz_g = csz[i], cr = csr[i];
@@ -746,6 +975,8 @@ struct Vgm2KernelInstance {
                     if (!res_arr[i]) {
                         // Only happens if a root itself was not pre-loaded before Frame 0
                         missing_holes++;
+                        blocked_unready = true;
+                        if (!wants_refine) ideal_stack.push_back(i);
                         if (rgen[i] != gen) {
                             rgen[i] = gen;
                             stream_reqs.push_back({1e9f, static_cast<int32_t>(ai), static_cast<int32_t>(i)});
@@ -753,25 +984,26 @@ struct Vgm2KernelInstance {
                         continue;
                     }
 
-                    arc.last_use_tick[i] = frame_tick;
+                    pin_own_group(i);
                     if (arc.last_vis_gen[i] != prev_vgen) {
                         out_added.push_back(static_cast<int32_t>(ai));
                         out_added.push_back(static_cast<int32_t>(i));
                     }
                     arc.last_vis_gen[i] = vis_gen;
-                    cur_active.push_back(i);
+                    cur_active_buf.push_back(i);
                     out_pairs.push_back(static_cast<int32_t>(ai));
                     out_pairs.push_back(static_cast<int32_t>(i));
                     active_cls++;
+                    arc_drawn_tris += ctris[i];
+                    if (wants_refine) blocked_drawn_tris += ctris[i];
                     drawn_tris += ctris[i];
                 }
 
-                // 2) Ideal desired cut triangle count (for honest benchmark auditing: desired_cut_tris vs drawn_resident_tris!)
-                if (stream_reqs.empty() && missing_holes == 0) {
-                    desired_tris += drawn_tris; // exact match when all wanted clusters are resident!
+                // 2) Delta ideal desired cut triangle count: walks ONLY blocked unready subtrees (~2x faster during streaming!)
+                if (!blocked_unready) {
+                    desired_tris += arc_drawn_tris;
                 } else {
-                    ideal_stack.clear();
-                    for (uint32_t r : arc.root_indices) ideal_stack.push_back(r);
+                    desired_tris += (arc_drawn_tris - blocked_drawn_tris);
                     while (!ideal_stack.empty()) {
                         uint32_t i = ideal_stack.back();
                         ideal_stack.pop_back();
@@ -789,7 +1021,7 @@ struct Vgm2KernelInstance {
                             if ((mmask[i] & exclude_mask) != 0) wants = true;
                             else {
                                 float ddx = osx[i] - cx, ddy = osy[i] - cy, ddz = osz[i] - cz;
-                                float dist = std::max(std::sqrt(ddx * ddx + ddy * ddy + ddz * ddz) - osr[i], 0.5f);
+                                float dist = std::max(std::sqrt(ddx * ddx + ddy * ddy + ddz * ddz) - osr[i], VGM_MIN_ERR_DIST_M);
                                 wants = (oe * inv_tau_proj) > dist;
                             }
                         }
@@ -819,7 +1051,7 @@ struct Vgm2KernelInstance {
                     out_removed.push_back(static_cast<int32_t>(old_i));
                 }
             }
-            arc.prev_active.swap(cur_active);
+            arc.prev_active.swap(cur_active_buf);
         }
 
         // Priority-order missing clusters descending by screen error so closest/highest-error detail streams first
@@ -892,7 +1124,7 @@ struct Vgm2KernelInstance {
                 bool accept = (oe <= 0.0f) || (cg < 0);
                 if (!accept) {
                     float ddx = arc.osx[i] - cx, ddy = arc.osy[i] - cy, ddz = arc.osz[i] - cz;
-                    float dist = std::max(std::sqrt(ddx * ddx + ddy * ddy + ddz * ddz) - arc.osr[i], 0.5f);
+                    float dist = std::max(std::sqrt(ddx * ddx + ddy * ddy + ddz * ddz) - arc.osr[i], VGM_MIN_ERR_DIST_M);
                     accept = (oe * inv_tau_proj) <= dist;
                 }
                 if (!accept) {
@@ -1072,9 +1304,9 @@ static void call_step_cut(void*, GDExtensionClassInstancePtr p_inst, const GDExt
     GdPacked p_add = make_packed_i32(self->out_added);
     GdPacked p_rem = make_packed_i32(self->out_removed);
     GdPacked p_sq  = make_packed_i32(self->out_stream_q);
-    dict_set_variant(&dict, "added", GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, &p_add);
-    dict_set_variant(&dict, "removed", GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, &p_rem);
-    dict_set_variant(&dict, "stream_queue", GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, &p_sq);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_ADDED], GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, &p_add);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_REMOVED], GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, &p_rem);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_STREAM_QUEUE], GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, &p_sq);
     G.dtor_packed_i32(&p_add);
     G.dtor_packed_i32(&p_rem);
     G.dtor_packed_i32(&p_sq);
@@ -1088,15 +1320,15 @@ static void call_step_cut(void*, GDExtensionClassInstancePtr p_inst, const GDExt
     int64_t res_n = self->total_resident;
     double cut_u = self->last_cut_us;
     uint8_t idle_b = self->last_idle_hit ? 1u : 0u;
-    dict_set_variant(&dict, "active_tris", GDEXTENSION_VARIANT_TYPE_INT, &act_t);
-    dict_set_variant(&dict, "drawn_tris", GDEXTENSION_VARIANT_TYPE_INT, &drw_t);
-    dict_set_variant(&dict, "desired_cut_tris", GDEXTENSION_VARIANT_TYPE_INT, &des_t);
-    dict_set_variant(&dict, "active_cls", GDEXTENSION_VARIANT_TYPE_INT, &act_c);
-    dict_set_variant(&dict, "missing_hole_clusters", GDEXTENSION_VARIANT_TYPE_INT, &miss_h);
-    dict_set_variant(&dict, "visited", GDEXTENSION_VARIANT_TYPE_INT, &vis_n);
-    dict_set_variant(&dict, "resident_clusters", GDEXTENSION_VARIANT_TYPE_INT, &res_n);
-    dict_set_variant(&dict, "cut_us", GDEXTENSION_VARIANT_TYPE_FLOAT, &cut_u);
-    dict_set_variant(&dict, "idle_hit", GDEXTENSION_VARIANT_TYPE_BOOL, &idle_b);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_ACTIVE_TRIS], GDEXTENSION_VARIANT_TYPE_INT, &act_t);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_DRAWN_TRIS], GDEXTENSION_VARIANT_TYPE_INT, &drw_t);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_DESIRED_CUT_TRIS], GDEXTENSION_VARIANT_TYPE_INT, &des_t);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_ACTIVE_CLS], GDEXTENSION_VARIANT_TYPE_INT, &act_c);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_MISSING_HOLES], GDEXTENSION_VARIANT_TYPE_INT, &miss_h);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_VISITED], GDEXTENSION_VARIANT_TYPE_INT, &vis_n);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_RESIDENT_CLS], GDEXTENSION_VARIANT_TYPE_INT, &res_n);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_CUT_US], GDEXTENSION_VARIANT_TYPE_FLOAT, &cut_u);
+    dict_set_variant_key(&dict, &g_step_cut_keys[SK_IDLE_HIT], GDEXTENSION_VARIANT_TYPE_BOOL, &idle_b);
 
     G.variant_from[GDEXTENSION_VARIANT_TYPE_DICTIONARY](r_ret, &dict);
     G.dtor_dict(&dict);
@@ -1146,30 +1378,6 @@ static void call_decode_cluster(void*, GDExtensionClassInstancePtr p_inst, const
             const int64_t nc = static_cast<int64_t>(nt) * 3;
             const uint8_t* raw = arc.mmap_ptr + arc.payload_off[ci];
 
-            // Deduplicate corners on exact 14-byte packed key -> 3-5x fewer GPU vertices!
-            std::unordered_map<Key14, int32_t, Key14Hash> vmap;
-            vmap.reserve(static_cast<size_t>(nc / 2 + 16));
-            std::vector<int32_t> indices(static_cast<size_t>(nc));
-            std::vector<int64_t> uniq_src;
-            uniq_src.reserve(static_cast<size_t>(nc / 2 + 16));
-
-            for (int64_t i = 0; i < nc; ++i) {
-                const uint8_t* p = raw + i * 14;
-                Key14 k{0, 0};
-                std::memcpy(&k.lo, p, 8);
-                std::memcpy(&k.hi, p + 8, 6);
-                auto [it, inserted] = vmap.emplace(k, static_cast<int32_t>(uniq_src.size()));
-                if (inserted) uniq_src.push_back(i);
-                indices[static_cast<size_t>(i)] = it->second;
-            }
-            // Godot 4 ArrayMesh PRIMITIVE_TRIANGLES expects clockwise (CW) front-face winding,
-            // whereas VGM2 archives store standard right-handed CCW triangles ((v1-v0)x(v2-v0) . N > 0).
-            for (uint32_t t = 0; t < nt; ++t) {
-                std::swap(indices[static_cast<size_t>(t) * 3 + 1],
-                          indices[static_cast<size_t>(t) * 3 + 2]);
-            }
-            const int64_t nv = static_cast<int64_t>(uniq_src.size());
-
             GdPacked pv3{}, pn3{}, pcol{}, puv{}, pc0{}, pidx{};
             G.ctor_packed_v3(&pv3, nullptr);
             G.ctor_packed_v3(&pn3, nullptr);
@@ -1178,21 +1386,74 @@ static void call_decode_cluster(void*, GDExtensionClassInstancePtr p_inst, const
             G.ctor_packed_f32(&pc0, nullptr);
             G.ctor_packed_i32(&pidx, nullptr);
 
+            int64_t rres = 0;
+            const void* rargs_i[1] = {&nc};
+            int32_t* dst_idx = nullptr;
+            if (nc > 0) {
+                G.fn_pi32_resize(&pidx, rargs_i, &rres, 1);
+                dst_idx = G.pi32_idx(&pidx, 0);
+            }
+
+            std::vector<int64_t> uniq_src;
+            const uint8_t* vert_base = raw;
+            int64_t nv = 0;
+
+            if (arc.is_indexed) {
+                // VGM3 (v2.1): Pre-indexed per-cluster payload -> ZERO hash-table dedup & fused CCW->CW winding swap!
+                nv = static_cast<int64_t>(arc.verts_count[ci]);
+                vert_base = raw + 4;
+                const uint8_t* idx_ptr = vert_base + static_cast<size_t>(nv) * 14u;
+                const bool u16_idx = (nv <= 65535);
+                if (u16_idx) {
+                    for (uint32_t t = 0; t < nt; ++t) {
+                        uint16_t ix[3];
+                        std::memcpy(ix, idx_ptr + static_cast<size_t>(t) * 6u, 6);
+                        size_t b = static_cast<size_t>(t) * 3u;
+                        dst_idx[b + 0] = (static_cast<int64_t>(ix[0]) < nv) ? static_cast<int32_t>(ix[0]) : 0;
+                        dst_idx[b + 1] = (static_cast<int64_t>(ix[2]) < nv) ? static_cast<int32_t>(ix[2]) : 0;
+                        dst_idx[b + 2] = (static_cast<int64_t>(ix[1]) < nv) ? static_cast<int32_t>(ix[1]) : 0;
+                    }
+                } else {
+                    for (uint32_t t = 0; t < nt; ++t) {
+                        uint32_t ix[3];
+                        std::memcpy(ix, idx_ptr + static_cast<size_t>(t) * 12u, 12);
+                        size_t b = static_cast<size_t>(t) * 3u;
+                        dst_idx[b + 0] = (static_cast<int64_t>(ix[0]) < nv) ? static_cast<int32_t>(ix[0]) : 0;
+                        dst_idx[b + 1] = (static_cast<int64_t>(ix[2]) < nv) ? static_cast<int32_t>(ix[2]) : 0;
+                        dst_idx[b + 2] = (static_cast<int64_t>(ix[1]) < nv) ? static_cast<int32_t>(ix[1]) : 0;
+                    }
+                }
+            } else {
+                // Legacy VGM2 (v2.0): Deduplicate 14-byte soup corners directly into pidx
+                std::unordered_map<Key14, int32_t, Key14Hash> vmap;
+                vmap.reserve(static_cast<size_t>(nc / 2 + 16));
+                uniq_src.reserve(static_cast<size_t>(nc / 2 + 16));
+                for (int64_t i = 0; i < nc; ++i) {
+                    const uint8_t* p = raw + i * 14;
+                    Key14 k{0, 0};
+                    std::memcpy(&k.lo, p, 8);
+                    std::memcpy(&k.hi, p + 8, 6);
+                    auto [it, inserted] = vmap.emplace(k, static_cast<int32_t>(uniq_src.size()));
+                    if (inserted) uniq_src.push_back(i);
+                    dst_idx[i] = it->second;
+                }
+                nv = static_cast<int64_t>(uniq_src.size());
+                // Godot 4 ArrayMesh PRIMITIVE_TRIANGLES expects CW front-face winding
+                for (uint32_t t = 0; t < nt; ++t) {
+                    std::swap(dst_idx[static_cast<size_t>(t) * 3 + 1],
+                              dst_idx[static_cast<size_t>(t) * 3 + 2]);
+                }
+            }
+
             const void* rargs_v[1] = {&nv};
             int64_t nv2 = nv * 2;
             const void* rargs_c0[1] = {&nv2};
-            const void* rargs_i[1] = {&nc};
-            int64_t rres = 0;
             if (nv > 0) {
                 G.fn_pv3_resize(&pv3, rargs_v, &rres, 1);
                 G.fn_pv3_resize(&pn3, rargs_v, &rres, 1);
                 G.fn_pcol_resize(&pcol, rargs_v, &rres, 1);
                 G.fn_pv2_resize(&puv, rargs_v, &rres, 1);
                 G.fn_pf32_resize(&pc0, rargs_c0, &rres, 1);
-            }
-            if (nc > 0) {
-                G.fn_pi32_resize(&pidx, rargs_i, &rres, 1);
-                std::memcpy(G.pi32_idx(&pidx, 0), indices.data(), static_cast<size_t>(nc) * sizeof(int32_t));
             }
 
             auto* dst_v = nv > 0 ? reinterpret_cast<GdVec3*>(G.pv3_idx(&pv3, 0)) : nullptr;
@@ -1206,7 +1467,9 @@ static void call_decode_cluster(void*, GDExtensionClassInstancePtr p_inst, const
             constexpr float inv255 = 1.0f / 255.0f;
 
             for (int64_t ui = 0; ui < nv; ++ui) {
-                const uint8_t* p = raw + uniq_src[static_cast<size_t>(ui)] * 14;
+                const uint8_t* p = arc.is_indexed
+                    ? (vert_base + static_cast<size_t>(ui) * 14u)
+                    : (raw + uniq_src[static_cast<size_t>(ui)] * 14);
                 int16_t qx, qy, qz;
                 std::memcpy(&qx, p + 0, 2);
                 std::memcpy(&qy, p + 2, 2);
@@ -1220,8 +1483,12 @@ static void call_decode_cluster(void*, GDExtensionClassInstancePtr p_inst, const
                 float ny = static_cast<float>(static_cast<int8_t>(p[7])) * inv127;
                 float nz = static_cast<float>(static_cast<int8_t>(p[8])) * inv127;
                 float nlen = std::sqrt(nx * nx + ny * ny + nz * nz);
-                float invl = (nlen > 1e-6f) ? (1.0f / nlen) : 1.0f;
-                dst_n[ui] = {nx * invl, nz * invl, -ny * invl};
+                if (nlen > 1e-6f) {
+                    float invl = 1.0f / nlen;
+                    dst_n[ui] = {nx * invl, nz * invl, -ny * invl};
+                } else {
+                    dst_n[ui] = {0.0f, 1.0f, 0.0f};
+                }
 
                 float cav_f = p[9] * inv255;
                 float int_f = p[13] * inv255;
@@ -1318,6 +1585,76 @@ static void call_get_cluster_footprint_mask(void*, GDExtensionClassInstancePtr p
     r_err->error = GDEXTENSION_CALL_OK;
 }
 
+static void call_get_active_clusters(void*, GDExtensionClassInstancePtr p_inst, const GDExtensionConstVariantPtr*,
+                                     GDExtensionInt, GDExtensionVariantPtr r_ret, GDExtensionCallError* r_err) {
+    auto* self = static_cast<Vgm2KernelInstance*>(p_inst);
+    GdPacked out_i32 = make_packed_i32(self->out_pairs);
+    G.variant_from[GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY](r_ret, &out_i32);
+    G.dtor_packed_i32(&out_i32);
+    r_err->error = GDEXTENSION_CALL_OK;
+}
+
+static void call_verify_prune_containment(void*, GDExtensionClassInstancePtr p_inst, const GDExtensionConstVariantPtr*,
+                                          GDExtensionInt, GDExtensionVariantPtr r_ret, GDExtensionCallError* r_err) {
+    auto* self = static_cast<Vgm2KernelInstance*>(p_inst);
+    int64_t checked = 0, self_viol = 0, child_viol = 0;
+    double max_overshoot = 0.0;
+    for (const auto& arc : self->archives) {
+        for (uint32_t i = 0; i < arc.n_cl; ++i) {
+            checked++;
+            float px = arc.ogy_x[i], py = arc.ogy_y[i], pz = arc.ogy_z[i], pr = arc.o_prune_r[i];
+            auto chk = [&](float x, float y, float z, float r, int64_t& counter) {
+                float dx = x - px, dy = y - py, dz = z - pz;
+                double ov = static_cast<double>(std::sqrt(dx * dx + dy * dy + dz * dz) + r) - static_cast<double>(pr);
+                if (ov > 1e-4) {
+                    counter++;
+                    if (ov > max_overshoot) max_overshoot = ov;
+                }
+            };
+            chk(arc.csx[i], arc.csy[i], arc.csz[i], arc.csr[i], self_viol);
+            chk(arc.osx[i], arc.osz[i], -arc.osy[i], arc.osr[i], self_viol);
+            int32_t cg = arc.ch_dense_gid[i];
+            if (cg >= 0) {
+                uint32_t b = arc.group_off[static_cast<uint32_t>(cg)];
+                uint32_t e = arc.group_off[static_cast<uint32_t>(cg) + 1];
+                for (uint32_t k = b; k < e; ++k) {
+                    uint32_t c = arc.group_members[k];
+                    chk(arc.ogy_x[c], arc.ogy_y[c], arc.ogy_z[c], arc.o_prune_r[c], child_viol);
+                }
+            }
+        }
+    }
+    GdDictionary dict{};
+    G.ctor_dict(&dict, nullptr);
+    dict_set_variant(&dict, "checked", GDEXTENSION_VARIANT_TYPE_INT, &checked);
+    dict_set_variant(&dict, "self_violations", GDEXTENSION_VARIANT_TYPE_INT, &self_viol);
+    dict_set_variant(&dict, "child_violations", GDEXTENSION_VARIANT_TYPE_INT, &child_viol);
+    dict_set_variant(&dict, "max_overshoot", GDEXTENSION_VARIANT_TYPE_FLOAT, &max_overshoot);
+    G.variant_from[GDEXTENSION_VARIANT_TYPE_DICTIONARY](r_ret, &dict);
+    G.dtor_dict(&dict);
+    r_err->error = GDEXTENSION_CALL_OK;
+}
+
+static void call_get_archive_format(void*, GDExtensionClassInstancePtr p_inst, const GDExtensionConstVariantPtr* p_args,
+                                    GDExtensionInt argc, GDExtensionVariantPtr r_ret, GDExtensionCallError* r_err) {
+    if (argc < 1) { r_err->error = GDEXTENSION_CALL_ERROR_TOO_FEW_ARGUMENTS; return; }
+    auto* self = static_cast<Vgm2KernelInstance*>(p_inst);
+    int64_t ai = 0;
+    if (!variant_to_int(p_args[0], ai)) {
+        r_err->error = GDEXTENSION_CALL_ERROR_INVALID_ARGUMENT;
+        return;
+    }
+    const char* fmt = "";
+    if (ai >= 0 && static_cast<size_t>(ai) < self->archives.size()) {
+        fmt = self->archives[static_cast<size_t>(ai)].is_indexed ? "VGM3" : "VGM2";
+    }
+    GdString s{};
+    G.string_new(&s, fmt);
+    G.variant_from[GDEXTENSION_VARIANT_TYPE_STRING](r_ret, &s);
+    G.dtor_string(&s);
+    r_err->error = GDEXTENSION_CALL_OK;
+}
+
 static void call_get_last_stats(void*, GDExtensionClassInstancePtr p_inst, const GDExtensionConstVariantPtr*,
                                 GDExtensionInt, GDExtensionVariantPtr r_ret, GDExtensionCallError* r_err) {
     auto* self = static_cast<Vgm2KernelInstance*>(p_inst);
@@ -1340,6 +1677,20 @@ static void call_get_last_stats(void*, GDExtensionClassInstancePtr p_inst, const
     G.variant_from[GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY](r_ret, &out_f32);
     G.dtor_packed_f32(&out_f32);
     r_err->error = GDEXTENSION_CALL_OK;
+}
+
+static void safe_call_trampoline(void* p_userdata, GDExtensionClassInstancePtr p_inst,
+                                 const GDExtensionConstVariantPtr* p_args, GDExtensionInt argc,
+                                 GDExtensionVariantPtr r_ret, GDExtensionCallError* r_err) {
+    try {
+        reinterpret_cast<GDExtensionClassMethodCall>(p_userdata)(nullptr, p_inst, p_args, argc, r_ret, r_err);
+    } catch (const std::exception& e) {
+        report_err(e.what(), "vgm2_native", __LINE__);
+        if (r_err) r_err->error = GDEXTENSION_CALL_ERROR_INVALID_METHOD;
+    } catch (...) {
+        report_err("Unknown C++ exception caught at GDExtension boundary", "vgm2_native", __LINE__);
+        if (r_err) r_err->error = GDEXTENSION_CALL_ERROR_INVALID_METHOD;
+    }
 }
 
 static void bind_method(const GdStringName& cls_sn, const char* name, GDExtensionClassMethodCall fn,
@@ -1370,8 +1721,8 @@ static void bind_method(const GdStringName& cls_sn, const char* name, GDExtensio
 
     GDExtensionClassMethodInfo mi{};
     mi.name = &msn;
-    mi.method_userdata = nullptr;
-    mi.call_func = fn;
+    mi.method_userdata = reinterpret_cast<void*>(fn);
+    mi.call_func = safe_call_trampoline;
     mi.ptrcall_func = nullptr;
     mi.method_flags = GDEXTENSION_METHOD_FLAGS_DEFAULT;
     mi.has_return_value = (ret_type != GDEXTENSION_VARIANT_TYPE_NIL) ? 1 : 0;
@@ -1432,13 +1783,35 @@ static void initialize_vgm2_ext(void*, GDExtensionInitializationLevel p_level) {
     bind_method(cls_sn, "get_cluster_footprint_mask", call_get_cluster_footprint_mask, GDEXTENSION_VARIANT_TYPE_INT, {
         GDEXTENSION_VARIANT_TYPE_INT, GDEXTENSION_VARIANT_TYPE_INT,
     });
+    bind_method(cls_sn, "get_active_clusters", call_get_active_clusters, GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, {});
+    bind_method(cls_sn, "verify_prune_containment", call_verify_prune_containment, GDEXTENSION_VARIANT_TYPE_DICTIONARY, {});
+    bind_method(cls_sn, "get_archive_format", call_get_archive_format, GDEXTENSION_VARIANT_TYPE_STRING, {
+        GDEXTENSION_VARIANT_TYPE_INT,
+    });
     bind_method(cls_sn, "get_last_stats", call_get_last_stats, GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY, {});
 
     G.dtor_string_name(&par_sn);
     G.dtor_string_name(&cls_sn);
+
+    if (!g_step_cut_keys_init) {
+        for (int k = 0; k < SK_COUNT; ++k) {
+            GdString ks{};
+            G.string_new(&ks, kStepCutKeyNames[k]);
+            G.variant_from[GDEXTENSION_VARIANT_TYPE_STRING](&g_step_cut_keys[k], &ks);
+            G.dtor_string(&ks);
+        }
+        g_step_cut_keys_init = true;
+    }
 }
 
-static void deinitialize_vgm2_ext(void*, GDExtensionInitializationLevel) {}
+static void deinitialize_vgm2_ext(void*, GDExtensionInitializationLevel p_level) {
+    if (p_level == GDEXTENSION_INITIALIZATION_SCENE && g_step_cut_keys_init) {
+        for (int k = 0; k < SK_COUNT; ++k) {
+            G.variant_destroy(&g_step_cut_keys[k]);
+        }
+        g_step_cut_keys_init = false;
+    }
+}
 
 } // namespace
 

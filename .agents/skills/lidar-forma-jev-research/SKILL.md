@@ -23,8 +23,8 @@ Unified operational runbook distilled from three battle-tested StopMo Studio res
 
 ## 1. Environment, Tooling & Canonical Imports
 
-### A. `jev-1.14.0` Canonical Bootstrap (Never Assume Missing)
-`jev-1.14.0` lives in `~/.hermes/plugins/hermes-jev` with keys in `~/.hermes/.env`. Never print secrets, and never mark `jev` unavailable without checking this exact bootstrap:
+### A. System-1 Decision Engine Canonical Bootstrap (`gemini-decision-1` / `jev-1.14.0`)
+`hermes-jev` lives in `~/.hermes/plugins/hermes-jev` with keys in `~/.hermes/.env`. Never print secrets, and never mark the decision engine unavailable without checking this exact bootstrap:
 
 ```python
 import os, sys
@@ -42,7 +42,12 @@ sys.path.insert(0, str(Path.home() / ".hermes" / "plugins" / "hermes-jev"))
 from hermes_jev.client import JevClient
 from hermes_jev.engine import DecisionEngine
 
-engine = DecisionEngine(JevClient(provider="typesafe"))
+# provider="auto" prefers Google gemini-decision-1 when GEMINI_API_KEY is set
+# (262K multimodal/PDF context, up to 1,000 questions/call, covered by Ultra credits),
+# and falls back to TypeSafe jev-1.14.0 otherwise.
+# Keep provider="typesafe" for spatial `box` localization (e.g., maya_lidar's
+# jev_cluster_tribunal.py q_ancient_core_box), or split Decision 1 gates + Hydrogen boxes.
+engine = DecisionEngine(JevClient(provider="auto"))
 ```
 
 ### B. Geospatial Python Stack & Large-Data Storage

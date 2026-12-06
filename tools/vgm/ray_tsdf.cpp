@@ -377,7 +377,18 @@ int main(int argc, char** argv) {
     }
 
     auto t0 = std::chrono::steady_clock::now();
-    const float res = std::stof(argv[1]);
+    float res = 0.0f;
+    try {
+        if (argv[1][0] == '-') throw std::invalid_argument("flag");
+        res = std::stof(argv[1]);
+    } catch (...) {
+        std::cerr << "Error: first argument must be numeric <res_m> (got '" << argv[1] << "').\n";
+        return 1;
+    }
+    if (!std::isfinite(res) || res <= 0.0f) {
+        std::cerr << "Error: <res_m> must be positive finite.\n";
+        return 1;
+    }
     const std::string outPath = argv[2];
 
     float x0 = 0, x1 = 0, y0 = 0, y1 = 0, z0 = 0, z1 = 0;
@@ -454,10 +465,17 @@ int main(int argc, char** argv) {
     // Bit 0 = curHit, Bit 1 = curAir (updated via atomic_ref<uint8_t>::fetch_or, zero data race!)
     std::vector<uint8_t> curFlags(nTotal, 0);
 
-    // Shared validated VRP1 scan stream reader across Pass 1 and Pass 2
-    auto forEachVrp1Scan = [&](auto&& onScan, uint32_t* outTotalScans) -> bool {
+    const float maxRange2 = maxRange * maxRange;
+    std::vector<uint8_t> scanActive;
+
+    // Shared validated VRP1 scan stream reader across Pass 1 and Pass 2:
+    //   - Skips scans whose origin is further than maxRange from the expanded bbox (0 possible hits)
+    //   - Skips unread RGB+I (7 B/pt = 37% of file) during Pass 1 via seekg
+    //   - Skips 0-hit scans during Pass 2 via scanActive mask
+    auto forEachVrp1Scan = [&](auto&& onScan, uint32_t* outTotalScans, bool needColor, bool useActiveFilter) -> bool {
         std::vector<float> xyz, inten;
         std::vector<uint8_t> rgb;
+        size_t gScan = 0;
         for (const std::string& path : vrpFiles) {
             std::ifstream f(path, std::ios::binary);
             if (!f) { std::cerr << "Failed opening " << path << "\n"; return false; }
@@ -474,7 +492,7 @@ int main(int argc, char** argv) {
                 return false;
             }
             if (outTotalScans) *outTotalScans += nScans;
-            for (uint32_t si = 0; si < nScans; ++si) {
+            for (uint32_t si = 0; si < nScans; ++si, ++gScan) {
                 float ox = 0.0f, oy = 0.0f, oz = 0.0f;
                 uint32_t nPts = 0;
                 f.read(reinterpret_cast<char*>(&ox), 4);
@@ -485,30 +503,52 @@ int main(int argc, char** argv) {
                     std::cerr << "Truncated VRP1 scan header in " << path << " (scan " << si << ")\n";
                     return false;
                 }
+                float ddx = std::max({(x0 - truncM) - ox, 0.0f, ox - (x1 + truncM)});
+                float ddy = std::max({(y0 - truncM) - oy, 0.0f, oy - (y1 + truncM)});
+                float ddz = std::max({(z0 - truncM) - oz, 0.0f, oz - (z1 + truncM)});
+                bool outOfRange = (ddx * ddx + ddy * ddy + ddz * ddz > maxRange2);
+                bool skip = outOfRange || (useActiveFilter && gScan < scanActive.size() && !scanActive[gScan]);
+                if (skip) {
+                    if (!useActiveFilter) scanActive.push_back(0);
+                    if (nPts > 0) {
+                        f.seekg(static_cast<std::streamoff>(nPts) * 19, std::ios::cur);
+                        if (!f.good()) {
+                            std::cerr << "Truncated VRP1 scan payload in " << path << " (scan " << si << ")\n";
+                            return false;
+                        }
+                    }
+                    continue;
+                }
                 xyz.resize(static_cast<size_t>(nPts) * 3);
-                rgb.resize(static_cast<size_t>(nPts) * 3);
-                inten.resize(nPts);
+                if (needColor) {
+                    rgb.resize(static_cast<size_t>(nPts) * 3);
+                    inten.resize(nPts);
+                }
                 if (nPts > 0) {
                     f.read(reinterpret_cast<char*>(xyz.data()), static_cast<std::streamsize>(xyz.size() * 4));
-                    f.read(reinterpret_cast<char*>(rgb.data()), static_cast<std::streamsize>(rgb.size()));
-                    f.read(reinterpret_cast<char*>(inten.data()), static_cast<std::streamsize>(inten.size() * 4));
+                    if (needColor) {
+                        f.read(reinterpret_cast<char*>(rgb.data()), static_cast<std::streamsize>(rgb.size()));
+                        f.read(reinterpret_cast<char*>(inten.data()), static_cast<std::streamsize>(inten.size() * 4));
+                    } else {
+                        f.seekg(static_cast<std::streamoff>(nPts) * 7, std::ios::cur);
+                    }
                     if (!f.good()) {
                         std::cerr << "Truncated VRP1 scan payload in " << path << " (scan " << si << ")\n";
                         return false;
                     }
                 }
-                onScan(ox, oy, oz, nPts, xyz, rgb, inten);
+                bool had = onScan(ox, oy, oz, nPts, xyz, rgb, inten);
+                if (!useActiveFilter) scanActive.push_back(had ? 1u : 0u);
             }
         }
         return true;
     };
 
     // Shared point-acceptance predicate enforced identically in BOTH Pass 1 and Pass 2!
-    const float maxRange2 = maxRange * maxRange;
     auto acceptPoint = [&](float px, float py, float pz, float ox, float oy, float oz, float& dist2Out) -> bool {
         float vx = px - ox, vy = py - oy, vz = pz - oz;
         float d2 = vx * vx + vy * vy + vz * vz;
-        if (d2 < 0.04f || d2 > maxRange2) return false;
+        if (!(d2 >= 0.04f && d2 <= maxRange2)) return false;
         if (px < x0 - truncM || px > x1 + truncM ||
             py < y0 - truncM || py > y1 + truncM ||
             pz < z0 - truncM || pz > z1 + truncM) {
@@ -523,11 +563,12 @@ int main(int argc, char** argv) {
         return true;
     };
 
-    // Pass 1: Stream all VRP1 posed scans -> Curless-Levoy ray-carved narrow-band TSDF + multi-scan ghost carving
+    // Pass 1: Stream all VRP1 posed scans -> Siddon Chord-Length Amanatides-Woo 3D DDA TSDF + rotation-invariant carving
     uint64_t totalPts = 0, usedPts = 0;
     uint32_t totalScans = 0;
-    const float bandStep = 0.50f * res;
+    const float minBandChord = 0.25f * res;
     const float carveStep = 1.35f * res;
+    const float invBehind115 = 1.0f / (behindM * 1.15f);
     const float gridX1 = x0 + nx * res;
     const float gridY1 = y0 + ny * res;
     const float gridZ1 = z0 + nz * res;
@@ -560,39 +601,66 @@ int main(int argc, char** argv) {
                 int hiz = static_cast<int>(std::floor((pz - z0) * invRes));
                 if (hix >= 0 && hix < nx && hiy >= 0 && hiy < ny && hiz >= 0 && hiz < nz) {
                     size_t hIdx = static_cast<size_t>(hix) * sX + static_cast<size_t>(hiy) * sY + hiz;
-                    std::atomic_ref<uint8_t>(curFlags[hIdx]).fetch_or(1u, std::memory_order_relaxed);
+                    auto af = std::atomic_ref<uint8_t>(curFlags[hIdx]);
+                    if ((af.load(std::memory_order_relaxed) & 1u) == 0u) af.fetch_or(1u, std::memory_order_relaxed);
                     satInc16(hitCnt[hIdx]);
                 }
 
-                // A. Narrow-band signed distance along ray [dist - truncM, dist + behindM], slab-clipped to bbox!
+                // A. Siddon Chord-Length Amanatides-Woo 3D DDA along narrow band [dist - truncM, dist + behindM]
+                //    Exact radiological chord dt = min(tExit, tEnd) - tCur skips corner-grazing smear (dt < 0.25*res)
+                //    and weights TSDF updates by dt/res -> continuous line-integral equivalence with zero perp2 math!
                 float tStart = std::max(0.15f, dist - truncM);
                 float tEnd = dist + behindM;
                 if (clipRayAABB(ox, oy, oz, dx, dy, dz, x0, y0, z0, gridX1, gridY1, gridZ1, tStart, tEnd)) {
-                    size_t lastIdx = SIZE_MAX;
-                    for (float t = tStart; t <= tEnd; t += bandStep) {
-                        float qx = ox + dx * t;
-                        float qy = oy + dy * t;
-                        float qz = oz + dz * t;
-                        int ix = static_cast<int>(std::floor((qx - x0) * invRes));
-                        int iy = static_cast<int>(std::floor((qy - y0) * invRes));
-                        int iz = static_cast<int>(std::floor((qz - z0) * invRes));
-                        if (ix < 0 || ix >= nx || iy < 0 || iy >= ny || iz < 0 || iz >= nz) continue;
-                        size_t idx = static_cast<size_t>(ix) * sX + static_cast<size_t>(iy) * sY + iz;
-                        if (idx == lastIdx) continue;
-                        lastIdx = idx;
-
-                        // Exact signed projection of voxel center onto laser ray at hit point P
-                        float cx = x0 + (ix + 0.5f) * res;
-                        float cy = y0 + (iy + 0.5f) * res;
-                        float cz = z0 + (iz + 0.5f) * res;
-                        float sd = (cx - px) * dx + (cy - py) * dy + (cz - pz) * dz;
-                        if (sd < -truncM || sd > behindM) continue;
-                        // Gentle taper behind surface so opposing faces of thin walls win cleanly
-                        float wt = (sd > 0.0f) ? (w * std::max(0.25f, 1.0f - sd / (behindM * 1.15f))) : w;
-                        #pragma omp atomic update
-                        sdfSum[idx] += sd * wt;
-                        #pragma omp atomic update
-                        wSum[idx] += wt;
+                    float qx = ox + dx * tStart;
+                    float qy = oy + dy * tStart;
+                    float qz = oz + dz * tStart;
+                    int ix = std::clamp(static_cast<int>(std::floor((qx - x0) * invRes)), 0, nx - 1);
+                    int iy = std::clamp(static_cast<int>(std::floor((qy - y0) * invRes)), 0, ny - 1);
+                    int iz = std::clamp(static_cast<int>(std::floor((qz - z0) * invRes)), 0, nz - 1);
+                    const int stepX = (dx >= 0.0f) ? 1 : -1;
+                    const int stepY = (dy >= 0.0f) ? 1 : -1;
+                    const int stepZ = (dz >= 0.0f) ? 1 : -1;
+                    const ptrdiff_t idxStepX = static_cast<ptrdiff_t>(stepX) * static_cast<ptrdiff_t>(sX);
+                    const ptrdiff_t idxStepY = static_cast<ptrdiff_t>(stepY) * static_cast<ptrdiff_t>(sY);
+                    const ptrdiff_t idxStepZ = static_cast<ptrdiff_t>(stepZ);
+                    const float adx = std::fabs(dx), ady = std::fabs(dy), adz = std::fabs(dz);
+                    const float tDeltaX = (adx > 1e-12f) ? (res / adx) : 1e30f;
+                    const float tDeltaY = (ady > 1e-12f) ? (res / ady) : 1e30f;
+                    const float tDeltaZ = (adz > 1e-12f) ? (res / adz) : 1e30f;
+                    float tMaxX = (adx > 1e-12f) ? (tStart + ((x0 + (ix + (stepX > 0 ? 1 : 0)) * res) - qx) / dx) : 1e30f;
+                    float tMaxY = (ady > 1e-12f) ? (tStart + ((y0 + (iy + (stepY > 0 ? 1 : 0)) * res) - qy) / dy) : 1e30f;
+                    float tMaxZ = (adz > 1e-12f) ? (tStart + ((z0 + (iz + (stepZ > 0 ? 1 : 0)) * res) - qz) / dz) : 1e30f;
+                    const float sdStepX = res * adx;
+                    const float sdStepY = res * ady;
+                    const float sdStepZ = res * adz;
+                    float sd = ((x0 + (ix + 0.5f) * res) - px) * dx
+                             + ((y0 + (iy + 0.5f) * res) - py) * dy
+                             + ((z0 + (iz + 0.5f) * res) - pz) * dz;
+                    ptrdiff_t idx = static_cast<ptrdiff_t>(ix) * static_cast<ptrdiff_t>(sX)
+                                  + static_cast<ptrdiff_t>(iy) * static_cast<ptrdiff_t>(sY) + iz;
+                    float tCur = tStart;
+                    while (tCur < tEnd) {
+                        const float tExit = std::min({tMaxX, tMaxY, tMaxZ});
+                        const float dt = std::min(tExit, tEnd) - tCur;
+                        if (dt >= minBandChord && sd >= -truncM && sd <= behindM) {
+                            // Gentle taper behind surface so opposing faces of thin walls win cleanly
+                            float wt = ((sd > 0.0f) ? (w * std::max(0.25f, 1.0f - sd * invBehind115)) : w) * (dt * invRes);
+                            #pragma omp atomic update
+                            sdfSum[idx] += sd * wt;
+                            #pragma omp atomic update
+                            wSum[idx] += wt;
+                        }
+                        if (tMaxX <= tMaxY && tMaxX <= tMaxZ) {
+                            tCur = tMaxX; tMaxX += tDeltaX; ix += stepX; idx += idxStepX; sd += sdStepX;
+                            if (ix < 0 || ix >= nx) break;
+                        } else if (tMaxY <= tMaxZ) {
+                            tCur = tMaxY; tMaxY += tDeltaY; iy += stepY; idx += idxStepY; sd += sdStepY;
+                            if (iy < 0 || iy >= ny) break;
+                        } else {
+                            tCur = tMaxZ; tMaxZ += tDeltaZ; iz += stepZ; idx += idxStepZ; sd += sdStepZ;
+                            if (iz < 0 || iz >= nz) break;
+                        }
                     }
                 }
 
@@ -611,8 +679,11 @@ int main(int argc, char** argv) {
                             float rx = cx - px, ry = cy - py, rz = cz - pz;
                             float sd = rx * dx + ry * dy + rz * dz;
                             if (sd < -truncM * 0.70f || sd > behindM) continue;
-                            float perp2 = (rx*rx + ry*ry + rz*rz) - sd * sd;
-                            float wLat = 0.30f * w * std::exp(-perp2 * inv2Sig2);
+                            float perp2 = std::max(0.0f, (rx*rx + ry*ry + rz*rz) - sd * sd);
+                            // Skip along-ray voxels already integrated by Loop A + apply behind-surface taper
+                            if (perp2 < 0.25f * res * res) continue;
+                            float taper = (sd > 0.0f) ? std::max(0.25f, 1.0f - sd * invBehind115) : 1.0f;
+                            float wLat = 0.30f * w * taper * std::exp(-perp2 * inv2Sig2);
                             if (wLat < 1e-4f) continue;
                             size_t idx = static_cast<size_t>(ix) * sX + static_cast<size_t>(iy) * sY + iz;
                             #pragma omp atomic update
@@ -623,25 +694,53 @@ int main(int argc, char** argv) {
                     }
                 }
 
-                // B. Free-space ray carving [0.30m .. dist - truncM * 1.15], slab-clipped to bbox!
+                // B. Rotation-Invariant Siddon-Stride Amanatides-Woo 3D DDA free-space carving [0.30m .. dist - truncM * 1.15]
+                //    Fires exactly once per carveStep (1.35*res) arc length -> zero diagonal grid bias, zero floor() calls!
                 if ((i & 1u) == 0u && dist > truncM + 0.4f) {
                     float cStart = 0.30f;
                     float cEnd = dist - truncM * 1.15f;
                     if (clipRayAABB(ox, oy, oz, dx, dy, dz, x0, y0, z0, gridX1, gridY1, gridZ1, cStart, cEnd)) {
-                        size_t lastAir = SIZE_MAX;
-                        for (float t = cStart; t < cEnd; t += carveStep) {
-                            float qx = ox + dx * t;
-                            float qy = oy + dy * t;
-                            float qz = oz + dz * t;
-                            int ix = static_cast<int>(std::floor((qx - x0) * invRes));
-                            int iy = static_cast<int>(std::floor((qy - y0) * invRes));
-                            int iz = static_cast<int>(std::floor((qz - z0) * invRes));
-                            if (ix < 0 || ix >= nx || iy < 0 || iy >= ny || iz < 0 || iz >= nz) continue;
-                            size_t idx = static_cast<size_t>(ix) * sX + static_cast<size_t>(iy) * sY + iz;
-                            if (idx == lastAir) continue;
-                            lastAir = idx;
-                            std::atomic_ref<uint8_t>(curFlags[idx]).fetch_or(2u, std::memory_order_relaxed);
-                            satInc16(airCnt[idx]);
+                        float qx = ox + dx * cStart;
+                        float qy = oy + dy * cStart;
+                        float qz = oz + dz * cStart;
+                        int ix = std::clamp(static_cast<int>(std::floor((qx - x0) * invRes)), 0, nx - 1);
+                        int iy = std::clamp(static_cast<int>(std::floor((qy - y0) * invRes)), 0, ny - 1);
+                        int iz = std::clamp(static_cast<int>(std::floor((qz - z0) * invRes)), 0, nz - 1);
+                        const int stepX = (dx >= 0.0f) ? 1 : -1;
+                        const int stepY = (dy >= 0.0f) ? 1 : -1;
+                        const int stepZ = (dz >= 0.0f) ? 1 : -1;
+                        const ptrdiff_t idxStepX = static_cast<ptrdiff_t>(stepX) * static_cast<ptrdiff_t>(sX);
+                        const ptrdiff_t idxStepY = static_cast<ptrdiff_t>(stepY) * static_cast<ptrdiff_t>(sY);
+                        const ptrdiff_t idxStepZ = static_cast<ptrdiff_t>(stepZ);
+                        const float adx = std::fabs(dx), ady = std::fabs(dy), adz = std::fabs(dz);
+                        const float tDeltaX = (adx > 1e-12f) ? (res / adx) : 1e30f;
+                        const float tDeltaY = (ady > 1e-12f) ? (res / ady) : 1e30f;
+                        const float tDeltaZ = (adz > 1e-12f) ? (res / adz) : 1e30f;
+                        float tMaxX = (adx > 1e-12f) ? (cStart + ((x0 + (ix + (stepX > 0 ? 1 : 0)) * res) - qx) / dx) : 1e30f;
+                        float tMaxY = (ady > 1e-12f) ? (cStart + ((y0 + (iy + (stepY > 0 ? 1 : 0)) * res) - qy) / dy) : 1e30f;
+                        float tMaxZ = (adz > 1e-12f) ? (cStart + ((z0 + (iz + (stepZ > 0 ? 1 : 0)) * res) - qz) / dz) : 1e30f;
+                        ptrdiff_t idx = static_cast<ptrdiff_t>(ix) * static_cast<ptrdiff_t>(sX)
+                                      + static_cast<ptrdiff_t>(iy) * static_cast<ptrdiff_t>(sY) + iz;
+                        float tCur = cStart;
+                        float tNextCarve = cStart;
+                        while (tCur < cEnd) {
+                            const float tExit = std::min({tMaxX, tMaxY, tMaxZ});
+                            if (tNextCarve < tExit && tNextCarve < cEnd) {
+                                auto af = std::atomic_ref<uint8_t>(curFlags[idx]);
+                                if ((af.load(std::memory_order_relaxed) & 2u) == 0u) af.fetch_or(2u, std::memory_order_relaxed);
+                                satInc16(airCnt[idx]);
+                                do { tNextCarve += carveStep; } while (tNextCarve < tExit);
+                            }
+                            if (tMaxX <= tMaxY && tMaxX <= tMaxZ) {
+                                tCur = tMaxX; tMaxX += tDeltaX; ix += stepX; idx += idxStepX;
+                                if (ix < 0 || ix >= nx) break;
+                            } else if (tMaxY <= tMaxZ) {
+                                tCur = tMaxY; tMaxY += tDeltaY; iy += stepY; idx += idxStepY;
+                                if (iy < 0 || iy >= ny) break;
+                            } else {
+                                tCur = tMaxZ; tMaxZ += tDeltaZ; iz += stepZ; idx += idxStepZ;
+                                if (iz < 0 || iz >= nz) break;
+                            }
                         }
                     }
                 }
@@ -654,7 +753,7 @@ int main(int argc, char** argv) {
             const int sy1 = std::clamp(static_cast<int>(std::ceil((oy + scanReach - y0) * invRes)), 0, ny);
             const int sz0 = std::clamp(static_cast<int>(std::floor((oz - scanReach - z0) * invRes)), 0, nz);
             const int sz1 = std::clamp(static_cast<int>(std::ceil((oz + scanReach - z0) * invRes)), 0, nz);
-            if (sx0 < sx1 && sy0 < sy1 && sz0 < sz1) {
+            if (scanUsed > 0 && sx0 < sx1 && sy0 < sy1 && sz0 < sz1) {
                 #pragma omp parallel for schedule(static)
                 for (int ix = sx0; ix < sx1; ++ix) {
                     const size_t bx = static_cast<size_t>(ix) * sX;
@@ -673,8 +772,9 @@ int main(int argc, char** argv) {
                 }
             }
             usedPts += scanUsed;
+            return scanUsed > 0;
         },
-        &totalScans
+        &totalScans, false, false
     );
     if (!p1Ok) return 1;
     curFlags.clear(); curFlags.shrink_to_fit();
@@ -697,19 +797,24 @@ int main(int argc, char** argv) {
         uint8_t hScans = hitScanCnt[i];
         uint8_t aScans = airScanCnt[i];
         if (w >= minWeight) {
-            // Compare carveRatio * hc in float (prevents uint16_t wrap UB when hc > 4681!)
-            // Multi-scan ghost vaporizer (hScans<=1 && aScans>=2 && ac>=3) + true carveRatio ratio test
-            bool isTransientGhost =
+            float meanSdf = std::clamp(sdfSum[i] / w, -truncM, behindM);
+            // Multi-scan ghost vaporizer + carveRatio test (requires ac>=1 and NEVER erodes valid front narrow-band
+            // or flips unobserved-air behind-surface solid rock with hc==0, ac==0 into -truncM air!)
+            bool airCarved = (ac >= 1) && (hc > 0 || meanSdf >= 0.0f) && (
                 (hScans <= 1 && aScans >= 2 && ac >= 3) ||
-                (hScans <= 1 && aScans >= 1 &&
-                 static_cast<float>(ac) > carveRatio * static_cast<float>(std::max<uint16_t>(1, hc))) ||
-                (hScans <= 1 && hc <= 1 && w < minWeight * 1.6f);
-            if (isTransientGhost) {
+                (hScans <= 1 && static_cast<float>(ac) > carveRatio * static_cast<float>(std::max<uint16_t>(1, hc)))
+            );
+            bool isolatedSpeckle = (hScans <= 1 && hc == 1 && w < minWeight * 1.6f);
+            if (airCarved) {
                 sdfSum[i] = -truncM;
                 state[i] = 2;
                 nCarvedSpeckle++;
+            } else if (isolatedSpeckle) {
+                sdfSum[i] = (ac >= 1) ? -truncM : behindM;
+                state[i] = (ac >= 1) ? 2 : 0;
+                nCarvedSpeckle++;
             } else {
-                sdfSum[i] = std::clamp(sdfSum[i] / w, -truncM, behindM);
+                sdfSum[i] = meanSdf;
                 state[i] = 1;
                 nObsSurf++;
             }
@@ -742,43 +847,64 @@ int main(int argc, char** argv) {
     bool p2Ok = forEachVrp1Scan(
         [&](float ox, float oy, float oz, uint32_t nPts,
             const std::vector<float>& xyz, const std::vector<uint8_t>& rgb, const std::vector<float>& inten) {
-            #pragma omp parallel for schedule(static)
-            for (size_t i = 0; i < nPts; ++i) {
-                float px = xyz[i * 3 + 0], py = xyz[i * 3 + 1], pz = xyz[i * 3 + 2];
-                float dist2 = 0.0f;
-                if (!acceptPoint(px, py, pz, ox, oy, oz, dist2)) continue;
-                int ix = static_cast<int>(std::floor((px - x0) * invRes));
-                int iy = static_cast<int>(std::floor((py - y0) * invRes));
-                int iz = static_cast<int>(std::floor((pz - z0) * invRes));
-                if (ix < 0 || ix >= nx || iy < 0 || iy >= ny || iz < 0 || iz >= nz) continue;
-                int32_t sid = surfId[static_cast<size_t>(ix) * sX + static_cast<size_t>(iy) * sY + iz];
-                if (sid < 0) continue;
-                float w = 1.0f / (1.0f + 0.03f * dist2);
-                auto& ca = colors[sid];
-                float r = rgb[i * 3 + 0] * (1.0f / 255.0f);
-                float g = rgb[i * 3 + 1] * (1.0f / 255.0f);
-                float b = rgb[i * 3 + 2] * (1.0f / 255.0f);
-                float iv = inten[i];
-                // Sky-bleed / chromatic-aberration suppression on grazing doorway silhouettes:
-                float cw = w;
-                if (b > r * 1.18f && b > g * 1.12f && b > 0.25f) {
-                    cw *= 0.04f;
-                    float neu = std::min(r, g);
-                    b = neu * 0.96f;
+            #pragma omp parallel
+            {
+                int32_t lastSid = -1;
+                float ar = 0.0f, ag = 0.0f, ab = 0.0f, ai = 0.0f, aw = 0.0f;
+                auto flushRun = [&]() {
+                    if (lastSid < 0) return;
+                    auto& ca = colors[lastSid];
+                    #pragma omp atomic update
+                    ca.r += ar;
+                    #pragma omp atomic update
+                    ca.g += ag;
+                    #pragma omp atomic update
+                    ca.b += ab;
+                    #pragma omp atomic update
+                    ca.inten += ai;
+                    #pragma omp atomic update
+                    ca.w += aw;
+                    lastSid = -1;
+                    ar = ag = ab = ai = aw = 0.0f;
+                };
+                #pragma omp for schedule(static) nowait
+                for (size_t i = 0; i < nPts; ++i) {
+                    float px = xyz[i * 3 + 0], py = xyz[i * 3 + 1], pz = xyz[i * 3 + 2];
+                    float dist2 = 0.0f;
+                    if (!acceptPoint(px, py, pz, ox, oy, oz, dist2)) continue;
+                    int ix = static_cast<int>(std::floor((px - x0) * invRes));
+                    int iy = static_cast<int>(std::floor((py - y0) * invRes));
+                    int iz = static_cast<int>(std::floor((pz - z0) * invRes));
+                    if (ix < 0 || ix >= nx || iy < 0 || iy >= ny || iz < 0 || iz >= nz) continue;
+                    int32_t sid = surfId[static_cast<size_t>(ix) * sX + static_cast<size_t>(iy) * sY + iz];
+                    if (sid < 0) continue;
+                    float w = 1.0f / (1.0f + 0.03f * dist2);
+                    float r = rgb[i * 3 + 0] * (1.0f / 255.0f);
+                    float g = rgb[i * 3 + 1] * (1.0f / 255.0f);
+                    float b = rgb[i * 3 + 2] * (1.0f / 255.0f);
+                    float iv = inten[i];
+                    // Sky-bleed / chromatic-aberration suppression on grazing doorway silhouettes:
+                    float cw = w;
+                    if (b > r * 1.18f && b > g * 1.12f && b > 0.25f) {
+                        cw *= 0.04f;
+                        float neu = std::min(r, g);
+                        b = neu * 0.96f;
+                    }
+                    if (sid != lastSid) {
+                        flushRun();
+                        lastSid = sid;
+                    }
+                    ar += r * cw;
+                    ag += g * cw;
+                    ab += b * cw;
+                    ai += iv * cw;
+                    aw += cw;
                 }
-                #pragma omp atomic update
-                ca.r += r * cw;
-                #pragma omp atomic update
-                ca.g += g * cw;
-                #pragma omp atomic update
-                ca.b += b * cw;
-                #pragma omp atomic update
-                ca.inten += iv * cw;
-                #pragma omp atomic update
-                ca.w += cw;
+                flushRun();
             }
+            return true;
         },
-        nullptr
+        nullptr, true, true
     );
     if (!p2Ok) return 1;
 
@@ -827,44 +953,125 @@ int main(int argc, char** argv) {
         std::printf("[GroundSeal] Sealed %zu sub-surface earth voxels\n", sealed);
     }
 
-    // Multi-pass 3x3x3 pinhole gap fill inside observed narrow-band (closes scanner tripod circles cleanly!)
+    // Sparse frontier 3x3x3 pinhole gap fill (100% bit-exact parity, -5 B/voxel RAM, ~25x faster than full-grid scans!)
     std::vector<float> sdfTmp;
-    for (int it = 0; it < fillGaps; ++it) {
-        sdfTmp = sdfSum;
-        std::vector<uint8_t> stateNext = state;
-        size_t filled = 0;
-        #pragma omp parallel for schedule(dynamic, 8) reduction(+:filled)
-        for (int ix = 1; ix < nx - 1; ++ix) {
-            for (int iy = 1; iy < ny - 1; ++iy) {
-                size_t base = static_cast<size_t>(ix) * sX + static_cast<size_t>(iy) * sY;
-                for (int iz = 1; iz < nz - 1; ++iz) {
-                    size_t idx = base + iz;
+    if (fillGaps > 0) {
+        struct FillWrite { size_t idx; float val; };
+        std::vector<size_t> frontier;
+        frontier.reserve(2000000);
+        // Seed frontier from ALL state==1 voxels (including outer shell 0/N-1) -> exact bit parity with full-grid sweep!
+        #pragma omp parallel
+        {
+            std::vector<size_t> tl;
+            tl.reserve(65536);
+            #pragma omp for schedule(dynamic, 16) nowait
+            for (int ix = 0; ix < nx; ++ix) {
+                for (int iy = 0; iy < ny; ++iy) {
+                    size_t base = static_cast<size_t>(ix) * sX + static_cast<size_t>(iy) * sY;
+                    for (int iz = 0; iz < nz; ++iz) {
+                        size_t idx = base + iz;
+                        if (state[idx] != 1) continue;
+                        for (int dx = -1; dx <= 1; ++dx) {
+                            int ux = ix + dx;
+                            if (ux <= 0 || ux >= nx - 1) continue;
+                            size_t bx = static_cast<size_t>(ux) * sX;
+                            for (int dy = -1; dy <= 1; ++dy) {
+                                int uy = iy + dy;
+                                if (uy <= 0 || uy >= ny - 1) continue;
+                                size_t bxy = bx + static_cast<size_t>(uy) * sY;
+                                for (int dz = -1; dz <= 1; ++dz) {
+                                    int uz = iz + dz;
+                                    if (uz <= 0 || uz >= nz - 1) continue;
+                                    size_t nb = bxy + static_cast<size_t>(uz);
+                                    uint8_t exp0 = 0;
+                                    if (std::atomic_ref<uint8_t>(state[nb]).compare_exchange_strong(exp0, 4u, std::memory_order_relaxed)) {
+                                        tl.push_back(nb);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            #pragma omp critical
+            frontier.insert(frontier.end(), tl.begin(), tl.end());
+        }
+        #pragma omp parallel for schedule(static)
+        for (size_t k = 0; k < frontier.size(); ++k) state[frontier[k]] = 0;
+
+        for (int it = 0; it < fillGaps; ++it) {
+            std::vector<FillWrite> writes;
+            writes.reserve(frontier.size() / 2 + 1024);
+            #pragma omp parallel
+            {
+                std::vector<FillWrite> tw;
+                tw.reserve(16384);
+                #pragma omp for schedule(static) nowait
+                for (size_t k = 0; k < frontier.size(); ++k) {
+                    size_t idx = frontier[k];
                     if (state[idx] != 0) continue;
                     int cnt1 = 0, cntAir = 0;
                     float sumS = 0.0f;
                     for (int dx = -1; dx <= 1; ++dx) {
-                        size_t bx = static_cast<size_t>(ix + dx) * sX;
+                        ptrdiff_t ox_ = static_cast<ptrdiff_t>(dx) * static_cast<ptrdiff_t>(sX);
                         for (int dy = -1; dy <= 1; ++dy) {
-                            size_t bxy = bx + static_cast<size_t>(iy + dy) * sY;
+                            ptrdiff_t oxy = ox_ + static_cast<ptrdiff_t>(dy) * static_cast<ptrdiff_t>(sY);
                             for (int dz = -1; dz <= 1; ++dz) {
                                 if (dx == 0 && dy == 0 && dz == 0) continue;
-                                uint8_t st = state[bxy + (iz + dz)];
-                                if (st == 1) { cnt1++; sumS += sdfSum[bxy + (iz + dz)]; }
+                                size_t nb = static_cast<size_t>(static_cast<ptrdiff_t>(idx) + oxy + dz);
+                                uint8_t st = state[nb];
+                                if (st == 1) { cnt1++; sumS += sdfSum[nb]; }
                                 else if (st == 2) cntAir++;
                             }
                         }
                     }
                     if (cnt1 >= 8 || (cnt1 >= 5 && cntAir >= 3)) {
-                        sdfTmp[idx] = sumS / static_cast<float>(cnt1);
-                        stateNext[idx] = 1;
-                        filled++;
+                        tw.push_back({idx, sumS / static_cast<float>(cnt1)});
                     }
                 }
+                #pragma omp critical
+                writes.insert(writes.end(), tw.begin(), tw.end());
+            }
+            #pragma omp parallel for schedule(static)
+            for (size_t k = 0; k < writes.size(); ++k) {
+                sdfSum[writes[k].idx] = writes[k].val;
+                state[writes[k].idx] = 1;
+            }
+            std::printf("[FillGaps %d] Filled %zu pinhole voxels\n", it + 1, writes.size());
+            if (it + 1 < fillGaps) {
+                std::vector<size_t> nextFrontier;
+                nextFrontier.reserve(frontier.size());
+                for (size_t idx : frontier) {
+                    if (state[idx] == 0) { state[idx] = 4; nextFrontier.push_back(idx); }
+                }
+                for (const auto& w : writes) {
+                    size_t idx = w.idx;
+                    int ix = static_cast<int>(idx / sX);
+                    size_t rem = idx - static_cast<size_t>(ix) * sX;
+                    int iy = static_cast<int>(rem / sY);
+                    int iz = static_cast<int>(rem - static_cast<size_t>(iy) * sY);
+                    for (int dx = -1; dx <= 1; ++dx) {
+                        int ux = ix + dx;
+                        if (ux <= 0 || ux >= nx - 1) continue;
+                        size_t bx = static_cast<size_t>(ux) * sX;
+                        for (int dy = -1; dy <= 1; ++dy) {
+                            int uy = iy + dy;
+                            if (uy <= 0 || uy >= ny - 1) continue;
+                            size_t bxy = bx + static_cast<size_t>(uy) * sY;
+                            for (int dz = -1; dz <= 1; ++dz) {
+                                int uz = iz + dz;
+                                if (uz <= 0 || uz >= nz - 1) continue;
+                                size_t nb = bxy + static_cast<size_t>(uz);
+                                if (state[nb] == 0) { state[nb] = 4; nextFrontier.push_back(nb); }
+                            }
+                        }
+                    }
+                }
+                #pragma omp parallel for schedule(static)
+                for (size_t k = 0; k < nextFrontier.size(); ++k) state[nextFrontier[k]] = 0;
+                frontier.swap(nextFrontier);
             }
         }
-        sdfSum.swap(sdfTmp);
-        state.swap(stateNext);
-        std::printf("[FillGaps %d] Filled %zu pinhole voxels\n", it + 1, filled);
     }
 
     // Gentle narrow-band Laplacian denoise strictly where all 6 neighbors are observed
@@ -897,70 +1104,27 @@ int main(int argc, char** argv) {
     std::vector<uint32_t> outTris;
     outPos.reserve(3000000 * 3);
     outTris.reserve(6000000 * 3);
-    std::unordered_map<uint64_t, uint32_t> edgeVerts;
-    edgeVerts.reserve(2500000);
+    // Rolling 2-Slab MC Edge Cache (O(1) L3-resident vs ~200 MB unordered_map!) + Decoupled OpenMP Color Sampling
+    const size_t slabSz = static_cast<size_t>(ny) * static_cast<size_t>(nz) * 3u;
+    std::vector<uint32_t> slabCur(slabSz, 0xFFFFFFFFu), slabNxt(slabSz, 0xFFFFFFFFu);
 
-    auto getEdgeVert = [&](int ax, int ay, int az, int bx, int by, int bz, float va, float vb) -> uint32_t {
+    auto getEdgeVert = [&](int curIx, int ax, int ay, int az, int bx, int by, int bz, float va, float vb) -> uint32_t {
         if (ax > bx || ay > by || az > bz) {
             std::swap(ax, bx); std::swap(ay, by); std::swap(az, bz);
             std::swap(va, vb);
         }
         int axis = (bx > ax) ? 0 : ((by > ay) ? 1 : 2);
-        uint64_t key = (static_cast<uint64_t>(ax) << 40) | (static_cast<uint64_t>(ay) << 24) |
-                       (static_cast<uint64_t>(az) << 8) | static_cast<uint64_t>(axis);
-        auto it = edgeVerts.find(key);
-        if (it != edgeVerts.end()) return it->second;
+        auto& slab = (ax == curIx) ? slabCur : slabNxt;
+        uint32_t& slot = slab[(static_cast<size_t>(ay) * static_cast<size_t>(nz) + static_cast<size_t>(az)) * 3u + static_cast<size_t>(axis)];
+        if (slot != 0xFFFFFFFFu) return slot;
 
         float denom = vb - va;
         float t = (std::fabs(denom) > 1e-9f) ? std::clamp(-va / denom, 0.02f, 0.98f) : 0.5f;
-        float px = x0 + (ax + (bx - ax) * t + 0.5f) * res;
-        float py = y0 + (ay + (by - ay) * t + 0.5f) * res;
-        float pz = z0 + (az + (bz - az) * t + 0.5f) * res;
-
-        // Weighted average of nearest real RGB+I surface voxels in 3x3x3 (fallback to 5x5x5 across filled gaps!)
-        int cx = std::clamp(static_cast<int>(std::floor((px - x0) * invRes)), 2, nx - 3);
-        int cy = std::clamp(static_cast<int>(std::floor((py - y0) * invRes)), 2, ny - 3);
-        int cz = std::clamp(static_cast<int>(std::floor((pz - z0) * invRes)), 2, nz - 3);
-        float sr = 0, sg = 0, sb = 0, si = 0, sw = 0;
-        auto sampleColorRad = [&](int rad) {
-            for (int dx = -rad; dx <= rad; ++dx) {
-                size_t b_x = static_cast<size_t>(cx + dx) * sX;
-                for (int dy = -rad; dy <= rad; ++dy) {
-                    size_t b_xy = b_x + static_cast<size_t>(cy + dy) * sY;
-                    for (int dz = -rad; dz <= rad; ++dz) {
-                        int32_t sid = surfId[b_xy + (cz + dz)];
-                        if (sid < 0 || colors[sid].w <= 1e-8f) continue;
-                        float vx = x0 + (cx + dx + 0.5f) * res - px;
-                        float vy = y0 + (cy + dy + 0.5f) * res - py;
-                        float vz = z0 + (cz + dz + 0.5f) * res - pz;
-                        float w = 1.0f / (0.04f * res * res + vx*vx + vy*vy + vz*vz);
-                        sr += colors[sid].r * w;
-                        sg += colors[sid].g * w;
-                        sb += colors[sid].b * w;
-                        si += colors[sid].inten * w;
-                        sw += w;
-                    }
-                }
-            }
-        };
-        sampleColorRad(1);
-        if (sw <= 1e-8f) sampleColorRad(2);
-
         uint32_t vid = static_cast<uint32_t>(outPos.size() / 3);
-        outPos.push_back(px); outPos.push_back(py); outPos.push_back(pz);
-        if (sw > 1e-8f) {
-            float invW = 1.0f / sw;
-            outRgb.push_back(sr * invW);
-            outRgb.push_back(sg * invW);
-            outRgb.push_back(sb * invW);
-            outInt.push_back(si * invW);
-            outHasRgb.push_back(1);
-        } else {
-            outRgb.push_back(0.45f); outRgb.push_back(0.42f); outRgb.push_back(0.36f);
-            outInt.push_back(0.50f);
-            outHasRgb.push_back(0);
-        }
-        edgeVerts.emplace(key, vid);
+        outPos.push_back(x0 + (ax + (bx - ax) * t + 0.5f) * res);
+        outPos.push_back(y0 + (ay + (by - ay) * t + 0.5f) * res);
+        outPos.push_back(z0 + (az + (bz - az) * t + 0.5f) * res);
+        slot = vid;
         return vid;
     };
 
@@ -1012,6 +1176,7 @@ int main(int argc, char** argv) {
                     if (emask & (1 << e)) {
                         int a = E_CORNERS[e][0], b = E_CORNERS[e][1];
                         ev[e] = getEdgeVert(
+                            ix,
                             ix + C_OFF[a][0], iy + C_OFF[a][1], iz + C_OFF[a][2],
                             ix + C_OFF[b][0], iy + C_OFF[b][1], iz + C_OFF[b][2],
                             val[a], val[b]
@@ -1030,10 +1195,62 @@ int main(int argc, char** argv) {
                 }
             }
         }
+        slabCur.swap(slabNxt);
+        std::fill(slabNxt.begin(), slabNxt.end(), 0xFFFFFFFFu);
     }
+    slabCur.clear(); slabCur.shrink_to_fit();
+    slabNxt.clear(); slabNxt.shrink_to_fit();
 
     const size_t nv = outPos.size() / 3;
     const size_t nt = outTris.size() / 3;
+
+    // Parallel OpenMP vertex RGB+I sampling (exact 1:1 parity with serial MC vertex order!)
+    outRgb.resize(nv * 3);
+    outInt.resize(nv);
+    outHasRgb.resize(nv);
+    #pragma omp parallel for schedule(static)
+    for (size_t i = 0; i < nv; ++i) {
+        float px = outPos[i * 3 + 0], py = outPos[i * 3 + 1], pz = outPos[i * 3 + 2];
+        int cx = std::clamp(static_cast<int>(std::floor((px - x0) * invRes)), 2, nx - 3);
+        int cy = std::clamp(static_cast<int>(std::floor((py - y0) * invRes)), 2, ny - 3);
+        int cz = std::clamp(static_cast<int>(std::floor((pz - z0) * invRes)), 2, nz - 3);
+        float sr = 0, sg = 0, sb = 0, si = 0, sw = 0;
+        auto sampleColorRad = [&](int rad) {
+            for (int dx = -rad; dx <= rad; ++dx) {
+                size_t b_x = static_cast<size_t>(cx + dx) * sX;
+                for (int dy = -rad; dy <= rad; ++dy) {
+                    size_t b_xy = b_x + static_cast<size_t>(cy + dy) * sY;
+                    for (int dz = -rad; dz <= rad; ++dz) {
+                        int32_t sid = surfId[b_xy + (cz + dz)];
+                        if (sid < 0 || colors[sid].w <= 1e-8f) continue;
+                        float vx = x0 + (cx + dx + 0.5f) * res - px;
+                        float vy = y0 + (cy + dy + 0.5f) * res - py;
+                        float vz = z0 + (cz + dz + 0.5f) * res - pz;
+                        float w = 1.0f / (0.04f * res * res + vx*vx + vy*vy + vz*vz);
+                        sr += colors[sid].r * w;
+                        sg += colors[sid].g * w;
+                        sb += colors[sid].b * w;
+                        si += colors[sid].inten * w;
+                        sw += w;
+                    }
+                }
+            }
+        };
+        sampleColorRad(1);
+        if (sw <= 1e-8f) sampleColorRad(2);
+        if (sw > 1e-8f) {
+            float invW = 1.0f / sw;
+            outRgb[i * 3 + 0] = sr * invW;
+            outRgb[i * 3 + 1] = sg * invW;
+            outRgb[i * 3 + 2] = sb * invW;
+            outInt[i] = si * invW;
+            outHasRgb[i] = 1;
+        } else {
+            outRgb[i * 3 + 0] = 0.45f; outRgb[i * 3 + 1] = 0.42f; outRgb[i * 3 + 2] = 0.36f;
+            outInt[i] = 0.50f;
+            outHasRgb[i] = 0;
+        }
+    }
     std::printf("[MC Done] %zu vertices, %zu triangles!\n", nv, nt);
 
     // Universal outward-into-air winding verification using exact SDF gradient (works for BOTH exterior & interior!)
@@ -1095,8 +1312,9 @@ int main(int argc, char** argv) {
             size_t b10 = b00 + sX;
             size_t b01 = b00 + sY;
             size_t b11 = b10 + sY;
-            if (state[b00] == 0 || state[b00 + 1] == 0 || state[b10] == 0 || state[b10 + 1] == 0 ||
-                state[b01] == 0 || state[b01 + 1] == 0 || state[b11] == 0 || state[b11 + 1] == 0) {
+            if (!closedSolid && (
+                state[b00] == 0 || state[b00 + 1] == 0 || state[b10] == 0 || state[b10 + 1] == 0 ||
+                state[b01] == 0 || state[b01 + 1] == 0 || state[b11] == 0 || state[b11 + 1] == 0)) {
                 return 1e9f;
             }
             float c00 = sdfSum[b00] * (1.0f - tx) + sdfSum[b10] * tx;
@@ -1164,39 +1382,39 @@ int main(int argc, char** argv) {
             vfIdx[vfCur[c]++] = static_cast<uint32_t>(t);
         }
 
-        // Build edge table to find boundary vertices AND face-to-face adjacency in O(nt log nt)
-        struct EdgeRef { uint64_t key; uint32_t face; };
-        std::vector<EdgeRef> edges;
-        edges.reserve(nt * 3);
+        // Derive boundary vertices AND face-to-face adjacency in O(nt) parallel directly from vfOff/vfIdx CSR
+        // (zero extra memory, eliminates serial 3*nt edge sort!)
+        std::vector<uint8_t> isBndVert(nv, 0);
+        std::vector<int32_t> faceNbr(nt * 3, -1);
+        #pragma omp parallel for schedule(static)
         for (size_t t = 0; t < nt; ++t) {
             uint32_t vs[3] = {outTris[t * 3], outTris[t * 3 + 1], outTris[t * 3 + 2]};
             for (int k = 0; k < 3; ++k) {
                 uint32_t u = vs[k], v = vs[(k + 1) % 3];
-                if (u > v) std::swap(u, v);
-                edges.push_back({(static_cast<uint64_t>(u) << 32) | v, static_cast<uint32_t>(t)});
+                uint32_t du = vfOff[u + 1] - vfOff[u];
+                uint32_t dv = vfOff[v + 1] - vfOff[v];
+                uint32_t scanV = (du <= dv) ? u : v;
+                uint32_t otherV = (du <= dv) ? v : u;
+                uint32_t matches = 0;
+                int32_t nbr = -1;
+                for (uint32_t fi = vfOff[scanV]; fi < vfOff[scanV + 1]; ++fi) {
+                    uint32_t o = vfIdx[fi];
+                    if (o == static_cast<uint32_t>(t)) continue;
+                    if (outTris[o * 3] == otherV || outTris[o * 3 + 1] == otherV || outTris[o * 3 + 2] == otherV) {
+                        nbr = static_cast<int32_t>(o);
+                        if (++matches > 1) break;
+                    }
+                }
+                if (matches == 0) {
+                    std::atomic_ref<uint8_t>(isBndVert[u]).store(1u, std::memory_order_relaxed);
+                    std::atomic_ref<uint8_t>(isBndVert[v]).store(1u, std::memory_order_relaxed);
+                } else if (matches == 1) {
+                    faceNbr[t * 3 + k] = nbr;
+                }
             }
         }
-        std::sort(edges.begin(), edges.end(), [](const EdgeRef& a, const EdgeRef& b) { return a.key < b.key; });
-        std::vector<uint8_t> isBndVert(nv, 0);
-        std::vector<int32_t> faceNbr(nt * 3, -1);
-        std::vector<uint8_t> faceNbrCnt(nt, 0);
-        for (size_t i = 0; i < edges.size(); ) {
-            size_t j = i + 1;
-            while (j < edges.size() && edges[j].key == edges[i].key) ++j;
-            if (j - i == 1) {
-                uint32_t u = static_cast<uint32_t>(edges[i].key >> 32);
-                uint32_t v = static_cast<uint32_t>(edges[i].key & 0xFFFFFFFFu);
-                isBndVert[u] = 1; isBndVert[v] = 1;
-            } else if (j - i == 2) {
-                uint32_t f0 = edges[i].face, f1 = edges[i + 1].face;
-                if (faceNbrCnt[f0] < 3) faceNbr[static_cast<size_t>(f0) * 3 + faceNbrCnt[f0]++] = static_cast<int32_t>(f1);
-                if (faceNbrCnt[f1] < 3) faceNbr[static_cast<size_t>(f1) * 3 + faceNbrCnt[f1]++] = static_cast<int32_t>(f0);
-            }
-            i = j;
-        }
-        edges.clear(); edges.shrink_to_fit();
 
-        auto computeFaceStats = [&](const std::vector<float>& pos, std::vector<float>& fn, std::vector<float>& fa) -> double {
+        auto computeFaceStats = [&](const std::vector<float>& pos, std::vector<float>& fn, std::vector<float>& fa, bool computeVar = true) -> double {
             fn.resize(nt * 3);
             fa.resize(nt);
             #pragma omp parallel for schedule(static)
@@ -1216,6 +1434,7 @@ int main(int argc, char** argv) {
                     fn[t*3] = 0.0f; fn[t*3+1] = 0.0f; fn[t*3+2] = 1.0f;
                 }
             }
+            if (!computeVar) return 0.0;
             // Staircase roughness proxy: mean (1 - dot(n_i, n_j)) over smooth-band face pairs (< 40 deg)
             double varSum = 0.0;
             size_t varCnt = 0;
@@ -1276,10 +1495,10 @@ int main(int argc, char** argv) {
             }
         }
 
-        // Stage B: Bilateral Face-Normal Filtering (sigma_r = 22 deg) + Vertex Projection
-        computeFaceStats(outPos, fNorm, fArea);
+        // Stage B: Bilateral Face-Normal Filtering (sigma_r = 22 deg, chordal normal Gaussian -> zero acos!) + Vertex Projection
+        computeFaceStats(outPos, fNorm, fArea, false);
         fNormNext.resize(nt * 3);
-        const float inv2SigmaR2 = 0.5f / (0.3839724f * 0.3839724f); // 22 deg in radians
+        const float invSigmaR2 = 1.0f / (0.3839724f * 0.3839724f); // 22 deg in radians; ||n_i-n_j||^2/(2*s^2) = (1-dp)/s^2
         for (int it = 0; it < polishIters; ++it) {
             #pragma omp parallel for schedule(static)
             for (size_t t = 0; t < nt; ++t) {
@@ -1291,8 +1510,7 @@ int main(int argc, char** argv) {
                     if (nb < 0) continue;
                     float mx = fNorm[nb*3], my = fNorm[nb*3+1], mz = fNorm[nb*3+2];
                     float dp = std::clamp(nx_*mx + ny_*my + nz_*mz, -1.0f, 1.0f);
-                    float ang = std::acos(dp);
-                    float wr = std::exp(-ang * ang * inv2SigmaR2);
+                    float wr = std::exp(-std::max(0.0f, 1.0f - dp) * invSigmaR2);
                     float w = std::max(fArea[nb], 1e-8f) * wr;
                     sx += mx * w; sy += my * w; sz += mz * w;
                 }
@@ -1340,6 +1558,7 @@ int main(int argc, char** argv) {
         double varAfter = computeFaceStats(outPos, fNorm, fArea);
         double dispSqSum = 0.0;
         float maxD = 0.0f, maxSdfObs = 0.0f;
+        #pragma omp parallel for schedule(static) reduction(+:dispSqSum) reduction(max:maxD,maxSdfObs)
         for (size_t i = 0; i < nv; ++i) {
             float dx = outPos[i*3] - origPos[i*3];
             float dy = outPos[i*3+1] - origPos[i*3+1];
@@ -1359,33 +1578,41 @@ int main(int argc, char** argv) {
                     varBefore, varAfter, varBefore > 1e-12 ? (1.0 - varAfter / varBefore) * 100.0 : 0.0);
     }
 
-    // Area-weighted vertex normals + geometric cavity (mean curvature proxy)
+    // Parallel area-weighted vertex normals + algebraic-halved geometric cavity (3 updates/tri instead of 6!)
     std::vector<float> vNorm(nv * 3, 0.0f);
     std::vector<float> vNbrSum(nv * 3, 0.0f);
     std::vector<uint32_t> vDeg(nv, 0);
+    #pragma omp parallel for schedule(static)
     for (size_t t = 0; t < nt; ++t) {
-        uint32_t a = outTris[t * 3], b = outTris[t * 3 + 1], c = outTris[t * 3 + 2];
-        float ax = outPos[a*3], ay = outPos[a*3+1], az = outPos[a*3+2];
-        float bx = outPos[b*3], by = outPos[b*3+1], bz = outPos[b*3+2];
-        float cx = outPos[c*3], cy = outPos[c*3+1], cz = outPos[c*3+2];
-        float fnx = (by - ay) * (cz - az) - (bz - az) * (cy - ay);
-        float fny = (bz - az) * (cx - ax) - (bx - ax) * (cz - az);
-        float fnz = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-        uint32_t vs[3] = {a, b, c};
-        for (int k = 0; k < 3; ++k) {
-            vNorm[vs[k]*3 + 0] += fnx;
-            vNorm[vs[k]*3 + 1] += fny;
-            vNorm[vs[k]*3 + 2] += fnz;
-        }
-        auto addEdge = [&](uint32_t u, uint32_t v) {
-            vNbrSum[u*3 + 0] += outPos[v*3 + 0];
-            vNbrSum[u*3 + 1] += outPos[v*3 + 1];
-            vNbrSum[u*3 + 2] += outPos[v*3 + 2];
-            vDeg[u]++;
+        uint32_t vs[3] = {outTris[t * 3], outTris[t * 3 + 1], outTris[t * 3 + 2]};
+        float p[3][3] = {
+            {outPos[vs[0]*3], outPos[vs[0]*3+1], outPos[vs[0]*3+2]},
+            {outPos[vs[1]*3], outPos[vs[1]*3+1], outPos[vs[1]*3+2]},
+            {outPos[vs[2]*3], outPos[vs[2]*3+1], outPos[vs[2]*3+2]}
         };
-        addEdge(a, b); addEdge(b, a);
-        addEdge(b, c); addEdge(c, b);
-        addEdge(c, a); addEdge(a, c);
+        float fnx = (p[1][1] - p[0][1]) * (p[2][2] - p[0][2]) - (p[1][2] - p[0][2]) * (p[2][1] - p[0][1]);
+        float fny = (p[1][2] - p[0][2]) * (p[2][0] - p[0][0]) - (p[1][0] - p[0][0]) * (p[2][2] - p[0][2]);
+        float fnz = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]);
+        float sx = p[0][0] + p[1][0] + p[2][0];
+        float sy = p[0][1] + p[1][1] + p[2][1];
+        float sz = p[0][2] + p[1][2] + p[2][2];
+        for (int k = 0; k < 3; ++k) {
+            uint32_t u = vs[k];
+            #pragma omp atomic update
+            vNorm[u*3 + 0] += fnx;
+            #pragma omp atomic update
+            vNorm[u*3 + 1] += fny;
+            #pragma omp atomic update
+            vNorm[u*3 + 2] += fnz;
+            #pragma omp atomic update
+            vNbrSum[u*3 + 0] += sx - p[k][0];
+            #pragma omp atomic update
+            vNbrSum[u*3 + 1] += sy - p[k][1];
+            #pragma omp atomic update
+            vNbrSum[u*3 + 2] += sz - p[k][2];
+            #pragma omp atomic update
+            vDeg[u] += 2u;
+        }
     }
 
     std::vector<float> vCav(nv, 0.5f);
