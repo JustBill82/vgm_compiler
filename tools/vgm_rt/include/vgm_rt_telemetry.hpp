@@ -122,12 +122,16 @@ struct FixedTimestepClock {
 };
 
 struct TickProfileUs {
-    double spatial_us    = 0.0;
-    double flowfield_us  = 0.0;
-    double swarm_us      = 0.0;
-    double projectile_us = 0.0;
-    double merge_us      = 0.0;
-    double total_us      = 0.0;
+    double spatial_us         = 0.0;
+    double flowfield_us       = 0.0;
+    double swarm_us           = 0.0;
+    double projectile_us      = 0.0;
+    double merge_us           = 0.0;
+    double continuum_grad_us  = 0.0;
+    double continuum_step_us  = 0.0;
+    double continuum_dat_us   = 0.0;
+    double continuum_total_us = 0.0;
+    double total_us           = 0.0;
 };
 
 struct ReplayHeader {

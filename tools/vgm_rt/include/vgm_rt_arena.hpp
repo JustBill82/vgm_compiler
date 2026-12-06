@@ -29,6 +29,13 @@ struct WorldConfig {
     float merge_radius_m       = 1.15f;
     uint8_t merge_iframe_ticks = 24u; // 0.40 s @ 60 Hz
     uint8_t flowfield_cadence  = 4u;  // Rebuild 128x128 Dijkstra every 4 sim ticks
+
+    // Sovereign Continuum-State capacities (0 = disable continuum slab allocation)
+    uint32_t max_continuum_nodes  = 1024u;
+    uint32_t max_continuum_tets   = 2048u;
+    uint32_t max_continuum_tris   = 2048u;
+    uint32_t max_continuum_hinges = 2048u;
+    uint32_t continuum_iters      = 10u;
 };
 
 // Single contiguous 64-byte-aligned linear slab allocator.

@@ -10,6 +10,7 @@ VGM_RT_HDRS := $(wildcard $(VGM_RT_DIR)/include/*.hpp)
 VGM_RT_CORE_SRCS := \
 	$(VGM_RT_DIR)/src/vgm_rt_collision.cpp \
 	$(VGM_RT_DIR)/src/vgm_rt_spatial.cpp \
+	$(VGM_RT_DIR)/src/vgm_rt_continuum.cpp \
 	$(VGM_RT_DIR)/src/vgm_rt_sim.cpp
 
 BINS := $(VGM_DIR)/vgm_forge $(VGM_DIR)/las_to_tsdf $(VGM_DIR)/ray_tsdf

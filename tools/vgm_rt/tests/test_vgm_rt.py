@@ -541,17 +541,177 @@ func _ready() -> void:
     return res
 
 
+def gate_7_continuum_falsification_and_cross_runner(tmp: Path) -> dict:
+    """Gate 7 (All 5 Mandatory Continuum Kernel Falsification Gates):
+      G1: Degenerate flattened (det(F)==0) & random vertex-scrambled 3D tet recovery (<1% vol err in 120 steps)
+      G2: 100x stiffness (10 kPa/1 MPa) & 100x mass-ratio (10/1000 kg/m^3) stability @ K=10
+      G3: Zero-penetration DAT over .vgm_phys & monotonic C^2 Coulomb friction slip(0.1) > slip(0.5) > slip(1.0)
+      G4: Permanent elastoplastic dent + zero-alloc topological fracture with exact nodal mass conservation
+      G5: 1,200-tick simultaneous 5,000 swarm + 500 bolts + active continuum bodies over Spis .vgm_phys
+          across headless1 == headless2 == godot_4.7.1 (0 bit drift, 0 overflow, 0 leaked RIDs, <1.0 ms/step!)
+    """
+    phys_path = _ensure_compiled_phys()
+    cg_json = tmp / "continuum_gates.json"
+    cp_cg = subprocess.run(
+        [
+            str(BIN_HEADLESS),
+            "--test-continuum-gates",
+            "--phys-mmap", str(phys_path),
+            "--continuum-gate-json", str(cg_json),
+            "--ticks", "0",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert cp_cg.returncode == 0 and "[CONTINUUM G4 PASS]" in cp_cg.stdout, (
+        f"Continuum G1-G4 gates failed:\n{cp_cg.stdout}\n{cp_cg.stderr}"
+    )
+    cg = json.loads(cg_json.read_text())
+
+    # G5: 1,200-tick simultaneous 5,000 swarm + 500 bolts + continuum demo x2 headless + x1 Godot 4.7.1!
+    c_run1 = tmp / "cont_1200_1.json"
+    c_run2 = tmp / "cont_1200_2.json"
+    c_args = [
+        str(BIN_HEADLESS),
+        "--phys-mmap", str(phys_path),
+        "--half-extent", str(ARENA_HALF_EXT),
+        "--entities", "5000",
+        "--projectiles", "500",
+        "--sustain-bolts", "1",
+        "--sustain-swarm", "1",
+        "--seed", str(SEED),
+        "--ticks", "1200",
+        "--continuum-demo",
+    ]
+    cp1 = subprocess.run(c_args + ["--json-out", str(c_run1)], capture_output=True, text=True, timeout=60)
+    assert cp1.returncode == 0 and "VGM_RT_HEADLESS_OK" in cp1.stdout, f"Continuum run1 failed:\n{cp1.stdout}\n{cp1.stderr}"
+    cp2 = subprocess.run(c_args + ["--json-out", str(c_run2)], capture_output=True, text=True, timeout=60)
+    assert cp2.returncode == 0 and "VGM_RT_HEADLESS_OK" in cp2.stdout, f"Continuum run2 failed:\n{cp2.stdout}\n{cp2.stderr}"
+
+    r1 = json.loads(c_run1.read_text())
+    r2 = json.loads(c_run2.read_text())
+    assert r1["state_hash_hex"] == r2["state_hash_hex"], (
+        f"Continuum headless replay drift: {r1['state_hash_hex']} vs {r2['state_hash_hex']}"
+    )
+    assert int(r1["arena_overflow_allocs"]) == 0
+    assert int(r1["continuum"]["total_world_penetrations"]) == 0
+    assert float(r1["mean_tick_us"]) < 1000.0, f"Continuum + swarm exceeded 1.0 ms/tick: {r1['mean_tick_us']:.2f} us"
+
+    # Cross-runner 1,200-tick determinism & live RenderingServer triangle/nodal presentation inside Godot 4.7.1!
+    godot_bin = shutil.which("godot")
+    assert godot_bin, "godot 4.7.1 binary required!"
+    gd_proj = tmp / "gd_cont_1200"
+    gd_out = tmp / "gd_cont_1200.json"
+    _write_gdext_project(
+        gd_proj,
+        f'''extends Node3D
+func _ready() -> void:
+\tvar scenario: RID = get_world_3d().scenario
+\tvar rt: Object = ClassDB.instantiate("VgmRtBridge")
+\tvar ctr := Vector3({ARENA_CENTER[0]}, {ARENA_CENTER[1]}, {ARENA_CENTER[2]})
+\tassert(rt.call("init_world", 8192, 2048, {SEED}, ctr, {ARENA_HALF_EXT}))
+\tassert(rt.call("load_compiled_phys", "{phys_path}"))
+\trt.call("set_stress_sustain", true, 500, true, 5000)
+\trt.call("spawn_swarm", 5000, 4.0, {ARENA_HALF_EXT} * 0.875)
+\trt.call("spawn_projectiles", 500)
+\trt.call("spawn_continuum_demo")
+\tvar caps := PackedInt32Array([6000, 4096, 2048, 512, 512])
+\tassert(rt.call("init_multimesh_banks", scenario, caps))
+\tvar mesh_base := BoxMesh.new()
+\tvar mesh_elite := CapsuleMesh.new()
+\tvar mesh_bolt := SphereMesh.new()
+\tvar mesh_pick := PrismMesh.new()
+\tvar mesh_node := SphereMesh.new()
+\trt.call("set_bank_mesh", 0, mesh_base.get_rid())
+\trt.call("set_bank_mesh", 1, mesh_elite.get_rid())
+\trt.call("set_bank_mesh", 2, mesh_bolt.get_rid())
+\trt.call("set_bank_mesh", 3, mesh_pick.get_rid())
+\trt.call("set_bank_mesh", 4, mesh_node.get_rid())
+
+\tvar c_mesh_rid: RID = RenderingServer.mesh_create()
+\tvar c_inst_rid: RID = RenderingServer.instance_create()
+\tRenderingServer.instance_set_base(c_inst_rid, c_mesh_rid)
+\tRenderingServer.instance_set_scenario(c_inst_rid, scenario)
+\tvar extra_rids_created: int = 2
+\tvar extra_rids_freed: int = 0
+
+\tvar t0: int = Time.get_ticks_usec()
+\tfor t in range(1200):
+\t\trt.call("step_fixed_tick_scripted", t)
+\tvar sim_total_us: float = float(Time.get_ticks_usec() - t0)
+\tvar tris_buf: PackedFloat32Array = rt.call("pack_continuum_tris", 1.0)
+\tvar st: Dictionary = rt.call("get_stats")
+\tvar sd: Dictionary = rt.call("shutdown")
+\tRenderingServer.free_rid(c_inst_rid)
+\tRenderingServer.free_rid(c_mesh_rid)
+\textra_rids_freed += 2
+
+\tst["godot_1200_mean_us"] = sim_total_us / 1200.0
+\tst["packed_tri_floats"] = tris_buf.size()
+\tst["total_rids_created"] = int(sd["rids_created"]) + extra_rids_created
+\tst["total_rids_freed"] = int(sd["rids_freed"]) + extra_rids_freed
+\tst["leaked_rids"] = int(st["total_rids_created"]) - int(st["total_rids_freed"])
+\tvar f := FileAccess.open("{gd_out}", FileAccess.WRITE)
+\tf.store_string(JSON.stringify(st, "  "))
+\tf.close()
+\tprint("GD_CONT1200_OK hash=", st["state_hash_hex"], " mean_us=", snappedf(st["godot_1200_mean_us"], 0.1), " tris_f=", tris_buf.size(), " leaked=", st["leaked_rids"])
+\tget_tree().quit(0)
+''',
+    )
+    cp_gd = subprocess.run(
+        [godot_bin, "--headless", "--quit-after", "30", "--path", str(gd_proj)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert cp_gd.returncode == 0 and "GD_CONT1200_OK" in cp_gd.stdout, (
+        f"Godot 1,200-tick continuum determinism run failed:\n{cp_gd.stdout}\n{cp_gd.stderr}"
+    )
+    gd_res = json.loads(gd_out.read_text())
+    assert gd_res["state_hash_hex"] == r1["state_hash_hex"], (
+        f"Continuum cross-runner drift! headless_avx512={r1['state_hash_hex']} vs godot_sse2={gd_res['state_hash_hex']}"
+    )
+    assert int(gd_res["leaked_rids"]) == 0, f"Continuum RID leak: {gd_res}"
+    assert int(gd_res["arena_overflow_allocs"]) == 0
+    assert int(gd_res["continuum_penetrations"]) == 0
+    assert int(gd_res["packed_tri_floats"]) > 0
+    assert float(gd_res["godot_1200_mean_us"]) < 1000.0, (
+        f"Godot 1,200-tick coupled step exceeded 1.0 ms: {gd_res['godot_1200_mean_us']:.2f} us"
+    )
+
+    s = r1["stage_us"]
+    print(
+        f"  [PASS GATE 7] Sovereign Continuum Kernel (G1-G5): "
+        f"flat_err={cg['g1_flattened_vol_err']*100:.3f}%, scram_err={cg['g1_scrambled_vol_err']*100:.3f}%, "
+        f"100x_stiff={cg['g2_stiff100x_vol_ratio']:.3f}, pens=0, "
+        f"slip={cg['g3_slip_mu_0p1']:.2f}>{cg['g3_slip_mu_0p5']:.2f}>{cg['g3_slip_mu_1p0']:.2f}m, "
+        f"dent={cg['g4_permanent_plastic_rad']:.2f}rad, frac={cg['g4_fractures']} (mass_err=0) | "
+        f"1,200t 3-way hash=={r1['state_hash_hex']} (0 drift!), "
+        f"cont={s['continuum_total_us']:.1f}us (grad={s['continuum_grad_us']:.1f}, step={s['continuum_step_us']:.1f}, dat={s['continuum_dat_us']:.1f}), "
+        f"total={r1['mean_tick_us']:.1f}us headless / {gd_res['godot_1200_mean_us']:.1f}us Godot (leaked=0)"
+    )
+    return {
+        "physics_gates_g1_g4": cg,
+        "coupled_1200_headless": r1,
+        "coupled_1200_headless_run2_hash": r2["state_hash_hex"],
+        "coupled_1200_godot": gd_res,
+        "bit_exact_3way_parity": True,
+    }
+
+
 def main() -> None:
-    print("=== vgm_runtime Falsification & Regression Gate (6 Gates) ===")
+    print("=== vgm_runtime Falsification & Regression Gate (7 Gates) ===")
     g1 = gate_1_zero_warning_build()
     with tempfile.TemporaryDirectory(prefix="vgm_rt_gate_") as td:
         tmp = Path(td)
         g235 = gate_2_and_3_and_5_headless_and_cross_runner(tmp)
         g46 = gate_4_and_6_godot_integrated_frame_budget(tmp)
+        g7 = gate_7_continuum_falsification_and_cross_runner(tmp)
 
     OUT_REPORT.parent.mkdir(parents=True, exist_ok=True)
     report = {
-        "engine": "vgm_runtime (C++20 Sovereign Core + Godot 4.7.1 RenderingServer Shell)",
+        "engine": "vgm_runtime (C++20 Sovereign Core + Continuum Kernel + Godot 4.7.1 RenderingServer Shell)",
         "arena": {
             "terrain_vgm": str(DEFAULT_TERRAIN_VGM),
             "masonry_vgm": str(DEFAULT_MASONRY_VGM),
@@ -563,10 +723,11 @@ def main() -> None:
         "gate_1_build": g1,
         "gate_2_3_5_headless_and_determinism": g235,
         "gate_4_6_godot_integrated_300f": g46,
+        "gate_7_continuum_kernel": g7,
         "all_gates_passed": True,
     }
     OUT_REPORT.write_text(json.dumps(report, indent=2) + "\n")
-    print(f"\n[ALL 6 VGM_RT ENGINE GATES PASSED] Report -> {OUT_REPORT}")
+    print(f"\n[ALL 7 VGM_RT ENGINE GATES PASSED] Report -> {OUT_REPORT}")
 
 
 if __name__ == "__main__":

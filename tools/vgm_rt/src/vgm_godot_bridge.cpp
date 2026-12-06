@@ -623,6 +623,34 @@ struct VgmRtBridgeInstance {
             }
         }
 
+        // 3b) Bank 4: Optional Continuum Nodal MultiMesh Presentation (when bank 4 is allocated)
+        if (banks[vgm_rt::ARCH_WORLD_FOLIAGE].active && world.continuum.active_nodes > 0u) {
+            constexpr uint32_t b = vgm_rt::ARCH_WORLD_FOLIAGE;
+            const auto& cw = world.continuum;
+            const uint32_t n_nd = std::min(cw.active_nodes, caps[b]);
+            float* base_out = ptrs[b];
+            if (base_out && n_nd > 0u) {
+                cnts[b] = n_nd;
+                for (uint32_t i = 0u; i < n_nd; ++i) {
+                    const float lx = cw.prev_x[i] + (cw.pos_x[i] - cw.prev_x[i]) * alpha;
+                    const float ly = cw.prev_y[i] + (cw.pos_y[i] - cw.prev_y[i]) * alpha;
+                    const float lz = cw.prev_z[i] + (cw.pos_z[i] - cw.prev_z[i]) * alpha;
+                    const uint32_t bid = cw.body_id[i];
+                    const bool is_shell = (cw.bodies[bid].kind == vgm_rt::CONT_BODY_SHELL_SHEET);
+                    const float s = is_shell ? 0.14f : 0.19f;
+                    const float cr = is_shell ? 1.00f : 0.18f;
+                    const float cg = is_shell ? 0.48f : 0.94f;
+                    const float cb = is_shell ? 0.18f : 0.80f;
+                    float* out = base_out + static_cast<size_t>(i) * MultiMeshBank::STRIDE_FLOATS;
+                    out[0] = s;    out[1] = 0.0f; out[2] = 0.0f; out[3] =  lx;
+                    out[4] = 0.0f; out[5] = s;    out[6] = 0.0f; out[7] =  lz;
+                    out[8] = 0.0f; out[9] = 0.0f; out[10] = s;   out[11] = -ly;
+                    out[12] = cr;  out[13] = cg;  out[14] = cb;  out[15] = 1.0f;
+                    out[16] = static_cast<float>(bid); out[17] = 0.0f; out[18] = 0.0f; out[19] = audit_f;
+                }
+            }
+        }
+
         auto t1 = std::chrono::steady_clock::now();
 
         // 4) Bulk flush to RenderingServer::multimesh_set_buffer() + multimesh_set_visible_instances()
@@ -786,6 +814,87 @@ static void rt_call_spawn_projectiles(void*, GDExtensionClassInstancePtr p_inst,
     int64_t cnt = 0;
     if (!rt_to_int(p_args[0], cnt)) { r_err->error = GDEXTENSION_CALL_ERROR_INVALID_ARGUMENT; return; }
     if (cnt > 0) self->world.spawn_projectile_volley(static_cast<uint32_t>(cnt));
+    r_err->error = GDEXTENSION_CALL_OK;
+}
+
+static void rt_call_spawn_continuum_demo(void*, GDExtensionClassInstancePtr p_inst, const GDExtensionConstVariantPtr*,
+                                         GDExtensionInt, GDExtensionVariantPtr, GDExtensionCallError* r_err) {
+    auto* self = static_cast<VgmRtBridgeInstance*>(p_inst);
+    self->world.spawn_continuum_arena_demo();
+    r_err->error = GDEXTENSION_CALL_OK;
+}
+
+// Stream live deformed/fractured continuum triangles in Godot Y-up (x, z, -y) with alpha interpolation:
+// 9 floats per vertex: [px, py, pz, nx, ny, nz, r, g, b] (27 floats per active triangle).
+static void rt_call_pack_continuum_tris(void*, GDExtensionClassInstancePtr p_inst, const GDExtensionConstVariantPtr* p_args,
+                                        GDExtensionInt argc, GDExtensionVariantPtr r_ret, GDExtensionCallError* r_err) {
+    auto* self = static_cast<VgmRtBridgeInstance*>(p_inst);
+    double alpha_d = 1.0;
+    if (argc >= 1) {
+        if (!rt_to_double(p_args[0], alpha_d)) {
+            r_err->error = GDEXTENSION_CALL_ERROR_INVALID_ARGUMENT;
+            return;
+        }
+    }
+    const float alpha = vgm_rt::clampf(static_cast<float>(alpha_d), 0.0f, 1.0f);
+    const auto& cw = self->world.continuum;
+
+    uint32_t vis_tris = 0u;
+    for (uint32_t f = 0u; f < cw.active_tris; ++f) {
+        if (cw.tri_active[f]) vis_tris++;
+    }
+
+    RtGdPacked out_arr{};
+    RG.ctor_packed_f32(&out_arr, nullptr);
+    int64_t total_floats = static_cast<int64_t>(vis_tris) * 27;
+    const void* sz_args[1] = {&total_floats};
+    int64_t rc_sz = 0;
+    RG.fn_pf32_resize(&out_arr, sz_args, &rc_sz, 1);
+
+    if (total_floats > 0) {
+        float* dst = RG.pf32_idx(&out_arr, 0);
+        size_t wpos = 0u;
+        for (uint32_t f = 0u; f < cw.active_tris; ++f) {
+            if (!cw.tri_active[f]) continue;
+            const uint32_t i0 = cw.tri_i0[f], i1 = cw.tri_i1[f], i2 = cw.tri_i2[f];
+            auto interp_yup = [&](uint32_t idx, float out_p[3]) {
+                const float lx = cw.prev_x[idx] + (cw.pos_x[idx] - cw.prev_x[idx]) * alpha;
+                const float ly = cw.prev_y[idx] + (cw.pos_y[idx] - cw.prev_y[idx]) * alpha;
+                const float lz = cw.prev_z[idx] + (cw.pos_z[idx] - cw.prev_z[idx]) * alpha;
+                out_p[0] = lx; out_p[1] = lz; out_p[2] = -ly;
+            };
+            float p0[3], p1[3], p2[3];
+            interp_yup(i0, p0); interp_yup(i1, p1); interp_yup(i2, p2);
+            const float e1x = p1[0] - p0[0], e1y = p1[1] - p0[1], e1z = p1[2] - p0[2];
+            const float e2x = p2[0] - p0[0], e2y = p2[1] - p0[1], e2z = p2[2] - p0[2];
+            float nx = e1y * e2z - e1z * e2y;
+            float ny = e1z * e2x - e1x * e2z;
+            float nz = e1x * e2y - e1y * e2x;
+            const float nl2 = nx * nx + ny * ny + nz * nz;
+            if (nl2 > 1e-10f) {
+                const float invl = render_fast_rsqrt(nl2);
+                nx *= invl; ny *= invl; nz *= invl;
+            } else {
+                nx = 0.0f; ny = 1.0f; nz = 0.0f;
+            }
+            const uint32_t bid = cw.tri_body[f];
+            const bool is_shell = (cw.bodies[bid].kind == vgm_rt::CONT_BODY_SHELL_SHEET);
+            // Color-code volumetric Neo-Hookean blocks (bright cyan-emerald) vs elastoplastic tearing banners (coral-gold)
+            float cr = is_shell ? 1.00f : ((bid & 1u) ? 0.20f : 0.15f);
+            float cg = is_shell ? 0.42f : ((bid & 1u) ? 0.96f : 0.78f);
+            float cb = is_shell ? 0.15f : ((bid & 1u) ? 0.52f : 1.00f);
+
+            const float* pts[3] = {p0, p1, p2};
+            for (int v = 0; v < 3; ++v) {
+                dst[wpos++] = pts[v][0]; dst[wpos++] = pts[v][1]; dst[wpos++] = pts[v][2];
+                dst[wpos++] = nx;        dst[wpos++] = ny;        dst[wpos++] = nz;
+                dst[wpos++] = cr;        dst[wpos++] = cg;        dst[wpos++] = cb;
+            }
+        }
+    }
+
+    RG.variant_from[GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY](r_ret, &out_arr);
+    RG.dtor_packed_f32(&out_arr);
     r_err->error = GDEXTENSION_CALL_OK;
 }
 
@@ -957,6 +1066,11 @@ static void rt_call_step_frame_and_flush(void*, GDExtensionClassInstancePtr p_in
     rt_dict_set_f64(&dict, "total_flush_us", self->last_total_flush_us);
     rt_dict_set_i64(&dict, "active_entities", self->world.entities.active_count);
     rt_dict_set_i64(&dict, "active_projectiles", self->world.projectiles.active_count);
+    rt_dict_set_i64(&dict, "continuum_nodes", self->world.continuum.active_nodes);
+    rt_dict_set_f64(&dict, "continuum_grad_us", self->world.last_profile.continuum_grad_us);
+    rt_dict_set_f64(&dict, "continuum_step_us", self->world.last_profile.continuum_step_us);
+    rt_dict_set_f64(&dict, "continuum_dat_us", self->world.last_profile.continuum_dat_us);
+    rt_dict_set_f64(&dict, "continuum_total_us", self->world.last_profile.continuum_total_us);
     RG.variant_from[GDEXTENSION_VARIANT_TYPE_DICTIONARY](r_ret, &dict);
     RG.dtor_dict(&dict);
     r_err->error = GDEXTENSION_CALL_OK;
@@ -1010,6 +1124,12 @@ static void rt_call_get_stats(void*, GDExtensionClassInstancePtr p_inst, const G
     rt_dict_set_f64(&dict, "player_x", w.player.pos.x);
     rt_dict_set_f64(&dict, "player_y", w.player.pos.y);
     rt_dict_set_f64(&dict, "player_z", w.player.pos.z);
+    rt_dict_set_i64(&dict, "continuum_nodes", w.continuum.active_nodes);
+    rt_dict_set_i64(&dict, "continuum_tris", w.continuum.active_tris);
+    rt_dict_set_i64(&dict, "continuum_fractures", static_cast<int64_t>(w.continuum.total_fractures));
+    rt_dict_set_i64(&dict, "continuum_plastic_yields", static_cast<int64_t>(w.continuum.total_plastic_yields));
+    rt_dict_set_i64(&dict, "continuum_penetrations", static_cast<int64_t>(w.continuum.total_world_penetrations));
+    rt_dict_set_i64(&dict, "continuum_impacts", static_cast<int64_t>(w.continuum.total_projectile_impacts));
     rt_dict_set_str(&dict, "state_hash_hex", hbuf);
     RG.variant_from[GDEXTENSION_VARIANT_TYPE_DICTIONARY](r_ret, &dict);
     RG.dtor_dict(&dict);
@@ -1196,6 +1316,10 @@ extern "C" void vgm_rt_gdext_register() {
     });
     rt_bind_method(cls_sn, "spawn_projectiles", rt_call_spawn_projectiles, GDEXTENSION_VARIANT_TYPE_NIL, {
         GDEXTENSION_VARIANT_TYPE_INT,
+    });
+    rt_bind_method(cls_sn, "spawn_continuum_demo", rt_call_spawn_continuum_demo, GDEXTENSION_VARIANT_TYPE_NIL, {});
+    rt_bind_method(cls_sn, "pack_continuum_tris", rt_call_pack_continuum_tris, GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT32_ARRAY, {
+        GDEXTENSION_VARIANT_TYPE_FLOAT,
     });
     rt_bind_method(cls_sn, "set_stress_sustain", rt_call_set_stress_sustain, GDEXTENSION_VARIANT_TYPE_NIL, {
         GDEXTENSION_VARIANT_TYPE_BOOL, GDEXTENSION_VARIANT_TYPE_INT,

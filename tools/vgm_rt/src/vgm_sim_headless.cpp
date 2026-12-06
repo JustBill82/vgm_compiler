@@ -277,6 +277,371 @@ int run_invariant_self_tests() {
     return 0;
 }
 
+int run_continuum_falsification_gates(const std::string& phys_mmap_path, const std::string& gate_json_path) {
+    // =========================================================================
+    // GATE G1: Degenerate Flattened (det(F)==0) & Random Vertex-Scrambled Recovery
+    // =========================================================================
+    std::vector<double> g1_flat_curve, g1_scram_curve;
+    double g1_flat_err = 1.0, g1_scram_err = 1.0;
+    {
+        // G1a: Completely flattened pancake (z = 1.5 for every vertex -> det(F) == 0 on all 40 tets!)
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 256u; cfg.max_continuum_tets = 512u;
+        cfg.max_continuum_tris = 512u; cfg.max_continuum_hinges = 256u;
+        cfg.continuum_iters = 12u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 101;
+        w.collision.has_terrain_mesh = false;
+        w.collision.default_ground_z = -50.0f; // Free space for pure volumetric recovery!
+        w.continuum.cfg.gravity_z = 0.0f;
+
+        uint32_t b = w.continuum.spawn_tet_block({-0.5f, -0.5f, 1.0f}, {1.0f, 1.0f, 1.0f},
+                                                 2u, 2u, 2u, 400.0f, 1.2e5f, 0.32f, 0.0f, 0.0f);
+        if (b == INVALID_DENSE) return 102;
+        const double v_rest = w.continuum.body_rest_volume(b);
+        for (uint32_t i = 0u; i < w.continuum.active_nodes; ++i) {
+            w.continuum.pos_z[i] = 1.5f;
+            w.continuum.prev_z[i] = 1.5f;
+        }
+        const double v0 = w.continuum.body_signed_volume(b);
+        if (std::fabs(v0) > 1e-6) {
+            std::fprintf(stderr, "FAIL G1a: Expected flattened det(F)==0 (vol=%.6f)\n", v0);
+            return 103;
+        }
+        g1_flat_curve.push_back(v0 / v_rest);
+        for (uint32_t s = 1u; s <= 120u; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 12u);
+            if (w.continuum.has_any_non_finite()) {
+                std::fprintf(stderr, "FAIL G1a: NaN/Inf at flattened recovery step %u!\n", s);
+                return 104;
+            }
+            if ((s % 5u) == 0u) g1_flat_curve.push_back(w.continuum.body_signed_volume(b) / v_rest);
+        }
+        const double v_end = w.continuum.body_signed_volume(b);
+        g1_flat_err = std::fabs(v_end - v_rest) / v_rest;
+        if (g1_flat_err >= 0.01 || w.arena_overflow_allocs() != 0u) {
+            std::fprintf(stderr, "FAIL G1a: Flattened recovery vol=%.4f / rest=%.4f (err=%.3f%% >= 1%%)\n",
+                         v_end, v_rest, g1_flat_err * 100.0);
+            return 105;
+        }
+    }
+    {
+        // G1b: Deterministic random vertex scrambling (severe inversions det(F) < 0 + collinearity)
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 256u; cfg.max_continuum_tets = 512u;
+        cfg.max_continuum_tris = 512u; cfg.max_continuum_hinges = 256u;
+        cfg.continuum_iters = 12u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 106;
+        w.collision.has_terrain_mesh = false;
+        w.collision.default_ground_z = -50.0f;
+        w.continuum.cfg.gravity_z = 0.0f;
+
+        uint32_t b = w.continuum.spawn_tet_block({-0.5f, -0.5f, 1.0f}, {1.0f, 1.0f, 1.0f},
+                                                 2u, 2u, 2u, 400.0f, 1.4e5f, 0.32f, 0.0f, 0.0f);
+        if (b == INVALID_DENSE) return 107;
+        const double v_rest = w.continuum.body_rest_volume(b);
+        Pcg32 prng;
+        prng.seed(0xC0FFEE1234ull, 0x9E3779B97F4A7C15ull);
+        for (uint32_t i = 0u; i < w.continuum.active_nodes; ++i) {
+            w.continuum.pos_x[i] = prng.next_range(-0.6f, 0.6f);
+            w.continuum.pos_y[i] = prng.next_range(-0.6f, 0.6f);
+            w.continuum.pos_z[i] = 1.5f + prng.next_range(-0.6f, 0.6f);
+            w.continuum.prev_x[i] = w.continuum.pos_x[i];
+            w.continuum.prev_y[i] = w.continuum.pos_y[i];
+            w.continuum.prev_z[i] = w.continuum.pos_z[i];
+        }
+        g1_scram_curve.push_back(w.continuum.body_signed_volume(b) / v_rest);
+        for (uint32_t s = 1u; s <= 120u; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 12u);
+            if (w.continuum.has_any_non_finite()) {
+                std::fprintf(stderr, "FAIL G1b: NaN/Inf at scrambled recovery step %u!\n", s);
+                return 108;
+            }
+            if ((s % 5u) == 0u) g1_scram_curve.push_back(w.continuum.body_signed_volume(b) / v_rest);
+        }
+        const double v_end = w.continuum.body_signed_volume(b);
+        g1_scram_err = std::fabs(v_end - v_rest) / v_rest;
+        if (g1_scram_err >= 0.01 || w.arena_overflow_allocs() != 0u) {
+            std::fprintf(stderr, "FAIL G1b: Scrambled recovery vol=%.4f / rest=%.4f (err=%.3f%% >= 1%%)\n",
+                         v_end, v_rest, g1_scram_err * 100.0);
+            return 109;
+        }
+    }
+    std::printf("[CONTINUUM G1 PASS] Flattened (det=0) err=%.3f%% (<1%%), Scrambled err=%.3f%% (<1%%) in 120 steps, 0 NaN/Inf\n",
+                g1_flat_err * 100.0, g1_scram_err * 100.0);
+
+    // =========================================================================
+    // GATE G2: 100x Stiffness (10 kPa <-> 1 MPa) & 100x Mass Ratio (10 <-> 1000 kg/m^3)
+    // =========================================================================
+    double g2_stiff_vol_ratio = 0.0, g2_mass_vol_ratio = 0.0;
+    double g2_stiff_rms_init = 0.0, g2_stiff_rms_final = 0.0;
+    {
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 256u; cfg.max_continuum_tets = 512u;
+        cfg.max_continuum_tris = 512u; cfg.max_continuum_hinges = 256u;
+        cfg.continuum_iters = 10u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 110;
+        w.collision.has_terrain_mesh = false;
+        w.collision.default_ground_z = -20.0f;
+
+        // Bar A: alternating 10 kPa & 1 MPa (100x stiffness ratio!) pinned at ix==0
+        uint32_t bA = w.continuum.spawn_tet_block({0.0f, 0.0f, 2.0f}, {2.0f, 0.5f, 0.5f},
+                                                  4u, 1u, 1u, 300.0f, 1.0e4f, 0.30f, 0.3f, 0.0f);
+        for (uint32_t c = 0u; c < 4u; ++c) {
+            const float E = ((c & 1u) == 0u) ? 1.0e4f : 1.0e6f; // 10 kPa vs 1 MPa!
+            for (uint32_t t = c * 5u; t < (c + 1u) * 5u; ++t) {
+                w.continuum.set_tet_material(t, E, 0.30f);
+            }
+        }
+        // Pin left face (x == 0.0)
+        for (uint32_t i = w.continuum.bodies[bA].node_begin; i < w.continuum.bodies[bA].node_end; ++i) {
+            if (w.continuum.pos_x[i] < 0.01f) {
+                w.continuum.node_flags[i] |= CONT_NODE_PINNED;
+                w.continuum.inv_mass[i] = 0.0f;
+            }
+        }
+        w.continuum.recompute_body_base_stiffness(bA);
+
+        // Bar B: alternating 10 kg/m^3 & 1000 kg/m^3 (100x mass ratio!) pinned at ix==0
+        uint32_t bB = w.continuum.spawn_tet_block({0.0f, 3.0f, 2.0f}, {2.0f, 0.5f, 0.5f},
+                                                  4u, 1u, 1u, 10.0f, 8.0e4f, 0.30f, 0.3f, 0.0f);
+        for (uint32_t i = w.continuum.bodies[bB].node_begin; i < w.continuum.bodies[bB].node_end; ++i) {
+            if (w.continuum.pos_x[i] < 0.01f) {
+                w.continuum.node_flags[i] |= CONT_NODE_PINNED;
+                w.continuum.inv_mass[i] = 0.0f;
+            } else if (w.continuum.pos_x[i] > 0.75f && w.continuum.pos_x[i] < 1.35f) {
+                w.continuum.set_node_mass(i, w.continuum.mass[i] * 100.0f); // 100x mass contrast!
+            }
+        }
+        w.continuum.recompute_body_base_stiffness(bB);
+
+        const double vA0 = w.continuum.body_rest_volume(bA);
+        const double vB0 = w.continuum.body_rest_volume(bB);
+        for (uint32_t s = 0u; s < 120u; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 10u);
+            if (w.continuum.has_any_non_finite()) {
+                std::fprintf(stderr, "FAIL G2: NaN/Inf under 100x stiffness/mass ratio at step %u!\n", s);
+                return 111;
+            }
+            if (s == 0u) g2_stiff_rms_init = w.continuum.bodies[bA].prev_grad_rms;
+        }
+        g2_stiff_rms_final = w.continuum.bodies[bA].prev_grad_rms;
+        g2_stiff_vol_ratio = w.continuum.body_signed_volume(bA) / vA0;
+        g2_mass_vol_ratio  = w.continuum.body_signed_volume(bB) / vB0;
+        if (g2_stiff_vol_ratio < 0.70 || g2_stiff_vol_ratio > 1.30 ||
+            g2_mass_vol_ratio < 0.70  || g2_mass_vol_ratio > 1.30) {
+            std::fprintf(stderr, "FAIL G2: Volume destabilized (100x stiff=%.3f, 100x mass=%.3f)\n",
+                         g2_stiff_vol_ratio, g2_mass_vol_ratio);
+            return 112;
+        }
+    }
+    std::printf("[CONTINUUM G2 PASS] 100x Stiffness (10kPa/1MPa) vol=%.3f, 100x Mass (10/1000) vol=%.3f @ K=10, 0 NaN/Inf\n",
+                g2_stiff_vol_ratio, g2_mass_vol_ratio);
+
+    // =========================================================================
+    // GATE G3: Zero-Penetration (DAT + .vgm_phys) & Monotonic Friction mu in {0.1, 0.5, 1.0}
+    // =========================================================================
+    double slips[3] = {0.0, 0.0, 0.0};
+    const float mus[3] = {0.1f, 0.5f, 1.0f};
+    uint64_t g3_total_pens = 0u;
+    for (int mi = 0; mi < 3; ++mi) {
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 256u; cfg.max_continuum_tets = 512u;
+        cfg.max_continuum_tris = 512u; cfg.max_continuum_hinges = 256u;
+        cfg.continuum_iters = 10u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 120;
+        w.collision.has_terrain_mesh = false;
+        w.collision.default_ground_z = 0.0f;
+        // Add analytical vertical wall at x=6.0 + dynamic stamped barricade at (3.2, 2.5)
+        OrientedBox wall{};
+        wall.center = {6.5f, 0.0f, 2.0f};
+        wall.half_extents = {0.5f, 8.0f, 3.0f};
+        wall.cos_yaw = 1.0f; wall.sin_yaw = 0.0f;
+        w.collision.boxes.push_back(wall);
+        w.finalize_world_geometry();
+        w.stamp_dynamic_obstacle(3.2f, 2.5f, 0.8f);
+
+        uint32_t b = w.continuum.spawn_tet_block({0.0f, -0.3f, 0.06f}, {0.6f, 0.6f, 0.4f},
+                                                 2u, 2u, 1u, 350.0f, 6.0e4f, 0.30f, mus[mi], 0.0f);
+        w.continuum.bodies[b].damping_rayleigh = 0.0f; // Pure Coulomb friction test!
+        const Vec3f c0 = w.continuum.body_centroid(b);
+        for (uint32_t i = 0u; i < w.continuum.active_nodes; ++i) {
+            w.continuum.vel_x[i] = 4.5f;
+            w.continuum.vel_z[i] = -1.5f; // Slam downward while sliding horizontally!
+        }
+        for (uint32_t s = 0u; s < 75u; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 10u);
+            if (w.continuum.has_any_non_finite()) return 121;
+        }
+        const Vec3f c1 = w.continuum.body_centroid(b);
+        slips[mi] = static_cast<double>(c1.x - c0.x);
+        g3_total_pens += w.continuum.total_world_penetrations;
+    }
+    // Also test violent slam directly over real compiled Spis Castle .vgm_phys (if provided)
+    uint64_t g3_spis_pens = 0u;
+    if (!phys_mmap_path.empty()) {
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 512u; cfg.max_continuum_tets = 1024u;
+        cfg.max_continuum_tris = 1024u; cfg.max_continuum_hinges = 512u;
+        cfg.continuum_iters = 10u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 122;
+        if (!w.load_compiled_phys(phys_mmap_path)) return 123;
+        w.stamp_dynamic_obstacle(w.cfg.arena_center_x + 3.0f, w.cfg.arena_center_y, 1.5f);
+        w.spawn_continuum_arena_demo();
+        // Slam all bodies violently toward terrain & stamped barricade!
+        for (uint32_t i = 0u; i < w.continuum.active_nodes; ++i) {
+            if ((w.continuum.node_flags[i] & CONT_NODE_PINNED) == 0u) {
+                w.continuum.vel_x[i] = -6.0f;
+                w.continuum.vel_z[i] = -8.0f;
+            }
+        }
+        for (uint32_t s = 0u; s < 90u; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 10u);
+            if (w.continuum.has_any_non_finite()) return 124;
+        }
+        g3_spis_pens = w.continuum.total_world_penetrations;
+        g3_total_pens += g3_spis_pens;
+    }
+    if (g3_total_pens != 0u) {
+        std::fprintf(stderr, "FAIL G3: DAT penetration violation! total_pens=%llu (spis=%llu)\n",
+                     static_cast<unsigned long long>(g3_total_pens),
+                     static_cast<unsigned long long>(g3_spis_pens));
+        return 125;
+    }
+    if (!(slips[0] > slips[1] + 0.05 && slips[1] > slips[2] + 0.05)) {
+        std::fprintf(stderr, "FAIL G3: Non-monotonic Coulomb friction slips: mu=0.1->%.3fm, 0.5->%.3fm, 1.0->%.3fm\n",
+                     slips[0], slips[1], slips[2]);
+        return 126;
+    }
+    std::printf("[CONTINUUM G3 PASS] DAT penetrations=0 (spis_mmap_pens=%llu), Monotonic Coulomb slip: mu0.1=%.3fm > mu0.5=%.3fm > mu1.0=%.3fm\n",
+                static_cast<unsigned long long>(g3_spis_pens), slips[0], slips[1], slips[2]);
+
+    // =========================================================================
+    // GATE G4: Elastoplastic Permanent Dent + Zero-Alloc Topological Fracture
+    // =========================================================================
+    double g4_plastic_rad = 0.0;
+    uint64_t g4_fractures = 0u;
+    double g4_mass_err = 0.0;
+    {
+        // G4a: Elastoplastic permanent dent persisting after load removal
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 256u; cfg.max_continuum_tets = 128u;
+        cfg.max_continuum_tris = 512u; cfg.max_continuum_hinges = 512u;
+        cfg.continuum_iters = 10u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 130;
+        w.collision.has_terrain_mesh = false;
+        w.collision.default_ground_z = -10.0f;
+        w.continuum.cfg.gravity_z = 0.0f;
+
+        uint32_t b = w.continuum.spawn_shell_sheet({-1.0f, 0.0f, 1.0f}, 2.0f, 2.0f,
+                                                   4u, 4u, 0.04f,
+                                                   250.0f, 6.0e4f, 0.30f,
+                                                   12.0f, 0.12f, 0.20f,
+                                                   0.3f, 0.0f, true, true);
+        // Pin bottom corners too so sheet resists projectile into a deep crease!
+        const uint32_t nb0 = w.continuum.bodies[b].node_begin;
+        w.continuum.node_flags[nb0 + 0u] |= CONT_NODE_PINNED; w.continuum.inv_mass[nb0 + 0u] = 0.0f;
+        w.continuum.node_flags[nb0 + 4u] |= CONT_NODE_PINNED; w.continuum.inv_mass[nb0 + 4u] = 0.0f;
+
+        // Fire moderate swept projectile into sheet center (0, 0, 2.0) along +Y
+        float ht = 0.0f; Vec3f hp{};
+        bool hit = w.continuum.apply_swept_projectile_impact({0.0f, -1.0f, 2.0f}, {0.0f, 1.0f, 2.0f},
+                                                             0.35f, {0.0f, 28.0f, 0.0f}, 40.0f, ht, hp);
+        if (!hit) { std::fprintf(stderr, "FAIL G4a: Projectile missed sheet!\n"); return 131; }
+        for (uint32_t s = 0u; s < 35u; ++s) w.continuum.step(w.collision, FIXED_DT, 10u);
+        // Unload & damp velocities completely -> verify permanent plastic dent persists!
+        for (uint32_t i = 0u; i < w.continuum.active_nodes; ++i) {
+            w.continuum.vel_x[i] = w.continuum.vel_y[i] = w.continuum.vel_z[i] = 0.0f;
+        }
+        for (uint32_t s = 0u; s < 45u; ++s) w.continuum.step(w.collision, FIXED_DT, 10u);
+        g4_plastic_rad = w.continuum.max_abs_plastic_angle(b);
+        if (g4_plastic_rad < 0.08 || w.continuum.total_plastic_yields == 0u) {
+            std::fprintf(stderr, "FAIL G4a: Expected permanent plastic dent (>0.08 rad), got %.4f rad (yields=%llu)\n",
+                         g4_plastic_rad, static_cast<unsigned long long>(w.continuum.total_plastic_yields));
+            return 132;
+        }
+    }
+    {
+        // G4b: High-momentum projectile tensile fracture with 0 heap allocs & exact mass conservation
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 256u; cfg.max_continuum_tets = 128u;
+        cfg.max_continuum_tris = 512u; cfg.max_continuum_hinges = 512u;
+        cfg.continuum_iters = 10u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 133;
+        w.collision.has_terrain_mesh = false;
+        w.collision.default_ground_z = -10.0f;
+        w.continuum.cfg.gravity_z = 0.0f;
+
+        uint32_t b = w.continuum.spawn_shell_sheet({-1.0f, 0.0f, 1.0f}, 2.0f, 2.0f,
+                                                   4u, 4u, 0.04f,
+                                                   250.0f, 4.0e4f, 0.30f,
+                                                   4.0f, 0.12f, 0.20f,
+                                                   0.3f, 0.28f, true, true);
+        const uint32_t nb0 = w.continuum.bodies[b].node_begin;
+        w.continuum.node_flags[nb0 + 0u] |= CONT_NODE_PINNED; w.continuum.inv_mass[nb0 + 0u] = 0.0f;
+        w.continuum.node_flags[nb0 + 4u] |= CONT_NODE_PINNED; w.continuum.inv_mass[nb0 + 4u] = 0.0f;
+        const double m0 = w.continuum.total_nodal_mass();
+
+        // Fire high-momentum bolt through center via live step_projectiles coupling!
+        w.spawn_projectile({0.0f, -0.8f, 2.0f}, {0.0f, 75.0f, 0.0f}, 90.0f, 0.35f, 1.0f, 0u, 0u);
+        for (uint32_t s = 0u; s < 40u; ++s) {
+            w.step_tick(InputCommand{});
+            if (w.continuum.has_any_non_finite()) return 134;
+        }
+        const double m1 = w.continuum.total_nodal_mass();
+        g4_fractures = w.continuum.total_fractures;
+        g4_mass_err = std::fabs(m1 - m0);
+        if (g4_fractures == 0u || g4_mass_err > 1e-4 || w.arena_overflow_allocs() != 0u) {
+            std::fprintf(stderr, "FAIL G4b: Fracture failed (frac=%llu, mass_err=%.6f, ovf=%llu)\n",
+                         static_cast<unsigned long long>(g4_fractures), g4_mass_err,
+                         static_cast<unsigned long long>(w.arena_overflow_allocs()));
+            return 135;
+        }
+    }
+    std::printf("[CONTINUUM G4 PASS] Permanent plastic dent=%.3f rad (>0.08), Topological fractures=%llu, mass_err=%.2e, overflow=0\n",
+                g4_plastic_rad, static_cast<unsigned long long>(g4_fractures), g4_mass_err);
+
+    if (!gate_json_path.empty()) {
+        std::ofstream ofs(gate_json_path);
+        ofs << std::fixed << std::setprecision(5);
+        ofs << "{\n"
+            << "  \"g1_flattened_vol_err\": " << g1_flat_err << ",\n"
+            << "  \"g1_scrambled_vol_err\": " << g1_scram_err << ",\n"
+            << "  \"g1_flat_curve\": [";
+        for (size_t i = 0; i < g1_flat_curve.size(); ++i) ofs << (i ? "," : "") << g1_flat_curve[i];
+        ofs << "],\n  \"g1_scram_curve\": [";
+        for (size_t i = 0; i < g1_scram_curve.size(); ++i) ofs << (i ? "," : "") << g1_scram_curve[i];
+        ofs << "],\n"
+            << "  \"g2_stiff100x_vol_ratio\": " << g2_stiff_vol_ratio << ",\n"
+            << "  \"g2_mass100x_vol_ratio\": " << g2_mass_vol_ratio << ",\n"
+            << "  \"g2_stiff_rms_init\": " << g2_stiff_rms_init << ",\n"
+            << "  \"g2_stiff_rms_final\": " << g2_stiff_rms_final << ",\n"
+            << "  \"g3_total_penetrations\": " << g3_total_pens << ",\n"
+            << "  \"g3_spis_penetrations\": " << g3_spis_pens << ",\n"
+            << "  \"g3_slip_mu_0p1\": " << slips[0] << ",\n"
+            << "  \"g3_slip_mu_0p5\": " << slips[1] << ",\n"
+            << "  \"g3_slip_mu_1p0\": " << slips[2] << ",\n"
+            << "  \"g4_permanent_plastic_rad\": " << g4_plastic_rad << ",\n"
+            << "  \"g4_fractures\": " << g4_fractures << ",\n"
+            << "  \"g4_mass_err\": " << g4_mass_err << "\n"
+            << "}\n";
+    }
+    return 0;
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -293,6 +658,8 @@ int main(int argc, char** argv) {
     bool sustain_bolts = true;
     bool sustain_swarm = false;
     bool run_invariants = false;
+    bool run_continuum_gates = false;
+    bool continuum_demo = false;
     std::string vgm_path;
     std::string colliders_path;
     std::string compile_phys_path;
@@ -300,6 +667,7 @@ int main(int argc, char** argv) {
     std::string record_replay_path;
     std::string play_replay_path;
     std::string json_out_path;
+    std::string continuum_gate_json_path;
     std::string snapshot_out_path;
 
     for (int i = 1; i < argc; ++i) {
@@ -312,6 +680,9 @@ int main(int argc, char** argv) {
             return argv[++i];
         };
         if (a == "--test-invariants") run_invariants = true;
+        else if (a == "--test-continuum-gates") run_continuum_gates = true;
+        else if (a == "--continuum-demo") continuum_demo = true;
+        else if (a == "--continuum-gate-json") continuum_gate_json_path = next_val("--continuum-gate-json");
         else if (a == "--arena-vgm") vgm_path = next_val("--arena-vgm");
         else if (a == "--colliders") colliders_path = next_val("--colliders");
         else if (a == "--compile-phys") compile_phys_path = next_val("--compile-phys");
@@ -335,6 +706,11 @@ int main(int argc, char** argv) {
 
     if (run_invariants) {
         int rc = run_invariant_self_tests();
+        if (rc != 0) return rc;
+        if (!run_continuum_gates && n_ticks == 0u) return 0;
+    }
+    if (run_continuum_gates) {
+        int rc = run_continuum_falsification_gates(phys_mmap_path, continuum_gate_json_path);
         if (rc != 0) return rc;
         if (n_ticks == 0u) return 0;
     }
@@ -411,6 +787,7 @@ int main(int argc, char** argv) {
 
     world.spawn_swarm_ring(n_entities, 4.0f, cfg.arena_half_extent * 0.875f);
     if (n_projectiles > 0u) world.spawn_projectile_volley(n_projectiles);
+    if (continuum_demo) world.spawn_continuum_arena_demo();
 
     if (!record_replay_path.empty()) {
         replay.hdr.seed = cfg.seed;
@@ -426,6 +803,7 @@ int main(int argc, char** argv) {
     std::vector<double> tick_us_samples;
     tick_us_samples.reserve(n_ticks);
     double sum_spatial = 0.0, sum_ff = 0.0, sum_swarm = 0.0, sum_merge = 0.0, sum_proj = 0.0;
+    double sum_c_grad = 0.0, sum_c_step = 0.0, sum_c_dat = 0.0, sum_c_tot = 0.0;
 
     auto t0 = std::chrono::steady_clock::now();
     for (uint32_t t = 0u; t < n_ticks; ++t) {
@@ -449,6 +827,10 @@ int main(int argc, char** argv) {
         sum_swarm   += world.last_profile.swarm_us;
         sum_merge   += world.last_profile.merge_us;
         sum_proj    += world.last_profile.projectile_us;
+        sum_c_grad  += world.last_profile.continuum_grad_us;
+        sum_c_step  += world.last_profile.continuum_step_us;
+        sum_c_dat   += world.last_profile.continuum_dat_us;
+        sum_c_tot   += world.last_profile.continuum_total_us;
     }
     auto t1 = std::chrono::steady_clock::now();
 
@@ -515,7 +897,23 @@ int main(int argc, char** argv) {
             << "    \"spatial_csr_us\": " << (sum_spatial * inv_n) << ",\n"
             << "    \"swarm_us\": " << (sum_swarm * inv_n) << ",\n"
             << "    \"merge_us\": " << (sum_merge * inv_n) << ",\n"
-            << "    \"projectile_us\": " << (sum_proj * inv_n) << "\n"
+            << "    \"projectile_us\": " << (sum_proj * inv_n) << ",\n"
+            << "    \"continuum_grad_us\": " << (sum_c_grad * inv_n) << ",\n"
+            << "    \"continuum_step_us\": " << (sum_c_step * inv_n) << ",\n"
+            << "    \"continuum_dat_us\": " << (sum_c_dat * inv_n) << ",\n"
+            << "    \"continuum_total_us\": " << (sum_c_tot * inv_n) << "\n"
+            << "  },\n"
+            << "  \"continuum\": {\n"
+            << "    \"active_nodes\": " << world.continuum.active_nodes << ",\n"
+            << "    \"active_tets\": " << world.continuum.active_tets << ",\n"
+            << "    \"active_tris\": " << world.continuum.active_tris << ",\n"
+            << "    \"active_hinges\": " << world.continuum.active_hinges << ",\n"
+            << "    \"active_bodies\": " << world.continuum.active_bodies << ",\n"
+            << "    \"total_fractures\": " << world.continuum.total_fractures << ",\n"
+            << "    \"total_plastic_yields\": " << world.continuum.total_plastic_yields << ",\n"
+            << "    \"total_projectile_impacts\": " << world.continuum.total_projectile_impacts << ",\n"
+            << "    \"total_world_penetrations\": " << world.continuum.total_world_penetrations << ",\n"
+            << "    \"total_broadphase_builds\": " << world.continuum.total_broadphase_builds << "\n"
             << "  },\n"
             << "  \"state_hash_hex\": \"0x" << std::hex << std::setw(16) << std::setfill('0') << final_hash << "\"\n"
             << "}\n";

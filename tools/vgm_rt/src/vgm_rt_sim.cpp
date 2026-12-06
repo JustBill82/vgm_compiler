@@ -39,6 +39,12 @@ bool VgmRtWorld::init(const WorldConfig& config) noexcept {
 
     const uint32_t ecap = round_up_16(cfg.max_entities);
     const uint32_t pcap = round_up_16(cfg.max_projectiles);
+    ContinuumConfig ccfg{};
+    ccfg.max_nodes    = cfg.max_continuum_nodes;
+    ccfg.max_tets     = cfg.max_continuum_tets;
+    ccfg.max_tris     = cfg.max_continuum_tris;
+    ccfg.max_hinges   = cfg.max_continuum_hinges;
+    ccfg.solver_iters = cfg.continuum_iters;
     size_t total_bytes =
         EntitySoA::required_bytes(cfg.max_entities) +
         ProjectileSoA::required_bytes(cfg.max_projectiles) +
@@ -50,6 +56,7 @@ bool VgmRtWorld::init(const WorldConfig& config) noexcept {
         3u * AlignedSlab::measure_array_bytes(sizeof(uint32_t), ecap) +
         2u * AlignedSlab::measure_array_bytes(sizeof(float), ecap) +
         AlignedSlab::measure_array_bytes(sizeof(uint32_t), pcap) +
+        ContinuumWorld::required_bytes(ccfg) +
         4096u;
 
     if (!slab.init(total_bytes)) return false;
@@ -69,6 +76,7 @@ bool VgmRtWorld::init(const WorldConfig& config) noexcept {
     rep_y_        = slab.alloc_array<float>(ecap);
     dead_bolts_   = slab.alloc_array<uint32_t>(pcap);
     if (!dead_bolts_) return false;
+    if (ccfg.max_nodes > 0u && !continuum.bind(slab, ccfg)) return false;
 
     reset_simulation();
     return slab.overflow_allocs == 0u;
@@ -78,6 +86,7 @@ void VgmRtWorld::reset_simulation() noexcept {
     entities.clear();
     projectiles.clear();
     pickups.clear();
+    continuum.clear();
     merge_events.clear_frame();
     merge_events.total_pushed = 0u;
     hit_events.clear_frame();
@@ -1445,6 +1454,18 @@ void VgmRtWorld::step_projectiles() noexcept {
             continue;
         }
 
+        if (continuum.active_nodes > 0u) {
+            float c_t = 2.0f;
+            Vec3f c_pt{};
+            if (continuum.apply_swept_projectile_impact(p0, p1, pr, v, pdmg[i], c_t, c_pt)) {
+                ppx[i] = c_pt.x;
+                ppy[i] = c_pt.y;
+                ppz[i] = c_pt.z;
+                dead[n_dead++] = i;
+                continue;
+            }
+        }
+
         if (world_hit.hit) {
             if (world_hit.prim_kind != 3u && std::fabs(world_hit.normal.z) < 0.5f && pttl[i] > 0.30f) {
                 const float vn = v.x * world_hit.normal.x + v.y * world_hit.normal.y;
@@ -1475,6 +1496,39 @@ void VgmRtWorld::step_projectiles() noexcept {
     if (any_entity_killed) {
         sweep_pending_kills();
     }
+}
+
+void VgmRtWorld::spawn_continuum_arena_demo() noexcept {
+    // Subject-agnostic deformable & fracturable continuum complex anchored relative to arena center!
+    auto ground_at = [&](float x, float y) -> float {
+        GroundHit gh = collision.query_ground(x, y, cfg.arena_center_z + 10.0f, 30.0f);
+        return gh.valid ? gh.z : cfg.arena_center_z;
+    };
+
+    // 1) Volumetric Stable Neo-Hookean Tet Block A (dropping & bouncing cleanly onto courtyard terrain)
+    const float ax = cfg.arena_center_x + 4.5f;
+    const float ay = cfg.arena_center_y + 2.5f;
+    const float az = ground_at(ax, ay) + 1.8f;
+    continuum.spawn_tet_block({ax - 0.9f, ay - 0.9f, az}, {1.8f, 1.8f, 1.4f},
+                              3u, 3u, 2u, 420.0f, 8.5e4f, 0.34f, 0.45f, 0.0f);
+
+    // 2) Volumetric Stable Neo-Hookean Tet Block B (sloping toward terrain & interacting with bolts)
+    const float bx = cfg.arena_center_x - 5.2f;
+    const float by = cfg.arena_center_y + 3.2f;
+    const float bz = ground_at(bx, by) + 2.2f;
+    continuum.spawn_tet_block({bx - 0.8f, by - 0.8f, bz}, {1.6f, 1.6f, 1.2f},
+                              3u, 3u, 2u, 380.0f, 6.5e4f, 0.32f, 0.35f, 0.0f);
+
+    // 3) Pinned Vertical Elastoplastic & Fracturable Curtain Banner right across bolt volley path!
+    const float cx = cfg.arena_center_x - 2.4f;
+    const float cy = cfg.arena_center_y - 4.8f;
+    const float cz = ground_at(cx + 2.4f, cy) + 0.55f;
+    continuum.spawn_shell_sheet({cx, cy, cz}, 4.8f, 3.0f,
+                                6u, 4u, 0.06f,
+                                320.0f, 5.5e4f, 0.30f,
+                                6.0f, 0.16f, 0.25f,
+                                0.40f, 0.55f,
+                                true, true);
 }
 
 void VgmRtWorld::step_tick(const InputCommand& cmd) noexcept {
@@ -1516,6 +1570,13 @@ void VgmRtWorld::step_tick(const InputCommand& cmd) noexcept {
     }
     auto t_pr1 = std::chrono::steady_clock::now();
 
+    // 7) Sovereign Continuum-State Truncated Incremental-Potential Solver (0.00 us when inactive!)
+    if (continuum.active_nodes > 0u) {
+        continuum.step(collision, FIXED_DT);
+    } else {
+        continuum.last_profile = ContinuumProfileUs{};
+    }
+
     // Bob collectible pickups deterministically
     for (uint32_t i = 0u; i < pickups.active_count; ++i) {
         pickups.phase[i] += FIXED_DT * 3.0f;
@@ -1525,12 +1586,16 @@ void VgmRtWorld::step_tick(const InputCommand& cmd) noexcept {
     tick_count++;
     auto t_end = std::chrono::steady_clock::now();
 
-    last_profile.flowfield_us  = std::chrono::duration<double, std::micro>(t_ff1 - t_ff0).count();
-    last_profile.spatial_us    = std::chrono::duration<double, std::micro>(t_sp1 - t_sp0).count();
-    last_profile.swarm_us      = std::chrono::duration<double, std::micro>(t_sw1 - t_sw0).count();
-    last_profile.merge_us      = std::chrono::duration<double, std::micro>(t_mg1 - t_mg0).count();
-    last_profile.projectile_us = std::chrono::duration<double, std::micro>(t_pr1 - t_pr0).count();
-    last_profile.total_us      = std::chrono::duration<double, std::micro>(t_end - t_start).count();
+    last_profile.flowfield_us       = std::chrono::duration<double, std::micro>(t_ff1 - t_ff0).count();
+    last_profile.spatial_us         = std::chrono::duration<double, std::micro>(t_sp1 - t_sp0).count();
+    last_profile.swarm_us           = std::chrono::duration<double, std::micro>(t_sw1 - t_sw0).count();
+    last_profile.merge_us           = std::chrono::duration<double, std::micro>(t_mg1 - t_mg0).count();
+    last_profile.projectile_us      = std::chrono::duration<double, std::micro>(t_pr1 - t_pr0).count();
+    last_profile.continuum_grad_us  = continuum.last_profile.grad_us;
+    last_profile.continuum_step_us  = continuum.last_profile.step_us;
+    last_profile.continuum_dat_us   = continuum.last_profile.dat_us;
+    last_profile.continuum_total_us = continuum.last_profile.total_us;
+    last_profile.total_us           = std::chrono::duration<double, std::micro>(t_end - t_start).count();
 }
 
 uint64_t VgmRtWorld::total_active_mass() const noexcept {
@@ -1583,6 +1648,7 @@ uint64_t VgmRtWorld::compute_state_hash() const noexcept {
         h.feed_f32(projectiles.vel_y[i]);
         h.feed_f32(projectiles.ttl[i]);
     }
+    continuum.feed_state_hash(h);
     return h.finish();
 }
 

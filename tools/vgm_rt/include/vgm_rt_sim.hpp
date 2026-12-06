@@ -5,6 +5,7 @@
 
 #include "vgm_rt_arena.hpp"
 #include "vgm_rt_collision.hpp"
+#include "vgm_rt_continuum.hpp"
 #include "vgm_rt_spatial.hpp"
 #include "vgm_rt_telemetry.hpp"
 #include "vgm_rt_types.hpp"
@@ -37,6 +38,7 @@ public:
     SpatialHashCSR        spatial{};
     FlowField128          flowfield{};
     CollisionWorld        collision{};
+    ContinuumWorld        continuum{};
     SlabRing<MergeEvent>  merge_events{};
     SlabRing<HitEvent>    hit_events{};
     PlayerState           player{};
@@ -80,6 +82,8 @@ public:
     void spawn_projectile_volley(uint32_t count) noexcept;
     bool spawn_projectile(const Vec3f& pos, const Vec3f& vel, float damage,
                           float radius, float ttl_s, uint32_t owner, uint16_t spell) noexcept;
+    // Spawn deterministic coupled volumetric + elastoplastic fracturable sheet complex relative to arena center
+    void spawn_continuum_arena_demo() noexcept;
 
     // Direct handle-validated damage helper (respects generational ABA guard + i-frame invulnerability)
     float apply_damage_to_handle(EntityHandle h, float damage, const Vec3f& knockback,
