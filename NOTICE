@@ -47,6 +47,14 @@ remain governed by their own licenses:
   Optional GPU path-tracing engine (`vork 0.6+`), integrated via
   `vgm_core/vork_engine.py`.
 
+- Hermes-Jev (MIT License) & TypeSafe AI Jev API
+  https://github.com/keeltrace/hermes-jev
+  Copyright (c) 2026 Hermes-Jev contributors
+  Optional System One decision runtime (`hermes_jev.client.JevClient` /
+  `hermes_jev.engine.DecisionEngine`, `provider="typesafe"` / `jev-1.14.0`)
+  used by downstream corpus-mining, spatial-graph extraction, and forensic
+  audit scripts under `projects/`.
+
 ===============================================================================
 3. Scientific LiDAR, TLS & Geospatial Datasets Used for Calibration & Tuning
 ===============================================================================
