@@ -1,5 +1,5 @@
 // vgm_forge.cpp — Domain-Agnostic Three-Layer Macro-Cluster DAG & Broken-P1 FEM L2 Compiler
-// Mines & extends ericflo/webgpu-virtual-mesh for native local (Godot 4.7 + VORK 0.6+) workflows:
+// Inspired by & extends ericflo/webgpu-virtual-mesh (Apache-2.0) for native local (Godot 4.7 + VORK 0.6+) workflows:
 //   1. Pure-C++ vertex welding (eliminates Blender for Forma split-vertex GLBs)
 //   2. Sharp-crease detection (>30 deg) + 1D crease QEM planes + Broken-P1 (split-seam)
 //      3-point Hammer-Stroud consistent FEM L2 normal & cavity projection
