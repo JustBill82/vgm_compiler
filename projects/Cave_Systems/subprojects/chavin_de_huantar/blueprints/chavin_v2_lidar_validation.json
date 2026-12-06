@@ -1,0 +1,384 @@
+{
+  "v1_vs_v2_stats": {
+    "V1_Baseline": {
+      "valid_cells": 18132,
+      "mae_m": 1.846,
+      "rmse_m": 3.094,
+      "median_dz_m": 0.18,
+      "p90_abs_dz_m": 4.519,
+      "pct_within_1_5m": 61.31,
+      "pct_within_1_0m": 50.1
+    },
+    "V2_Patched": {
+      "valid_cells": 18132,
+      "mae_m": 1.205,
+      "rmse_m": 2.248,
+      "median_dz_m": 0.052,
+      "p90_abs_dz_m": 2.653,
+      "pct_within_1_5m": 76.15,
+      "pct_within_1_0m": 63.55
+    }
+  },
+  "remaining_v2_clusters": [
+    {
+      "id": "res_forma_09",
+      "kind": "forma_higher_than_lidar",
+      "zone": "building_e_east_south",
+      "area_m2": 114.0,
+      "bbox_xy_m": [
+        93.0,
+        97.0,
+        -112.0,
+        -79.0
+      ],
+      "centroid_xy_m": [
+        95.0,
+        -95.5
+      ],
+      "mean_dz_m": -4.24,
+      "p90_abs_dz_m": 5.16,
+      "mean_z_lidar_m": 2.24,
+      "mean_z_forma_m": 6.48
+    },
+    {
+      "id": "res_forma_15",
+      "kind": "forma_higher_than_lidar",
+      "zone": "building_f_northeast",
+      "area_m2": 114.0,
+      "bbox_xy_m": [
+        105.0,
+        139.0,
+        -27.0,
+        -20.0
+      ],
+      "centroid_xy_m": [
+        122.0,
+        -23.5
+      ],
+      "mean_dz_m": -2.95,
+      "p90_abs_dz_m": 3.78,
+      "mean_z_lidar_m": 1.22,
+      "mean_z_forma_m": 4.17
+    },
+    {
+      "id": "res_lidar_03",
+      "kind": "lidar_higher_than_forma",
+      "zone": "building_a_castillo",
+      "area_m2": 59.0,
+      "bbox_xy_m": [
+        54.0,
+        60.0,
+        -69.0,
+        -51.0
+      ],
+      "centroid_xy_m": [
+        57.0,
+        -60.0
+      ],
+      "mean_dz_m": 5.56,
+      "p90_abs_dz_m": 8.29,
+      "mean_z_lidar_m": 18.46,
+      "mean_z_forma_m": 12.9
+    },
+    {
+      "id": "res_forma_18",
+      "kind": "forma_higher_than_lidar",
+      "zone": "perimeter_valley_slope",
+      "area_m2": 79.0,
+      "bbox_xy_m": [
+        22.0,
+        33.0,
+        2.0,
+        15.0
+      ],
+      "centroid_xy_m": [
+        27.5,
+        8.5
+      ],
+      "mean_dz_m": -3.13,
+      "p90_abs_dz_m": 4.41,
+      "mean_z_lidar_m": 13.19,
+      "mean_z_forma_m": 16.32
+    },
+    {
+      "id": "res_lidar_05",
+      "kind": "lidar_higher_than_forma",
+      "zone": "perimeter_valley_slope",
+      "area_m2": 37.0,
+      "bbox_xy_m": [
+        41.0,
+        51.0,
+        -24.0,
+        -18.0
+      ],
+      "centroid_xy_m": [
+        46.0,
+        -21.0
+      ],
+      "mean_dz_m": 4.67,
+      "p90_abs_dz_m": 8.2,
+      "mean_z_lidar_m": 16.16,
+      "mean_z_forma_m": 11.5
+    },
+    {
+      "id": "res_forma_14",
+      "kind": "forma_higher_than_lidar",
+      "zone": "building_a_castillo",
+      "area_m2": 56.0,
+      "bbox_xy_m": [
+        42.0,
+        59.0,
+        -30.0,
+        -22.0
+      ],
+      "centroid_xy_m": [
+        50.5,
+        -26.0
+      ],
+      "mean_dz_m": -3.08,
+      "p90_abs_dz_m": 4.37,
+      "mean_z_lidar_m": 18.48,
+      "mean_z_forma_m": 21.56
+    },
+    {
+      "id": "res_lidar_02",
+      "kind": "lidar_higher_than_forma",
+      "zone": "east_area_terrace",
+      "area_m2": 41.0,
+      "bbox_xy_m": [
+        97.0,
+        100.0,
+        -81.0,
+        -67.0
+      ],
+      "centroid_xy_m": [
+        98.5,
+        -74.0
+      ],
+      "mean_dz_m": 4.01,
+      "p90_abs_dz_m": 5.31,
+      "mean_z_lidar_m": 4.01,
+      "mean_z_forma_m": 0.0
+    },
+    {
+      "id": "res_lidar_06",
+      "kind": "lidar_higher_than_forma",
+      "zone": "circular_plaza_atrium",
+      "area_m2": 40.0,
+      "bbox_xy_m": [
+        34.0,
+        44.0,
+        1.0,
+        10.0
+      ],
+      "centroid_xy_m": [
+        39.0,
+        5.5
+      ],
+      "mean_dz_m": 3.86,
+      "p90_abs_dz_m": 4.18,
+      "mean_z_lidar_m": 11.81,
+      "mean_z_forma_m": 7.95
+    },
+    {
+      "id": "res_forma_16",
+      "kind": "forma_higher_than_lidar",
+      "zone": "building_f_northeast",
+      "area_m2": 46.0,
+      "bbox_xy_m": [
+        157.0,
+        178.0,
+        -25.0,
+        -22.0
+      ],
+      "centroid_xy_m": [
+        167.5,
+        -23.5
+      ],
+      "mean_dz_m": -3.29,
+      "p90_abs_dz_m": 3.96,
+      "mean_z_lidar_m": 0.36,
+      "mean_z_forma_m": 3.65
+    },
+    {
+      "id": "res_lidar_07",
+      "kind": "lidar_higher_than_forma",
+      "zone": "building_d_east_north",
+      "area_m2": 37.0,
+      "bbox_xy_m": [
+        73.0,
+        87.0,
+        18.0,
+        23.0
+      ],
+      "centroid_xy_m": [
+        80.0,
+        20.5
+      ],
+      "mean_dz_m": 3.76,
+      "p90_abs_dz_m": 4.46,
+      "mean_z_lidar_m": 9.96,
+      "mean_z_forma_m": 6.2
+    },
+    {
+      "id": "res_forma_17",
+      "kind": "forma_higher_than_lidar",
+      "zone": "perimeter_valley_slope",
+      "area_m2": 35.0,
+      "bbox_xy_m": [
+        23.0,
+        33.0,
+        -7.0,
+        -2.0
+      ],
+      "centroid_xy_m": [
+        28.0,
+        -4.5
+      ],
+      "mean_dz_m": -3.86,
+      "p90_abs_dz_m": 4.54,
+      "mean_z_lidar_m": 11.22,
+      "mean_z_forma_m": 15.09
+    },
+    {
+      "id": "res_lidar_00",
+      "kind": "lidar_higher_than_forma",
+      "zone": "plaza_mayor_square_plaza",
+      "area_m2": 39.0,
+      "bbox_xy_m": [
+        121.0,
+        133.0,
+        -112.0,
+        -108.0
+      ],
+      "centroid_xy_m": [
+        127.0,
+        -110.0
+      ],
+      "mean_dz_m": 3.43,
+      "p90_abs_dz_m": 4.4,
+      "mean_z_lidar_m": 5.83,
+      "mean_z_forma_m": 2.4
+    },
+    {
+      "id": "res_forma_12",
+      "kind": "forma_higher_than_lidar",
+      "zone": "building_a_castillo",
+      "area_m2": 37.0,
+      "bbox_xy_m": [
+        57.0,
+        60.0,
+        -93.0,
+        -79.0
+      ],
+      "centroid_xy_m": [
+        58.5,
+        -86.0
+      ],
+      "mean_dz_m": -3.58,
+      "p90_abs_dz_m": 3.75,
+      "mean_z_lidar_m": 9.51,
+      "mean_z_forma_m": 13.09
+    },
+    {
+      "id": "res_lidar_04",
+      "kind": "lidar_higher_than_forma",
+      "zone": "perimeter_valley_slope",
+      "area_m2": 37.0,
+      "bbox_xy_m": [
+        0.0,
+        11.0,
+        -36.0,
+        -31.0
+      ],
+      "centroid_xy_m": [
+        5.5,
+        -33.5
+      ],
+      "mean_dz_m": 3.46,
+      "p90_abs_dz_m": 6.08,
+      "mean_z_lidar_m": 24.38,
+      "mean_z_forma_m": 20.91
+    },
+    {
+      "id": "res_forma_11",
+      "kind": "forma_higher_than_lidar",
+      "zone": "plaza_mayor_square_plaza",
+      "area_m2": 40.0,
+      "bbox_xy_m": [
+        165.0,
+        178.0,
+        -108.0,
+        -104.0
+      ],
+      "centroid_xy_m": [
+        171.5,
+        -106.0
+      ],
+      "mean_dz_m": -2.55,
+      "p90_abs_dz_m": 2.88,
+      "mean_z_lidar_m": -0.17,
+      "mean_z_forma_m": 2.38
+    },
+    {
+      "id": "res_lidar_08",
+      "kind": "lidar_higher_than_forma",
+      "zone": "building_c_north_wing",
+      "area_m2": 39.0,
+      "bbox_xy_m": [
+        22.0,
+        36.0,
+        27.0,
+        32.0
+      ],
+      "centroid_xy_m": [
+        29.0,
+        29.5
+      ],
+      "mean_dz_m": 2.55,
+      "p90_abs_dz_m": 2.94,
+      "mean_z_lidar_m": 22.15,
+      "mean_z_forma_m": 19.6
+    },
+    {
+      "id": "res_lidar_01",
+      "kind": "lidar_higher_than_forma",
+      "zone": "plaza_mayor_square_plaza",
+      "area_m2": 33.0,
+      "bbox_xy_m": [
+        127.0,
+        133.0,
+        -85.0,
+        -79.0
+      ],
+      "centroid_xy_m": [
+        130.0,
+        -82.0
+      ],
+      "mean_dz_m": 2.73,
+      "p90_abs_dz_m": 3.11,
+      "mean_z_lidar_m": 2.73,
+      "mean_z_forma_m": 0.0
+    },
+    {
+      "id": "res_forma_13",
+      "kind": "forma_higher_than_lidar",
+      "zone": "building_a_castillo",
+      "area_m2": 35.0,
+      "bbox_xy_m": [
+        23.0,
+        30.0,
+        -83.0,
+        -77.0
+      ],
+      "centroid_xy_m": [
+        26.5,
+        -80.0
+      ],
+      "mean_dz_m": -2.42,
+      "p90_abs_dz_m": 2.77,
+      "mean_z_lidar_m": 24.28,
+      "mean_z_forma_m": 26.7
+    }
+  ]
+}

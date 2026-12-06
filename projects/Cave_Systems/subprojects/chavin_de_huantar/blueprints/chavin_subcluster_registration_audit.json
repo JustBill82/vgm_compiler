@@ -1,0 +1,598 @@
+{
+  "schema_version": "chavin_subcluster_registration_audit_v1",
+  "total_non_lanzon_flagged": 21,
+  "all_21_registered_locked": false,
+  "lanzon_positive_control": {
+    "raw_median_nn_cm": 584.8,
+    "shifted_median_nn_cm": 501.5,
+    "direct_126_to_124_125_fit": {
+      "dx_m": 5.75,
+      "dy_m": -16.25,
+      "dz_m": 0.4,
+      "p25_nn_cm": 12.5,
+      "pct_within_25cm": 38.0
+    }
+  },
+  "clusters": {
+    "A_BldgB_Lanzon_Threshold": {
+      "station_count": 2,
+      "all_registered": true,
+      "median_nn_cm_range": [
+        8.1,
+        13.2
+      ],
+      "dominant_structure": "enclosed_stone_gallery_or_portal_chamber",
+      "stations": [
+        {
+          "index": 95,
+          "name": "CHV_LID_124",
+          "cluster": "A_BldgB_Lanzon_Threshold",
+          "aligned_pose": [
+            21.215,
+            -23.996,
+            17.516
+          ],
+          "canonical_pose": [
+            15.02,
+            -6.07,
+            17.52
+          ],
+          "median_nn_cm": 8.1,
+          "p25_nn_cm": 4.8,
+          "p90_nn_cm": 18.0,
+          "pct_within_10cm": 61.5,
+          "pct_within_25cm": 96.1,
+          "enclosure_360_pct": 100.0,
+          "overhead_height_m": 1.51,
+          "overhead_std_m": 0.4,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        },
+        {
+          "index": 96,
+          "name": "CHV_LID_125",
+          "cluster": "A_BldgB_Lanzon_Threshold",
+          "aligned_pose": [
+            20.781,
+            -21.475,
+            16.549
+          ],
+          "canonical_pose": [
+            14.58,
+            -3.55,
+            16.55
+          ],
+          "median_nn_cm": 13.2,
+          "p25_nn_cm": 7.9,
+          "p90_nn_cm": 37.5,
+          "pct_within_10cm": 35.3,
+          "pct_within_25cm": 79.2,
+          "enclosure_360_pct": 100.0,
+          "overhead_height_m": 2.31,
+          "overhead_std_m": 0.95,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        }
+      ]
+    },
+    "B_BldgA_Summit_Upper": {
+      "station_count": 6,
+      "all_registered": false,
+      "median_nn_cm_range": [
+        13.8,
+        42.2
+      ],
+      "dominant_structure": "enclosed_stone_gallery_or_portal_chamber",
+      "stations": [
+        {
+          "index": 3,
+          "name": "CHV_LID_265",
+          "cluster": "B_BldgA_Summit_Upper",
+          "aligned_pose": [
+            53.05,
+            -70.951,
+            22.933
+          ],
+          "canonical_pose": [
+            46.85,
+            -53.02,
+            22.93
+          ],
+          "median_nn_cm": 41.1,
+          "p25_nn_cm": 16.9,
+          "p90_nn_cm": 69.9,
+          "pct_within_10cm": 12.6,
+          "pct_within_25cm": 34.4,
+          "enclosure_360_pct": 100.0,
+          "overhead_height_m": 0.39,
+          "overhead_std_m": 0.05,
+          "registration_status": "SUSPECT_OFFSET_OR_ISOLATED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        },
+        {
+          "index": 5,
+          "name": "CHV_LID_258",
+          "cluster": "B_BldgA_Summit_Upper",
+          "aligned_pose": [
+            42.311,
+            -50.753,
+            23.372
+          ],
+          "canonical_pose": [
+            36.11,
+            -32.82,
+            23.37
+          ],
+          "median_nn_cm": 16.1,
+          "p25_nn_cm": 9.4,
+          "p90_nn_cm": 43.2,
+          "pct_within_10cm": 27.5,
+          "pct_within_25cm": 72.3,
+          "enclosure_360_pct": 100.0,
+          "overhead_height_m": 2.78,
+          "overhead_std_m": 1.21,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "semi_enclosed_portal_stair_or_trench"
+        },
+        {
+          "index": 6,
+          "name": "CHV_LID_259",
+          "cluster": "B_BldgA_Summit_Upper",
+          "aligned_pose": [
+            49.576,
+            -51.107,
+            22.089
+          ],
+          "canonical_pose": [
+            43.38,
+            -33.18,
+            22.09
+          ],
+          "median_nn_cm": 26.8,
+          "p25_nn_cm": 15.3,
+          "p90_nn_cm": 71.7,
+          "pct_within_10cm": 12.2,
+          "pct_within_25cm": 46.8,
+          "enclosure_360_pct": 94.4,
+          "overhead_height_m": 1.13,
+          "overhead_std_m": 0.99,
+          "registration_status": "SUSPECT_OFFSET_OR_ISOLATED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        },
+        {
+          "index": 7,
+          "name": "CHV_LID_260",
+          "cluster": "B_BldgA_Summit_Upper",
+          "aligned_pose": [
+            54.409,
+            -51.19,
+            21.63
+          ],
+          "canonical_pose": [
+            48.21,
+            -33.26,
+            21.63
+          ],
+          "median_nn_cm": 13.8,
+          "p25_nn_cm": 8.9,
+          "p90_nn_cm": 27.5,
+          "pct_within_10cm": 30.3,
+          "pct_within_25cm": 86.1,
+          "enclosure_360_pct": 66.7,
+          "overhead_height_m": 0.86,
+          "overhead_std_m": 0.19,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "semi_enclosed_portal_stair_or_trench"
+        },
+        {
+          "index": 11,
+          "name": "CHV_LID_266",
+          "cluster": "B_BldgA_Summit_Upper",
+          "aligned_pose": [
+            46.814,
+            -74.017,
+            25.158
+          ],
+          "canonical_pose": [
+            40.61,
+            -56.09,
+            25.16
+          ],
+          "median_nn_cm": 42.2,
+          "p25_nn_cm": 29.1,
+          "p90_nn_cm": 78.6,
+          "pct_within_10cm": 2.3,
+          "pct_within_25cm": 18.9,
+          "enclosure_360_pct": 100.0,
+          "overhead_height_m": 0.61,
+          "overhead_std_m": 0.17,
+          "registration_status": "SUSPECT_OFFSET_OR_ISOLATED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        },
+        {
+          "index": 12,
+          "name": "CHV_LID_267",
+          "cluster": "B_BldgA_Summit_Upper",
+          "aligned_pose": [
+            45.786,
+            -80.415,
+            26.004
+          ],
+          "canonical_pose": [
+            39.59,
+            -62.49,
+            26.0
+          ],
+          "median_nn_cm": 18.3,
+          "p25_nn_cm": 10.4,
+          "p90_nn_cm": 75.0,
+          "pct_within_10cm": 23.5,
+          "pct_within_25cm": 61.2,
+          "enclosure_360_pct": 77.8,
+          "overhead_height_m": 1.04,
+          "overhead_std_m": 0.17,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        }
+      ]
+    },
+    "C_BldgA_East_Portal": {
+      "station_count": 2,
+      "all_registered": true,
+      "median_nn_cm_range": [
+        4.0,
+        5.1
+      ],
+      "dominant_structure": "semi_enclosed_portal_stair_or_trench",
+      "stations": [
+        {
+          "index": 19,
+          "name": "CHV_LID_106",
+          "cluster": "C_BldgA_East_Portal",
+          "aligned_pose": [
+            66.753,
+            -57.752,
+            11.983
+          ],
+          "canonical_pose": [
+            60.55,
+            -39.82,
+            11.98
+          ],
+          "median_nn_cm": 5.1,
+          "p25_nn_cm": 3.3,
+          "p90_nn_cm": 11.2,
+          "pct_within_10cm": 86.7,
+          "pct_within_25cm": 98.2,
+          "enclosure_360_pct": 50.0,
+          "overhead_height_m": 1.51,
+          "overhead_std_m": 1.09,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "semi_enclosed_portal_stair_or_trench"
+        },
+        {
+          "index": 92,
+          "name": "CHV_LID_067",
+          "cluster": "C_BldgA_East_Portal",
+          "aligned_pose": [
+            70.059,
+            -78.48,
+            10.196
+          ],
+          "canonical_pose": [
+            63.86,
+            -60.55,
+            10.2
+          ],
+          "median_nn_cm": 4.0,
+          "p25_nn_cm": 2.5,
+          "p90_nn_cm": 8.6,
+          "pct_within_10cm": 93.9,
+          "pct_within_25cm": 99.6,
+          "enclosure_360_pct": 44.4,
+          "overhead_height_m": 3.19,
+          "overhead_std_m": 0.16,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "modern_protective_roof_canopy"
+        }
+      ]
+    },
+    "D_PlazaMayor_South_Corner": {
+      "station_count": 3,
+      "all_registered": true,
+      "median_nn_cm_range": [
+        8.1,
+        12.1
+      ],
+      "dominant_structure": "semi_enclosed_portal_stair_or_trench",
+      "stations": [
+        {
+          "index": 69,
+          "name": "CHV_LID_044",
+          "cluster": "D_PlazaMayor_South_Corner",
+          "aligned_pose": [
+            138.667,
+            -100.769,
+            1.461
+          ],
+          "canonical_pose": [
+            132.47,
+            -82.84,
+            1.46
+          ],
+          "median_nn_cm": 8.1,
+          "p25_nn_cm": 5.2,
+          "p90_nn_cm": 16.6,
+          "pct_within_10cm": 64.5,
+          "pct_within_25cm": 96.9,
+          "enclosure_360_pct": 66.7,
+          "overhead_height_m": 0.69,
+          "overhead_std_m": 0.19,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "semi_enclosed_portal_stair_or_trench"
+        },
+        {
+          "index": 70,
+          "name": "CHV_LID_045",
+          "cluster": "D_PlazaMayor_South_Corner",
+          "aligned_pose": [
+            137.026,
+            -97.174,
+            1.578
+          ],
+          "canonical_pose": [
+            130.83,
+            -79.24,
+            1.58
+          ],
+          "median_nn_cm": 12.1,
+          "p25_nn_cm": 7.0,
+          "p90_nn_cm": 28.4,
+          "pct_within_10cm": 40.6,
+          "pct_within_25cm": 86.2,
+          "enclosure_360_pct": 44.4,
+          "overhead_height_m": 1.13,
+          "overhead_std_m": 0.27,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "open_sky_overhang_or_foliage"
+        },
+        {
+          "index": 71,
+          "name": "CHV_LID_046",
+          "cluster": "D_PlazaMayor_South_Corner",
+          "aligned_pose": [
+            134.309,
+            -98.149,
+            1.557
+          ],
+          "canonical_pose": [
+            128.11,
+            -80.22,
+            1.56
+          ],
+          "median_nn_cm": 11.2,
+          "p25_nn_cm": 6.4,
+          "p90_nn_cm": 26.9,
+          "pct_within_10cm": 44.5,
+          "pct_within_25cm": 87.7,
+          "enclosure_360_pct": 50.0,
+          "overhead_height_m": 0.51,
+          "overhead_std_m": 0.12,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "semi_enclosed_portal_stair_or_trench"
+        }
+      ]
+    },
+    "E_CircularPlaza_Perimeter": {
+      "station_count": 8,
+      "all_registered": true,
+      "median_nn_cm_range": [
+        3.2,
+        6.6
+      ],
+      "dominant_structure": "modern_protective_roof_canopy",
+      "stations": [
+        {
+          "index": 97,
+          "name": "CHV_LID_024",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            49.654,
+            -7.163,
+            10.819
+          ],
+          "canonical_pose": [
+            43.45,
+            10.77,
+            10.82
+          ],
+          "median_nn_cm": 6.6,
+          "p25_nn_cm": 3.5,
+          "p90_nn_cm": 24.3,
+          "pct_within_10cm": 66.2,
+          "pct_within_25cm": 90.4,
+          "enclosure_360_pct": 88.9,
+          "overhead_height_m": 1.03,
+          "overhead_std_m": 1.29,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        },
+        {
+          "index": 116,
+          "name": "CHV_LID_000",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            42.71,
+            -14.664,
+            9.163
+          ],
+          "canonical_pose": [
+            36.51,
+            3.27,
+            9.16
+          ],
+          "median_nn_cm": 3.4,
+          "p25_nn_cm": 2.0,
+          "p90_nn_cm": 7.4,
+          "pct_within_10cm": 96.4,
+          "pct_within_25cm": 99.9,
+          "enclosure_360_pct": 50.0,
+          "overhead_height_m": 2.4,
+          "overhead_std_m": 0.31,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "modern_protective_roof_canopy"
+        },
+        {
+          "index": 117,
+          "name": "CHV_LID_001",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            44.217,
+            -13.042,
+            9.185
+          ],
+          "canonical_pose": [
+            38.02,
+            4.89,
+            9.18
+          ],
+          "median_nn_cm": 4.4,
+          "p25_nn_cm": 2.7,
+          "p90_nn_cm": 9.5,
+          "pct_within_10cm": 91.3,
+          "pct_within_25cm": 99.9,
+          "enclosure_360_pct": 50.0,
+          "overhead_height_m": 2.46,
+          "overhead_std_m": 0.31,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "modern_protective_roof_canopy"
+        },
+        {
+          "index": 118,
+          "name": "CHV_LID_002",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            45.799,
+            -11.56,
+            9.185
+          ],
+          "canonical_pose": [
+            39.6,
+            6.37,
+            9.18
+          ],
+          "median_nn_cm": 5.5,
+          "p25_nn_cm": 3.2,
+          "p90_nn_cm": 11.5,
+          "pct_within_10cm": 83.8,
+          "pct_within_25cm": 99.7,
+          "enclosure_360_pct": 55.6,
+          "overhead_height_m": 2.41,
+          "overhead_std_m": 0.29,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "modern_protective_roof_canopy"
+        },
+        {
+          "index": 119,
+          "name": "CHV_LID_003",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            47.201,
+            -10.217,
+            9.172
+          ],
+          "canonical_pose": [
+            41.0,
+            7.71,
+            9.17
+          ],
+          "median_nn_cm": 5.7,
+          "p25_nn_cm": 3.4,
+          "p90_nn_cm": 12.4,
+          "pct_within_10cm": 80.0,
+          "pct_within_25cm": 99.6,
+          "enclosure_360_pct": 55.6,
+          "overhead_height_m": 2.38,
+          "overhead_std_m": 0.46,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "modern_protective_roof_canopy"
+        },
+        {
+          "index": 120,
+          "name": "CHV_LID_004",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            49.954,
+            -9.705,
+            9.316
+          ],
+          "canonical_pose": [
+            43.75,
+            8.22,
+            9.32
+          ],
+          "median_nn_cm": 3.4,
+          "p25_nn_cm": 1.9,
+          "p90_nn_cm": 8.1,
+          "pct_within_10cm": 94.3,
+          "pct_within_25cm": 99.8,
+          "enclosure_360_pct": 61.1,
+          "overhead_height_m": 2.08,
+          "overhead_std_m": 0.64,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "semi_enclosed_portal_stair_or_trench"
+        },
+        {
+          "index": 133,
+          "name": "CHV_LID_017",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            44.061,
+            -25.642,
+            9.49
+          ],
+          "canonical_pose": [
+            37.86,
+            -7.71,
+            9.49
+          ],
+          "median_nn_cm": 3.6,
+          "p25_nn_cm": 2.2,
+          "p90_nn_cm": 7.6,
+          "pct_within_10cm": 94.9,
+          "pct_within_25cm": 99.4,
+          "enclosure_360_pct": 66.7,
+          "overhead_height_m": 0.74,
+          "overhead_std_m": 0.54,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "semi_enclosed_portal_stair_or_trench"
+        },
+        {
+          "index": 134,
+          "name": "CHV_LID_018",
+          "cluster": "E_CircularPlaza_Perimeter",
+          "aligned_pose": [
+            46.338,
+            -27.14,
+            9.515
+          ],
+          "canonical_pose": [
+            40.14,
+            -9.21,
+            9.52
+          ],
+          "median_nn_cm": 3.2,
+          "p25_nn_cm": 2.0,
+          "p90_nn_cm": 6.8,
+          "pct_within_10cm": 96.3,
+          "pct_within_25cm": 99.8,
+          "enclosure_360_pct": 88.9,
+          "overhead_height_m": 0.72,
+          "overhead_std_m": 0.38,
+          "registration_status": "REGISTERED_LOCKED",
+          "inferred_structure": "enclosed_stone_gallery_or_portal_chamber"
+        }
+      ]
+    }
+  }
+}

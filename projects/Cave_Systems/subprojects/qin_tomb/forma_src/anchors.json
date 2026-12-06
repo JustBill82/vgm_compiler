@@ -1,0 +1,287 @@
+{
+  "title": "Qin Digong Underground Palace (Subproject 1)",
+  "bbox_min_forma": [
+    -81.6,
+    -57.0,
+    -2.4
+  ],
+  "bbox_max_forma": [
+    81.6,
+    57.0,
+    26.0
+  ],
+  "size_forma": [
+    163.2,
+    114.0,
+    28.4
+  ],
+  "height_m": 28.4,
+  "radius_xy_m": 99.5367,
+  "modules": {
+    "digong_palace_interior": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/forma_src/digong_palace_interior.glb",
+      "parts": 146,
+      "faces": 5316,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -81.6,
+        -57.0,
+        -2.4
+      ],
+      "bbox_max_forma": [
+        81.6,
+        57.0,
+        26.0
+      ]
+    }
+  },
+  "anchors": {
+    "imperial_sarcophagus": {
+      "pos_forma": [
+        -4.0,
+        0.0,
+        3.6
+      ],
+      "pos_godot": [
+        -4.0,
+        3.6,
+        -0.0
+      ],
+      "meta": {
+        "note": "Bronze & jade guoguo on 3-tier dais"
+      }
+    },
+    "mercury_sea_east": {
+      "pos_forma": [
+        26.0,
+        0.0,
+        0.3
+      ],
+      "pos_godot": [
+        26.0,
+        0.3,
+        -0.0
+      ],
+      "meta": {
+        "note": "Eastern Sea liquid mercury basin (metallic <= 0.62)"
+      }
+    },
+    "east_ramp_portal": {
+      "pos_forma": [
+        40.0,
+        0.0,
+        1.75
+      ],
+      "pos_godot": [
+        40.0,
+        1.75,
+        -0.0
+      ],
+      "meta": {
+        "note": "East ceremonial entrance portal (modern_observer 1.75m)"
+      }
+    },
+    "west_ramp_portal": {
+      "pos_forma": [
+        -40.0,
+        0.0,
+        1.75
+      ],
+      "pos_godot": [
+        -40.0,
+        1.75,
+        -0.0
+      ],
+      "meta": {
+        "note": "West ceremonial entrance portal"
+      }
+    }
+  },
+  "obstacles": [
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_0_0",
+      "cx": -30.0,
+      "cy": -17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_0_1",
+      "cx": -30.0,
+      "cy": 17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_1_0",
+      "cx": -16.0,
+      "cy": -17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_1_1",
+      "cx": -16.0,
+      "cy": 17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_2_0",
+      "cx": 8.0,
+      "cy": -17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_2_1",
+      "cx": 8.0,
+      "cy": 17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_3_0",
+      "cx": 20.0,
+      "cy": -17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_3_1",
+      "cx": 20.0,
+      "cy": 17.5,
+      "radius": 1.45,
+      "z_min": 0.0,
+      "z_max": 15.0
+    }
+  ],
+  "vistas": [
+    {
+      "slug": "vista_eye_sarcophagus",
+      "name": "1.75m Observer \u2014 Imperial Sarcophagus & Mercury Rivers",
+      "cite": "Sima Qian Shiji Ch. 6; Zhao et al. 2020 (DOI 10.1038/s41598-020-67305-x)",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          11.321,
+          -12.856,
+          0.0
+        ],
+        "target": [
+          -4.0,
+          0.0,
+          3.6
+        ]
+      },
+      "godot": {
+        "pos": [
+          11.321,
+          0.0,
+          12.856
+        ],
+        "yaw": 50.0,
+        "pitch": 5.285,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_mercury_axis",
+      "name": "Eastern Sea Mercury Basin Axis",
+      "cite": "Shiji Ch. 6: mechanically circulated Yangtze, Yellow River & Eastern Sea",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          29.0,
+          -7.5,
+          2.45
+        ],
+        "target": [
+          -4.0,
+          0.0,
+          3.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          29.0,
+          2.45,
+          7.5
+        ],
+        "yaw": 77.196,
+        "pitch": -2.031,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_cutaway_overview",
+      "name": "Digong Cutaway Overview (140x110m Palace / 80x50x15m Vault)",
+      "cite": "Liu et al. 2006 (DOI 10.2113/JEEG11.2.73); Zhao et al. 2020",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -31.219,
+          -70.32,
+          36.0
+        ],
+        "target": [
+          -2.0,
+          2.0,
+          4.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          -31.219,
+          36.0,
+          70.32
+        ],
+        "yaw": -22.0,
+        "pitch": -23.398,
+        "fly": true
+      }
+    }
+  ],
+  "observer_eye_heights_m": {
+    "modern_observer": 1.75
+  },
+  "exterior_mound_glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/forma_src/digong_tumulus_mound.glb",
+  "exterior_mound_offset_forma": [
+    0.0,
+    0.0,
+    45.0
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "cyclopean_causeway": {
+    "in_nodes": 59,
+    "tris": 2956,
+    "ao": [
+      0.38,
+      1.16
+    ],
+    "exported_color_0": {
+      "count": 4902,
+      "primitives": 5,
+      "min": 0.3803,
+      "max": 1.0,
+      "mean": 0.85,
+      "std": 0.1733
+    },
+    "kb": 369.2,
+    "ms": 281.7
+  },
+  "star_rampart_citadel": {
+    "in_nodes": 32,
+    "tris": 2128,
+    "ao": [
+      0.34,
+      1.099
+    ],
+    "exported_color_0": {
+      "count": 3505,
+      "primitives": 5,
+      "min": 0.3402,
+      "max": 1.0,
+      "mean": 0.8283,
+      "std": 0.1561
+    },
+    "kb": 309.6,
+    "ms": 109.5
+  },
+  "elder_conical_spires": {
+    "in_nodes": 35,
+    "tris": 6160,
+    "ao": [
+      0.545,
+      1.16
+    ],
+    "exported_color_0": {
+      "count": 7169,
+      "primitives": 6,
+      "min": 0.5447,
+      "max": 1.0,
+      "mean": 0.9215,
+      "std": 0.1016
+    },
+    "kb": 477.7,
+    "ms": 171.4
+  },
+  "escher_godel_bridges": {
+    "in_nodes": 70,
+    "tris": 4000,
+    "ao": [
+      0.429,
+      1.16
+    ],
+    "exported_color_0": {
+      "count": 6870,
+      "primitives": 5,
+      "min": 0.4292,
+      "max": 1.0,
+      "mean": 0.8589,
+      "std": 0.1088
+    },
+    "kb": 452.1,
+    "ms": 146.2
+  },
+  "rlyeh_cylinder_sanctum": {
+    "in_nodes": 14,
+    "tris": 5112,
+    "ao": [
+      0.398,
+      1.16
+    ],
+    "exported_color_0": {
+      "count": 5368,
+      "primitives": 7,
+      "min": 0.398,
+      "max": 1.0,
+      "mean": 0.8889,
+      "std": 0.1528
+    },
+    "kb": 402.4,
+    "ms": 232.8
+  },
+  "godelian_strange_loop_core": {
+    "in_nodes": 10,
+    "tris": 12936,
+    "ao": [
+      0.348,
+      1.128
+    ],
+    "exported_color_0": {
+      "count": 8576,
+      "primitives": 4,
+      "min": 0.3481,
+      "max": 1.0,
+      "mean": 0.8428,
+      "std": 0.1423
+    },
+    "kb": 570.2,
+    "ms": 270.8
+  }
+}

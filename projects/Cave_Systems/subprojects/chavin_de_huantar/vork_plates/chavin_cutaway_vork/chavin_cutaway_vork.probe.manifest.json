@@ -1,0 +1,14 @@
+{
+  "slug": "chavin_cutaway_vork",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_cutaway_vork/chavin_cutaway_vork.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_cutaway_vork/probes",
+  "tiles": [
+    {
+      "label": "VI. Architectural Cutaway \u2014 Exposed Subterranean Labyrinth",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_cutaway_vork/probes/VI. Architectural Cutaway \u2014 Exposed Subterranean Labyrinth.png",
+      "time": "0/1",
+      "camera": "vista_cutaway_labyrinth",
+      "seconds": 1.901
+    }
+  ]
+}

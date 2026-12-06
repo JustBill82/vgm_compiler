@@ -1,0 +1,21 @@
+{
+  "slug": "tc_strat",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_strat/tc_strat.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_strat/probes",
+  "tiles": [
+    {
+      "label": "COLOR_0 Only at -95% Decimation (Strata Bleed & Zig-Zag)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_strat/probes/COLOR_0 Only at -95% Decimation (Strata Bleed & Zig-Zag).png",
+      "time": "0/1",
+      "camera": "cam_vcol",
+      "seconds": 1.16
+    },
+    {
+      "label": "UV-Decoupled Material on EXACT SAME -95% Geometry (Razor-Sharp)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_strat/probes/UV-Decoupled Material on EXACT SAME -95% Geometry (Razor-Sharp).png",
+      "time": "0/1",
+      "camera": "cam_uv",
+      "seconds": 0.674
+    }
+  ]
+}

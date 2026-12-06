@@ -1,0 +1,55 @@
+{
+  "schema_version": "vgm_multiscale_hierarchy_v1",
+  "parent": {
+    "name": "chavin_site_013m",
+    "res_m": 0.13,
+    "dyadic_depth": 7
+  },
+  "children": [
+    {
+      "name": "chavin_lanzon_003m",
+      "parent": "chavin_site_013m",
+      "res_m": 0.03,
+      "stream_dist_m": 32.0,
+      "cutout_box_zup": [
+        -4.0,
+        16.8,
+        -6.4,
+        5.8,
+        11.8,
+        17.4
+      ],
+      "glb": "chavin_lanzon_v2_003m.glb"
+    },
+    {
+      "name": "chavin_lanzon_monolith_008mm",
+      "parent": "chavin_lanzon_003m",
+      "res_m": 0.008,
+      "stream_dist_m": 12.0,
+      "cutout_box_zup": [
+        -0.78,
+        0.88,
+        -0.78,
+        0.78,
+        12.52,
+        17.16
+      ],
+      "glb": "../chavin_lanzon_monolith_008mm.glb"
+    },
+    {
+      "name": "chavin_bw_portal_003m",
+      "parent": "chavin_site_013m",
+      "res_m": 0.03,
+      "stream_dist_m": 35.0,
+      "cutout_box_zup": [
+        60.2,
+        71.8,
+        -82.8,
+        -72.2,
+        9.2,
+        16.0
+      ],
+      "glb": "chavin_bw_portal_v2_003m.glb"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "chavin_v2_explorable_vork",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_explorable_vork/chavin_v2_explorable_vork.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_explorable_vork/probes",
+  "tiles": [
+    {
+      "label": "I. V2 Aerial (-4.5deg Plaza Mayor, Central Summit, 5.2deg Batter)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_explorable_vork/probes/I. V2 Aerial (-4.5deg Plaza Mayor, Central Summit, 5.2deg Batter).png",
+      "time": "0/1",
+      "camera": "vista_site_aerial_east",
+      "seconds": 1.664
+    },
+    {
+      "label": "II. V2 Circular Plaza -> Raised Atrium & Oracle Duct",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_explorable_vork/probes/II. V2 Circular Plaza -> Raised Atrium & Oracle Duct.png",
+      "time": "0/1",
+      "camera": "vista_circular_plaza_west",
+      "seconds": 1.533
+    },
+    {
+      "label": "III. V2 Caliper-Locked Black & White Portal (2.70m Cols, 0.80m Lintel)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_explorable_vork/probes/III. V2 Caliper-Locked Black & White Portal (2.70m Cols, 0.80m Lintel).png",
+      "time": "0/1",
+      "camera": "vista_black_white_portal",
+      "seconds": 1.774
+    },
+    {
+      "label": "IV. V2 Tapered & Sloped Lanzon Corridor (177-191 Hz)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_explorable_vork/probes/IV. V2 Tapered & Sloped Lanzon Corridor (177-191 Hz).png",
+      "time": "0/1",
+      "camera": "vista_lanzon_corridor_interior",
+      "seconds": 2.27
+    },
+    {
+      "label": "V. V2 Cruciform Sanctum, North Bench & 4.53m Monolith",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_explorable_vork/probes/V. V2 Cruciform Sanctum, North Bench & 4.53m Monolith.png",
+      "time": "0/1",
+      "camera": "vista_lanzon_sanctum_closeup",
+      "seconds": 2.839
+    }
+  ]
+}

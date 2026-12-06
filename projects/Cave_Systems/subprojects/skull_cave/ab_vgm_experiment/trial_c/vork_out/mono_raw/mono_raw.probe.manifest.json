@@ -1,0 +1,14 @@
+{
+  "slug": "mono_raw",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/mono_raw/mono_raw.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/mono_raw/probes",
+  "tiles": [
+    {
+      "label": "2.5D Nadir LiDAR Alone \u2014 Raw Sloped 1.0m Modoc Basalt Terrain",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/mono_raw/probes/2.5D Nadir LiDAR Alone \u2014 Raw Sloped 1.0m Modoc Basalt Terrain.png",
+      "time": "0/1",
+      "camera": "cam_mono",
+      "seconds": 3.049
+    }
+  ]
+}

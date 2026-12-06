@@ -1,0 +1,14 @@
+{
+  "slug": "skull_v2_cutaway_clean",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/skull_v2_cutaway_clean.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes",
+  "tiles": [
+    {
+      "label": "IV. Geological Cutaway \u2014 4.37m Overburden & Stacked TLS Tubes",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes/IV. Geological Cutaway \u2014 4.37m Overburden & Stacked TLS Tubes.png",
+      "time": "0/1",
+      "camera": "vista_04_cutaway_stacked",
+      "seconds": 1.736
+    }
+  ]
+}

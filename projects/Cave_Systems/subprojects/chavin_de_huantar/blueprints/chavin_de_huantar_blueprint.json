@@ -1,0 +1,877 @@
+{
+  "schema_version": "chavin_de_huantar_blueprint_v1",
+  "subproject": "chavin_de_huantar",
+  "title": "Chav\u00edn de Hu\u00e1ntar \u2014 Monumental Center & Subterranean Acoustic Labyrinth (Ancash, Peru)",
+  "generated_utc": "2026-12-03T21:46:11.775834+00:00",
+  "license_and_provenance": {
+    "forma_outputs_license": "Published-Facts-Parametric-Synthesis (100% Commercial-Clean Forma B-Rep; zero raw CC-BY-NC-SA scan vertices exported)",
+    "lidar_reference_isolation": "CyArk OpenHeritage3D E57 (DOI 10.26301/w54r-pb82, CC-BY-NC-SA) strictly isolated in raw_scans/americas/chavin_de_huantar/ per PROVENANCE_LEDGER.json",
+    "primary_literature": [
+      "Kembel, S. R. (2008) \u2014 Architecture at the Monumental Center of Chav\u00edn de Hu\u00e1ntar: Sequence, Transformations, and Chronology",
+      "Kolar, M. A., Rick, J. W., Cook, P. R., & Abel, J. S. (2012) \u2014 Ancient Pututus Contextualized: Integrative Archaeoacoustics at Chav\u00edn de Hu\u00e1ntar, Peru (Flower World Vol. 1)",
+      "Gotsis, M. (2002) \u2014 Reconstructing Chav\u00edn de Hu\u00e1ntar (Peru): Designing an Educational Tool for Art Historians (UIC EVL)"
+    ]
+  },
+  "coordinate_contract": {
+    "frame_description": "+X = Architectural East, +Y = Architectural North, +Z = Up (meters)",
+    "origin_xy_meaning": "(0, 0) = Cruciform Inner Lanz\u00f3n Chamber center collinear with Circular Plaza axis",
+    "origin_z_meaning": "Z = 0.0 m at Plaza Mayor upper courtyard terrace (E57 Z = 2933.38 m; real altitude ~3,180 m ASL)",
+    "e57_alignment": {
+      "e57_origin_xyz": [
+        47.9798,
+        129.04,
+        2933.3806
+      ],
+      "arch_east_unit_xy": [
+        -0.694838,
+        0.719166
+      ],
+      "rotation_ccw_deg_from_e57_x": 134.0143,
+      "note": "Transform p_local = R(-az_rad) * (p_e57 - origin); +X = Architectural East (Lanzon -> Circular Plaza -> Plaza Mayor), +Y = Architectural North, +Z = Up (Z=0 at Lanzon chamber floor)."
+    },
+    "forensic_lidar_audit": {
+      "finding": "CyArk E57 subterranean Lanz\u00f3n sub-cluster (stations 140..154: CHV_LID_157..167, CHV_Chavin.1_Scan_005..007, CHV_LID_126) is internally millimeter-accurate (4.62 m chamber height, 0.89-1.00 m corridor width, exact cruciform arms & 3 east ducts), but is globally offset by (dX = -6.20 m, dY = +17.93 m, dZ = 0.00 m) relative to the exterior surface stations (0..139).",
+      "verification_evidence": [
+        "Kolar et al. (2012, p. 22 & Fig. 12): Lanz\u00f3n 4.5 m central duct aligns directly with the Lanz\u00f3n mouth and exits on the Circular Plaza Principal West Staircase (line-of-sight / line-of-speech).",
+        "Exterior LiDAR Staircase Profile at Y = -17.93 m (aligned): treads at X = 24..26 m sit at Z = 14.22..15.70 m \u2014 matching the Lanz\u00f3n central duct elevation Z = 14.95 m to within centimeters.",
+        "Sequential Tripod Proof: Exterior station CHV_LID_125 sits at (20.78, -21.48, 16.55) right beside the Circular Plaza Staircase south flank, immediately preceding interior entrance scan CHV_LID_126."
+      ],
+      "applied_correction_m": {
+        "dx_to_canonical": 0.0,
+        "dy_to_canonical": 0.0,
+        "dz": 0.0,
+        "note": "Exterior cloud shifted by (-6.20, +17.93, 0.00) so Lanz\u00f3n (0,0) and Circular Plaza (44.12, 0.0) are strictly collinear on Y=0 with exact 4.5 m central duct exit on the Circular Plaza Staircase."
+      }
+    },
+    "eye_heights_m": {
+      "modern_observer": 1.75,
+      "formative_andean_priest": 1.58
+    }
+  },
+  "construction_stages_kembel2008": [
+    {
+      "stage": 1,
+      "name": "Separate Mound Stage",
+      "features": [
+        "NEA (Building A NE core + Escalinata double staircase)",
+        "Building B Platform + freestanding Inner Lanz\u00f3n Rectangle"
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "Expansion Stage",
+      "features": [
+        "Integrated stepped platforms joining Buildings A & B",
+        "Enclosing Inner Lanz\u00f3n Rectangle -> Cruciform Inner Lanz\u00f3n Chamber + Lanz\u00f3n Patio + Upper Laberintos",
+        "MA phase of Building A"
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "Consolidation Stage",
+      "features": [
+        "High MA phase of Building A + Columnas Patio + Hanging Staircases (East Face Gallery & East Face South)",
+        "Doble M\u00e9nsula & Upper/Lower Portada galleries",
+        "Early East Area mounds"
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "Black and White Stage",
+      "features": [
+        "Building B Phase 3 + Circular Plaza Atrium (21 m sunken Circular Plaza, Circular Plaza Staircase, Ofrendas E-form, Caracolas H-form)",
+        "Building A Black & White Portal (north black limestone / south white granite) + enclosed Columnas-Vigas Gallery",
+        "Reoriented symmetrical East Area + sunken Square Plaza (Plaza Mayor)"
+      ]
+    },
+    {
+      "stage": 5,
+      "name": "Support Constructions",
+      "features": [
+        "Buttressing & post-monumental stabilization walls"
+      ]
+    }
+  ],
+  "above_ground_contract": {
+    "building_b_old_temple": {
+      "x_range": [
+        -12.0,
+        18.0
+      ],
+      "y_range": [
+        -23.0,
+        16.0
+      ],
+      "base_z": 10.1,
+      "top_z": 19.6,
+      "tiers": 3,
+      "note": "Hollowed/framed around the Lanz\u00f3n Gallery void (X=-3.5..14.5, Y=-6..5.5, Z=12.4..17.3) with real south entrance stairwell & 3 acoustic ducts."
+    },
+    "circular_plaza_atrium": {
+      "center_xy": [
+        44.12,
+        0.0
+      ],
+      "inner_radius_m": 10.5,
+      "outer_revetment_radius_m": 11.4,
+      "floor_z": 7.95,
+      "terrace_z": 11.1,
+      "sunken_depth_m": 3.15,
+      "west_staircase_x": [
+        18.0,
+        33.6
+      ],
+      "east_staircase_x": [
+        54.6,
+        59.5
+      ],
+      "stair_width_m": 4.4,
+      "north_terrace_xy": [
+        20.0,
+        60.0,
+        11.4,
+        21.0
+      ],
+      "south_terrace_xy": [
+        20.0,
+        60.0,
+        -23.0,
+        -11.4
+      ],
+      "marine_fossils_count": 2
+    },
+    "building_c_north_wing": {
+      "x_range": [
+        8.0,
+        62.0
+      ],
+      "y_range": [
+        19.0,
+        34.0
+      ],
+      "base_z": 10.5,
+      "top_z": 19.5
+    },
+    "building_a_castillo": {
+      "x_range": [
+        8.0,
+        58.0
+      ],
+      "y_range": [
+        -93.0,
+        -23.0
+      ],
+      "portal_axis_y": -58.0,
+      "base_z": 8.6,
+      "mid_terrace_z": 18.6,
+      "upper_platform_z": 22.8,
+      "crown_z": 26.8,
+      "black_and_white_portal": {
+        "x_range": [
+          57.5,
+          65.5
+        ],
+        "y_center": -58.0,
+        "width_ns_m": 14.0,
+        "landing_z": 8.7,
+        "upper_porch_z": 13.5,
+        "north_stone": "chavin_black_limestone",
+        "south_stone": "chavin_white_granite",
+        "column_radius_m": 0.46,
+        "column_height_m": 2.75,
+        "column_y_offsets": [
+          -2.1,
+          2.1
+        ]
+      },
+      "hanging_staircases": {
+        "width_m": 1.3,
+        "exit_height_above_base_m": 9.8,
+        "y_positions": [
+          -44.5,
+          -71.5
+        ]
+      }
+    },
+    "east_area_and_buildings_def": {
+      "upper_east_terrace_x": [
+        64.0,
+        96.0
+      ],
+      "upper_east_terrace_y": [
+        -93.0,
+        -22.0
+      ],
+      "upper_east_terrace_z": 7.0,
+      "building_d_xy": [
+        66.0,
+        96.0,
+        -22.0,
+        6.0
+      ],
+      "building_d_z": 10.2,
+      "building_e_xy": [
+        66.0,
+        96.0,
+        -104.0,
+        -82.0
+      ],
+      "building_e_z": 8.6,
+      "building_f_xy": [
+        96.0,
+        126.0,
+        -22.0,
+        4.0
+      ],
+      "building_f_z": 5.8,
+      "east_axial_stair_x": [
+        94.0,
+        104.0
+      ],
+      "east_axial_stair_y": [
+        -64.0,
+        -52.0
+      ]
+    },
+    "plaza_mayor_square_plaza": {
+      "outer_x_range": [
+        102.0,
+        182.0
+      ],
+      "outer_y_range": [
+        -106.0,
+        -14.0
+      ],
+      "outer_terrace_z": 0.0,
+      "inner_sunken_x": [
+        132.0,
+        178.0
+      ],
+      "inner_sunken_y": [
+        -86.0,
+        -34.0
+      ],
+      "inner_floor_z": -2.25,
+      "sunken_depth_m": 2.25
+    }
+  },
+  "subterranean_contract": {
+    "lanzon_gallery": {
+      "source": "Calibrated 1:50 CyArk E57 scans 140..154 + Kolar et al. 2012 + Kembel 2008",
+      "cruciform_center_xy": [
+        0.0,
+        0.0
+      ],
+      "chamber_floor_z": 12.54,
+      "chamber_ceiling_z": 15.8,
+      "capstone_notch_top_z": 17.16,
+      "arms": {
+        "west": {
+          "x": [
+            -3.0,
+            -1.0
+          ],
+          "y": [
+            -0.55,
+            0.55
+          ]
+        },
+        "north": {
+          "x": [
+            -0.5,
+            0.5
+          ],
+          "y": [
+            1.0,
+            3.3
+          ]
+        },
+        "south": {
+          "x": [
+            -0.5,
+            0.5
+          ],
+          "y": [
+            -3.3,
+            -1.0
+          ]
+        }
+      },
+      "lanzon_monolith": {
+        "center_xy": [
+          0.32,
+          0.0
+        ],
+        "height_m": 4.53,
+        "base_z": 12.54,
+        "top_z": 17.07,
+        "mouth_z": 14.95,
+        "facing_azimuth": "+X (Architectural East -> Circular Plaza)"
+      },
+      "central_corridor": {
+        "x_range": [
+          1.0,
+          13.1
+        ],
+        "width_west_m": 0.89,
+        "width_east_m": 1.0,
+        "step_x_range": [
+          1.2,
+          3.6
+        ],
+        "floor_z": 13.79,
+        "ceiling_z": 15.74,
+        "clear_height_m": 1.95,
+        "modal_resonance_hz": 170.0
+      },
+      "east_cross_corridor": {
+        "x_range": [
+          13.1,
+          14.3
+        ],
+        "y_range": [
+          -5.6,
+          5.2
+        ],
+        "floor_z": 13.85,
+        "ceiling_z": 16.25,
+        "west_alcoves_y": [
+          3.75,
+          -3.75
+        ],
+        "south_entry_stairs_x": [
+          14.3,
+          19.2
+        ],
+        "south_entry_stairs_y": [
+          -5.4,
+          -4.1
+        ],
+        "south_entry_exit_z": 16.6
+      },
+      "acoustic_ducts": {
+        "central_oracle_duct": {
+          "x_range": [
+            14.3,
+            18.8
+          ],
+          "y": 0.0,
+          "z": 14.95,
+          "length_m": 4.5,
+          "interior_wh_m": [
+            0.33,
+            0.4
+          ],
+          "exterior_wh_m": [
+            0.12,
+            0.085
+          ],
+          "taper_ratio": 3.6,
+          "function": "Line-of-sight / line-of-speech oracle horn; selective pututu filter leveraging precedence effect"
+        },
+        "flanking_side_ducts": {
+          "x_range": [
+            14.3,
+            21.3
+          ],
+          "y_positions": [
+            3.75,
+            -4.4
+          ],
+          "z": 15.05,
+          "length_m": 7.0,
+          "taper_ratio": 1.6
+        }
+      }
+    },
+    "laberintos_gallery": {
+      "level": "Upper & Lower Laberintos linking south of Lanz\u00f3n Patio into north Building A",
+      "x_range": [
+        4.0,
+        25.0
+      ],
+      "y_range": [
+        -36.0,
+        -9.0
+      ],
+      "floor_z": 12.8,
+      "ceiling_z": 14.9,
+      "corridor_width_m": 1.05
+    },
+    "doble_mensula_gallery": {
+      "level": "Central Building A double-corbeled lintel gallery with interior stair + twin air vents",
+      "x_range": [
+        20.0,
+        44.0
+      ],
+      "y_range": [
+        -62.0,
+        -46.0
+      ],
+      "floor_z": 13.6,
+      "ceiling_z": 16.2,
+      "corridor_width_m": 1.15
+    },
+    "columnas_vigas_gallery": {
+      "level": "Upper Building A enclosed Columnas Patio behind Black & White Portal (4 stone columns + lintel)",
+      "x_range": [
+        38.0,
+        52.0
+      ],
+      "y_range": [
+        -63.0,
+        -53.0
+      ],
+      "floor_z": 18.8,
+      "ceiling_z": 21.4,
+      "columns_count": 4
+    },
+    "ofrendas_gallery": {
+      "level": "Standardized E-form gallery inside North Circular Plaza Terrace",
+      "x_range": [
+        34.0,
+        54.0
+      ],
+      "y_range": [
+        13.0,
+        19.0
+      ],
+      "floor_z": 8.8,
+      "ceiling_z": 10.8,
+      "form": "E_comb"
+    },
+    "caracolas_gallery": {
+      "level": "Standardized H-form gallery inside South Circular Plaza Terrace (20 Strombus pututus excavated)",
+      "x_range": [
+        34.0,
+        54.0
+      ],
+      "y_range": [
+        -19.5,
+        -13.5
+      ],
+      "floor_z": 8.8,
+      "ceiling_z": 10.8,
+      "form": "H_form"
+    },
+    "rocas_drainage_canals": {
+      "level": "Subterranean sloped stone-lined drainage network beneath Building A, Circular Plaza, and East Terraces",
+      "main_axis_x": [
+        16.0,
+        130.0
+      ],
+      "main_axis_y": -14.0,
+      "branch_a_y": -58.0,
+      "z_west": 5.4,
+      "z_east": 0.4,
+      "channel_width_m": 1.1,
+      "channel_height_m": 1.6,
+      "water_roughness": 0.05
+    }
+  },
+  "archaeoacoustics_contract_kolar2012": {
+    "speed_of_sound_3180m_ms": 340.0,
+    "corridor_modal_fundamental_hz": 170.0,
+    "surface_scattering_cut_hz": 560.0,
+    "gallery_reverberation_s": "< 1.0 (diffuse sonic field)",
+    "circular_plaza_river_isolation": "3.15 m sunken depth isolates Mosna & Wacheqsa river roar",
+    "exterior_pututu_range_m": 1000.0,
+    "shallapa_cliff_echo_s": 6.0
+  },
+  "material_palette": {
+    "chavin_ashlar_warm": {
+      "hex": "#7b7263",
+      "rough": 0.86,
+      "metal": 0.0,
+      "role": "Battered thick/thin quartzite-sandstone walls"
+    },
+    "chavin_ashlar_dark": {
+      "hex": "#54504a",
+      "rough": 0.88,
+      "metal": 0.0,
+      "role": "Lower coarse stonework & shadowed terraces"
+    },
+    "chavin_white_granite": {
+      "hex": "#c2bcb0",
+      "rough": 0.72,
+      "metal": 0.0,
+      "role": "South Black-and-White Portal, Circular Plaza orthostats, Lanzon monolith"
+    },
+    "chavin_black_limestone": {
+      "hex": "#2f3338",
+      "rough": 0.58,
+      "metal": 0.04,
+      "role": "North Black-and-White Portal & dark accent courses"
+    },
+    "chavin_plaza_sandstone": {
+      "hex": "#a8997c",
+      "rough": 0.82,
+      "metal": 0.0,
+      "role": "Circular Plaza & Plaza Mayor flagstones"
+    },
+    "chavin_gallery_stone": {
+      "hex": "#5f5a52",
+      "rough": 0.86,
+      "metal": 0.0,
+      "role": "Subterranean gallery walls & corbelled lintels"
+    },
+    "chavin_gallery_floor": {
+      "hex": "#46423c",
+      "rough": 0.84,
+      "metal": 0.0,
+      "role": "Subterranean gallery stone paving"
+    },
+    "chavin_lanzon_granite": {
+      "hex": "#d0c8b8",
+      "rough": 0.64,
+      "metal": 0.02,
+      "role": "4.5 m relief-carved Lanzon granite monolith"
+    },
+    "chavin_duct_stone": {
+      "hex": "#3c3935",
+      "rough": 0.82,
+      "metal": 0.0,
+      "role": "Tapered acoustic ducts, vents, & vertical shafts"
+    },
+    "chavin_canal_water": {
+      "hex": "#25404b",
+      "rough": 0.05,
+      "metal": 0.08,
+      "role": "Rocas & internal subterranean drainage water flow"
+    },
+    "chavin_valley_earth": {
+      "hex": "#665c47",
+      "rough": 0.94,
+      "metal": 0.0,
+      "role": "Andean valley floor & Mosna/Wacheqsa terraces"
+    },
+    "chavin_torch_flame": {
+      "hex": "#ffad42",
+      "rough": 0.16,
+      "metal": 0.0,
+      "role": "Subterranean ritual resin-torch / hearth accents"
+    }
+  },
+  "jev_summary": {
+    "papers_ingested": {
+      "kembel_2008_chavin_architecture": 207,
+      "kolar_et_al_2012_chavin_pututus_acoustics": 163,
+      "gotsis_2002_reconstructing_chavin": 22
+    },
+    "pass1_candidates": 145,
+    "pass2_high_signal": 48,
+    "decoy_calibration": {
+      "decoy_01_admin_ack": {
+        "domain": "reconstruction_pedagogy_context",
+        "raw_score": 0.0,
+        "norm_score": 0.0
+      },
+      "decoy_02_bibliographic": {
+        "domain": "reconstruction_pedagogy_context",
+        "raw_score": 0.0,
+        "norm_score": 0.0
+      },
+      "decoy_03_web_ui_compat": {
+        "domain": "reconstruction_pedagogy_context",
+        "raw_score": 0.0,
+        "norm_score": 0.0
+      }
+    },
+    "summary_by_domain": {
+      "subterranean_galleries_canals": 18,
+      "construction_chronology_materials": 44,
+      "monumental_surface_architecture": 20,
+      "reconstruction_pedagogy_context": 12,
+      "archaeoacoustics_pututu_light": 51
+    },
+    "summary_by_stratum": {
+      "vertical_interface_conduit": 21,
+      "above_ground_plaza_facade": 12,
+      "site_wide_sequence_palette": 5,
+      "below_ground_gallery_core": 10
+    }
+  },
+  "geodetic_true_north_lock": {
+    "wgs84_circular_plaza_lat_lon": [
+      -9.59377,
+      -77.177987
+    ],
+    "utm18s_circular_plaza_e_n": [
+      260957.12,
+      8938743.74
+    ],
+    "site_elev_asl_m": 3164.99,
+    "utm18s_grid_convergence_deg": 0.3632,
+    "arch_east_az_true_deg": 100.69,
+    "stage_azimuths_true_deg": {
+      "stage2_lanzon_circular_plaza_east": 100.69,
+      "stage2_lanzon_gallery_wall_east": 99.39,
+      "stage3_4_building_a_bw_portal_east": 102.4,
+      "stage4_east_area_plaza_mayor_east": 105.19
+    },
+    "canonical_true_north_unit_xy": [
+      -0.18545,
+      0.98265
+    ],
+    "canonical_true_east_unit_xy": [
+      0.98265,
+      0.18545
+    ],
+    "lanzon_direct_sunbeam_blocked_by_conchucos": true,
+    "lanzon_crest_alt_deg": 19.93,
+    "lanzon_mirror_relay_regimes": {
+      "morning_forward_grazing_e_to_w": {
+        "description": "Nearly horizontal mirror skimming eastern Conchucos dawn forward-west into duct",
+        "surface_tilt_from_horizontal_deg": 9.97,
+        "normal_canonical_xz": [
+          -0.1731,
+          0.9849
+        ],
+        "incidence_angle_deg": 80.03,
+        "projected_aperture_frac": 0.173
+      },
+      "afternoon_retro_reflect_w_to_w": {
+        "description": "Nearly vertical west-facing mirror retro-reflecting afternoon western sun back west into duct",
+        "western_horizon_ridge_alt_deg": 18.86,
+        "min_west_sun_alt_clearing_bldgB_deg": 22.0,
+        "surface_tilt_from_vertical_facing_west_deg": 11.0,
+        "normal_canonical_xz": [
+          -0.9816,
+          0.1908
+        ],
+        "incidence_angle_deg": 11.0,
+        "projected_aperture_frac": 0.982
+      }
+    }
+  },
+  "summit_canopy_vs_ancient_crown": {
+    "cluster_id": "B_BldgA_Summit_Upper",
+    "overhead_stations": [
+      "CHV_LID_258",
+      "CHV_LID_259",
+      "CHV_LID_260",
+      "CHV_LID_265",
+      "CHV_LID_266"
+    ],
+    "modern_protective_shed_roof_z_m": [
+      24.4,
+      28.8
+    ],
+    "ancient_north_east_consolidation_deck_z_m": [
+      20.5,
+      22.4
+    ],
+    "ancient_center_south_high_ma_stone_crown_z_m": [
+      24.5,
+      25.2
+    ],
+    "kembel_2008_p26_summit_structures": "Twin freestanding Black & White Stage rectangular stone structures symmetric astride Y=-60.40 m",
+    "action_taken": "Stripped modern 26.8-28.8 m red tin shed roof from Forma V2.2; modeled true under-canopy ancient stone summit (22.4 m deck + 25.2 m High MA crown)."
+  },
+  "empirical_ground_and_falsification": {
+    "falsification_verdict": "All 6 Pass-1/Pass-2 Plaza Mayor & East Area grassy LRM wall/canal candidates were falsified as Hesse LRM terrace-scarp edge dipoles or graded ramps (0.00% of true sunken Plaza Mayor interior <= -20 cm).",
+    "plaza_mayor_sunken_floor": {
+      "engineered_drainage_slope_deg": 1.06,
+      "dz_dx_cm_per_m": -1.84,
+      "dz_dy_cm_per_m": 0.2,
+      "bare_earth_sigma_z_cm": 1.66,
+      "turf_height_cm": 1.88,
+      "esri_turf_hex": "#61703d",
+      "resid_p01_p95_cm": [
+        -10.97,
+        11.73
+      ]
+    },
+    "circular_plaza_floor": {
+      "plane_slope_deg": 0.36,
+      "bare_earth_sigma_z_cm": 1.59,
+      "turf_height_cm": 2.08,
+      "psd_fractal_beta": 1.39,
+      "esri_turf_hex": "#696246",
+      "post_chavin_huaraz_enclosure_pct_ge_15cm": 12.43,
+      "huaraz_wall_height_p95_cm": 41.4
+    },
+    "zone_ground_stats": {
+      "circular_plaza_turf_floor": {
+        "area_m2": 123.5,
+        "valid_cells": 772,
+        "mean_pts_per_m2": 361.0,
+        "bare_earth_sigma_z_median_cm": 1.59,
+        "bare_earth_sigma_z_p90_cm": 12.7,
+        "turf_height_median_cm": 2.08,
+        "lrm_abs_p90_cm": 4.87,
+        "mean_slope_deg": 1.65,
+        "psd_fractal_beta": 1.39,
+        "mean_exg": 0.083,
+        "esri_mean_hex": "#696246"
+      },
+      "plaza_mayor_sunken_court": {
+        "area_m2": 1602.9,
+        "valid_cells": 10018,
+        "mean_pts_per_m2": 70.7,
+        "bare_earth_sigma_z_median_cm": 1.66,
+        "bare_earth_sigma_z_p90_cm": 3.54,
+        "turf_height_median_cm": 1.88,
+        "lrm_abs_p90_cm": 4.43,
+        "mean_slope_deg": 1.41,
+        "psd_fractal_beta": 2.39,
+        "mean_exg": 0.262,
+        "esri_mean_hex": "#61703d"
+      },
+      "plaza_mayor_outer_terraces": {
+        "area_m2": 1135.8,
+        "valid_cells": 7099,
+        "mean_pts_per_m2": 63.4,
+        "bare_earth_sigma_z_median_cm": 1.88,
+        "bare_earth_sigma_z_p90_cm": 4.61,
+        "turf_height_median_cm": 2.12,
+        "lrm_abs_p90_cm": 5.38,
+        "mean_slope_deg": 1.83,
+        "psd_fractal_beta": 2.29,
+        "mean_exg": 0.285,
+        "esri_mean_hex": "#5b6f3a"
+      },
+      "east_area_inter_building_lawns": {
+        "area_m2": 697.3,
+        "valid_cells": 4358,
+        "mean_pts_per_m2": 90.6,
+        "bare_earth_sigma_z_median_cm": 2.59,
+        "bare_earth_sigma_z_p90_cm": 5.49,
+        "turf_height_median_cm": 3.05,
+        "lrm_abs_p90_cm": 9.22,
+        "mean_slope_deg": 3.02,
+        "psd_fractal_beta": 2.65,
+        "mean_exg": 0.251,
+        "esri_mean_hex": "#61703e"
+      }
+    },
+    "filter2_profiles": [
+      {
+        "id": "P1_GM11",
+        "label": "Pass-1 Plaza Mayor W Toe (X=134.5, Y=-66)",
+        "center_xy_m": [
+          134.5,
+          -66.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 8908,
+        "z_left_m": -0.147,
+        "z_right_m": -1.794,
+        "shoulder_asymmetry_m": 1.647,
+        "max_profile_slope_deg": 33.7,
+        "core_min_rel_cm": 33.7,
+        "core_max_rel_cm": 74.1,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": 0.874,
+        "d2z_ds2_center": -0.015,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=1.65m, max_slope=33.7 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      },
+      {
+        "id": "P1_GM07",
+        "label": "Pass-1 Plaza Mayor E Toe (X=179.5, Y=-71)",
+        "center_xy_m": [
+          179.5,
+          -71.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 1331,
+        "z_left_m": -2.518,
+        "z_right_m": -2.639,
+        "shoulder_asymmetry_m": 0.121,
+        "max_profile_slope_deg": 7.6,
+        "core_min_rel_cm": -2.4,
+        "core_max_rel_cm": 0.8,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": -0.316,
+        "d2z_ds2_center": -0.004,
+        "verdict": "FLAT_NATURAL_TURF_TEXTURE",
+        "reason": "Sub-5 cm flat ground variation (rel [-2.4, +0.8]cm, |Z_L-Z_R|=0.12m) -> natural turf/flagstone micro-texture."
+      },
+      {
+        "id": "P1_GM22",
+        "label": "Pass-1 East Area Lawn (X=91.5, Y=-30)",
+        "center_xy_m": [
+          91.5,
+          -30.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 401,
+        "z_left_m": 8.449,
+        "z_right_m": 6.354,
+        "shoulder_asymmetry_m": 2.095,
+        "max_profile_slope_deg": 76.9,
+        "core_min_rel_cm": 52.2,
+        "core_max_rel_cm": 79.7,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": 0.807,
+        "d2z_ds2_center": -0.001,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=2.10m, max_slope=76.9 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      },
+      {
+        "id": "P2_GM17",
+        "label": "Pass-2 Plaza Mayor W Apron (X=108.5, Y=-60)",
+        "center_xy_m": [
+          108.5,
+          -60.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 2299,
+        "z_left_m": 0.299,
+        "z_right_m": 0.067,
+        "shoulder_asymmetry_m": 0.232,
+        "max_profile_slope_deg": 11.4,
+        "core_min_rel_cm": -5.5,
+        "core_max_rel_cm": -0.7,
+        "trough_fwhm_m": 3.2,
+        "mirror_symmetry_r": 0.106,
+        "d2z_ds2_center": 0.006,
+        "verdict": "SLOPED_TERRACE_SHOULDER_REBOUND",
+        "reason": "Asymmetric sloped shoulder (|Z_L-Z_R|=0.23m, r_sym=+0.11) -> terrace grading/ramp transition, not symmetric conduit."
+      },
+      {
+        "id": "P2_GM05",
+        "label": "Pass-2 Plaza Mayor W Interior (X=141.0, Y=-58)",
+        "center_xy_m": [
+          141.0,
+          -58.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 1529,
+        "z_left_m": -1.29,
+        "z_right_m": -2.021,
+        "shoulder_asymmetry_m": 0.732,
+        "max_profile_slope_deg": 52.7,
+        "core_min_rel_cm": -30.1,
+        "core_max_rel_cm": -7.4,
+        "trough_fwhm_m": 2.7,
+        "mirror_symmetry_r": -0.912,
+        "d2z_ds2_center": -0.057,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=0.73m, max_slope=52.7 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      },
+      {
+        "id": "P2_GM01",
+        "label": "Pass-2 East Area Trough (X=89.5, Y=-34)",
+        "center_xy_m": [
+          89.5,
+          -34.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 388,
+        "z_left_m": 8.232,
+        "z_right_m": 7.389,
+        "shoulder_asymmetry_m": 0.843,
+        "max_profile_slope_deg": 35.9,
+        "core_min_rel_cm": 18.9,
+        "core_max_rel_cm": 47.3,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": -0.47,
+        "d2z_ds2_center": -0.058,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=0.84m, max_slope=35.9 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      }
+    ]
+  }
+}

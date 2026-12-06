@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vgm-compiler"
+version = "0.1.0"
+description = "Three-Layer Virtual Geometry Macro-DAG (VGM/VGM2) compiler, out-of-core LiDAR TSDF meshers, Godot 4.7 GDExtension, and Forma/VORK wrappers"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+vork = [
+    "pillow>=10.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["vgm_core*"]

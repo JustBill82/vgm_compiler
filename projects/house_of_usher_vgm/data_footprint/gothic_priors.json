@@ -1,0 +1,437 @@
+{
+  "schema_version": "gothic_priors_v1",
+  "architectural_tradition": "18th/19th-century English Gothic Revival & Feudal-Jacobean Stone Manor Masonry",
+  "epistemic_policy": "Every underdetermined numerical degree of freedom not explicitly quantified in Poe's text MUST reference a prior_id from this table and lie within [min, max].",
+  "references": [
+    "Joseph Gwilt, An Encyclopaedia of Architecture (London, 1842) — masonry wall ratios, vaulting, and timber/stone stair proportions",
+    "A. W. N. Pugin, Specimens of Gothic Architecture (London, 1821-1823) — lancet proportions, pointed archways, and roof pitches",
+    "Eugene Viollet-le-Duc, Dictionnaire raisonne de l'architecture francaise (1854-1868) — feudal donjon vaults and rubble-core ashlar walls",
+    "John Britton, Architectural Antiquities of Great Britain (1807-1826) — Jacobean/Gothic manor halls, corner turrets, and casements"
+  ],
+  "priors": {
+    "PRIOR_WALL_EXT_SUBTERRANEAN_M": {
+      "category": "MASONRY_STRUCTURE",
+      "unit": "m",
+      "min": 1.0,
+      "max": 1.8,
+      "nominal": 1.2,
+      "historical_basis": "Feudal donjon-keep / subterranean powder-magazine load-bearing rubble-core ashlar perimeter wall thickness."
+    },
+    "PRIOR_WALL_EXT_GROUND_M": {
+      "category": "MASONRY_STRUCTURE",
+      "unit": "m",
+      "min": 0.75,
+      "max": 1.2,
+      "nominal": 0.9,
+      "historical_basis": "Ground-story load-bearing dressed ashlar facade with rubble core in two-to-three story Gothic/Jacobean stone manors."
+    },
+    "PRIOR_WALL_EXT_UPPER_M": {
+      "category": "MASONRY_STRUCTURE",
+      "unit": "m",
+      "min": 0.6,
+      "max": 0.9,
+      "nominal": 0.75,
+      "historical_basis": "Upper-story stepped-back load-bearing exterior ashlar wall thickness supporting high gable roof and vaulted studio."
+    },
+    "PRIOR_WALL_INT_PARTITION_M": {
+      "category": "MASONRY_STRUCTURE",
+      "unit": "m",
+      "min": 0.35,
+      "max": 0.65,
+      "nominal": 0.5,
+      "historical_basis": "Load-bearing interior stone masonry dividing wall separating corridors, staircases, and principal chambers."
+    },
+    "PRIOR_FLOOR_SLAB_THICKNESS_M": {
+      "category": "MASONRY_STRUCTURE",
+      "unit": "m",
+      "min": 0.35,
+      "max": 0.65,
+      "nominal": 0.45,
+      "historical_basis": "Heavy oak-joisted and stone-flagged structural floor assembly between ground and upper manor stories."
+    },
+    "PRIOR_VAULT_RISE_TO_SPAN": {
+      "category": "VAULT_GEOMETRY",
+      "unit": "ratio",
+      "min": 0.45,
+      "max": 0.65,
+      "nominal": 0.55,
+      "historical_basis": "Pointed two-centered Gothic rib-vault / pointed-arch rise-to-span ratio (equilateral to steep lancet profile)."
+    },
+    "PRIOR_STAIR_RISER_M": {
+      "category": "CIRCULATION",
+      "unit": "m",
+      "min": 0.16,
+      "max": 0.2,
+      "nominal": 0.18,
+      "historical_basis": "Historic stone/oak manor staircase riser height satisfying comfortable bipedal ascent and Blondel rule (2R + T in [0.60, 0.65] m)."
+    },
+    "PRIOR_STAIR_TREAD_M": {
+      "category": "CIRCULATION",
+      "unit": "m",
+      "min": 0.26,
+      "max": 0.33,
+      "nominal": 0.28,
+      "historical_basis": "Historic stone/oak manor staircase tread going paired with 0.18 m riser (2*0.18 + 0.28 = 0.64 m)."
+    },
+    "PRIOR_STAIR_CLEAR_WIDTH_M": {
+      "category": "CIRCULATION",
+      "unit": "m",
+      "min": 1.1,
+      "max": 1.8,
+      "nominal": 1.4,
+      "historical_basis": "Enclosed secondary and principal stone manor staircase clear passage width allowing two figures (narrator and physician) to pass."
+    },
+    "PRIOR_LANCET_ASPECT_RATIO": {
+      "category": "APERTURE",
+      "unit": "ratio_h_to_w",
+      "min": 3.5,
+      "max": 5.5,
+      "nominal": 4.2,
+      "historical_basis": "Early English / Gothic Revival long, narrow, pointed lancet window height-to-width proportion."
+    },
+    "PRIOR_LANCET_WIDTH_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 0.65,
+      "max": 1.1,
+      "nominal": 0.85,
+      "historical_basis": "Clear stone-mullioned reveal width of a single narrow pointed lancet window."
+    },
+    "PRIOR_STUDIO_SILL_HEIGHT_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 2.65,
+      "max": 3.6,
+      "nominal": 2.9,
+      "historical_basis": "Clerestory-height lancet sill above black oaken studio floor satisfying 'vast distance ... altogether inaccessible from within' (>= 2.60 m)."
+    },
+    "PRIOR_CASEMENT_SILL_HEIGHT_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 0.8,
+      "max": 1.15,
+      "nominal": 0.95,
+      "historical_basis": "Reachable Jacobean/Gothic bedchamber casement sill allowing Usher to hurry to the window and throw it open to the storm."
+    },
+    "PRIOR_CASEMENT_WIDTH_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 1.0,
+      "max": 1.6,
+      "nominal": 1.25,
+      "historical_basis": "Double-leaf operable stone-mullioned Gothic bedchamber casement clear width."
+    },
+    "PRIOR_CASEMENT_ASPECT_RATIO": {
+      "category": "APERTURE",
+      "unit": "ratio_h_to_w",
+      "min": 1.6,
+      "max": 2.4,
+      "nominal": 1.92,
+      "historical_basis": "Operable Gothic Revival bedchamber casement height-to-width aspect ratio."
+    },
+    "PRIOR_SUBTERRANEAN_OVERBURDEN_M": {
+      "category": "SUBTERRANEAN",
+      "unit": "m",
+      "min": 3.5,
+      "max": 8.0,
+      "nominal": 6.45,
+      "historical_basis": "Combined vertical overburden (vault crown masonry + subterranean fill + ground-story height + upper floor slab) separating the deep donjon vault beneath grade from the upper sleeping apartment floor."
+    },
+    "PRIOR_FOUNDATION_PLINTH_ELEV_M": {
+      "category": "TOPOGRAPHY",
+      "unit": "m",
+      "min": 2.2,
+      "max": 3.8,
+      "nominal": 2.8,
+      "historical_basis": "Manor ground-floor plinth elevation above tarn water surface (z = 0.0 m), establishing the precipitous brink."
+    },
+    "PRIOR_CAUSEWAY_DECK_WIDTH_M": {
+      "category": "TOPOGRAPHY",
+      "unit": "m",
+      "min": 3.2,
+      "max": 4.8,
+      "nominal": 4.0,
+      "historical_basis": "Stone embankment causeway width accommodating a mounted horseman arriving at the Gothic archway portal."
+    },
+    "PRIOR_CAUSEWAY_LENGTH_M": {
+      "category": "TOPOGRAPHY",
+      "unit": "m",
+      "min": 18.0,
+      "max": 36.0,
+      "nominal": 26.0,
+      "historical_basis": "Length of the 'short causeway' spanning from the outer tarn brink to the front entrance threshold."
+    },
+    "PRIOR_TARN_MAX_DEPTH_M": {
+      "category": "TOPOGRAPHY",
+      "unit": "m",
+      "min": 6.0,
+      "max": 16.0,
+      "nominal": 10.0,
+      "historical_basis": "Basin depth of a 'deep and dank tarn' sufficient to submerge collapsed masonry fragments."
+    },
+    "PRIOR_TARN_BASIN_RADIUS_M": {
+      "category": "TOPOGRAPHY",
+      "unit": "m",
+      "min": 28.0,
+      "max": 65.0,
+      "nominal": 44.0,
+      "historical_basis": "Horizontal mirror expanse of the tarn flanking and fronting the manor so front windows, sedges, and trees reflect cleanly."
+    },
+    "PRIOR_HALL_SPAN_W_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 5.0,
+      "max": 8.0,
+      "nominal": 6.4,
+      "historical_basis": "Manor Gothic entrance hall clear interior width."
+    },
+    "PRIOR_HALL_SPAN_L_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 6.0,
+      "max": 10.0,
+      "nominal": 7.6,
+      "historical_basis": "Manor Gothic entrance hall clear interior depth."
+    },
+    "PRIOR_HALL_CEILING_H_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 4.2,
+      "max": 6.2,
+      "nominal": 5.0,
+      "historical_basis": "Carved-ceiling Gothic manor entrance hall clear floor-to-ceiling height."
+    },
+    "PRIOR_PASSAGE_WIDTH_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 1.5,
+      "max": 2.6,
+      "nominal": 2.0,
+      "historical_basis": "Dark, intricate interior manor corridor clear width exceeding 2.5x human shoulder clearance."
+    },
+    "PRIOR_PASSAGE_HEIGHT_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 2.8,
+      "max": 3.8,
+      "nominal": 3.2,
+      "historical_basis": "Enclosed manor passage clear floor-to-soffit height."
+    },
+    "PRIOR_STUDIO_WIDTH_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 9.0,
+      "max": 14.0,
+      "nominal": 11.0,
+      "historical_basis": "Great-chamber / vaulted-library width for Roderick Usher's 'very large and lofty' studio."
+    },
+    "PRIOR_STUDIO_LENGTH_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 12.0,
+      "max": 18.0,
+      "nominal": 14.0,
+      "historical_basis": "Great-chamber / vaulted-library length providing 'remoter angles' in shadow."
+    },
+    "PRIOR_STUDIO_HEIGHT_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 7.5,
+      "max": 11.5,
+      "nominal": 9.2,
+      "historical_basis": "Lofty pointed-vaulted and fretted ceiling apex height accommodating high inaccessible lancets (sill 2.90 m + lancet 3.57 m + vault spring)."
+    },
+    "PRIOR_GUEST_CHAMBER_WIDTH_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 5.5,
+      "max": 8.5,
+      "nominal": 6.6,
+      "historical_basis": "Principal upper guest bedchamber clear width allowing pacing to and fro."
+    },
+    "PRIOR_GUEST_CHAMBER_LENGTH_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 6.0,
+      "max": 9.0,
+      "nominal": 7.4,
+      "historical_basis": "Principal upper guest bedchamber clear length."
+    },
+    "PRIOR_GUEST_CHAMBER_HEIGHT_M": {
+      "category": "ROOM_PROPORTION",
+      "unit": "m",
+      "min": 3.6,
+      "max": 5.2,
+      "nominal": 4.4,
+      "historical_basis": "Upper manor guest apartment clear ceiling height, strictly lower than the lofty vaulted studio."
+    },
+    "PRIOR_VAULT_WIDTH_M": {
+      "category": "SUBTERRANEAN",
+      "unit": "m",
+      "min": 3.6,
+      "max": 5.4,
+      "nominal": 4.4,
+      "historical_basis": "Small feudal donjon / powder-magazine subterranean vault interior width."
+    },
+    "PRIOR_VAULT_LENGTH_M": {
+      "category": "SUBTERRANEAN",
+      "unit": "m",
+      "min": 4.4,
+      "max": 6.4,
+      "nominal": 5.2,
+      "historical_basis": "Small subterranean vault interior length accommodating coffin trestles and work clearance."
+    },
+    "PRIOR_VAULT_HEIGHT_M": {
+      "category": "SUBTERRANEAN",
+      "unit": "m",
+      "min": 2.6,
+      "max": 3.6,
+      "nominal": 3.0,
+      "historical_basis": "Low-crown subterranean stone barrel/pointed vault height."
+    },
+    "PRIOR_COPPER_ARCHWAY_LEN_M": {
+      "category": "SUBTERRANEAN",
+      "unit": "m",
+      "min": 5.0,
+      "max": 10.5,
+      "nominal": 7.0,
+      "historical_basis": "Length of the 'long archway' sheathed completely in copper leading to the powder-magazine vault."
+    },
+    "PRIOR_COPPER_ARCHWAY_WIDTH_M": {
+      "category": "SUBTERRANEAN",
+      "unit": "m",
+      "min": 1.4,
+      "max": 2.2,
+      "nominal": 1.8,
+      "historical_basis": "Clear width of subterranean copper-sheathed approach archway allowing two bearers carrying a coffin."
+    },
+    "PRIOR_COPPER_ARCHWAY_HEIGHT_M": {
+      "category": "SUBTERRANEAN",
+      "unit": "m",
+      "min": 2.2,
+      "max": 3.0,
+      "nominal": 2.5,
+      "historical_basis": "Clear crown height of copper-sheathed pointed subterranean archway."
+    },
+    "PRIOR_PORTAL_ENTRANCE_W_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 2.0,
+      "max": 3.2,
+      "nominal": 2.4,
+      "historical_basis": "Front Gothic archway entrance portal clear width."
+    },
+    "PRIOR_PORTAL_ENTRANCE_H_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 3.2,
+      "max": 4.6,
+      "nominal": 3.8,
+      "historical_basis": "Front Gothic archway entrance portal apex height."
+    },
+    "PRIOR_DOOR_EBONY_DOUBLE_W_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 1.5,
+      "max": 2.2,
+      "nominal": 1.8,
+      "historical_basis": "Double-leaf antique ebony paneled chamber doors ('ponderous and ebony jaws') clear width."
+    },
+    "PRIOR_DOOR_EBONY_DOUBLE_H_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 2.5,
+      "max": 3.4,
+      "nominal": 2.9,
+      "historical_basis": "Double-leaf antique ebony paneled chamber doors clear height."
+    },
+    "PRIOR_DOOR_IRON_VAULT_W_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 1.0,
+      "max": 1.5,
+      "nominal": 1.2,
+      "historical_basis": "Massive copper-protected iron powder-magazine vault door clear width (accommodating coffin passage and >= 0.80 m capsule)."
+    },
+    "PRIOR_DOOR_IRON_VAULT_H_M": {
+      "category": "APERTURE",
+      "unit": "m",
+      "min": 2.0,
+      "max": 2.5,
+      "nominal": 2.2,
+      "historical_basis": "Massive iron vault door clear height (>= 1.90 m player capsule with margin)."
+    },
+    "PRIOR_ROOF_PITCH_DEG": {
+      "category": "MASSING",
+      "unit": "deg",
+      "min": 42.0,
+      "max": 56.0,
+      "nominal": 48.0,
+      "historical_basis": "Steep northern European / English Gothic pitched slate/lead manor roof angle."
+    },
+    "PRIOR_TURRET_CROWN_DELTA_M": {
+      "category": "MASSING",
+      "unit": "m",
+      "min": 2.8,
+      "max": 6.0,
+      "nominal": 4.0,
+      "historical_basis": "Height of corner Gothic turrets rising above the main facade cornice line."
+    },
+    "PRIOR_FISSURE_WIDTH_STATE0_M": {
+      "category": "STRUCTURAL_FAILURE",
+      "unit": "m",
+      "min": 0.015,
+      "max": 0.045,
+      "nominal": 0.025,
+      "historical_basis": "Barely perceptible hairline structural crack width visible only to a scrutinizing observer from the causeway."
+    },
+    "PRIOR_FISSURE_WIDTH_STATE1_M": {
+      "category": "STRUCTURAL_FAILURE",
+      "unit": "m",
+      "min": 1.2,
+      "max": 3.2,
+      "nominal": 2.1,
+      "historical_basis": "Catastrophic widened cleft in State 1 allowing full setting blood-red lunar disc visibility through the split facade."
+    },
+    "PRIOR_WEATHERING_ASHLAR_BEVEL_M": {
+      "category": "MATERIAL_WEATHERING",
+      "unit": "m",
+      "min": 0.012,
+      "max": 0.032,
+      "nominal": 0.02,
+      "historical_basis": "Voronoi/chiseled mortar-starved ashlar edge erosion depth for centuries-old porous crumbling limestone/sandstone."
+    },
+    "PRIOR_WEATHERING_EAVE_FUNGI_DENSITY": {
+      "category": "MATERIAL_WEATHERING",
+      "unit": "normalized_0_1",
+      "min": 0.55,
+      "max": 0.9,
+      "nominal": 0.78,
+      "historical_basis": "Normalized coverage density of fine tangled fungal/lichen web-work beneath damp stone eaves."
+    },
+    "PRIOR_MATERIAL_PBR_ROUGHNESS_STONE": {
+      "category": "MATERIAL_WEATHERING",
+      "unit": "roughness_0_1",
+      "min": 0.8,
+      "max": 0.95,
+      "nominal": 0.88,
+      "historical_basis": "Matte porous weathered masonry roughness ensuring strong dielectric roughness contrast against the mirror tarn (delta_r >= 0.80)."
+    },
+    "PRIOR_MATERIAL_PBR_ROUGHNESS_TARN": {
+      "category": "MATERIAL_WEATHERING",
+      "unit": "roughness_0_1",
+      "min": 0.015,
+      "max": 0.055,
+      "nominal": 0.03,
+      "historical_basis": "Unruffled black mirror tarn water surface roughness matching Poe's inverted reflection invariant."
+    },
+    "PRIOR_MATERIAL_PBR_ROUGHNESS_COPPER": {
+      "category": "MATERIAL_WEATHERING",
+      "unit": "roughness_0_1",
+      "min": 0.3,
+      "max": 0.52,
+      "nominal": 0.4,
+      "historical_basis": "Damp, oxidized subterranean copper sheathing plates on vault floor and approach archway."
+    }
+  }
+}

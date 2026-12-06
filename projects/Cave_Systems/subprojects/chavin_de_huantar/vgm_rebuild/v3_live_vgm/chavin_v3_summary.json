@@ -1,0 +1,61 @@
+{
+  "total_sec": 147.15,
+  "archives": {
+    "chavin_site_v3_012m": {
+      "format": "VGM2",
+      "n_clusters": 5651,
+      "n_levels": 7,
+      "dyadic_depth": 7,
+      "step_mm": 7.812,
+      "raw_mb": 439.0,
+      "zst_mb": 121.04
+    },
+    "chavin_bw_portal_v3_003m": {
+      "format": "VGM2",
+      "n_clusters": 477,
+      "n_levels": 6,
+      "dyadic_depth": 9,
+      "step_mm": 1.953,
+      "raw_mb": 36.38,
+      "zst_mb": 9.35
+    },
+    "chavin_lanzon_v3_003m": {
+      "format": "VGM2",
+      "n_clusters": 1353,
+      "n_levels": 7,
+      "dyadic_depth": 9,
+      "step_mm": 1.953,
+      "raw_mb": 106.78,
+      "zst_mb": 28.57
+    },
+    "chavin_lanzon_monolith_v3_008mm": {
+      "format": "VGM2",
+      "n_clusters": 1133,
+      "n_levels": 6,
+      "dyadic_depth": 11,
+      "step_mm": 0.488,
+      "raw_mb": 84.2,
+      "zst_mb": 21.44
+    },
+    "chavin_plaza_ground_v3": {
+      "format": "VGM2",
+      "n_clusters": 46,
+      "n_levels": 5,
+      "dyadic_depth": 7,
+      "step_mm": 7.812,
+      "raw_mb": 3.77,
+      "zst_mb": 0.83
+    }
+  },
+  "p2t_v3_exterior": {
+    "n_gt": 124268,
+    "mae_cm": 4.21,
+    "med_cm": 1.43,
+    "rmse_cm": 59.4,
+    "rmse_p99_trimmed_cm": 2.89,
+    "p90_cm": 4.02,
+    "p99_cm": 23.4,
+    "lt10_pct": 97.7,
+    "gt25_pct": 0.91
+  }
+}

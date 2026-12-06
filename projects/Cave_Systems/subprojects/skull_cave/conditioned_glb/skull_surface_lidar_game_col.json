@@ -1,0 +1,17 @@
+{
+  "asset": "skull_surface_lidar_game",
+  "boxes": [
+    {
+      "center": [
+        -41.2,
+        75.8,
+        -2.929
+      ],
+      "size": [
+        116.0,
+        198.0,
+        13.635
+      ]
+    }
+  ]
+}

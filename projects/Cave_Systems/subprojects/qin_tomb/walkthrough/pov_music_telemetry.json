@@ -1,0 +1,393 @@
+{
+  "duration_sec": 60.0,
+  "fps": 72,
+  "bpm": 54.0,
+  "mode": "D Yu Pentatonic Minor (Expanded 60s 6-Movement First-Dynasty Funerary Pilgrimage)",
+  "kinematics_c2_audit": {
+    "max_eye_speed_mps": 2.543,
+    "median_crossbow_dwell_mps": 0.226,
+    "median_ziwei_dwell_mps": 0.107,
+    "median_sarc_dwell_mps": 0.114,
+    "max_yaw_vel_dps": 69.52,
+    "max_pitch_vel_dps": 18.5,
+    "max_yaw_acc_dps2": 46.75,
+    "max_pitch_acc_dps2": 14.54,
+    "pitch_up_overlap_dolly_mps": 0.606,
+    "pitch_down_overlap_dolly_mps": 0.188
+  },
+  "instruments": {
+    "subtext": [
+      "Se (25-string silk zither)",
+      "Xun (globular clay vessel flute)",
+      "Xiao breath flute",
+      "Subterranean modal vault winds"
+    ],
+    "pov_object_voices": [
+      "Guzheng (21-string zither)",
+      "Bianzhong (dual-tone bronze bells)",
+      "Bianqing (limestone/jade stone chimes)"
+    ]
+  },
+  "midi_notes": 185,
+  "physical_dual_bell_strikes": 16,
+  "audio_rms_dbfs": -17.5,
+  "audio_peak_dbfs": -1.87,
+  "wav_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/walkthrough/walkthrough_score.wav",
+  "midi_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/walkthrough/walkthrough_score.mid",
+  "pov_musical_events": [
+    {
+      "beat": 0.5,
+      "t_sec": 0.56,
+      "act": "act1_mudao_tunnel_entry",
+      "top_object": "bronze_threshold_east",
+      "events": [
+        "bianzhong:bronze_threshold_east(3:2,midi=45)",
+        "bianqing:kongxinzhuan_bridge(3:1,midi=65->72)"
+      ]
+    },
+    {
+      "beat": 2.5,
+      "t_sec": 2.78,
+      "act": "act1_mudao_tunnel_entry",
+      "top_object": "bronze_threshold_east",
+      "events": [
+        "bianqing:kongxinzhuan_bridge(3:1,midi=65->72)"
+      ]
+    },
+    {
+      "beat": 4.5,
+      "t_sec": 5.0,
+      "act": "act1_mudao_mural_descent",
+      "top_object": "kongxinzhuan_bridge",
+      "events": [
+        "bianqing:kongxinzhuan_bridge(3:1,midi=69->76)",
+        "bianzhong:bronze_threshold_east(3:2,midi=45)"
+      ]
+    },
+    {
+      "beat": 5.0,
+      "t_sec": 5.56,
+      "act": "act1_mudao_mural_descent",
+      "top_object": "kongxinzhuan_bridge",
+      "events": [
+        "bianzhong:east_crossbow_north(4:3,midi=53)"
+      ]
+    },
+    {
+      "beat": 5.5,
+      "t_sec": 6.11,
+      "act": "act1_mudao_mural_descent",
+      "top_object": "kongxinzhuan_bridge",
+      "events": [
+        "guzheng:mercury_eastern_sea(5:4,pan=26)"
+      ]
+    },
+    {
+      "beat": 6.5,
+      "t_sec": 7.22,
+      "act": "act1_mudao_mural_descent",
+      "top_object": "kongxinzhuan_bridge",
+      "events": [
+        "bianqing:kongxinzhuan_bridge(3:1,midi=69->76)"
+      ]
+    },
+    {
+      "beat": 7.0,
+      "t_sec": 7.78,
+      "act": "act1_mudao_mural_descent",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=48)"
+      ]
+    },
+    {
+      "beat": 9.0,
+      "t_sec": 10.0,
+      "act": "act2_crossbow_casemate_arrive",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "bianzhong:east_crossbow_north(4:3,midi=50)"
+      ]
+    },
+    {
+      "beat": 9.5,
+      "t_sec": 10.56,
+      "act": "act2_crossbow_casemate_arrive",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "guzheng:east_ramp_hangtu(8:1,pan=110)"
+      ]
+    },
+    {
+      "beat": 11.0,
+      "t_sec": 12.22,
+      "act": "act2_crossbow_casemate_arrive",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "guzheng:east_ramp_hangtu(8:1,pan=110)"
+      ]
+    },
+    {
+      "beat": 12.5,
+      "t_sec": 13.89,
+      "act": "act2_crossbow_casemate_arrive",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "guzheng:east_ramp_hangtu(8:1,pan=110)"
+      ]
+    },
+    {
+      "beat": 13.0,
+      "t_sec": 14.44,
+      "act": "act2_crossbow_casemate_dwell",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "bianzhong:east_crossbow_north(4:3,midi=53)"
+      ]
+    },
+    {
+      "beat": 14.0,
+      "t_sec": 15.56,
+      "act": "act2_crossbow_casemate_dwell",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "guzheng:east_ramp_hangtu(8:1,pan=110)"
+      ]
+    },
+    {
+      "beat": 15.5,
+      "t_sec": 17.22,
+      "act": "act2_crossbow_casemate_dwell",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "guzheng:east_ramp_hangtu(8:1,pan=105)"
+      ]
+    },
+    {
+      "beat": 16.0,
+      "t_sec": 17.78,
+      "act": "act2_crossbow_casemate_dwell",
+      "top_object": "east_crossbow_north",
+      "events": [
+        "bianzhong:bronze_threshold_east(3:2,midi=45)"
+      ]
+    },
+    {
+      "beat": 17.0,
+      "t_sec": 18.89,
+      "act": "act2_crossbow_casemate_dwell",
+      "top_object": "east_crossbow_south",
+      "events": [
+        "bianzhong:east_crossbow_south(4:3,midi=57)"
+      ]
+    },
+    {
+      "beat": 17.5,
+      "t_sec": 19.44,
+      "act": "act3_mercury_bridge_arrive",
+      "top_object": "mercury_eastern_sea",
+      "events": [
+        "guzheng:mercury_eastern_sea(5:4,pan=110)"
+      ]
+    },
+    {
+      "beat": 18.5,
+      "t_sec": 20.56,
+      "act": "act3_mercury_bridge_arrive",
+      "top_object": "mercury_eastern_sea",
+      "events": [
+        "bianzhong:k0007_bronze_crane(6:5,midi=65)"
+      ]
+    },
+    {
+      "beat": 19.0,
+      "t_sec": 21.11,
+      "act": "act3_mercury_bridge_arrive",
+      "top_object": "mercury_eastern_sea",
+      "events": [
+        "guzheng:mercury_eastern_sea(5:4,pan=48)"
+      ]
+    },
+    {
+      "beat": 20.5,
+      "t_sec": 22.78,
+      "act": "act3_mercury_bridge_arrive",
+      "top_object": "mercury_eastern_sea",
+      "events": [
+        "guzheng:mercury_eastern_sea(5:4,pan=32)"
+      ]
+    },
+    {
+      "beat": 22.5,
+      "t_sec": 25.0,
+      "act": "act3_k0007_crane_dwell",
+      "top_object": "k0007_bronze_crane",
+      "events": [
+        "bianzhong:k0007_bronze_crane(6:5,midi=65)"
+      ]
+    },
+    {
+      "beat": 26.5,
+      "t_sec": 29.44,
+      "act": "act3_k0007_crane_dwell",
+      "top_object": "k0007_bronze_crane",
+      "events": [
+        "bianzhong:k0007_bronze_crane(6:5,midi=60)"
+      ]
+    },
+    {
+      "beat": 27.0,
+      "t_sec": 30.0,
+      "act": "act3_k0007_crane_dwell",
+      "top_object": "renyu_lamp_lamps",
+      "events": [
+        "bianzhong:imperial_sarcophagus(3:2,midi=45)"
+      ]
+    },
+    {
+      "beat": 27.5,
+      "t_sec": 30.56,
+      "act": "act3_k0007_crane_dwell",
+      "top_object": "imperial_sarcophagus",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=103)"
+      ]
+    },
+    {
+      "beat": 29.0,
+      "t_sec": 32.22,
+      "act": "act4_xianyang_fresco_arrive",
+      "top_object": "xianyang_mural_scroll",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=54)"
+      ]
+    },
+    {
+      "beat": 30.5,
+      "t_sec": 33.89,
+      "act": "act4_xianyang_fresco_arrive",
+      "top_object": "xianyang_mural_scroll",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=52)"
+      ]
+    },
+    {
+      "beat": 32.0,
+      "t_sec": 35.56,
+      "act": "act4_xianyang_fresco_arrive",
+      "top_object": "xianyang_mural_scroll",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=61)"
+      ]
+    },
+    {
+      "beat": 33.5,
+      "t_sec": 37.22,
+      "act": "act4_xianyang_fresco_dwell",
+      "top_object": "xianyang_mural_scroll",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=73)",
+        "bianzhong:imperial_sarcophagus(3:2,midi=45)"
+      ]
+    },
+    {
+      "beat": 35.0,
+      "t_sec": 38.89,
+      "act": "act4_xianyang_fresco_dwell",
+      "top_object": "xianyang_mural_scroll",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=79)"
+      ]
+    },
+    {
+      "beat": 36.5,
+      "t_sec": 40.56,
+      "act": "act4_xianyang_fresco_dwell",
+      "top_object": "xianyang_mural_scroll",
+      "events": [
+        "guzheng:xianyang_mural_scroll(6:1,pan=90)"
+      ]
+    },
+    {
+      "beat": 37.0,
+      "t_sec": 41.11,
+      "act": "act4_xianyang_fresco_dwell",
+      "top_object": "astronomical_vault_ziwei",
+      "events": [
+        "bianqing:astronomical_vault_ziwei(28:7,midi=86->88)"
+      ]
+    },
+    {
+      "beat": 37.5,
+      "t_sec": 41.67,
+      "act": "act4_xianyang_fresco_dwell",
+      "top_object": "astronomical_vault_ziwei",
+      "events": [
+        "bianzhong:imperial_sarcophagus(3:2,midi=45)"
+      ]
+    },
+    {
+      "beat": 39.0,
+      "t_sec": 43.33,
+      "act": "act5_ziwei_vault_arrive",
+      "top_object": "astronomical_vault_ziwei",
+      "events": [
+        "bianqing:astronomical_vault_ziwei(28:7,midi=72->84)"
+      ]
+    },
+    {
+      "beat": 41.0,
+      "t_sec": 45.56,
+      "act": "act5_ziwei_vault_arrive",
+      "top_object": "astronomical_vault_ziwei",
+      "events": [
+        "bianqing:astronomical_vault_ziwei(28:7,midi=81->88)"
+      ]
+    },
+    {
+      "beat": 43.0,
+      "t_sec": 47.78,
+      "act": "act5_ziwei_vault_dwell",
+      "top_object": "astronomical_vault_ziwei",
+      "events": [
+        "bianqing:astronomical_vault_ziwei(28:7,midi=77->88)"
+      ]
+    },
+    {
+      "beat": 45.0,
+      "t_sec": 50.0,
+      "act": "act5_ziwei_vault_dwell",
+      "top_object": "astronomical_vault_ziwei",
+      "events": [
+        "bianqing:astronomical_vault_ziwei(28:7,midi=74->86)"
+      ]
+    },
+    {
+      "beat": 46.0,
+      "t_sec": 51.11,
+      "act": "act5_ziwei_vault_dwell",
+      "top_object": "astronomical_vault_ziwei",
+      "events": [
+        "bianzhong:imperial_sarcophagus(3:2,midi=45)"
+      ]
+    },
+    {
+      "beat": 47.0,
+      "t_sec": 52.22,
+      "act": "act6_sarcophagus_arrive",
+      "top_object": "imperial_sarcophagus",
+      "events": [
+        "bianqing:astronomical_vault_ziwei(28:7,midi=89->88)"
+      ]
+    },
+    {
+      "beat": 50.0,
+      "t_sec": 55.56,
+      "act": "act6_sarcophagus_arrive",
+      "top_object": "imperial_sarcophagus",
+      "events": [
+        "bianzhong:imperial_sarcophagus(3:2,midi=45)"
+      ]
+    }
+  ]
+}

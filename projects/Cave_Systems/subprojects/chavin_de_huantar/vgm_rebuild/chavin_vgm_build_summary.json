@@ -1,0 +1,46 @@
+{
+  "total_sec": 54.68,
+  "lanzon_003m": {
+    "open_edges_lod0": 31395,
+    "open_edges_root": 4528,
+    "delta_open_root": -26867,
+    "glb_lod0": {
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/chavin_lanzon_003m_lod0.glb",
+      "bytes": 34715300,
+      "parts": {
+        "chavin_lanzon_real_lidar": {
+          "corners_in": 3931683,
+          "verts_out": 678120,
+          "tris": 1310561
+        }
+      }
+    }
+  },
+  "site_013m": {
+    "open_edges_lod0": 173414,
+    "open_edges_root": 65685,
+    "delta_open_root": -107729,
+    "glb_lod0": {
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/chavin_site_013m_lod0.glb",
+      "bytes": 144709676,
+      "parts": {
+        "chavin_site_real_lidar": {
+          "corners_in": 16380087,
+          "verts_out": 2828147,
+          "tris": 5460029
+        }
+      }
+    },
+    "glb_cut1px": {
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/chavin_site_013m_cut1px.glb",
+      "bytes": 111414752,
+      "parts": {
+        "chavin_site_real_lidar_cut1px": {
+          "corners_in": 9863346,
+          "verts_out": 2570005,
+          "tris": 3287782
+        }
+      }
+    }
+  }
+}

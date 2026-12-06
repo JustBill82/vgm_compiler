@@ -1,0 +1,14 @@
+{
+  "slug": "tc_v2_culled",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v2_culled/tc_v2_culled.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v2_culled/probes",
+  "tiles": [
+    {
+      "label": "Cut 1.0px Frustum+Zone (409k)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v2_culled/probes/Cut 1.0px Frustum+Zone (409k).png",
+      "time": "0/1",
+      "camera": "vista_02_upper_vault_tls",
+      "seconds": 5.049
+    }
+  ]
+}

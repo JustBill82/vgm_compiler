@@ -1,0 +1,752 @@
+{
+  "generated_utc": "2026-12-03T19:16:14.834181+00:00",
+  "papers_ingested": [
+    "yuan_liu_lu_2006_jeeg",
+    "zhou_et_al_2006_ijrs",
+    "zhao_wang_2024_springer_ch4"
+  ],
+  "pass1_count": 93,
+  "pass2_audited": 47,
+  "current_build_snapshot": {
+    "outer_hangtu_enclosure_m": {
+      "ew": 140.0,
+      "ns": 110.0,
+      "height": 26.0,
+      "wall_thickness": 6.0
+    },
+    "coffin_chamber_m": {
+      "ew": 80.0,
+      "ns": 50.0,
+      "height": 15.0,
+      "wall_thickness": 3.0,
+      "ceiling_depth_below_grade": -30.0
+    },
+    "entrance_corridors_mudao": {
+      "count": 2,
+      "sides": [
+        "east",
+        "west"
+      ],
+      "stepped_ramp_length_m": 40.0,
+      "width_m": 13.0,
+      "open_ceiling": true
+    },
+    "mercury_distribution": {
+      "layout": "symmetric_east_sea_plus_2_rivers_plus_center_canal"
+    },
+    "drainage_dam_qinggaoni": {
+      "modeled": false
+    },
+    "stone_vs_timber_palace": {
+      "modeled_as": "kongxinzhuan_stone_walls_and_lacquer_timber_beams"
+    },
+    "auxiliary_burial_pits": {
+      "modeled": false
+    },
+    "crossbow_orientation": {
+      "modeled_as": "aimed_outward_down_east_and_west_ramps"
+    }
+  },
+  "summary_by_alignment": {
+    "dimension_or_shape_mismatch": 5,
+    "unmodeled_geophysical_anomaly": 22,
+    "confirms_current_build": 10,
+    "contextual_only": 10
+  },
+  "summary_by_topic": {
+    "entrance_corridor_mudao": 5,
+    "enclosure_walls_hangtu": 3,
+    "burial_chamber_vault": 2,
+    "geophysical_anomalies": 37
+  },
+  "findings": [
+    {
+      "id": "zhou_et_al_2006_ijrs#43",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 12",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.98,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.97,
+      "revision_priority": 2.55,
+      "metrics": [
+        "101\u2013158 m",
+        "75 m"
+      ],
+      "text": "sistance dam, figure 2(a) and (b), is a discovered relic, which is made of a kind of dry silt from the river or pool bed originally. The silt is strong, antiseptic, damp-proof, and is usually used to protect the coffin chamber. The dam is 75 m wide at the east side of PSM and 101\u2013158 m wide at the southern side (narrow at the east end and wider near the north-south axis of the PSM). Looking from the surface, the underground water-resistance dam appears to be the same as the adjacent area, see figure 2(a), but the dam has a remarkably lower temperature on the thermal infrared image of OMISII, see figure 1(a) and figure 2(b). The temperature in the dam is about 4uC lower than the surrounding area on average. The image characteristics indicate that the dam is still functioning. Geophysical data indicate that the dam forces underground water from the southeast hillside to change its direction of flow to move northwards along the east side o"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#48",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 13",
+      "topic": "entrance_corridor_mudao",
+      "specificity": 2.94,
+      "alignment": "dimension_or_shape_mismatch",
+      "alignment_conf": 0.83,
+      "revision_priority": 2.5,
+      "metrics": [
+        "160 m",
+        "18 m"
+      ],
+      "text": "vestigation showed that local fruit farmers weed and dig the soil on PSM every March, which changes the soil condition and makes the soil expose the Earth\u2019s surface, because the soil is covered by fallen leaves and withered grass from the previous year. Remote sensing principles tell us that the short-wave infrared band can reflect the change of soil component better; the thermal infrared band can reflect the change of temperature. For these reasons, we focused on analysing bands 64, 63 and 62. After pseudo colour composition and stretching enhancement, the tomb passages became clearer. Figure 2(c) is a colour composition image (from bands 64, 63, 62 in red, green, blue; centre wavelength: 10000 nm, 4000 nm, 2080 nm) of PSM with linear stretch; the red arrow shows the westward tomb passage, which is 160 m long and 18 m wide. The east tomb passage, which is an already discovered relic, is also visible in the imagery as a linear feature, "
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#27",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 6",
+      "topic": "enclosure_walls_hangtu",
+      "specificity": 2.99,
+      "alignment": "dimension_or_shape_mismatch",
+      "alignment_conf": 0.77,
+      "revision_priority": 2.48,
+      "metrics": [
+        "125 m",
+        "14 m",
+        "145 m",
+        "170 m",
+        "8 m"
+      ],
+      "text": "compacted soil wall. A similar residual gravity anomaly was exhibited on the No. 2 profile (results not shown) in the burial mound; however, no secondary gravity high was found on the eastern or western flanks of the burial mound. The lack of a secondary gravity high in these sections is interpreted as a discontinuity in the compacted wall by a known gravel pathway. A similar signature on the western flank suggests a similar wall discontinuity and a gravel pathway. A 2.5-D model constructed from the gravity data allowed archaeologists to prepare an excavation plan for the underground palace. The excavation area is approximately 170 m 3 145 m (Fig. 3). There are stone walls surrounding a central area that is approximately 145 m 3 125 m. The walls are 8 m wide and 14 m high. A thin compacted soil"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#35",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 8",
+      "topic": "geophysical_anomalies",
+      "specificity": 3.0,
+      "alignment": "dimension_or_shape_mismatch",
+      "alignment_conf": 0.48,
+      "revision_priority": 2.41,
+      "metrics": [
+        "140 m",
+        "145 m",
+        "170 m",
+        "180 m",
+        "31 m"
+      ],
+      "text": "On the night-time thermal infrared image from the OMISII there was a remarkable temperature anomaly on PSM (figure 1(a), the dashed line area). The image was scanned at 4:00 am on 20 March 2003, and by that time the effect of solar radiation had almost disappeared. Another brighter and more obvious anomaly in the centre of PSM with dimensions 140 m by 180 m (the dash-dot rectangular area) may indicate the position of the underground palace, which is possibly 31 m underneath. It is proved that the dash-dot line rectangular area is coincident with the underground palace with dimensions of 145 m by 170 m. The data in figure 1(a) are the temperatures in degrees Celsius at those points. On the common field, away from the PSM, the ground surface temperature is less than 8.4uC, but on the PSM surface, the temperature is mostly more than 8.4uC, and on the surface coincident with the underground palace the temperature is between 10.5\u2013 12.6uC. Fi"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#29",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 6",
+      "topic": "enclosure_walls_hangtu",
+      "specificity": 2.98,
+      "alignment": "dimension_or_shape_mismatch",
+      "alignment_conf": 0.72,
+      "revision_priority": 2.38,
+      "metrics": [
+        "135 m",
+        "140 m",
+        "20 m",
+        "30 m"
+      ],
+      "text": "known in the burial mound. This interpretation was made with a 3-D topographic correction and forward modeling of the magnetic data (Fig. 4). The thin compacted soil wall has rectangular shape and heterogeneous magnetism. An open door is located midway along the eastern and western sides. The width of the wall is about 20 m and is situated along the lower flanks of the burial mound. The length of the E\u2013W-oriented and N\u2013S-oriented thin soil walls is approximately 140 m and 135 m, respectively. Their height is about 30 m. Figure 5 shows the pole-dipole resistivity survey inversion results along profile No. 1. The apparent-resistivity pseudosection shown in Fig. 5a has not been corrected for topography; however, the resistivity values in the central part of the burial mound are different from the surrounding values. The electric resistivity (ER) profile in the central part of the burial mound remains anomalous from the surrounding material"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#42",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 12",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.42,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.92,
+      "revision_priority": 2.34,
+      "metrics": [
+        "2 km",
+        "2.5 km"
+      ],
+      "text": "According to historical records (Archaeological Study Institute of Shaanxi Province 2000), in order to prevent floods from the mountains to the south of the site, a great northeastward drainage ditch 2.5 km long (Wuling dam) was once built 2 km southeast of the PSM, figure 2(a). In order to prevent water destruction to the MEQ itself, an underground water-resistance dam was built on the southeast side of the PSM. But it was not long after the Qin dynasty that floodwaters from the mountains eroded the embankment and created a large opening. Thus, floodwaters head straight through the opening. When flooding occurs, the water flows straight and wells up from the opening. We now want to know whether surface water permeates and threatens the underground palace. To answer this question, we have to analyse whether the underground water-resistance dam is still effective. The underground water-resistance dam, figure 2(a) and (b), is a discovered"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#41",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 11",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.92,
+      "alignment": "dimension_or_shape_mismatch",
+      "alignment_conf": 0.67,
+      "revision_priority": 2.33,
+      "metrics": [
+        "135 m",
+        "155 m"
+      ],
+      "text": "Figure 3. (a) A measured magnetism map of the whole PSM in 2003, darker places indicate stronger magnetism. The map shows that the fine hammered wall underground the PSM coincides with the location of stronger magnetism. (Made by Liu Shiyi.) (b) A sketch map of the underground palace (the grey box is the fine hammered wall, 155 m by 135 m in periphery) and the PSM. It also shows two tomb passages from the ground surface to the underground palace. The pyramid palace has yet to be excavated. (Made by Liu Shiyi.)"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#28",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 6",
+      "topic": "geophysical_anomalies",
+      "specificity": 3.0,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.17,
+      "revision_priority": 2.3,
+      "metrics": [
+        "10 nT",
+        "120 m",
+        "140 m",
+        "15 m",
+        "30 m",
+        "35 m",
+        "80 nT"
+      ],
+      "text": "wall lies over the stone wall. The thin wall is 15 m wide and 30 m high. Figure 4 shows the magnetic anomaly contour map (\u0001T) for the burial mound. The magnetic anomaly assemblages have a roughly rectangular shape in the central part of the mound. An E-W oriented anomaly belt is interpreted in the southern and northern flanks of the burial mound. The anomaly range is between 45 and 80 nT. The distance between the two north-south anomaly peaks is approximately 120 m, and the distance between the eastwest anomaly peaks is approximately 140 m. The width of a single anomaly is about 35 m. The low anomaly area located between the two E-W positive anomaly belts is less than 10 nT. The width of the N-S magnetic anomaly is nearly the same as the width of the second-order gravity anomaly on the No. 1 profile. The magnetic anomalies correspond to the thin compacted soil wall that was previously unknown in the burial mound. This interpretation was"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#66",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 17",
+      "topic": "entrance_corridor_mudao",
+      "specificity": 2.06,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.32,
+      "revision_priority": 2.3,
+      "metrics": [
+        "1600 m",
+        "2500 m"
+      ],
+      "text": "illing shows that the soil content and its structure along the westward tomb passage are different from that of the adjacent area. It also shows that there is a gap in the middle of the west fine hammered wall in the PSM. The discovery of the westward tomb passage is an important result as the MEQ Archaeology Team had tried to detect it for many years. Archaeologists have argued about the source of the soil used to build the PSM for many years (Wang 1994, Duan and Guo). After research on remotely sensed images we found that most soil was taken from two huge low-lying lands 1600 m away to the south of PSM. It was not taken from the fish pool 2500 m away to the north of the PSM."
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#40",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 10",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.87,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.88,
+      "revision_priority": 2.11,
+      "metrics": [],
+      "text": "Figure 2. (a) A part of the distribution map of the main relics, which is a colour composition image with hyperspectral bands 18, 9, 3 (centre wavelengths: 663.9 nm, 553.1 nm, 477.3 nm) in red, green, blue colours. On the image, the green area was green vegetation (mainly wheat), the yellow area was bare soil, and the dark grey area was hardwood area. (b) The synthetic colour image of the PSM from the night-time thermal infrared image. The temperature difference on the PSM becomes clearer; the colder area (orange colour) to the southeast of PSM is clearer too, which is caused by the underground dam. The light white line outlines the dam. (c) Colour composition (bands 64, 63, 62 in red, green, blue; centre wavelength: 10 000 nm, 4000 nm, 2080 nm) of the PSM with linear stretch. The red arrow shows the westward and eastward tomb passage."
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#49",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 13",
+      "topic": "entrance_corridor_mudao",
+      "specificity": 2.09,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.49,
+      "revision_priority": 2.04,
+      "metrics": [
+        "5 m"
+      ],
+      "text": " also visible in the imagery as a linear feature, but it is not as clear as the westward tomb passage. We suspected originally that the image of the westward tomb passage was a road, because to the southwest of the PSM there is a modern 5 m wide road that runs directly to the centre at present. Thus we made an on-site inspection of the position of the westward tomb passage, but in the field we did not find any indication of compaction or recent use to generate the anomaly. Its ground slope and the upper pomegranate trees were the same as that of adjacent areas. Therefore it is proved that the ancient tomb passage with different soil composition and differences in the surface temperatures caused the linear anomaly. Scholars have long thought that a southern tomb passage must exist. However, we can find no evidence of it in the remote sensing imagery or on the ground. We believe it never existed. In contrast, the westward tomb passage was"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#6",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 1",
+      "topic": "enclosure_walls_hangtu",
+      "specificity": 2.97,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.35,
+      "revision_priority": 1.91,
+      "metrics": [
+        "000 m",
+        "20 m",
+        "345 m",
+        "355 m",
+        "462 m",
+        "475 m",
+        "5 km",
+        "76 m"
+      ],
+      "text": "loess, sandy soil, and gravel beds. A regional aeromagnetic survey with a line spacing of 5 km was performed in Shaanxi Province in 1970\u2019s (Liu et al., 1981). Based on their study, the bedrock in this area, mainly granite with strong magnetism, is deeper than 1,000 m. The ground water table in the site of the Mausoleum ranges from 475 m to 462 m above sea level (about 20 m below the ground surface). The central part of the mausoleum has been regarded as a compacted burial mound, with the approximate geometrical shape of a trapezoidal tetrahedron. The north\u2013 south-oriented length and east\u2013west-oriented width are 355 m and 345 m, respectively. The relief is approximately 76 m. Drainage channels are present to prevent water from entering the underground palace along the southern, eastern, and western slopes. The burial mound is composed of compacted inner and outer walls (Emperor Qin\u2019s Terra-cotta Museum, 2000 and 2002). Previous geophysic"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#25",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 5",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.71,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.37,
+      "revision_priority": 1.76,
+      "metrics": [
+        "0.6 mGal",
+        "5 m"
+      ],
+      "text": "that each method yielded significant anomalous features at the underground palace site. The characteristics of the residual gravity anomaly along the profiles (Fig. 3) are nearly equivalent along all of the lines. The gravity high distribution in the compacted burial mound is as much as 0.60 3 10\u00015 m/s2 (0.6 mGal). A secondary gravity high is exhibited in the southern part of the burial mound (Fig. 3). We infer that the gravity high results from the backfill associated with the excavation of the underground palace. Specifically, during the construction the compacted soil density was higher than the in situ soil. In addition to the second-order gravity high, the higher density of the thin compacted soil relative to the coarse compacted soil, yielded a magnetic signature. The residual gravity anomalies traced the excavation limits of the underground palace below the original ground surface, and also allowed a quantitative size estimate for the thin"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#65",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 17",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.69,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.21,
+      "revision_priority": 1.72,
+      "metrics": [
+        "0 m",
+        "1800 m"
+      ],
+      "text": "0 m in diameter. For another example, 1800 m northwest of the PSM is a rectangular anomaly measuring 80 m650 m, which appears in the colour infrared image shot 20 years ago. These anomalies need to be checked by geophysical detection and archeological drilling. The second kind is relatively fuzzy in the imagery, but does show up as a crop mark, and is located principally near the PSM. The second kind of anomaly needs further research. Located at the south and east edges of the PSM, the underground waterresistance dam completed before building the underground palace is still effective at stopping water from permeating into the underground palace from the south and east sides of the PSM. This work has detected a strong linear anomaly on the west side of the PSM conclusively, which is confirmed, by drilling, as the westward tomb passage to the underground palace under the PSM. The ground drilling shows that the soil content and its structu"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#33",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 7",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.95,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.2,
+      "revision_priority": 1.64,
+      "metrics": [
+        "0.2 m",
+        "1 m",
+        "4 m",
+        "5 m"
+      ],
+      "text": "ompacted burial mound, which is inferred to be the underground palace area, the count rate is relatively low, suggesting fractures have not developed in the compacted soil, and further inferring that the principal part of a tomb room has not collapsed. Furthermore, the high-resistivity values in this section are consistent with an intact tomb room interpretation. Buried pits. The Emperor Qin Shi Huang Mausoleum buried pits have collapsed, filled with sloughed soil, and have been covered with thin layers of alluvium or artificial fill. All discovered buried pits have been exposed to fire (except one area) as interpreted from the heterogeneous distribution of red soils. The depth of the pit from the modern ground surface is about 5 m, the compacted soil in the pit bottom is about 0.2 m thick, and the depth of the pit cap from the modern ground surface is about 1 m. Passages, 3 to 4 m in width and filled with sloughed soil, are evident in "
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#47",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 13",
+      "topic": "entrance_corridor_mudao",
+      "specificity": 1.69,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.77,
+      "revision_priority": 1.52,
+      "metrics": [],
+      "text": "Institute of Shaanxi Province 2000, Wang 1994). But at the beginning of 2003, only the east tomb passage was confirmed by archaeologists. Therefore, we began examining the remote sensing imagery closely for any other tomb passage. We believe that remote sensing may be applicable to finding another tomb passage because the scale is appropriate, and the materials (building stones and compacted earth) are sufficiently different from adjacent areas. Further, there are no buildings at present on the possible tomb passage areas that would obscure their visibility. All remote sensing imagery prior to 2003 did not divulge any anomalies that could be the tomb passage. However, in March 2003 we obtained a hyperspectral image from OMISII that has many bands from the visible to thermal infrared range. Two fuzzy tomb passages were found on an OMISII image after considerable image processing. Field investigation showed that local fruit farmers weed a"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#30",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 6",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.69,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.29,
+      "revision_priority": 1.44,
+      "metrics": [
+        "485 m",
+        "60 m"
+      ],
+      "text": "nd remains anomalous from the surrounding material after the 2-D tomographic inversion, but a local high-resistivity body occurs below the burial mound (Fig. 5b). This anomaly has a resistivity value range between 50 and 60 m, between elevation 440 and 485 m in the central part of the profile below the burial mound. In addition, the anomaly has a relatively regular shape, and is bounded by low-resistivity values on the top and both sides. The distribution of resistivity patterns suggests that the highresistivity anomaly corresponds to the position of the underground palace. The surrounding low-resistivity values may indicate moist soil. The low-resistivity anomaly at the south end of the section is interpreted as a drainage ditch, and high-resistivity anomaly at the north end corresponds to a man-made sand-gravel and stone deposit. The latter anomaly was also found to possess collapsed fire pits. Figure 5c is the 2-D inversion model dev"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#52",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 14",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.38,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.35,
+      "revision_priority": 1.42,
+      "metrics": [
+        "3000 m"
+      ],
+      "text": "seen at the place where the zigzag-rule shaped pit was found in 1976. Other relics such as PSM, the great northeastward drainage ditch 3000 m southeast to PSM could be seen. The ditch is incongruous with the surrounding ground surface. To display these topographical differences quantitatively, we have obtained a digital topographic map around MEQ with the aid of digitizing and mapping from airborne panchromatic photographs taken in 1956. Through three-dimensional projection technology, we have reproduced the forms of the Earth\u2019s surface of 1956 (figure 4). The lines in it are an artefact of the stepped nature of representation of the landscape in the DEM due to a continuous surface being represented by discrete integer elevation values. Over the terra-cotta army there was a platform, and beyond that was a gentle and consistent slope. And the zigzag-rule-shaped pit was an elongated depression that runs almost north\u2013south. The micro morph"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#38",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 9",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.58,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.31,
+      "revision_priority": 1.33,
+      "metrics": [],
+      "text": "Figure 1. (a) Night-time thermal infrared image of the PSM (dashed line area). The data on it are temperatures in degrees Celsius at corresponding points. There are obvious brighter thermal anomalies within the dash-dot line rectangular area in the central area of the PSM. It is proven that the underground palace is coincident with the dash-dot line rectangular box. (b) A synthetic conjecture profile of the PSM (by Liu Shiyi), which shows the underground structure of PSM. It is produced from 23 geophysical data."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#37",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 7",
+      "topic": "burial_chamber_vault",
+      "specificity": 1.81,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.17,
+      "revision_priority": 1.29,
+      "metrics": [],
+      "text": "Conclusions Different physical characteristics are displayed in different portions of a large subsurface grave complex. This environment presents ideal conditions for using integrated geophysical methods in order to guide more efficient archaeological excavations. Although the Emperor Qin Shi Huang Mausoleum\u2019s compacted burial mound has uneven topography, complex structure, and significantly disturbance, we successfully characterized the non-uniform burial chamber and its overall configuration beneath the compacted burial mound by integrated geophysical methods and 2-D inversion modeling. Specific archaeological components imaged included the excavation area, tomb room, palace stone wall, and west-oriented pathway. These architectural components of the underground palace were located beneath the overlying burial mound. In addition, the effects of heat exposure and collapse in the auxiliary pits and the non-collapse of the tomb room prov"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#50",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 13",
+      "topic": "entrance_corridor_mudao",
+      "specificity": 1.47,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.61,
+      "revision_priority": 1.19,
+      "metrics": [],
+      "text": "xisted. In contrast, the westward tomb passage was confirmed by ground drilling in November 2003; see figure 3(b). 3.4 The relics of the terra-cotta army and the zigzag-rule-shaped pit to the east of PSM Large-scale modern buildings now cover the terra-cotta horses and warriors. But were there any surface indications of their existence prior to any excavations and their discovery? Did surface morphology indicate anything about these historic features? To answer these queries, we collected aviation panchromatic photographs taken in November 1956. The land was leveled in 1958 and changed by the movement of Learning From Dazhai during the 1960s. So the panchromatic photographs of 1956 recorded the relatively original micro topographic information. Several micro topographic anomalies in 1956 were found with the help of threedimensional perspective observations. The terra-cotta army was discovered and excavated later in 1974 under one of the"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#44",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 12",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.84,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.81,
+      "revision_priority": 1.18,
+      "metrics": [
+        "0\u20134 cm"
+      ],
+      "text": "n of flow to move northwards along the east side of the dam or westwards along the southern side. This concentrates underground water along the east and south sides of the dam, so the soil humidity over those areas and the dam is 5\u201310% higher than that of the other areas. Under normal conditions, field temperature has a clear negative correlation with surface humidity, namely the greater the humidity of the Earth\u2019s surface, the lower the temperature. As more soil moisture evaporates from the surface, it lowers the soil temperature. Table 3 shows a coefficient correlation result of surface temperature and humidity (within 0\u20134 cm under the surface) in the research area within a day (21 March 2003). 3.3"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#21",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 4",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.8,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.55,
+      "revision_priority": 1.18,
+      "metrics": [
+        "10 m",
+        "30 m",
+        "5 m"
+      ],
+      "text": "Resistivity data. Resistivity data were processed with an iterative 2-D tomographic inversion procedure. A 2-D finite element method was used for the forward computation. The model element subdivision also adopted the same grid step length and initial value parameters. Specifically, a 10 m horizontal step length and 5 m vertical step length, as well as an initial value of q \u00bc 30 m was used. The iterative (n \u00bc 6) inversion was performed using a least-squares technique. A large topographic effect caused a significant distortion in the pseudosection map for initial apparent resistivity (Fig. 5a). Subsequent 2-D iterative inverse processing corrected the topographic distortion, and the high-resistivity coffin chamber anomalies are seen (Fig. 5b). In order to improve the inversion convergence rate a smoothing factor was applied to modify the model parameters and create a transition boundary between every anomaly in the inversion model. Conse"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#7",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 1",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.4,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.63,
+      "revision_priority": 1.17,
+      "metrics": [],
+      "text": "a-cotta Museum, 2000 and 2002). Previous geophysical and geochemical surveys at the site found anomalously high mercury (Hg) in the compacted burial mound soil (Chang and Li, 1987). Subsequent magnetic and electrical surveys were performed (Zhou and Niu, 1997). A significant magnetic anomaly was found in the central part of the compacted mound. The electrical data indicated a relatively weak anomaly but was considered unreliable, (Zhou and Niu, 1997). The magnetic and electrical anomalies were originally interpreted to correlate with the surface palace; however this did not correlate with archaeological findings."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#36",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 7",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.54,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.31,
+      "revision_priority": 1.16,
+      "metrics": [
+        "1 m"
+      ],
+      "text": "Figure 6. Statistical chart of radon measurements along profile 1. The inverted electrical resistivity profile is shown in Fig. 7c. Archaeological excavation has shown a stone layer (or debris flow) existed at the profile\u2019s southern end. The thickness is about 1 m, with the buried pit located beneath the stone layer. High-resistivity values were observed at the top and bottom of the profile, with a lowresistivity layer separating the high-resistivity layers. We interpret the low-resistivity layer as a loess formation. The low-resistivity is located near points No. 5 and 25 (K9801 pit area), and point No. 32 (K9902 pit). The ER value is only slightly higher than the ER value for the same formation with no buried pit."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#32",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 7",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.73,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.73,
+      "revision_priority": 1.1,
+      "metrics": [
+        "15 m",
+        "475 m",
+        "56 m"
+      ],
+      "text": "79 Yuan et al.: Investigation of the Emperor Qin Shi Huang Mausoleum about 15 m (between elevations 460 and 475 m), and the burial depth is about 56 m (i.e., including the entire burial mound). Figure 6 shows the result of the a-cup radioactivity radon survey for the No. 1 profile. Radon could come from the Earth, and/or the Mausoleum and auxiliary tombs because a large mercury anomaly was found on the top of the burial mound (Chang and Li, 1987). A significant increase in count rate occurs in the northern part of the burial tamped mound (i.e., north of sample point 175). This position corresponds to what has subsequently been defined by archaeologists as a large buried pit. This buried pit had collapsed subsequent to being exposed to fire. Its fractures are more developed than those in the intact part thus supporting the increased count rate in this section. In the central part of the compacted burial mound, which is inferred to be the"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#38",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 7",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.88,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.77,
+      "revision_priority": 1.04,
+      "metrics": [],
+      "text": "ry pits and the non-collapse of the tomb room provided a sufficient contrast to yield significant anomaly patterns in the magnetic, electrical resistivity, and ground penetrating radar data sets. The integrated geophysical results represent the first evidence for the existence and configuration of the Emperor Qin Shi Huang Mausoleum\u2019s underground palace. The excavation by the Shaanxi Province Archaeological Team (Duan and Niu, 2003) verified the existence of the thin compacted soil wall, the dug area of the underground palace, and west-oriented pathway (Fig. 4). Other interpreted results are waiting for future verification."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#26",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 6",
+      "topic": "burial_chamber_vault",
+      "specificity": 1.61,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.65,
+      "revision_priority": 1.04,
+      "metrics": [],
+      "text": "Figure 5. The pole-dipole resistivity survey results on the No. 1 profile. (a) The pseudosection map for initial apparent resistivity. (b) The 2-D inverted model that corrects the topographic distortion, and reveals the high-resistivity coffin chamber. (c) The 2-D inverted model with constraints provided by the expected coffin chamber model."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#34",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 7",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.93,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.52,
+      "revision_priority": 0.98,
+      "metrics": [
+        "1 m",
+        "3 m"
+      ],
+      "text": "dth and filled with sloughed soil, are evident in the large pit. The tamped soil wall, approximately 1 m wide and between 2 and 3 m high, separated the passages. There was also one small passage in the buried pit. Figure 7 shows the results from the magnetic, electrical resistivity and GPR survey over stoned loricae pits (stoned loricae was a suit of armor made of stone materials), one of the buried pits at the site (see Fig. 2a for location). A 100-nT magnetic anomaly was observed over the No. K9801 pit (Fig. 7a). The magnetic anomaly limits partially correlate to this area, suggesting the buried pits were exposed to uneven heat. No clear magnetic anomaly was observed over the No. K9902 pit (K9902 is a very small pit and located north of K9801) and passage, again suggesting that the magnetic survey did not sample a heatexposed part of the pit. The zone of low amplitude GPR reflectors (Fig. 7b) correlates with the buried pits, and the h"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#11",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 3",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.97,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.31,
+      "revision_priority": 0.9,
+      "metrics": [
+        "0.009 mGal",
+        "0.012 mGal",
+        "0.014 mGal",
+        "60.04 m",
+        "60.10 m",
+        "8 m"
+      ],
+      "text": "Location: Horizontal 60.10 m; vertical 60.04 m; Data measurements: 69 3 10\u00018 m/s2 (0.009 mGal); Topographic correction: 612 3 10\u00018 m/s2 (0.012 mGal); Bouguer Gravity: 614 3 10\u00018 m/s2 (0.014 mGal)."
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#63",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 17",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.5,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.47,
+      "revision_priority": 0.87,
+      "metrics": [],
+      "text": "during the electromagnetic survey; the fine hammered soil layer on the top of the underground palace causes both anomalies. Early panchromatic aerial photography was utilized to detect micro morphological landform anomalies that were the result of ancient construction activities. On the airborne panchromatic photographs in 1956, there were remarkable small surface morphology anomalies over the terra-cotta army and the zigzag shaped pit. Both the anomalies and the pit were found and excavated in 1974 and May 1976. Larger historical features are easily detectable in hyperspectral imagery, such as the PSM, the zigzag shaped pit, the relics of the internal and external city walls around the PSM and its southern gate, the great northeastward drainage ditch, the underground dam to hinder drainage and the No.1 buried tomb with the MEQ. But some small historical relics and traces cannot be detected because of the restriction of the resolution ("
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#39",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 9",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.87,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.36,
+      "revision_priority": 0.84,
+      "metrics": [],
+      "text": "1.59 g cm23. Using the agronomy principle (Luan 2002, Luo 2002), the more compact the soil, the better the conductivity. So the thickly rammed layer, which has higher heat conductibility, conducts more geothermal power to the surface and keeps more heat in the MEQ (figure 1(b) and figure 3(b)). This helps the orchard to resist freeze injury in winter. A geophysical survey conducted in March 2003 indicates that the thickly rammed layer has higher magnetism, see figure 3. The shape of the magnetic anomaly (nearly a rectangle) is consistent with the form of temperature anomaly in figure 2(b). The two figures form part of the evidence of an underground palace (other geophysical survey means, such as electric survey, seismic prospecting, gravimetric measurement, mercury and radon testing, nuclear magnetic resonance, also showed evidence). The reason is that without the underground palace, it would be unnecessary to lay so much densely rammed soil under PSM (figures 1(a) and figure 2(b) cover the same area around the PSM. Figure 3(a) and (b) covers only the area of the PSM."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#14",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 3",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.46,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.75,
+      "revision_priority": 0.81,
+      "metrics": [
+        "0.125 Hz",
+        "10 m",
+        "500 m"
+      ],
+      "text": "Infinite electrode distance: 1,500 m; Current electrode distance: 10 m; Potential electrode distance: 10 m; Operating frequency: 0.125 Hz; Average apparent resistivity: 62.6%; Apparent phase: 63.2%."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#15",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 3",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.17,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.65,
+      "revision_priority": 0.81,
+      "metrics": [
+        "0.125 Hz",
+        "10 m"
+      ],
+      "text": "times AO, O is the center of the potential electrodes MN) was placed vertically near the center of the profile. The current electrode, A, was moved in sequence along the profile. Electrode A was moved for each measurement along with the potential electrodes MN (except for two paths near the current electrodes). The distance between potential electrodes MN was 10 m (Table 1). The maximum of AO at each location was 1.5 times the explored depth. The operating frequency was 0.125 Hz, and the relative error of average apparent resistivity is 62.6%. The phase parameters were also measured. Radioactive radon survey. Radon migrates upwards through fractures or with groundwater. A ruined coffin chamber most likely possesses fractures so higher radon readings would be observed. The radioactive radon survey, utilizing the a-cup measurement technique, was aimed to determine whether or not ruined coffin chambers existed. The equipment used was a Chi"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#39",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 8",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.37,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.51,
+      "revision_priority": 0.76,
+      "metrics": [],
+      "text": "Figure 7. Geophysical profiles showing the anomaly over stoned loricae pits. (a) Magnetic anomaly. (b) GPR profile. Linear events between K9801 and K9902 are coherent noise. (c) Electrical resistivity profile."
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#36",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 8",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.13,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.8,
+      "revision_priority": 0.63,
+      "metrics": [],
+      "text": "palace the temperature is between 10.5\u2013 12.6uC. Figure 1(b) is a synthetic conjecture profile of PSM (by Liu Shiyi), which shows the underground structure of PSM. It comes from 23 geophysical data. Figure 2(b) is a synthetic color image from figure 1(a). The temperature difference of the PSM becomes clearer. With the temperature changing from high (12.6uC) to low (4.2uC), the colour changes from red to dark orange. How can the thermal anomaly influence vegetation on the surface? From 29 December 2002 to 4 January 2003, a cold wave came to Xi\u2019an with heavy snow. At that time, the temperature was 211uC to 27uC over 5 days. The temperature in the MEQ was 1\u20133uC lower. By the end of April 2003, the pomegranate trees on the PSM flowered as usual, as they had almost no dead twigs caused by freezing. But on the other land, the pomegranate trees away from the PSM of the same age almost did not flower. Thus it is clear that the pomegranate trees "
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#62",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 16",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.75,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.36,
+      "revision_priority": 0.63,
+      "metrics": [],
+      "text": "The thermal infrared image of OMISII is effective in discovering temperature anomalies. The short-wave infrared bands of OMISII combined with the spectrometer are useful to obtain information on the surface soil minerals. The compacted soil burying the ancient tomb is easily distinguished from surrounding soils because thick-rammed soil has stronger heat conductivity than the original soil, so it has a higher temperature than the adjacent area. The high thermal anomaly of the pyramid-shaped mound is consistent with the magnetism anomaly obtained"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#16",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 3",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.87,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.35,
+      "revision_priority": 0.58,
+      "metrics": [
+        "40 cm"
+      ],
+      "text": "fin chambers existed. The equipment used was a Chinese made CD-1 a-cup radioactive radon system. Each sample point consisted of a 40 cm excavation where an a-cup was inserted. The cup was covered with plastic and backfilled with soil in order to allow the accumulation of the radon decay product. The a-ray"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#57",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 15",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.64,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.36,
+      "revision_priority": 0.56,
+      "metrics": [
+        "1000 m"
+      ],
+      "text": "village to the southeast of the PSM, and the foot of the Lishan Mountain near the South Gate of the outer wall of the MEQ. When examining the topographical situation we found that Sanliu village is oriented southeast, more than 1000 m long (see figure 6). The village lies on a ridge between two huge low-lying lands. Obviously the soil of the PSM was not from the ridge; otherwise the location should be a low-lying land. From the digital topographic maps of 1956, we found two huge low-lying lands at the foot of Lishan Mountain, see figure 2(a) and figure 6. They are in Wang\u2019s third and fourth source areas. According to our calculations, the earth removed to create the fish pool depression is about 500 000 m3, approximately equal to that of the dam of the pool. So the soil from the fish pool can only meet the need for building the dam. Based upon our detailed analyses and calculations, we believe that the soil to construct the PSM is mainl"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#64",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 17",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.84,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.72,
+      "revision_priority": 0.51,
+      "metrics": [
+        "10 m",
+        "100 m",
+        "1800 m",
+        "2000 m",
+        "3.6 m"
+      ],
+      "text": "ted because of the restriction of the resolution (.3.6 m) of the hyperspectral image or natural and artificial changes in the landscape since their construction. Though we have used a wide range of methods to process images, the results are still not good for small features. Information extracted from hyperspectral imagery, thermal infrared imagery, and panchromatic and colour infrared images not only verifies the existence of most known historical features around the MEQ effectively, but also provides two kinds of intriguing anomalies that bear further investigation. The first kind is a remarkable anomaly in the imagery. For example, approximately 2000 m straight north of the PSM, there is a path headed in a north\u2013south direction, along which are two pieces of 100 m long wheat fields. On each side of the path there is a symmetrical semicircle anomaly, which together forms a round area 10 m in diameter. For another example, 1800 m north"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#37",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 8",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.55,
+      "alignment": "unmodeled_geophysical_anomaly",
+      "alignment_conf": 0.51,
+      "revision_priority": 0.49,
+      "metrics": [
+        "2 m"
+      ],
+      "text": "ower. Thus it is clear that the pomegranate trees on the PSM have a greater ability to resist freeze damage than at other places because the PSM maintains higher temperatures. What\u2019s the reason for the PSM\u2019s higher temperature? Ground drilling finds that from the top of PSM to 2 m below the ground, the soil changes from a coarsely rammed layer to a thickly rammed layer. Quantitatively, the density of the thickly rammed layer is 1.95 g cm23, and the density of the original or surrounding soil is"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#31",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 6",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.94,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.99,
+      "revision_priority": 0.34,
+      "metrics": [
+        "50 m",
+        "80 m"
+      ],
+      "text": "ire pits. Figure 5c is the 2-D inversion model developed from the ER data along profile No. 1. The six profiles suggest the N-S oriented and E-W oriented dimensions of the tomb chambers are 50 m and 80 m, respectively. The height is"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#23",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 5",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.58,
+      "alignment": "confirms_current_build",
+      "alignment_conf": 0.63,
+      "revision_priority": 0.32,
+      "metrics": [],
+      "text": "Figure 4. Map showing the magnetic (DT) anomaly on the tamped burial mound of Emperor Qin Shi Huang Mausoleum with the thin compacted soil wall, and east and west-oriented pathways. the underground palace\u2019s position, size, shape, and boundaries, the 2-D inversion utilized an interactive operation based on the numerical inversion results and constraints provided by the expected coffin chamber model. The resultant interpretation of the 2-D model for the underground palace is shown in Fig. 5c. This inversion result correlates to the accepted archaeological model. GPR data. GPR data were processed with background-noise removal, band-pass filtering, and median filtering (the output is the median value within a running window)."
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#17",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 3",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.52,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.93,
+      "revision_priority": 0.27,
+      "metrics": [
+        "0\u20135 m",
+        "100 MHz",
+        "5 m"
+      ],
+      "text": "intensity was tested in situ after 24 hours; the average pulse was recorded over a three-minute period for each sample point. The sample spacing for the radon survey was 5 m. However, the relative error (average of two measurements) for the cumulative pulse over the three-minute period was between 0.4% and 33.3% (Table 1). Ground penetrating radar survey. Ground penetrating radar (GPR) data were acquired using a MALA\u030a RAMAC system with a 370-V transmitter and 100 MHz antennas in the vicinity of the burial mound to locate auxiliary pits (Fig. 2a). A 512-fold vertical stack minimized the contribution of random noise during the data acquisition. The record length was 400 ns with 1,024 sample data. Data Processing and Inversion Gravity data. The (solid) Earth tide, latitude, topographic, and Bouguer corrections were applied to the observed gravity data. Values of the topographic correction in the near zone (0\u20135 m) were calculated from a sim"
+    },
+    {
+      "id": "yuan_liu_lu_2006_jeeg#20",
+      "doc_id": "yuan_liu_lu_2006_jeeg",
+      "page": "Page 4",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.69,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.89,
+      "revision_priority": 0.19,
+      "metrics": [
+        "2 km"
+      ],
+      "text": "calculated using a numerical integral with a prism model. The elevation nadir in this area was selected as the reference base level. Data sources for the topographic corrections within 2 km included: (1) a 1/1,000 scale digital topographic map in the compacted burial mound and vicinity, (2) a 1/ 10,000 scale digital topographic map in the burial mound and periphery, and (3) surveyed data points. The density of the thin compacted soil, coarse compacted soil and residual soil in the periphery of the site differ; consequently topographic corrections were performed using variable density. The regional gravity field was calculated without data from the compacted burial mound in order to avoid suppression of the residual gravity when performing the trend analysis. Magnetic data. Diurnal, elevation, and normal field corrections were applied to the magnetic data. Unreliable survey points in the burial mound were eliminated. Figure 4 shows the \u0001T anomaly on the tamped burial mound of Emperor Qin Shi Huang Mausoleum."
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#13",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 4",
+      "topic": "geophysical_anomalies",
+      "specificity": 2.08,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.88,
+      "revision_priority": 0.1,
+      "metrics": [
+        "1 m",
+        "10.5\u2013 12.5 mm"
+      ],
+      "text": "heat energy than slopes facing away from the sun (Avery and Berlin 1992); the thermal response lasts for many hours. (2) The crop-mark phenomenon creates a thermal effect because of variations in evapotranspiration. (3) Dense materials such as stone resist temperature change and remain relatively cool during the day and warm at night (high thermal inertia). Perisset and Tabbagh (1981) used the 10.5\u2013 12.5 mm band of the Airborne Reconnaissance Image Exploitation System (ARIES) radiometer, with about 1 m spatial resolution and a temperature sensitivity of less than 0.25uC, to find numerous ancient roads and field boundaries in France stemming from micro relief changes (see also Scollar et al. 1990: 624). Dabas and Tabbagh (2001: 630) demonstrate temperature differences in wheat field crop-marks as large as 1.5uC over the walls of buried prehistoric enclosures in France. An early study utilized thermal photography (acquired in 1966) in the"
+    },
+    {
+      "id": "zhou_et_al_2006_ijrs#14",
+      "doc_id": "zhou_et_al_2006_ijrs",
+      "page": "Page 4",
+      "topic": "geophysical_anomalies",
+      "specificity": 1.86,
+      "alignment": "contextual_only",
+      "alignment_conf": 0.87,
+      "revision_priority": 0.02,
+      "metrics": [
+        "0.3 m",
+        "5 m",
+        "8\u201314 mm"
+      ],
+      "text": "ized thermal photography (acquired in 1966) in the 8\u201314 mm band at spatial and temperature resolutions of 0.3 m and 0.25uC. It revealed subtle agricultural beds left by the Sinagua culture (AD 1067\u20131200) in an area of black ash and cinder near Sunset Crater, Arizona, USA. The dark colour and loose packing of the ash caused it to absorb solar radiation efficiently; the surrounding non-ash surfaces had higher reflectance and densities that reduced their rates of solar absorption, making a thermal contrast visible from the air (Schaber and Gumerman 1969, Berlin et al. 1977). More recently, Sever and Wagner (1991) used the 6-channel Thermal Infrared Multispectral Scanner (TIMS), with a ground resolution of about 5 m, at Chaco Canyon, New Mexico, USA, identifying surface and subsurface cultural features such as prehistoric roadways, buildings, walls and former agricultural fields. Blom et al. (2000) used a variety of remote sensing data, suc"
+    }
+  ]
+}

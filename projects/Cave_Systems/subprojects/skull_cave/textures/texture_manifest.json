@@ -1,0 +1,66 @@
+{
+  "skull_surface_basalt": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_surface_basalt_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_surface_basalt_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_surface_basalt_rough.png",
+    "rough_mean": 0.903,
+    "rough_min": 0.865,
+    "rough_max": 0.953
+  },
+  "skull_vesicular_vault": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_vesicular_vault_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_vesicular_vault_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_vesicular_vault_rough.png",
+    "rough_mean": 0.844,
+    "rough_min": 0.823,
+    "rough_max": 0.924
+  },
+  "skull_breakdown_talus": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_breakdown_talus_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_breakdown_talus_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_breakdown_talus_rough.png",
+    "rough_mean": 0.875,
+    "rough_min": 0.821,
+    "rough_max": 0.936
+  },
+  "skull_dripstone_lining": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_dripstone_lining_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_dripstone_lining_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_dripstone_lining_rough.png",
+    "rough_mean": 0.563,
+    "rough_min": 0.448,
+    "rough_max": 0.68
+  },
+  "skull_red_tuff_breccia": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_red_tuff_breccia_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_red_tuff_breccia_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_red_tuff_breccia_rough.png",
+    "rough_mean": 0.915,
+    "rough_min": 0.883,
+    "rough_max": 0.948
+  },
+  "skull_perennial_ice": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_perennial_ice_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_perennial_ice_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_perennial_ice_rough.png",
+    "rough_mean": 0.066,
+    "rough_min": 0.055,
+    "rough_max": 0.115
+  },
+  "skull_seepage_ice_glaze": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_seepage_ice_glaze_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_seepage_ice_glaze_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_seepage_ice_glaze_rough.png",
+    "rough_mean": 0.608,
+    "rough_min": 0.09,
+    "rough_max": 0.86
+  },
+  "skull_cascade_volcano_ridge": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_cascade_volcano_ridge_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_cascade_volcano_ridge_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/textures/skull_cascade_volcano_ridge_rough.png",
+    "rough_mean": 0.93,
+    "rough_min": 0.901,
+    "rough_max": 0.959
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "layer1b_surface_1m": {
+    "verts": 201600,
+    "tris": 401284,
+    "vgm_macro_bytes": 24098613,
+    "vgm_macro_zst_bytes": 5710085,
+    "log": "[vgm_forge] Loaded /home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/skull_surface_1m.vmh1: 201600 verts, 401284 tris (mode=broken_p1, clusterTris=2048, G=4, dyadic_d=5)\n[Dyadic Lattice] depth=5 step=31.2500 mm | bbox=(-219.50..339.50, -179.50..179.50, -14.45..11.11)\n  LOD 0: 490 macro-clusters, 401284 tris\n  LOD 1: 393 macro-clusters, 200821 tris (123 child groups)\n  LOD 2: 203 macro-clusters, 100738 tris (99 child groups)\n  LOD 3: 173 macro-clusters, 50704 tris (51 child groups)\n  LOD 4: 94 macro-clusters, 25762 tris (44 child groups)\n  LOD 5: 57 macro-clusters, 13197 tris (24 child groups)\n  LOD 6: 15 macro-clusters, 6932 tris (15 child groups)\n[DAG Built] 7 levels, 1425 total macro-clusters, 357 groups in 3.89s\n[CPU DAG Cut] tau=1.0px: 35.5 us -> 362 clusters (242062 / 401284 tris = 60.3%) | Ghost-Bypass VRAM: 30.3% of full DAG\n[CPU DAG Cut] tau=2.0px: 11.9 us -> 333 clusters (195636 / 401284 tris = 48.8%) | Ghost-Bypass VRAM: 24.5% of full DAG\n[Root Collision] 15 clusters, 6932 tris\n[Non-Destructive 1-Bit Cutaway] tau=1.0px: 14.5 us -> 186 clusters (118441 tris = 29.5%)\n[vgm_forge DONE] Total 4.19s\n"
+  },
+  "layer2_forma_craft": {
+    "parts": 53,
+    "faces": 1070,
+    "jolt_primitives": 29,
+    "elapsed_ms": 1.257263
+  },
+  "crisp_arris_falsifier": {
+    "source_tris": 40512,
+    "broken": {
+      "decimated_tris": 1678,
+      "reduction_pct": 95.9,
+      "normal_rmse_deg": 0.0,
+      "normal_p95_deg": 0.0,
+      "normal_max_deg": 0.0,
+      "corners_bleeding_gt5deg_pct": 0.0
+    },
+    "continuous": {
+      "decimated_tris": 1662,
+      "reduction_pct": 95.9,
+      "normal_rmse_deg": 25.019,
+      "normal_p95_deg": 66.143,
+      "normal_max_deg": 101.395,
+      "corners_bleeding_gt5deg_pct": 35.56
+    },
+    "naive": {
+      "decimated_tris": 1660,
+      "reduction_pct": 95.9,
+      "normal_rmse_deg": 20.948,
+      "normal_p95_deg": 53.13,
+      "normal_max_deg": 83.086,
+      "corners_bleeding_gt5deg_pct": 18.78
+    }
+  },
+  "layer3_instanced_talus": {
+    "n_archetypes": 3,
+    "n_instances": 135,
+    "total_unique_bytes": 31396,
+    "unique_tris": 256,
+    "virtual_tris": 11520,
+    "kolmogorov_R": 29.46
+  },
+  "total_sec": 8.42
+}

@@ -1,0 +1,14 @@
+{
+  "slug": "chavin_v3_astro_solstice",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_astro_solstice/chavin_v3_astro_solstice.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_astro_solstice/probes",
+  "tiles": [
+    {
+      "label": "3. 900 BCE Dec Solstice Dawn (Az 112.0, 21.1 deg Crest)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_astro_solstice/probes/3. 900 BCE Dec Solstice Dawn (Az 112.0, 21.1 deg Crest).png",
+      "time": "0/1",
+      "camera": "cam_sol_portal",
+      "seconds": 2.06
+    }
+  ]
+}

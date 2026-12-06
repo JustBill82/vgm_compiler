@@ -1,0 +1,24 @@
+{
+  "lod0_vs_cut1px": {
+    "psnr_db": 47.918,
+    "ssim": 0.99553,
+    "mae_u8": 0.305,
+    "sky_crack_pixels": 1
+  },
+  "render_times_sec": {
+    "hero_lod0_tiles": [
+      2.233,
+      5.534,
+      4.649
+    ],
+    "cut1px_tile": 5.878,
+    "cutaway_tile": 2.241
+  },
+  "outputs": {
+    "side_by_side": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/skull_ab_side_by_side.png",
+    "detail_crops": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/skull_ab_detail_crops.png",
+    "dag_cut_vs_lod0": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/skull_ab_dag_cut_vs_lod0.png",
+    "crisp_arris": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/skull_ab_crisp_arris.probe.strip.png"
+  },
+  "total_sec": 26.59
+}

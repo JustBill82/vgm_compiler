@@ -1,0 +1,649 @@
+{
+  "baseline_file": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/lovecraft_arch_blueprint.json",
+  "v2_file": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/lovecraft_curated_dataset_v2.json",
+  "coverage_delta": {
+    "v1_candidates_scored": 286,
+    "v2_candidates_scored": 607,
+    "v1_passages_kept": 76,
+    "v2_passages_kept": 214,
+    "net_passage_gain": 138,
+    "v1_retained_in_v2": 75,
+    "net_new_passages_discovered": 139,
+    "v1_passages_pruned_by_stricter_gate": 1,
+    "v1_truncated_passages_restored_full_text": 74,
+    "v1_passages_reclassified_motif": 20
+  },
+  "motif_delta": {
+    "carved_relief_sanctum": {
+      "v1": 11,
+      "v2": 21,
+      "delta": 10
+    },
+    "conical_curved_pnakotus": {
+      "v1": 33,
+      "v2": 40,
+      "delta": 7
+    },
+    "cyclopean_bridges_terrace": {
+      "v1": 24,
+      "v2": 36,
+      "delta": 12
+    },
+    "five_fold_star_citadel": {
+      "v1": 5,
+      "v2": 6,
+      "delta": 1
+    },
+    "non_architectural": {
+      "v1": 0,
+      "v2": 105,
+      "delta": 105
+    },
+    "non_euclidean_rlyeh": {
+      "v1": 3,
+      "v2": 6,
+      "delta": 3
+    }
+  },
+  "structured_data_delta": {
+    "v1_structured_measurements": 0,
+    "v2_structured_measurements": 215,
+    "v1_structured_materials": 0,
+    "v2_structured_materials": 478,
+    "v1_structured_geometric_forms": 0,
+    "v2_structured_geometric_forms": 697,
+    "v1_structured_structural_features": 0,
+    "v2_structured_structural_features": 762,
+    "v1_sensory_and_madness_cues": 0,
+    "v2_sensory_and_madness_cues": 592,
+    "v1_verified_atomic_claims": 0,
+    "v2_verified_atomic_claims": 1232
+  },
+  "iteration_convergence": {
+    "iter2_verbatim_grounding_rate": 0.9552,
+    "iter5_verbatim_grounding_rate": 0.9833,
+    "iter2_unverified_quotes": 181,
+    "iter5_unverified_quotes": 68,
+    "iter2_unit_errors": 6,
+    "iter5_unit_errors": 6,
+    "iter2_jev_omissions": 28,
+    "iter5_jev_omissions": 26,
+    "iter3_mean_jev_claim_support": 0.9428,
+    "iter5_mean_jev_claim_support": 0.9457,
+    "iter3_weak_claims": 5,
+    "iter5_weak_claims": 2,
+    "repairs_accepted": 41,
+    "repairs_reverted_by_guard": 36
+  },
+  "sample_newly_discovered_passages": [
+    {
+      "id": 643,
+      "story": "Witch House Text",
+      "cite": "witch_house_text.xhtml:131",
+      "motif": "five_fold_star_citadel",
+      "specificity": 2.68,
+      "was_v1_candidate": false,
+      "measurements": [
+        "about four and a half inches",
+        "about two and a half inches",
+        "chest-high"
+      ],
+      "forms": [
+        "bizarre-angled tiles",
+        "unearthly symmetry",
+        "barrel-shaped object with radiating spoke-like arms",
+        "five triangularly tapering arms arranged like a starfish"
+      ],
+      "excerpt": "The pavement from which he easily raised himself was of a veined, polished stone beyond his power to identify, and the tiles were cut in bizarre-angled shapes which struck him as less asymmetrical than based on some unea"
+    },
+    {
+      "id": 2248,
+      "story": "Doom Sarnath Text",
+      "cite": "doom_sarnath_text.xhtml:32",
+      "motif": "non_architectural",
+      "specificity": 2.61,
+      "was_v1_candidate": false,
+      "measurements": [
+        "300 cubits",
+        "75 cubits",
+        "500 stadia",
+        "fifty",
+        "fifty"
+      ],
+      "forms": [
+        "city wall",
+        "domes",
+        "intersecting streets"
+      ],
+      "excerpt": "The wonder of the world and the pride of all mankind was Sarnath the magnificent. Of polished desert-quarried marble were its walls, in height 300 cubits and in breadth 75, so that chariots might pass each other as men d"
+    },
+    {
+      "id": 2618,
+      "story": "The Lurking Fear",
+      "cite": "lurking_fear_ch01.xhtml:48",
+      "motif": "non_architectural",
+      "specificity": 2.29,
+      "was_v1_candidate": false,
+      "measurements": [
+        "about twenty feet square",
+        "second story"
+      ],
+      "forms": [
+        "square chamber",
+        "rectangular window",
+        "built-in bed"
+      ],
+      "excerpt": "I had thoroughly searched the ruin before, hence knew my plan well; choosing as the seat of my vigil the old room of Jan Martense, whose murder looms so great in the rural legends. I felt subtly that the apartment of thi"
+    },
+    {
+      "id": 1419,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch06.xhtml:33",
+      "motif": "non_architectural",
+      "specificity": 2.17,
+      "was_v1_candidate": false,
+      "measurements": [
+        "twelve-foot"
+      ],
+      "forms": [
+        "elliptical window panes",
+        "niches of great magnitude"
+      ],
+      "excerpt": "Interrupting these sculptured walls were high windows and massive twelve-foot doorways; both now and then retaining the petrified wooden planks\u2014elaborately carved and polished\u2014of the actual shutters and doors. All metal "
+    },
+    {
+      "id": 1788,
+      "story": "Dexter Ward B5Ch04",
+      "cite": "dexter_ward_b5ch04.xhtml:49",
+      "motif": "carved_relief_sanctum",
+      "specificity": 2.15,
+      "was_v1_candidate": false,
+      "measurements": [
+        "three feet"
+      ],
+      "forms": [
+        "pentagram",
+        "circle"
+      ],
+      "excerpt": "As the strong Argand blaze lit up the entire chamber the doctor saw that the wall opposite the door, between the two groups of torturing appliances in the corners, was covered with pegs from which hung a set of shapeless"
+    },
+    {
+      "id": 2396,
+      "story": "Dream Quest Text",
+      "cite": "dream_quest_text.xhtml:416",
+      "motif": "non_architectural",
+      "specificity": 2.15,
+      "was_v1_candidate": false,
+      "measurements": [],
+      "forms": [
+        "round plaza",
+        "seven arched gates",
+        "seven doors",
+        "seven lodges"
+      ],
+      "excerpt": "The captain took Carter to the mighty temple, which is set with its walled garden in a great round plaza whence the streets go as spokes from a wheel\u2019s hub. The seven arched gates of that garden, each having over it a ca"
+    },
+    {
+      "id": 2878,
+      "story": "The Shunned House",
+      "cite": "sh_ch01.xhtml:24",
+      "motif": "non_architectural",
+      "specificity": 2.07,
+      "was_v1_candidate": false,
+      "measurements": [
+        "twenty feet",
+        "ten feet",
+        "a century ago"
+      ],
+      "forms": [
+        "precipitous lawn slope",
+        "sheer ascent of brick"
+      ],
+      "excerpt": "At the start, the western wall had lain some twenty feet up a precipitous lawn from the roadway; but a widening of the street at about the time of the Revolution sheared off most of the intervening space, exposing the fo"
+    },
+    {
+      "id": 1408,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:87",
+      "motif": "conical_curved_pnakotus",
+      "specificity": 2.06,
+      "was_v1_candidate": false,
+      "measurements": [
+        "twenty-foot"
+      ],
+      "forms": [
+        "five-ridged cone"
+      ],
+      "excerpt": "After a time we came across a row of windows\u2014in the bulges of a colossal five-ridged cone of undamaged apex\u2014which led into a vast, well-preserved room with stone flooring; but these were too high in the room to permit of"
+    },
+    {
+      "id": 715,
+      "story": "Haunter Dark Text",
+      "cite": "haunter_dark_text.xhtml:23",
+      "motif": "non_architectural",
+      "specificity": 2.04,
+      "was_v1_candidate": false,
+      "measurements": [
+        "three steps below the general level"
+      ],
+      "forms": [
+        "square house plan",
+        "curving staircase",
+        "monitor roof"
+      ],
+      "excerpt": "Young Blake returned to Providence in the winter of 1934\u20135, taking the upper floor of a venerable dwelling in a grassy court off College Street\u2014on the crest of the great eastward hill near the Brown University campus and"
+    },
+    {
+      "id": 2395,
+      "story": "Dream Quest Text",
+      "cite": "dream_quest_text.xhtml:413",
+      "motif": "carved_relief_sanctum",
+      "specificity": 2.01,
+      "was_v1_candidate": true,
+      "measurements": [
+        "sixteen"
+      ],
+      "forms": [
+        "onyx streets",
+        "inlaid doors",
+        "carven balconies",
+        "crystal-paned oriels",
+        "black pillars",
+        "colonnades",
+        "statues of curious beings",
+        "long and unbending streets",
+        "side alleys",
+        "bulbous domes",
+        "spires",
+        "arabesqued roofs",
+        "Temple of the Elder Ones with sixteen carven sides",
+        "flattened dome",
+        "lofty pinnacled belfry",
+        "topless and impassable peaks"
+      ],
+      "excerpt": "On the following morning the ship-captain led Carter through the onyx streets of Inganok, dark under their twilight sky. The inlaid doors and figured house-fronts, carven balconies and crystal-paned oriels, all gleamed w"
+    },
+    {
+      "id": 609,
+      "story": "Witch House Text",
+      "cite": "witch_house_text.xhtml:29",
+      "motif": "non_euclidean_rlyeh",
+      "specificity": 2.0,
+      "was_v1_candidate": false,
+      "measurements": [],
+      "forms": [
+        "slanting north wall",
+        "slanted ceiling",
+        "irregular room shape",
+        "slanting loft floor"
+      ],
+      "excerpt": "Gilman\u2019s room was of good size but queerly irregular shape; the north wall slanting perceptibly inward from the outer to the inner end, while the low ceiling slanted gently downward in the same direction. Aside from an o"
+    },
+    {
+      "id": 2200,
+      "story": "Pickmans Model Text",
+      "cite": "pickmans_model_text.xhtml:107",
+      "motif": "non_architectural",
+      "specificity": 1.98,
+      "was_v1_candidate": false,
+      "measurements": [
+        "five feet",
+        "a good foot",
+        "some six inches"
+      ],
+      "forms": [
+        "circular brick curb",
+        "heavy disc of wood"
+      ],
+      "excerpt": "My host was now leading the way down cellar to his actual studio, and I braced myself for some hellish effects among the unfinished canvases. As we reached the bottom of the damp stairs he turned his flashlight to a corn"
+    },
+    {
+      "id": 2879,
+      "story": "The Shunned House",
+      "cite": "sh_ch01.xhtml:27",
+      "motif": "cyclopean_bridges_terrace",
+      "specificity": 1.98,
+      "was_v1_candidate": false,
+      "measurements": [],
+      "forms": [
+        "terrace",
+        "steep flight of narrow steps",
+        "canyon-like surfaces",
+        "triangular pediment"
+      ],
+      "excerpt": "The farm-like grounds extended back very deeply up the hill, almost to Wheaton Street. The space south of the house, abutting on Benefit Street, was of course greatly above the existing sidewalk level, forming a terrace "
+    },
+    {
+      "id": 1478,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch09.xhtml:48",
+      "motif": "non_architectural",
+      "specificity": 1.96,
+      "was_v1_candidate": false,
+      "measurements": [
+        "about twenty feet"
+      ],
+      "forms": [
+        "cube",
+        "black arch"
+      ],
+      "excerpt": "And yet, when we did venture inside that black arch, our first impression was one of anticlimax. For amidst the littered expanse of that sculptured crypt\u2014a perfect cube with sides of about twenty feet\u2014there remained no r"
+    },
+    {
+      "id": 2138,
+      "story": "In The Vault Text",
+      "cite": "in_the_vault_text.xhtml:38",
+      "motif": "non_architectural",
+      "specificity": 1.92,
+      "was_v1_candidate": true,
+      "measurements": [
+        "several feet",
+        "Three coffin-heights",
+        "four",
+        "eight"
+      ],
+      "forms": [
+        "narrow ventilation funnel",
+        "high, slit-like transom",
+        "coffin niches"
+      ],
+      "excerpt": "When he perceived that the latch was hopelessly unyielding, at least to such meagre tools and under such tenebrous conditions as these, Birch glanced about for other possible points of escape. The vault had been dug from"
+    }
+  ],
+  "dropped_v1_passages": [
+    {
+      "id": 1386,
+      "story": "At the Mountains of Madness",
+      "v1_motif": "non_euclidean_rlyeh",
+      "v1_spec": 1.5,
+      "v2_spec": 1.11,
+      "v2_buildable": 0.93,
+      "v2_motif": "non_euclidean_rlyeh",
+      "excerpt": "Yet now the sway of reason seemed irrefutably shaken, for this Cyclopean maze of squared, curved, and angled blocks had features which cut off all comfortable refuge. It was, very clearly, the blasphe"
+    }
+  ],
+  "motif_reclassifications": [
+    {
+      "id": 221,
+      "story": "The Call of Cthulhu",
+      "cite": "tcoc_ch03.xhtml:84",
+      "v1_motif": "carved_relief_sanctum",
+      "v2_motif": "non_euclidean_rlyeh",
+      "specificity": 1.46
+    },
+    {
+      "id": 726,
+      "story": "Haunter Dark Text",
+      "cite": "haunter_dark_text.xhtml:56",
+      "v1_motif": "cyclopean_bridges_terrace",
+      "v2_motif": "non_architectural",
+      "specificity": 1.79
+    },
+    {
+      "id": 733,
+      "story": "Haunter Dark Text",
+      "cite": "haunter_dark_text.xhtml:77",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "non_architectural",
+      "specificity": 1.73
+    },
+    {
+      "id": 740,
+      "story": "Haunter Dark Text",
+      "cite": "haunter_dark_text.xhtml:98",
+      "v1_motif": "non_euclidean_rlyeh",
+      "v2_motif": "non_architectural",
+      "specificity": 2.46
+    },
+    {
+      "id": 1122,
+      "story": "The Shadow Out of Time",
+      "cite": "shadow_time_ch02.xhtml:69",
+      "v1_motif": "cyclopean_bridges_terrace",
+      "v2_motif": "conical_curved_pnakotus",
+      "specificity": 1.62
+    },
+    {
+      "id": 1235,
+      "story": "The Shadow Out of Time",
+      "cite": "shadow_time_ch07.xhtml:39",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "carved_relief_sanctum",
+      "specificity": 1.83
+    },
+    {
+      "id": 1390,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:33",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "cyclopean_bridges_terrace",
+      "specificity": 1.87
+    },
+    {
+      "id": 1394,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:45",
+      "v1_motif": "cyclopean_bridges_terrace",
+      "v2_motif": "conical_curved_pnakotus",
+      "specificity": 1.56
+    },
+    {
+      "id": 1403,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:72",
+      "v1_motif": "cyclopean_bridges_terrace",
+      "v2_motif": "conical_curved_pnakotus",
+      "specificity": 1.95
+    },
+    {
+      "id": 1470,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch09.xhtml:24",
+      "v1_motif": "carved_relief_sanctum",
+      "v2_motif": "non_architectural",
+      "specificity": 1.54
+    },
+    {
+      "id": 1499,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch10.xhtml:42",
+      "v1_motif": "carved_relief_sanctum",
+      "v2_motif": "conical_curved_pnakotus",
+      "specificity": 2.13
+    },
+    {
+      "id": 1500,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch10.xhtml:45",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "non_architectural",
+      "specificity": 2.04
+    },
+    {
+      "id": 1761,
+      "story": "Dexter Ward B5Ch02",
+      "cite": "dexter_ward_b5ch02.xhtml:16",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "cyclopean_bridges_terrace",
+      "specificity": 1.87
+    },
+    {
+      "id": 1768,
+      "story": "Dexter Ward B5Ch02",
+      "cite": "dexter_ward_b5ch02.xhtml:74",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "carved_relief_sanctum",
+      "specificity": 2.05
+    },
+    {
+      "id": 1995,
+      "story": "He Text",
+      "cite": "he_text.xhtml:38",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "non_architectural",
+      "specificity": 1.7
+    },
+    {
+      "id": 2251,
+      "story": "Doom Sarnath Text",
+      "cite": "doom_sarnath_text.xhtml:41",
+      "v1_motif": "cyclopean_bridges_terrace",
+      "v2_motif": "non_architectural",
+      "specificity": 1.82
+    },
+    {
+      "id": 2368,
+      "story": "Dream Quest Text",
+      "cite": "dream_quest_text.xhtml:332",
+      "v1_motif": "cyclopean_bridges_terrace",
+      "v2_motif": "non_architectural",
+      "specificity": 1.9
+    },
+    {
+      "id": 2391,
+      "story": "Dream Quest Text",
+      "cite": "dream_quest_text.xhtml:401",
+      "v1_motif": "cyclopean_bridges_terrace",
+      "v2_motif": "conical_curved_pnakotus",
+      "specificity": 2.43
+    },
+    {
+      "id": 2449,
+      "story": "Dream Quest Text",
+      "cite": "dream_quest_text.xhtml:575",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "carved_relief_sanctum",
+      "specificity": 1.84
+    },
+    {
+      "id": 2846,
+      "story": "Rats Walls Text",
+      "cite": "rats_walls_text.xhtml:92",
+      "v1_motif": "conical_curved_pnakotus",
+      "v2_motif": "non_architectural",
+      "specificity": 1.68
+    }
+  ],
+  "truncated_in_v1_restored": [
+    {
+      "id": 64,
+      "story": "Tf Text",
+      "cite": "tf_text.xhtml:50",
+      "char_len": 1591,
+      "n_measurements": 0,
+      "n_claims": 8
+    },
+    {
+      "id": 258,
+      "story": "The Dunwich Horror",
+      "cite": "tdh_ch03.xhtml:21",
+      "char_len": 1440,
+      "n_measurements": 2,
+      "n_claims": 7
+    },
+    {
+      "id": 643,
+      "story": "Witch House Text",
+      "cite": "witch_house_text.xhtml:131",
+      "char_len": 1348,
+      "n_measurements": 3,
+      "n_claims": 9
+    },
+    {
+      "id": 652,
+      "story": "Witch House Text",
+      "cite": "witch_house_text.xhtml:158",
+      "char_len": 1219,
+      "n_measurements": 0,
+      "n_claims": 7
+    },
+    {
+      "id": 731,
+      "story": "Haunter Dark Text",
+      "cite": "haunter_dark_text.xhtml:71",
+      "char_len": 1119,
+      "n_measurements": 0,
+      "n_claims": 7
+    },
+    {
+      "id": 740,
+      "story": "Haunter Dark Text",
+      "cite": "haunter_dark_text.xhtml:98",
+      "char_len": 1178,
+      "n_measurements": 7,
+      "n_claims": 9
+    },
+    {
+      "id": 1116,
+      "story": "The Shadow Out of Time",
+      "cite": "shadow_time_ch02.xhtml:51",
+      "char_len": 1620,
+      "n_measurements": 1,
+      "n_claims": 11
+    },
+    {
+      "id": 1309,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch02.xhtml:47",
+      "char_len": 1480,
+      "n_measurements": 3,
+      "n_claims": 7
+    },
+    {
+      "id": 1351,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch03.xhtml:42",
+      "char_len": 1480,
+      "n_measurements": 0,
+      "n_claims": 7
+    },
+    {
+      "id": 1390,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:33",
+      "char_len": 1192,
+      "n_measurements": 0,
+      "n_claims": 6
+    },
+    {
+      "id": 1399,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:60",
+      "char_len": 1342,
+      "n_measurements": 0,
+      "n_claims": 0
+    },
+    {
+      "id": 1404,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:75",
+      "char_len": 1234,
+      "n_measurements": 0,
+      "n_claims": 6
+    },
+    {
+      "id": 1407,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch05.xhtml:84",
+      "char_len": 1117,
+      "n_measurements": 0,
+      "n_claims": 0
+    },
+    {
+      "id": 1414,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch06.xhtml:18",
+      "char_len": 1792,
+      "n_measurements": 0,
+      "n_claims": 7
+    },
+    {
+      "id": 1416,
+      "story": "At the Mountains of Madness",
+      "cite": "mountain_mad_ch06.xhtml:24",
+      "char_len": 1285,
+      "n_measurements": 0,
+      "n_claims": 7
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "skull_v2_explorable",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/skull_v2_explorable.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes",
+  "tiles": [
+    {
+      "label": "I. West Collapse Trench & Portal (OpenTopography 1m LAZ)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes/I. West Collapse Trench & Portal (OpenTopography 1m LAZ).png",
+      "time": "0/1",
+      "camera": "vista_01_west_trench_portal",
+      "seconds": 2.714
+    },
+    {
+      "label": "II. Upper Basalt Vault \u2014 Looking West to Portal (Riegl TLS)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes/II. Upper Basalt Vault \u2014 Looking West to Portal (Riegl TLS).png",
+      "time": "0/1",
+      "camera": "vista_02_upper_vault_tls",
+      "seconds": 4.643
+    },
+    {
+      "label": "III. Lower Permanent Ice Floor & Red Tuff Slides (1.75m Eye)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes/III. Lower Permanent Ice Floor & Red Tuff Slides (1.75m Eye).png",
+      "time": "0/1",
+      "camera": "vista_03_ice_floor_eye",
+      "seconds": 4.989
+    },
+    {
+      "label": "V. Aerial Twin Collapse Trenches & Schonchin/Shasta Horizon",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes/V. Aerial Twin Collapse Trenches & Schonchin/Shasta Horizon.png",
+      "time": "0/1",
+      "camera": "vista_05_aerial_trenches_shasta",
+      "seconds": 2.39
+    }
+  ]
+}

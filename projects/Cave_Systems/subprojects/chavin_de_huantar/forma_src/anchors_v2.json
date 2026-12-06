@@ -1,0 +1,1341 @@
+{
+  "title": "Chav\u00edn de Hu\u00e1ntar V2 \u2014 Forensic-Patched Above & Below Ground",
+  "bbox_min_forma": [
+    -28.0,
+    -124.0,
+    -5.5
+  ],
+  "bbox_max_forma": [
+    204.0,
+    48.0,
+    26.2
+  ],
+  "size_forma": [
+    232.0,
+    172.0,
+    31.7
+  ],
+  "height_m": 31.7,
+  "radius_xy_m": 144.4022,
+  "modules": {
+    "chavin_v2_above_ground": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/forma_src/chavin_v2_above_ground.glb",
+      "parts": 450,
+      "faces": 11274,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -28.0,
+        -124.0,
+        -5.5
+      ],
+      "bbox_max_forma": [
+        204.0,
+        48.0,
+        26.2
+      ]
+    },
+    "chavin_v2_subterranean_galleries": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/forma_src/chavin_v2_subterranean_galleries.glb",
+      "parts": 433,
+      "faces": 3588,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -3.47,
+        -63.6,
+        0.37
+      ],
+      "bbox_max_forma": [
+        126.05,
+        19.22,
+        22.45
+      ]
+    },
+    "chavin_v2_master_cutaway": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/forma_src/chavin_v2_master_cutaway.glb",
+      "parts": 790,
+      "faces": 14112,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -28.0,
+        -124.0,
+        -5.5
+      ],
+      "bbox_max_forma": [
+        204.0,
+        48.0,
+        25.2
+      ]
+    }
+  },
+  "anchors": {
+    "lanzon_monolith_mouth": {
+      "pos_forma": [
+        0.76,
+        0.0,
+        14.95
+      ],
+      "pos_godot": [
+        0.76,
+        14.95,
+        -0.0
+      ],
+      "meta": {
+        "note": "4.53m granite Lanzon monolith carved mouth"
+      }
+    },
+    "lanzon_oracle_duct_exit": {
+      "pos_forma": [
+        19.2,
+        0.0,
+        14.95
+      ],
+      "pos_godot": [
+        19.2,
+        14.95,
+        -0.0
+      ],
+      "meta": {
+        "note": "12x8.5cm central 3.6:1 tapered oracle duct exit"
+      }
+    },
+    "circular_plaza_center": {
+      "pos_forma": [
+        44.12,
+        0.0,
+        7.95
+      ],
+      "pos_godot": [
+        44.12,
+        7.95,
+        -0.0
+      ],
+      "meta": {
+        "note": "21m sunken Circular Plaza"
+      }
+    },
+    "black_and_white_portal": {
+      "pos_forma": [
+        60.6,
+        -60.4,
+        10.3
+      ],
+      "pos_godot": [
+        60.6,
+        10.3,
+        60.4
+      ],
+      "meta": {
+        "note": "LiDAR-calipered Black & White Portal (2.70m col spacing, 0.80m lintel)"
+      }
+    },
+    "upper_portada_snake_block": {
+      "pos_forma": [
+        52.05,
+        -57.35,
+        17.4
+      ],
+      "pos_godot": [
+        52.05,
+        17.4,
+        57.35
+      ],
+      "meta": {
+        "note": "Kembel Fig. 2.29 60x21cm reused intertwined-snakes stone"
+      }
+    },
+    "escalinata_blocked_seam": {
+      "pos_forma": [
+        29.0,
+        -13.5,
+        12.0
+      ],
+      "pos_godot": [
+        29.0,
+        12.0,
+        13.5
+      ],
+      "meta": {
+        "note": "Kembel Fig. 2.20 Stage 4 terrace blocking Stage 1 Escalinata"
+      }
+    },
+    "plaza_mayor_sunken_center": {
+      "pos_forma": [
+        158.0,
+        -60.0,
+        -2.35
+      ],
+      "pos_godot": [
+        158.0,
+        -2.35,
+        60.0
+      ],
+      "meta": {
+        "note": "-4.50 deg rotated Stage 4 open-east sunken Square Plaza"
+      }
+    }
+  },
+  "obstacles": [
+    {
+      "kind": "cylinder",
+      "name": "bw_col_north",
+      "cx": 60.65,
+      "cy": -59.05,
+      "radius": 0.48,
+      "z_min": 9.0,
+      "z_max": 11.6
+    },
+    {
+      "kind": "cylinder",
+      "name": "bw_col_south",
+      "cx": 60.55,
+      "cy": -61.75,
+      "radius": 0.48,
+      "z_min": 9.0,
+      "z_max": 11.6
+    },
+    {
+      "kind": "cylinder",
+      "name": "colvigas_col_0",
+      "cx": 42.5,
+      "cy": -56.0,
+      "radius": 0.42,
+      "z_min": 18.8,
+      "z_max": 21.45
+    },
+    {
+      "kind": "cylinder",
+      "name": "colvigas_col_1",
+      "cx": 42.5,
+      "cy": -60.0,
+      "radius": 0.42,
+      "z_min": 18.8,
+      "z_max": 21.45
+    },
+    {
+      "kind": "cylinder",
+      "name": "colvigas_col_2",
+      "cx": 47.5,
+      "cy": -56.0,
+      "radius": 0.42,
+      "z_min": 18.8,
+      "z_max": 21.45
+    },
+    {
+      "kind": "cylinder",
+      "name": "colvigas_col_3",
+      "cx": 47.5,
+      "cy": -60.0,
+      "radius": 0.42,
+      "z_min": 18.8,
+      "z_max": 21.45
+    }
+  ],
+  "vistas": [
+    {
+      "slug": "vista_site_aerial_east",
+      "name": "V2 Full Aerial (-4.5 deg Plaza Mayor & Central Summit)",
+      "cite": "",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          196.0,
+          -136.0,
+          72.0
+        ],
+        "target": [
+          58.0,
+          -44.0,
+          12.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          196.0,
+          72.0,
+          136.0
+        ],
+        "yaw": 56.31,
+        "pitch": -20.421,
+        "fly": true
+      }
+    },
+    {
+      "slug": "vista_circular_plaza_west",
+      "name": "V2 Circular Plaza -> Principal Stair & Oracle Duct",
+      "cite": "",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          51.5,
+          -2.6,
+          7.95
+        ],
+        "target": [
+          22.0,
+          0.0,
+          14.5
+        ]
+      },
+      "godot": {
+        "pos": [
+          51.5,
+          7.95,
+          2.6
+        ],
+        "yaw": 84.963,
+        "pitch": 9.207,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_black_white_portal",
+      "name": "V2 Caliper-Locked Black & White Portal (2.70m Cols)",
+      "cite": "",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          76.0,
+          -61.8,
+          7.0
+        ],
+        "target": [
+          60.6,
+          -60.4,
+          11.2
+        ]
+      },
+      "godot": {
+        "pos": [
+          76.0,
+          7.0,
+          61.8
+        ],
+        "yaw": 84.806,
+        "pitch": 9.003,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_lanzon_corridor_interior",
+      "name": "V2 Sloped & Tapered Lanzon Corridor (177-191 Hz)",
+      "cite": "",
+      "fly": false,
+      "eye_height": 1.58,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          8.4,
+          0.0,
+          13.8
+        ],
+        "target": [
+          1.15,
+          0.0,
+          14.95
+        ]
+      },
+      "godot": {
+        "pos": [
+          8.4,
+          13.8,
+          -0.0
+        ],
+        "yaw": 90.0,
+        "pitch": -3.394,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_lanzon_sanctum_closeup",
+      "name": "V2 Inner Cruciform Sanctum & 4.53m Monolith",
+      "cite": "",
+      "fly": false,
+      "eye_height": 1.58,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          2.5,
+          -0.15,
+          13.1
+        ],
+        "target": [
+          1.15,
+          0.0,
+          14.95
+        ]
+      },
+      "godot": {
+        "pos": [
+          2.5,
+          13.1,
+          0.15
+        ],
+        "yaw": 83.66,
+        "pitch": 11.243,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_cutaway_labyrinth",
+      "name": "V2 Cutaway \u2014 Patched Labyrinth, Escalinata & Shafts",
+      "cite": "",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          78.0,
+          56.0,
+          62.0
+        ],
+        "target": [
+          28.0,
+          -24.0,
+          13.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          78.0,
+          62.0,
+          -56.0
+        ],
+        "yaw": 147.995,
+        "pitch": -28.278,
+        "fly": true
+      }
+    }
+  ],
+  "observer_eye_heights_m": {
+    "modern_observer": 1.75,
+    "formative_andean_priest": 1.58
+  },
+  "audit_above_ground": {
+    "ok": false,
+    "parts_audited": 450,
+    "floating_parts": [],
+    "coplanar_overlaps": [
+      {
+        "parts": [
+          "bldgAB_bridge_cap",
+          "bldgAB_bridge_east"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 5.1
+      },
+      {
+        "parts": [
+          "bldgAB_bridge_cap",
+          "bldgAB_bridge_west"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 2.85
+      },
+      {
+        "parts": [
+          "bldgA_ancient_stone_crown",
+          "bldgA_bw_summit_struct_n"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 58.091
+      },
+      {
+        "parts": [
+          "bldgA_base_plinth",
+          "bldgB_sub_plinth"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 27.846
+      },
+      {
+        "parts": [
+          "bldgA_base_plinth",
+          "bw_stair_hi_n_s08"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.459
+      },
+      {
+        "parts": [
+          "bldgA_base_plinth",
+          "bw_stair_hi_s_s08"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.459
+      },
+      {
+        "parts": [
+          "bldgA_base_plinth",
+          "cp_wing_south_w"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.875
+      },
+      {
+        "parts": [
+          "bldgA_base_plinth",
+          "valley_south_apron"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 17.163
+      },
+      {
+        "parts": [
+          "bldgA_mid_center",
+          "bldgA_mid_east_continuous"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 14.883
+      },
+      {
+        "parts": [
+          "bldgA_mid_center",
+          "bldgA_mid_west"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 2.089
+      },
+      {
+        "parts": [
+          "bldgA_mid_east_continuous",
+          "bldgA_mid_south"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 54.275
+      },
+      {
+        "parts": [
+          "bldgA_mid_south",
+          "bldgA_mid_west"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.724
+      },
+      {
+        "parts": [
+          "bldgBC_nw_bastion",
+          "bldgC_tier1"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 6.15
+      },
+      {
+        "parts": [
+          "bldgB_roof_cap",
+          "bldgB_wall_north"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 4.4
+      },
+      {
+        "parts": [
+          "bldgB_roof_cap",
+          "bldgB_wall_south"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 4.4
+      },
+      {
+        "parts": [
+          "bldgB_roof_cap",
+          "bldgB_wall_west"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 5.12
+      },
+      {
+        "parts": [
+          "bldgB_sub_plinth",
+          "cp_terrace_w_n"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.94
+      },
+      {
+        "parts": [
+          "bldgB_sub_plinth",
+          "cp_terrace_w_s"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.94
+      },
+      {
+        "parts": [
+          "bldgB_sub_plinth",
+          "cp_wing_south_w"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.92
+      },
+      {
+        "parts": [
+          "bldgE_platform",
+          "east_terrace_main"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 220.5
+      },
+      {
+        "parts": [
+          "bw_portal_apron_n",
+          "bw_stair_low_n_s05"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.624
+      },
+      {
+        "parts": [
+          "bw_portal_apron_s",
+          "bw_stair_low_s_s05"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.624
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_east_stair_s00"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.98
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_east_stair_s01"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.98
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_east_stair_s02"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.98
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_spandrel_ne"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 18.48
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_spandrel_nw"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 18.48
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_spandrel_se"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 18.48
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_spandrel_sw"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 18.48
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_stair_cheek_n"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.864
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_stair_cheek_s"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.864
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_terrace_e_n"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 12.276
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_terrace_e_s"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 12.276
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_terrace_w_n"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 7.744
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_terrace_w_s"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 7.744
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_west_stair_low_s00"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 2.088
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_west_stair_low_s01"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 2.088
+      },
+      {
+        "parts": [
+          "circular_plaza_floor",
+          "cp_west_stair_low_s02"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.76
+      },
+      {
+        "parts": [
+          "cp_cornice_02",
+          "cp_cornice_03"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.578
+      },
+      {
+        "parts": [
+          "cp_cornice_03",
+          "cp_cornice_04"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.642
+      },
+      {
+        "parts": [
+          "cp_cornice_04",
+          "cp_cornice_05"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.642
+      },
+      {
+        "parts": [
+          "cp_cornice_04",
+          "cp_spandrel_sw"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 3.129
+      },
+      {
+        "parts": [
+          "cp_cornice_05",
+          "cp_cornice_06"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.578
+      },
+      {
+        "parts": [
+          "cp_cornice_05",
+          "cp_spandrel_sw"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 2.22
+      },
+      {
+        "parts": [
+          "cp_cornice_11",
+          "cp_cornice_12"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.578
+      },
+      {
+        "parts": [
+          "cp_cornice_12",
+          "cp_cornice_13"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.642
+      },
+      {
+        "parts": [
+          "cp_cornice_12",
+          "cp_spandrel_se"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 2.3
+      },
+      {
+        "parts": [
+          "cp_cornice_13",
+          "cp_cornice_14"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.642
+      },
+      {
+        "parts": [
+          "cp_cornice_13",
+          "cp_spandrel_se"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 3.129
+      },
+      {
+        "parts": [
+          "cp_cornice_14",
+          "cp_cornice_15"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.578
+      }
+    ]
+  },
+  "audit_subterranean": {
+    "ok": false,
+    "parts_audited": 433,
+    "floating_parts": [
+      {
+        "part": "bldgA_shaft_A14",
+        "z_min": 10.9,
+        "bbox_min": [
+          55.54,
+          -50.86,
+          10.9
+        ],
+        "bbox_max": [
+          56.46,
+          -49.94,
+          14.6
+        ]
+      }
+    ],
+    "coplanar_overlaps": [
+      {
+        "parts": [
+          "caracolas_leg_n_0_fl",
+          "caracolas_spine_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_n_0_roof",
+          "caracolas_spine_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_n_0_we_0",
+          "caracolas_spine_wn_1"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "caracolas_leg_n_0_ww_0",
+          "caracolas_spine_wn_0"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "caracolas_leg_n_1_fl",
+          "caracolas_spine_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_n_1_roof",
+          "caracolas_spine_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_n_1_we_0",
+          "caracolas_spine_wn_2"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "caracolas_leg_n_1_ww_0",
+          "caracolas_spine_wn_1"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_0_fl",
+          "caracolas_spine_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_0_roof",
+          "caracolas_spine_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_0_we_0",
+          "caracolas_spine_ws_1"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_0_ww_0",
+          "caracolas_spine_ws_0"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_1_fl",
+          "caracolas_spine_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_1_roof",
+          "caracolas_spine_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.782
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_1_we_0",
+          "caracolas_spine_ws_2"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "caracolas_leg_s_1_ww_0",
+          "caracolas_spine_ws_1"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.84
+      },
+      {
+        "parts": [
+          "doble_mensula_cross_fl",
+          "doble_mensula_main_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 4.06
+      },
+      {
+        "parts": [
+          "doble_mensula_cross_roof",
+          "doble_mensula_main_lintel_04"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 1.214
+      },
+      {
+        "parts": [
+          "laberintos_ew_m_fl",
+          "laberintos_ns_main_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 3.629
+      },
+      {
+        "parts": [
+          "laberintos_ew_m_roof",
+          "laberintos_ns_main_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 3.629
+      },
+      {
+        "parts": [
+          "laberintos_ew_n_fl",
+          "laberintos_ns_main_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 3.629
+      },
+      {
+        "parts": [
+          "laberintos_ew_n_roof",
+          "laberintos_ns_main_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 3.629
+      },
+      {
+        "parts": [
+          "laberintos_ew_s_fl",
+          "laberintos_ns_main_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.794
+      },
+      {
+        "parts": [
+          "laberintos_ew_s_roof",
+          "laberintos_ns_main_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.794
+      },
+      {
+        "parts": [
+          "laberintos_ew_s_wn_0",
+          "laberintos_ns_main_we_1"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.849
+      },
+      {
+        "parts": [
+          "laberintos_ew_s_ws_0",
+          "laberintos_ns_main_we_0"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.849
+      },
+      {
+        "parts": [
+          "lanzon_arm_north_fl",
+          "lanzon_ch_floor_c"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.846
+      },
+      {
+        "parts": [
+          "lanzon_arm_north_roof",
+          "lanzon_ch_ceil_n"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.54
+      },
+      {
+        "parts": [
+          "lanzon_arm_north_we_0",
+          "lanzon_ch_pier_ne"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 1.467
+      },
+      {
+        "parts": [
+          "lanzon_arm_north_ww_0",
+          "lanzon_ch_pier_nw"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 1.467
+      },
+      {
+        "parts": [
+          "lanzon_arm_south_fl",
+          "lanzon_ch_floor_c"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.846
+      },
+      {
+        "parts": [
+          "lanzon_arm_south_roof",
+          "lanzon_ch_ceil_s"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.54
+      },
+      {
+        "parts": [
+          "lanzon_arm_south_we_0",
+          "lanzon_ch_pier_se"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 1.467
+      },
+      {
+        "parts": [
+          "lanzon_arm_south_ww_0",
+          "lanzon_ch_pier_sw"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 1.467
+      },
+      {
+        "parts": [
+          "lanzon_arm_west_fl",
+          "lanzon_ch_floor_c"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.873
+      },
+      {
+        "parts": [
+          "lanzon_arm_west_roof",
+          "lanzon_ch_ceil_w"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.873
+      },
+      {
+        "parts": [
+          "lanzon_arm_west_wn_0",
+          "lanzon_ch_pier_nw"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 1.467
+      },
+      {
+        "parts": [
+          "lanzon_arm_west_ws_0",
+          "lanzon_ch_pier_sw"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 1.467
+      },
+      {
+        "parts": [
+          "lanzon_ch_ceil_e",
+          "lanzon_notch_e"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.546
+      },
+      {
+        "parts": [
+          "lanzon_ch_ceil_n",
+          "lanzon_notch_n"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 0.504
+      },
+      {
+        "parts": [
+          "lanzon_ch_ceil_s",
+          "lanzon_notch_s"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 0.504
+      },
+      {
+        "parts": [
+          "lanzon_ch_ceil_w",
+          "lanzon_notch_w"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.546
+      },
+      {
+        "parts": [
+          "lanzon_corr_b2_fl",
+          "lanzon_ec_floor"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.805
+      },
+      {
+        "parts": [
+          "lanzon_ec_caps",
+          "lanzon_ec_floor"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 0.612
+      },
+      {
+        "parts": [
+          "lanzon_ec_caps",
+          "lanzon_ec_ww_0"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.956
+      },
+      {
+        "parts": [
+          "lanzon_ec_floor",
+          "lanzon_entry_tunnel_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.886
+      },
+      {
+        "parts": [
+          "lanzon_ec_we_s1",
+          "lanzon_entry_tunnel_wn_0"
+        ],
+        "axis": "x",
+        "overlap_area_m2": 0.669
+      },
+      {
+        "parts": [
+          "ofrendas_cell_0_fl",
+          "ofrendas_spine_fl"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.803
+      },
+      {
+        "parts": [
+          "ofrendas_cell_0_roof",
+          "ofrendas_spine_roof"
+        ],
+        "axis": "z",
+        "overlap_area_m2": 0.803
+      },
+      {
+        "parts": [
+          "ofrendas_cell_0_we_0",
+          "ofrendas_spine_wn_1"
+        ],
+        "axis": "y",
+        "overlap_area_m2": 0.83
+      }
+    ]
+  },
+  "lanzon_walk_trajectory_audit": {
+    "ok": true,
+    "frames_checked": 11,
+    "blocked_count": 0,
+    "blocked_by": {},
+    "blocked_frames": []
+  },
+  "geodetic_true_north_lock": {
+    "wgs84_circular_plaza_lat_lon": [
+      -9.59377,
+      -77.177987
+    ],
+    "utm18s_circular_plaza_e_n": [
+      260957.12,
+      8938743.74
+    ],
+    "site_elev_asl_m": 3164.99,
+    "utm18s_grid_convergence_deg": 0.3632,
+    "arch_east_az_true_deg": 100.69,
+    "stage_azimuths_true_deg": {
+      "stage2_lanzon_circular_plaza_east": 100.69,
+      "stage2_lanzon_gallery_wall_east": 99.39,
+      "stage3_4_building_a_bw_portal_east": 102.4,
+      "stage4_east_area_plaza_mayor_east": 105.19
+    },
+    "canonical_true_north_unit_xy": [
+      -0.18545,
+      0.98265
+    ],
+    "canonical_true_east_unit_xy": [
+      0.98265,
+      0.18545
+    ],
+    "lanzon_direct_sunbeam_blocked_by_conchucos": true,
+    "lanzon_crest_alt_deg": 19.93,
+    "lanzon_mirror_relay_regimes": {
+      "morning_forward_grazing_e_to_w": {
+        "description": "Nearly horizontal mirror skimming eastern Conchucos dawn forward-west into duct",
+        "surface_tilt_from_horizontal_deg": 9.97,
+        "normal_canonical_xz": [
+          -0.1731,
+          0.9849
+        ],
+        "incidence_angle_deg": 80.03,
+        "projected_aperture_frac": 0.173
+      },
+      "afternoon_retro_reflect_w_to_w": {
+        "description": "Nearly vertical west-facing mirror retro-reflecting afternoon western sun back west into duct",
+        "western_horizon_ridge_alt_deg": 18.86,
+        "min_west_sun_alt_clearing_bldgB_deg": 22.0,
+        "surface_tilt_from_vertical_facing_west_deg": 11.0,
+        "normal_canonical_xz": [
+          -0.9816,
+          0.1908
+        ],
+        "incidence_angle_deg": 11.0,
+        "projected_aperture_frac": 0.982
+      }
+    }
+  }
+}

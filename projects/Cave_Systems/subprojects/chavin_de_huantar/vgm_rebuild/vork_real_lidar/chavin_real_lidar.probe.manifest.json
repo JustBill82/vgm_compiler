@@ -1,0 +1,63 @@
+{
+  "slug": "chavin_real_lidar",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/chavin_real_lidar.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes",
+  "tiles": [
+    {
+      "label": "1. Aerial Overview (13cm Crumbling Ruins + Turf + Bushes)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/1. Aerial Overview (13cm Crumbling Ruins + Turf + Bushes).png",
+      "time": "0/1",
+      "camera": "v1_aerial",
+      "seconds": 7.854
+    },
+    {
+      "label": "2. Circular Plaza (Real Crumbling Orthostats & Shrubs)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/2. Circular Plaza (Real Crumbling Orthostats & Shrubs).png",
+      "time": "0/1",
+      "camera": "v2_circ_plaza",
+      "seconds": 5.096
+    },
+    {
+      "label": "3. Black & White Portal (Real Scanned Facade & Stairs)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/3. Black & White Portal (Real Scanned Facade & Stairs).png",
+      "time": "0/1",
+      "camera": "v3_bw_portal",
+      "seconds": 5.37
+    },
+    {
+      "label": "4. Plaza Mayor & Terraces (Golden Grass, Bushes & Masonry)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/4. Plaza Mayor & Terraces (Golden Grass, Bushes & Masonry).png",
+      "time": "0/1",
+      "camera": "v4_plaza_veg",
+      "seconds": 5.988
+    },
+    {
+      "label": "5. Bldg B Exterior -> Lanzon Entrance Stairwell Connection",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/5. Bldg B Exterior -> Lanzon Entrance Stairwell Connection.png",
+      "time": "0/1",
+      "camera": "v5_bldgB_exit",
+      "seconds": 4.908
+    },
+    {
+      "label": "6. Inside Lanzon Exit (CHV_LID_126 Looking Out to Daylight)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/6. Inside Lanzon Exit (CHV_LID_126 Looking Out to Daylight).png",
+      "time": "0/1",
+      "camera": "v6_stair_out",
+      "seconds": 6.137
+    },
+    {
+      "label": "7. Lanzon Narrowing Corridor (3cm Watertight Real Masonry)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/7. Lanzon Narrowing Corridor (3cm Watertight Real Masonry).png",
+      "time": "0/1",
+      "camera": "v7_lanz_corr",
+      "seconds": 5.697
+    },
+    {
+      "label": "8. 4.53m Lanzon Monolith (3cm Real Scanned Carved Granite)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/vork_real_lidar/probes/8. 4.53m Lanzon Monolith (3cm Real Scanned Carved Granite).png",
+      "time": "0/1",
+      "camera": "v8_lanz_hero",
+      "seconds": 6.081
+    }
+  ]
+}

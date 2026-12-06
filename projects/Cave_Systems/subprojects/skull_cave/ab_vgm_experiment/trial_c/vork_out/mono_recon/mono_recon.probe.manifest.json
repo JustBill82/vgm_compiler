@@ -1,0 +1,14 @@
+{
+  "slug": "mono_recon",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/mono_recon/mono_recon.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/mono_recon/probes",
+  "tiles": [
+    {
+      "label": "Layer 1 (1-Bit Cutout) + Layer 2 Forma 0.400m Walls & 2.2m Plinth Skirt",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/mono_recon/probes/Layer 1 (1-Bit Cutout) + Layer 2 Forma 0.400m Walls & 2.2m Plinth Skirt.png",
+      "time": "0/1",
+      "camera": "cam_mono",
+      "seconds": 3.256
+    }
+  ]
+}

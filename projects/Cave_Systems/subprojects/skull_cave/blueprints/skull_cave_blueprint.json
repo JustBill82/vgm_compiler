@@ -1,0 +1,168 @@
+{
+  "schema_version": "skull_cave_blueprint_v2",
+  "updated_utc": "2026-12-04T13:50:49.782205+00:00",
+  "subproject": "skull_cave",
+  "title": "Skull Cave \u2014 Lava Beds National Monument (Modoc/Mammoth Crater Stacked Lava Tube)",
+  "license": "CC-BY-4.0 (OpenTopography OT.102024.32610.1 + Bell 2022 OA) + US-PD (NASA TubeX Esmaeili 2020 / Whelley TLS / USGS B1673)",
+  "sources": [
+    {
+      "id": "esmaeili_2020",
+      "doi": "10.1029/2019JE006138",
+      "ntrs": "20205000768",
+      "license": "US-PD"
+    },
+    {
+      "id": "bell_2022",
+      "doi": "10.1029/2021JE007140",
+      "drum": "10.13016/dspace/f0tj-2ydv",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "waters_1990",
+      "ref": "USGS Bulletin 1673",
+      "license": "US-PD"
+    },
+    {
+      "id": "whelley_2021_tls",
+      "doi": "10.13016/oxyt-vg4c",
+      "points": 1095700379,
+      "license": "NASA-TubeX-DRUM"
+    },
+    {
+      "id": "williams_2024_airborne",
+      "doi": "10.5069/G9ST7N19",
+      "ot_id": "OT.102024.32610.1",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "geodesy": {
+    "lat": 41.7314,
+    "lon": -121.5107,
+    "epsg_horizontal": 32610,
+    "epsg_vertical": 5703,
+    "utm_easting_m": 623859.2,
+    "utm_northing_m": 4621026.2,
+    "plain_median_navd88_m": 1388.78,
+    "tls_deepest_navd88_m": 1328.68,
+    "airborne_tiles_3x3km": [
+      "622000_4620000.laz",
+      "622000_4621000.laz",
+      "622000_4622000.laz",
+      "623000_4620000.laz",
+      "623000_4621000.laz",
+      "623000_4622000.laz",
+      "624000_4620000.laz",
+      "624000_4621000.laz",
+      "624000_4622000.laz"
+    ],
+    "tubex_tls_tiles": [
+      "Skull_ALL_UTM_0.las",
+      "Skull_ALL_UTM_1.las",
+      "Skull_ALL_UTM_2.las",
+      "Skull_ALL_UTM_3.las"
+    ]
+  },
+  "geometry_contract": {
+    "orientation_note": "CORRECTED from v1 prototype: Entrance sits at the EAST end of a 140 m (460 ft) W->E collapse trench; upper tube extends EASTWARD ~146-180 m between west and east collapse trenches; lower ice tube plunges ~45 m below plain and extends WESTWARD beneath the upper level.",
+    "west_collapse_trench_m": {
+      "length_ew": 140.2,
+      "width_ns": 30.5,
+      "azimuth_deg": 90.0
+    },
+    "upper_tube_m": {
+      "length_ew": 180.0,
+      "accessible_to_lava_fall_m": 146.3,
+      "width_range": [
+        18.3,
+        24.4
+      ],
+      "median_width_bell2022": 21.2,
+      "height_range": [
+        9.1,
+        19.8
+      ],
+      "median_height_bell2022": 15.0,
+      "gpr_line74_height_m": 16.5,
+      "median_overburden_t_m": 4.2,
+      "effective_radius_r_m": 9.1,
+      "max_ceiling_depth_m": 36.0
+    },
+    "balconies_m": {
+      "upper_balcony_above_ice_m": 9.75,
+      "lower_balcony_upstream_length_m": 18.3
+    },
+    "lower_ice_chamber_m": {
+      "accessible_length_m": 121.9,
+      "width_range": [
+        6.1,
+        10.7
+      ],
+      "height_range": [
+        3.0,
+        13.7
+      ],
+      "depth_below_surface_m": 45.0,
+      "boneless_cavern_length_m": 30.5,
+      "cupola_dims_m": [
+        5.49,
+        2.13,
+        3.05
+      ],
+      "cupola_vent_pipes_m": {
+        "count": 2,
+        "length": 0.61,
+        "diameter": 0.3
+      }
+    },
+    "east_collapse_pit_m": {
+      "offset_east_from_portal_m": 225.0,
+      "relative_depth_m": -15.17,
+      "note": "Over 2x Skull Cave width (Bell 2022)"
+    },
+    "candidate_twin_tube_magnetic_m": {
+      "offset_north_from_south_wall_m": 40.0,
+      "separating_wall_m": [
+        15.0,
+        20.0
+      ],
+      "peak_anomaly_nt": -1500.0
+    },
+    "eye_heights_m": {
+      "modern_observer": 1.75
+    }
+  },
+  "geophysics_contract": {
+    "gpr_100mhz_esmaeili2020": {
+      "host_basalt_eps_r": 6.25,
+      "host_basalt_v_m_per_ns": 0.12,
+      "host_basalt_sigma_ms_per_m": 1.0,
+      "wall_lining_eps_r": 7.4,
+      "wall_lining_v_m_per_ns": 0.11,
+      "wall_lining_sigma_ms_per_m": 10.0,
+      "line_velocity_gradient_west_to_east_m_per_ns": {
+        "Line_76": 0.11,
+        "Line_75": 0.12,
+        "Line_74": 0.135,
+        "Line_1": 0.135,
+        "Line_78": 0.14
+      },
+      "line74_two_way_travel_ns": 110.0,
+      "multi_level_masking": "Lines 1 and 78 resolve upper tube ceiling/floor within 1-2 m but lower ice chamber is masked."
+    },
+    "magnetometry_bell2022": {
+      "effective_susceptibility_si": 0.155,
+      "regression_susceptibility_all": "0.175 +/- 0.002",
+      "regression_susceptibility_binned": "0.168 +/- 0.014",
+      "inclination_deg": 64.7,
+      "declination_deg": 14.3,
+      "sensor_height_m": 2.0,
+      "median_max_negative_anomaly_nt": -1177.0,
+      "peak_negative_anomaly_nt": -1500.0,
+      "flanking_positive_anomaly_nt": 1500.0,
+      "signal_to_background_ratio": 1.4,
+      "r_over_t_ratio": 2.17,
+      "observed_vs_calculated_radius_ratio": 0.98
+    }
+  },
+  "jev_material_zones_ref": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/blueprints/skull_material_craft_spec.json"
+}

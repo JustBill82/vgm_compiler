@@ -1,0 +1,605 @@
+{
+  "total_passages_indexed": 376,
+  "candidates_scored": 82,
+  "usable_passages_ge_1_5": 44,
+  "jev_wall_s": 1.35,
+  "by_doc": {
+    "PMC7319949_qin_digong_mercury": 1,
+    "shiji_ch6_qin_mausoleum": 1,
+    "tubex_skull_cave_specs": 2,
+    "PMC8208548_medina_lighting": 25,
+    "PMC10284424_la_roche_cotard": 8,
+    "PMC9159608_cueva_de_ardales": 1,
+    "PMC10674861_altamira_sensors": 2,
+    "PMC8452071_teotihuacan_lidar": 0,
+    "PMC7458451_quintana_roo_la_mina": 4
+  },
+  "top_25_passages": [
+    {
+      "doc_id": "shiji_ch6_qin_mausoleum",
+      "doi": "SimaQian_Shiji_Ch6",
+      "license": "Public-Domain",
+      "section": "Geophysical Survey Envelope (Liu et al. 2006 / Zhao et al. 2020 CC-BY-4.0)",
+      "local_idx": 4,
+      "domain": "chamber_geometry",
+      "confidence": 1.0,
+      "specificity": 2.82,
+      "metrics": [
+        "110 m",
+        "140 m",
+        "15 m",
+        "27 ng/m3",
+        "30 m",
+        "330 m",
+        "380 m",
+        "50 m",
+        "80 m"
+      ],
+      "terms": [
+        "ceiling",
+        "chamber",
+        "coffin",
+        "digong",
+        "height",
+        "lidar",
+        "mercury",
+        "mound",
+        "palace",
+        "pyramid",
+        "tumulus"
+      ],
+      "text": "Modern gravity, electrical resistivity, magnetic, and Differential Absorption LiDAR (DIAL) mercury-vapor surveys constrain the earthen tumulus to a truncated stepped pyramid approximately 380 m north-south by 330 m east-west and 50 m in current height above the Wei River plain. Beneath the mound sits a four-walled rammed-earth underground palace (Digong) measuring approximately 140 m east-west by 110 m north-south and 30 m deep, approached via stepped earthen and stone access ramps from the east"
+    },
+    {
+      "doc_id": "PMC10284424_la_roche_cotard",
+      "doi": "10.1371/journal.pone.0286568",
+      "license": "CC-BY-4.0",
+      "section": "Description of the LRC I cave",
+      "local_idx": 9,
+      "domain": "chamber_geometry",
+      "confidence": 1.0,
+      "specificity": 2.72,
+      "metrics": [
+        "0.7 m",
+        "1.5 m",
+        "1.7 m",
+        "2 m",
+        "20 cm",
+        "49.2 m",
+        "50.00 m",
+        "50.6 m",
+        "51 m",
+        "7 cm"
+      ],
+      "terms": [
+        "ceiling",
+        "chamber",
+        "floor",
+        "gallery",
+        "height",
+        "passage",
+        "tuffeau",
+        "wall",
+        "width"
+      ],
+      "text": "The cave entrance opens into the Mousterian Gallery, formed within the Upper Turonian \u201cTuffeau jaune de Touraine\u201d (Fig 4A). The floor of this gallery, at 49.2 m NGF (Nivellement G\u00e9n\u00e9ral de la France: general levelling of France), is mainly composed of quartzite sandstone, and the average elevation of the silicified biocalcarenite ceiling is 51 m NGF. To the west, a passage (width 2 m, height 1.5 m) is located above a 0.7 m thick quartzitic sandstone bed leading to the Lemmings Chamber. This cham"
+    },
+    {
+      "doc_id": "PMC10674861_altamira_sensors",
+      "doi": "10.3390/s23229153",
+      "license": "CC-BY-4.0",
+      "section": "3.2. Internal Stratigraphy",
+      "local_idx": 41,
+      "domain": "material_surface",
+      "confidence": 0.75,
+      "specificity": 2.62,
+      "metrics": [
+        "1 m",
+        "1.1 m",
+        "10\u201320 cm",
+        "10\u201325 cm",
+        "2 m",
+        "60\u201370 cm"
+      ],
+      "terms": [
+        "ceiling",
+        "gpr",
+        "limestone"
+      ],
+      "text": "The reflectors recorded in the GPR profiles of the Polychrome Hall were correlated with the arrangement of the strata as described in the CSIC report [8] on the detailed lithostratigraphic column representative of the layers in which the Polychrome Hall is found based on the type of lithostratigraphic series of the Santillana area [10,79]. The internal stratigraphy (Figure 8), from the ceiling of the Polychrome Hall to the surface, can be summarised as follows [8]:Polychrome layer: this limeston"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.3. Fireplace",
+      "local_idx": 61,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.61,
+      "metrics": [
+        "19.2 lux",
+        "40 cm",
+        "40\u201345 cm",
+        "586.67\u00b0"
+      ],
+      "terms": [
+        "ceiling",
+        "height",
+        "illumination",
+        "lux"
+      ],
+      "text": "The illumination, light intensity, and radius of action values increased compared to those in the previous experiment. The radius of action is highly variable, although it reaches high values (sometimes up to 4.5 meters); from two meters, illuminance values are close to zero (S4 Appendix, experiment 8). In particular, the average illuminance was 19.2 lux (measurements at 40 cm from the flame) (Fig 8), the light intensity was 3.07 cd, the average radius of action the light reached was 3.30 meters"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.1. Torches",
+      "local_idx": 54,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.6,
+      "metrics": [
+        "21.94 lux",
+        "40 cm",
+        "633\u00b0"
+      ],
+      "terms": [
+        "lux",
+        "torch"
+      ],
+      "text": "Torch 5 (S4 Appendix, experiment 5) provided the most advantageous light characteristics for anthropic use of the cave, that is, the most minutes of light and greatest illuminance. In particular, the torch produced light (a flame) for 61 minutes, the average illuminance was 21.94 lux (measured 40 cm from the flame), the light intensity was 14.04 cd, the average radius of action light reached 2.47 meters, the average luminance was 2.79 cd/m, and the maximum temperature in the combustion was 633\u00b0C"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.2. Lamps",
+      "local_idx": 60,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.6,
+      "metrics": [
+        "176.33\u00b0",
+        "3.71 lux",
+        "40 cm"
+      ],
+      "terms": [
+        "lamp",
+        "lux"
+      ],
+      "text": "Experiment 7 (S4 Appendix, experiment 7) presented a slightly higher illuminance, light intensity, luminance, and radius of action than experiment 6 (S4 Appendix, experiment 6). The average illuminance was 3.71 lux (measurements at 40 cm from the flame). The light intensity was 0.59 cd, the average radius of action the light reached was 1.57 meters, the average luminance was 0.47 cd/m, and the maximum temperature in the combustion was 176.33\u00b0C. This could be related to the addition of resin, whi"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.1. Torches",
+      "local_idx": 51,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.55,
+      "metrics": [
+        "20 cm",
+        "28 lux",
+        "4.3 lux",
+        "40 cm"
+      ],
+      "terms": [
+        "lux",
+        "torch"
+      ],
+      "text": "The torches produced variable light intensity and functioned irregularly. This meant that the holder of the torch had to oxygenate it periodically and supervise it continuously. Fast transit favored combustion and oxygenated the torch. Oxygenation was also easily carried out by repeated semicircular movements with a certain intensity from left to right. After this action, the illuminance increased from 5 to 28 lux (measured at 20 cm) and 1.5 to 4.3 lux (measured at 40 cm) (S4 Appendix, detailed "
+    },
+    {
+      "doc_id": "PMC10284424_la_roche_cotard",
+      "doi": "10.1371/journal.pone.0286568",
+      "license": "CC-BY-4.0",
+      "section": "Rectangular Panel (g)",
+      "local_idx": 57,
+      "domain": "material_surface",
+      "confidence": 0.87,
+      "specificity": 2.47,
+      "metrics": [
+        "20 cm",
+        "25 cm",
+        "30 cm",
+        "6 mm"
+      ],
+      "terms": [
+        "depth",
+        "finger",
+        "wall",
+        "width"
+      ],
+      "text": "This panel is 30 cm long and 25 cm high (S13 Fig). It consists of 22 anthropogenic traces drawn using a tool or with the edge of a finger, and seven digital traces made with a flat finger (1 and 2, 18 and 19, 24, 27 and 29). The traces of the first group have V-shaped cross-section while the others have U-shaped cross-section. The lines of this panel are all almost vertical and sub-parallel, forming a slight fan shape. The lengths of all these tracks are between 6 and 20 cm, the widths of the V-"
+    },
+    {
+      "doc_id": "tubex_skull_cave_specs",
+      "doi": "10.1029/2019JE006138",
+      "license": "US-PD",
+      "section": "Stacked Basalt Lava Tube Morphology (NASA TubeX Esmaeili et al. 2020; Bell et al. 2022)",
+      "local_idx": 2,
+      "domain": "chamber_geometry",
+      "confidence": 1.0,
+      "specificity": 2.46,
+      "metrics": [
+        "10 m",
+        "12 m",
+        "14 m",
+        "15 m",
+        "150 m",
+        "16 m",
+        "180 m",
+        "20 m",
+        "8 m"
+      ],
+      "terms": [
+        "basalt",
+        "breakdown",
+        "collapse",
+        "lava tube",
+        "passage",
+        "skylight",
+        "talus"
+      ],
+      "text": "Skull Cave is a multi-level basaltic lava tube system featuring a monumental collapsed skylight entrance alcove opening into an upper volcanic tube passage roughly 15 m to 20 m wide and 10 m to 16 m high, littered with angular basalt breakdown talus boulders along the entrance slope. Approximately 150 m to 180 m from the portal, the upper tube connects downward via a steep collapse throat into a second stacked lower lava tube level approximately 10 m to 14 m wide and 8 m to 12 m high."
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "1.3. Looking at the past: Previous experimental studies",
+      "local_idx": 24,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.4,
+      "metrics": [
+        "0.12\u20130.15 lux",
+        "1 m"
+      ],
+      "terms": [
+        "lamp",
+        "lux",
+        "meter",
+        "wall"
+      ],
+      "text": "At the beginning of the 20th century, the first references about stone lamps were all related to the use of animal fat as fuel, following the results of the pioneering chemical analysis performed for the La Mouthe lamp [44]. In the second half of the 20th century, more detailed works on Paleolithic lighting in the context of the scientific consolidation of experimental archaeology [11, 24, 45] obtained the first quantitative data about lamps. B. and G. Delluc [24] designated a reflection coeffic"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "2.2. Reproduced lighting types",
+      "local_idx": 41,
+      "domain": "lighting_atmosphere",
+      "confidence": 0.82,
+      "specificity": 2.4,
+      "metrics": [
+        "1.60 m",
+        "23 cm",
+        "7 cm",
+        "80 cm"
+      ],
+      "terms": [
+        "ceiling",
+        "wall"
+      ],
+      "text": "Fireplace: A small fireplace was examined through an experimental study (experiment 8). The wood fuel was thin branches of juniper and oak wood in a dry state, arranged in a tepee-shaped structure. Birch bark was used to start the fire. This was placed inside the combustion structure. The fireplace was 23 cm in diameter and 7 cm long from the ground (measured before lighting), had no boundary structure, and was lit on a clay substrate. This experiment was also carried out in Zone A of the experi"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "2.3. Endokarstic environment",
+      "local_idx": 43,
+      "domain": "chamber_geometry",
+      "confidence": 0.96,
+      "specificity": 2.39,
+      "metrics": [
+        "17.6\u00b0",
+        "2 m",
+        "4 m",
+        "4.5 m",
+        "5 m",
+        "6 m",
+        "7 m"
+      ],
+      "terms": [
+        "chamber",
+        "floor",
+        "passage"
+      ],
+      "text": "The experimental activities took place in two distinct spaces (zones A and B, S3 Appendix). The first is a wide chamber, 12.6 by 6 m in size and 7 m long. The floor is horizontal, consisting of rock, flowstones, and some dry clay, and the walls are made of bedrock with sparse lithochemical formations. The average relative humidity in this part of the cave is 99.7%, and the average temperature is 17.6\u00b0C. This chamber could be considered a \u201cstaying area\u201d [71] since the horizontal floor and the lar"
+    },
+    {
+      "doc_id": "PMC7319949_qin_digong_mercury",
+      "doi": "10.1038/s41598-020-67305-x",
+      "license": "CC-BY-4.0",
+      "section": "Introduction",
+      "local_idx": 3,
+      "domain": "chamber_geometry",
+      "confidence": 0.96,
+      "specificity": 2.36,
+      "metrics": [
+        "30 km",
+        "380 \u00d7 330 m2"
+      ],
+      "terms": [
+        "ceiling",
+        "chamber",
+        "cinnabar",
+        "coffin",
+        "height",
+        "mercury",
+        "mound",
+        "palace",
+        "pyramid"
+      ],
+      "text": "Emperor Qin, who unified China and ruled over the vast territory in 221\u2013210 BC, has kept the fascination and interest of people, in particular after the 1974 discovery of the Terracotta Army protecting his mausoleum. The tomb is located in Lintong, 30 km north-east of present-day Xi\u2019an and was constructed during 38 years from 246 BC, when he, at an age of 13, became king of a smaller region, up till 208 BC, two years after his death, which probably was caused by mercury poisoning. According to h"
+    },
+    {
+      "doc_id": "PMC10284424_la_roche_cotard",
+      "doi": "10.1371/journal.pone.0286568",
+      "license": "CC-BY-4.0",
+      "section": "Dotted Panel (h)",
+      "local_idx": 58,
+      "domain": "material_surface",
+      "confidence": 0.87,
+      "specificity": 2.36,
+      "metrics": [
+        "12 cm",
+        "12\u201315 mm",
+        "20\u201325 mm",
+        "60 cm",
+        "8 cm"
+      ],
+      "terms": [
+        "finger",
+        "length",
+        "meter",
+        "wall"
+      ],
+      "text": "This panel is one meter long and 60 cm high (Fig 14) and contains a total of 119 traces. There are 110 old anthropogenic traces, including a large number of circular traces 12\u201315 mm in diameter (50 to 96), some more oval, reaching 20\u201325 mm (97, 46), some elongated (5, 59, 71, 73, 105) up to 8 cm (106). Finally there is a series of oblique lines varying in length from 3 to 12 cm (110 and 117), downwards and to the right, mainly in the lower part of the panel. Recent anthropogenic traces were prob"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "2.3. Endokarstic environment",
+      "local_idx": 44,
+      "domain": "chamber_geometry",
+      "confidence": 0.99,
+      "specificity": 2.33,
+      "metrics": [
+        "14.2\u00b0",
+        "4.5 m",
+        "9 m"
+      ],
+      "terms": [
+        "chamber",
+        "floor",
+        "passage",
+        "torch"
+      ],
+      "text": "The second zone is a wide area (9.4 by 9 m) and 4.5 m high, which can also be considered a \u201cstaying area\u201d. The horizontal floor is made up of a deposit of very moist and pliable clay. This chamber is formed by large clastic blocks covered by calcite flowstones. The average relative humidity in this part of the cave is 99.9%, and the average temperature is 14.2\u00b0C (measured with OBO \u00a9 pro v2). Between the two areas, there is a rough passage approximately 40 meters long, with very narrow crawlways "
+    },
+    {
+      "doc_id": "PMC10284424_la_roche_cotard",
+      "doi": "10.1371/journal.pone.0286568",
+      "license": "CC-BY-4.0",
+      "section": "Entrance Panel (a)",
+      "local_idx": 48,
+      "domain": "material_surface",
+      "confidence": 0.95,
+      "specificity": 2.29,
+      "metrics": [
+        "1.5 cm",
+        "10 cm",
+        "5 cm",
+        "50 cm"
+      ],
+      "terms": [
+        "finger",
+        "length",
+        "wall",
+        "width"
+      ],
+      "text": "This set of 36 digital traces (S9 Fig) was made on a flat surface of 50 by 50 cm with a thin layer of wall alteration. The traces are roughly parallel and oriented from top right to bottom left. Some of these traces are simply the result of impact. The length of the lines varies from 5 cm to just under 10 cm (the latter for traces 10 and 12); width is about 1.5 cm. The diameters of the impact traces (3, 4, 14, 18) correspond to the typical width of a finger. In contrast to the lower extremities "
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "1.4. Human vision",
+      "local_idx": 32,
+      "domain": "lighting_atmosphere",
+      "confidence": 0.91,
+      "specificity": 2.28,
+      "metrics": [
+        "3 lux"
+      ],
+      "terms": [
+        "lux"
+      ],
+      "text": "Furthermore, as luminosity decreases, the human retina loses sensitivity to short wavelengths (corresponding to green, blue, and purple) first, and then to long wavelengths (corresponding to yellow, orange, and red). Thus, red is best seen in low light conditions, considering that the color threshold for human vision is 3 lux [62, 63]. The perception of colors also depends on the color temperature of the light; under incandescent or warm light (between 1000 and 2000 K), such as firelight, a yell"
+    },
+    {
+      "doc_id": "PMC10284424_la_roche_cotard",
+      "doi": "10.1371/journal.pone.0286568",
+      "license": "CC-BY-4.0",
+      "section": "Triangular Panel (f)",
+      "local_idx": 53,
+      "domain": "material_surface",
+      "confidence": 0.98,
+      "specificity": 2.27,
+      "metrics": [
+        "1 cm",
+        "1.5 cm",
+        "32 cm",
+        "50 cm",
+        "60 cm",
+        "8 cm"
+      ],
+      "terms": [
+        "finger",
+        "length",
+        "width"
+      ],
+      "text": "The triangular Panel (Fig 13 and S12 Fig) is 60 cm wide and 50 cm high. It is composed of 25 finger flutings, made from top to bottom, parallel to each other. Their length varies, from 8 cm for the shortest (1), to 32 cm for two or perhaps three very long finger flutings on the right edge of the panel (23, 24 and 25). The width of these engravings is also variable: from less than 1 cm wide (15), to more than 1.5 cm (24, 25)."
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "5. Discussion",
+      "local_idx": 72,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.23,
+      "metrics": [
+        "0.12\u20130.25 lux",
+        "0.15 lux",
+        "0.7 lux",
+        "1 m"
+      ],
+      "terms": [
+        "lamp",
+        "lux"
+      ],
+      "text": "The lighting data obtained in experiment 6 can be compared with the data published by S.A. de Beaune [11], referring to a similar experiment (number 4: ref. 11, 126\u2013127). The illuminance in that experiment, measured at a distance of 1 m from the flame, was 0.15 lux. Our lamp had an average illuminance value of 0.7 lux measured at a 1 m distance from the flame and between 5 and 50 minutes of functioning (S4 Appendix, detailed data about experiment 6). This difference could respond to the fact tha"
+    },
+    {
+      "doc_id": "PMC7458451_quintana_roo_la_mina",
+      "doi": "10.1126/sciadv.aba1219",
+      "license": "CC-BY-NC-4.0",
+      "section": "Navigating, prospecting, and ochre mining at La Mina",
+      "local_idx": 6,
+      "domain": "chamber_geometry",
+      "confidence": 0.89,
+      "specificity": 2.21,
+      "metrics": [
+        "2 m",
+        "200 m",
+        "25 m",
+        "650 m",
+        "7000 m"
+      ],
+      "terms": [
+        "ceiling",
+        "length",
+        "ochre",
+        "passage"
+      ],
+      "text": "To date, more than 7000 m of the Sagitario cave system has been explored and mapped. Ochre mining is confined to the area referred to as La Mina, a ~900-m-long series of anastomosing tunnels situated largely east of the restriction that separates La Mina from Sagitario (Figs. 1C and 2, A to C). Before the inundation of the cave by postglacial sea-level rise, the ochre miners used one of three surface entry points, Entrada Pu\u2019bix, Entrada Sagitario, or Entrada Kilix Pach-Och (Fig. 1C) (1, 7, 21, "
+    },
+    {
+      "doc_id": "PMC10284424_la_roche_cotard",
+      "doi": "10.1371/journal.pone.0286568",
+      "license": "CC-BY-4.0",
+      "section": "Spatial distribution of the panels",
+      "local_idx": 46,
+      "domain": "chamber_geometry",
+      "confidence": 0.62,
+      "specificity": 2.2,
+      "metrics": [
+        "1 m",
+        "1.70 m",
+        "1.80 m"
+      ],
+      "terms": [
+        "ceiling",
+        "finger",
+        "floor",
+        "height",
+        "wall",
+        "width"
+      ],
+      "text": "The eight main panels containing the anthropic engravings appear on the upper part of the wall, and with two exceptions (panels g and h, Fig 9) are all composed of finger flutings. The first six panels (a to f) are at an average height of 1.50 to 1.70 m above the probable Neanderthal floor. The majority of the traces on these panels were made by fingers laid flat (based on the characteristic width of the traces, the presence of lifted particles on edges and ends, as described in S8 Fig), while a"
+    },
+    {
+      "doc_id": "tubex_skull_cave_specs",
+      "doi": "10.1029/2019JE006138",
+      "license": "US-PD",
+      "section": "Permanent Subterranean Ice Floor & Thermal Trap",
+      "local_idx": 3,
+      "domain": "chamber_geometry",
+      "confidence": 0.54,
+      "specificity": 2.16,
+      "metrics": [
+        "40 m",
+        "45 m"
+      ],
+      "terms": [
+        "basalt",
+        "breakdown",
+        "chamber",
+        "collapse",
+        "floor"
+      ],
+      "text": "The lower tube level plunges roughly 40 m to 45 m below the surrounding basalt plain surface, acting as a cold-air gravity trap where dense winter air settles and prevents summer thawing. The floor of the lower chamber is sealed by a flat permanent subterranean ice sheet with low roughness and specular reflection beneath dark vesicular basalt walls, vaulted arched ceilings, and collapsed basalt breakdown blocks. Historic and pre-contact Modoc ancestral use and 1872-1873 Modoc War lava-bed fortif"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "2.2. Reproduced lighting types",
+      "local_idx": 40,
+      "domain": "lighting_atmosphere",
+      "confidence": 0.64,
+      "specificity": 2.15,
+      "metrics": [
+        "12 cm",
+        "17 cm"
+      ],
+      "terms": [
+        "lamp"
+      ],
+      "text": "Lamps: The lamps used in the experiments were replicas of the lamp from La Mouthe Cave (Dordogne, France) [44]. This lamp was made in sandstone, 17 cm long and 12 cm wide, and had a concavity with \u2248150 cm3 capacity. Bovid marrow was used as the main fuel, with three woody wicks comprised of dried and crushed juniper wood. They were arranged in a tepee shape in the center of the active part of the piece. Pine resin was added in one experiment (number 7) to assess this vegetal fuel\u2019s benefits for "
+    },
+    {
+      "doc_id": "PMC7458451_quintana_roo_la_mina",
+      "doi": "10.1126/sciadv.aba1219",
+      "license": "CC-BY-NC-4.0",
+      "section": "Camilo Mina and Monkey Dust",
+      "local_idx": 15,
+      "domain": "obstacle_features",
+      "confidence": 0.25,
+      "specificity": 2.14,
+      "metrics": [
+        "2 m",
+        "24 m",
+        "30 km",
+        "9.0 ka"
+      ],
+      "terms": [
+        "cairn",
+        "chamber",
+        "depth",
+        "floor",
+        "limestone",
+        "ochre",
+        "stalactite",
+        "stalagmite"
+      ],
+      "text": "Two additional sites, Camilo Mina and Monkey Dust, show characteristics of ochre prospecting and mining similar to La Mina, confirming that it is not an isolated discovery (Fig. 5). Both sites are located within 30 km south-southwest of Sagitario and Hoyo Negro (Fig. 1A). Evidence of mining in Camilo Mina, a much wider and more accessible system than Sagitario, is found in an immense, broad chamber referred to as the \u201cGrand Canyon,\u201d which lies ~670-m penetration distance from Cenote Muchachos. H"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "1.3. Looking at the past: Previous experimental studies",
+      "local_idx": 29,
+      "domain": "lighting_atmosphere",
+      "confidence": 0.95,
+      "specificity": 2.13,
+      "metrics": [
+        "1\u20135 cm",
+        "50\u201370 cm"
+      ],
+      "terms": [],
+      "text": "H. Moyes [53] carried out further experimentation on prehistoric torches based on archaeological, ethnohistorical, and iconographic data about the torches used by Mayan societies in ritual cave contexts. The torches were made with pine wood and were 50\u201370 cm long and 1\u20135 cm thick. These produced 22 minutes of flame and approximately 60 grams of charcoal residue spread over a fixed surface of 2 square meters."
+    }
+  ]
+}

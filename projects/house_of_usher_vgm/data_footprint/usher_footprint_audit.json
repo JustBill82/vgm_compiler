@@ -1,0 +1,68 @@
+{
+  "schema_version": "usher_footprint_audit_v1",
+  "overall_pass": true,
+  "failure_count": 0,
+  "failures": [],
+  "suite_1_provenance_integrity": {
+    "pass": true,
+    "raw_sha256_verified": true,
+    "paragraphs_verified": 58,
+    "sentences_verified": 244,
+    "source_atoms_verified": 42,
+    "total_json_atom_citations_audited": 413,
+    "orphan_or_hallucinated_citations": 0,
+    "fts5_tarn_hits": 7
+  },
+  "suite_2_walkability_and_clearance": {
+    "pass": true,
+    "player_capsule_m": {
+      "diameter": 0.8,
+      "height": 1.9
+    },
+    "rooms_audited": 10,
+    "pairwise_room_overlaps": 0,
+    "nav_nodes_reachable": "11/11",
+    "required_destinations_reached": [
+      "causeway_start",
+      "entrance_hall",
+      "roderick_studio",
+      "narrator_chamber",
+      "subterranean_copper_vault"
+    ],
+    "unbridged_elevation_jumps": 0,
+    "capsule_clearance_violations": 0
+  },
+  "suite_3_narrative_geometric_invariants": {
+    "pass": true,
+    "studio_min_window_sill_above_floor_m": 2.9,
+    "narrator_casement_sill_above_floor_m": [
+      0.95,
+      0.95
+    ],
+    "copper_vault_xy_overlap_beneath_narrator_pct": 100.0,
+    "copper_vault_z_max_m": -0.68,
+    "copper_vault_overburden_to_narrator_m": 8.88,
+    "copper_vault_exterior_windows": 0,
+    "fissure_start_z_m": 23.90625,
+    "fissure_roof_ridge_z_m": 23.90625,
+    "fissure_end_z_m": -0.25,
+    "fissure_zigzag_inflections": 5,
+    "fissure_max_causeway_sightline_angle_deg": 7.125,
+    "causeway_sightline_half_fov_deg": 30.0,
+    "vgm2_L0_m": 512.0,
+    "roughness_contrast_delta_r": 0.85
+  },
+  "suite_4_epistemic_dof_ledger": {
+    "total_parameters": 75,
+    "counts": {
+      "TEXT_EXPLICIT": 12,
+      "TEXT_RELATIONAL": 10,
+      "MONOGRAPH_PRIOR": 53
+    },
+    "percentages": {
+      "TEXT_EXPLICIT": 16.0,
+      "TEXT_RELATIONAL": 13.33,
+      "MONOGRAPH_PRIOR": 70.67
+    }
+  }
+}

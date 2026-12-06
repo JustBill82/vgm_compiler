@@ -1,0 +1,405 @@
+{
+  "schema_version": "chavin_precision_calipers_v1",
+  "cluster_b_pairwise_registration": {
+    "CHV_LID_265": {
+      "index": 3,
+      "union_local_median_nn_cm": 35.9,
+      "union_local_within_10cm_pct": 12.7,
+      "union_local_within_25cm_pct": 40.0,
+      "top_3_peers": [
+        {
+          "peer": "CHV_LID_264",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 48.4,
+          "p25_nn_cm": 21.5,
+          "within_10cm_pct": 8.4,
+          "within_25cm_pct": 28.6
+        },
+        {
+          "peer": "CHV_LID_262",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 54.7,
+          "p25_nn_cm": 36.6,
+          "within_10cm_pct": 1.7,
+          "within_25cm_pct": 13.0
+        },
+        {
+          "peer": "CHV_LID_261",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 67.0,
+          "p25_nn_cm": 50.2,
+          "within_10cm_pct": 1.0,
+          "within_25cm_pct": 5.9
+        }
+      ],
+      "verdict": "POTENTIAL_DRIFT"
+    },
+    "CHV_LID_258": {
+      "index": 5,
+      "union_local_median_nn_cm": 13.3,
+      "union_local_within_10cm_pct": 34.8,
+      "union_local_within_25cm_pct": 83.3,
+      "top_3_peers": [
+        {
+          "peer": "CHV_LID_259",
+          "is_open_sky_nbr": false,
+          "median_nn_cm": 23.8,
+          "p25_nn_cm": 14.2,
+          "within_10cm_pct": 13.9,
+          "within_25cm_pct": 52.1
+        },
+        {
+          "peer": "CHV_LID_257",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 29.7,
+          "p25_nn_cm": 15.3,
+          "within_10cm_pct": 13.6,
+          "within_25cm_pct": 43.1
+        },
+        {
+          "peer": "CHV_LID_120",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 31.8,
+          "p25_nn_cm": 18.9,
+          "within_10cm_pct": 8.2,
+          "within_25cm_pct": 37.7
+        }
+      ],
+      "verdict": "REGISTERED_LOCKED_UNDER_CANOPY"
+    },
+    "CHV_LID_259": {
+      "index": 6,
+      "union_local_median_nn_cm": 12.9,
+      "union_local_within_10cm_pct": 37.6,
+      "union_local_within_25cm_pct": 81.4,
+      "top_3_peers": [
+        {
+          "peer": "CHV_LID_260",
+          "is_open_sky_nbr": false,
+          "median_nn_cm": 19.1,
+          "p25_nn_cm": 9.9,
+          "within_10cm_pct": 25.3,
+          "within_25cm_pct": 61.5
+        },
+        {
+          "peer": "CHV_LID_258",
+          "is_open_sky_nbr": false,
+          "median_nn_cm": 35.5,
+          "p25_nn_cm": 19.7,
+          "within_10cm_pct": 9.1,
+          "within_25cm_pct": 34.1
+        },
+        {
+          "peer": "CHV_LID_261",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 50.2,
+          "p25_nn_cm": 24.3,
+          "within_10cm_pct": 4.5,
+          "within_25cm_pct": 26.0
+        }
+      ],
+      "verdict": "REGISTERED_LOCKED_UNDER_CANOPY"
+    },
+    "CHV_LID_260": {
+      "index": 7,
+      "union_local_median_nn_cm": 9.9,
+      "union_local_within_10cm_pct": 50.8,
+      "union_local_within_25cm_pct": 96.0,
+      "top_3_peers": [
+        {
+          "peer": "CHV_LID_259",
+          "is_open_sky_nbr": false,
+          "median_nn_cm": 19.2,
+          "p25_nn_cm": 9.9,
+          "within_10cm_pct": 25.3,
+          "within_25cm_pct": 63.8
+        },
+        {
+          "peer": "CHV_LID_261",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 19.4,
+          "p25_nn_cm": 11.6,
+          "within_10cm_pct": 18.6,
+          "within_25cm_pct": 63.7
+        },
+        {
+          "peer": "CHV_LID_262",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 24.7,
+          "p25_nn_cm": 15.8,
+          "within_10cm_pct": 9.7,
+          "within_25cm_pct": 50.6
+        }
+      ],
+      "verdict": "REGISTERED_LOCKED_UNDER_CANOPY"
+    },
+    "CHV_LID_266": {
+      "index": 11,
+      "union_local_median_nn_cm": 37.5,
+      "union_local_within_10cm_pct": 5.1,
+      "union_local_within_25cm_pct": 26.5,
+      "top_3_peers": [
+        {
+          "peer": "CHV_LID_268",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 45.9,
+          "p25_nn_cm": 33.3,
+          "within_10cm_pct": 1.4,
+          "within_25cm_pct": 13.3
+        },
+        {
+          "peer": "CHV_LID_265",
+          "is_open_sky_nbr": false,
+          "median_nn_cm": 87.6,
+          "p25_nn_cm": 61.4,
+          "within_10cm_pct": 1.4,
+          "within_25cm_pct": 5.9
+        },
+        {
+          "peer": "CHV_LID_267",
+          "is_open_sky_nbr": false,
+          "median_nn_cm": 119.9,
+          "p25_nn_cm": 71.1,
+          "within_10cm_pct": 2.1,
+          "within_25cm_pct": 7.4
+        }
+      ],
+      "verdict": "POTENTIAL_DRIFT"
+    },
+    "CHV_LID_267": {
+      "index": 12,
+      "union_local_median_nn_cm": 17.1,
+      "union_local_within_10cm_pct": 24.2,
+      "union_local_within_25cm_pct": 66.9,
+      "top_3_peers": [
+        {
+          "peer": "CHV_LID_268",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 24.4,
+          "p25_nn_cm": 12.7,
+          "within_10cm_pct": 17.5,
+          "within_25cm_pct": 50.8
+        },
+        {
+          "peer": "CHV_LID_266",
+          "is_open_sky_nbr": false,
+          "median_nn_cm": 63.8,
+          "p25_nn_cm": 33.9,
+          "within_10cm_pct": 4.5,
+          "within_25cm_pct": 17.4
+        },
+        {
+          "peer": "CHV_LID_270",
+          "is_open_sky_nbr": true,
+          "median_nn_cm": 76.9,
+          "p25_nn_cm": 39.8,
+          "within_10cm_pct": 2.7,
+          "within_25cm_pct": 13.1
+        }
+      ],
+      "verdict": "POTENTIAL_DRIFT"
+    }
+  },
+  "modern_artifacts_excluded": {
+    "D_PlazaMayor_South_Corner": {
+      "stations": [
+        "CHV_LID_044",
+        "CHV_LID_045",
+        "CHV_LID_046"
+      ],
+      "identification": "Stanford archaeological team field excavation tent in Plaza Mayor south corner (not ancient architecture)"
+    }
+  },
+  "inward_wall_batter": {
+    "building_b_threshold_west_facade": {
+      "dX_dZ": 0.0148,
+      "batter_deg": 0.85,
+      "mad_cm": 1.0
+    },
+    "building_a_east_north_of_portal": {
+      "dX_dZ": -0.0584,
+      "batter_deg": 3.34,
+      "mad_cm": 1.7
+    },
+    "building_a_east_south_of_portal": {
+      "dX_dZ": -0.1242,
+      "batter_deg": 7.08,
+      "mad_cm": 1.0
+    },
+    "building_a_south_facade": {
+      "dY_dZ": 0.0,
+      "batter_deg": 0.0,
+      "mad_cm": 9570.6
+    },
+    "recommended_v2_forma_batter_deg": {
+      "building_a_east_north_tier_deg": 3.34,
+      "building_a_east_south_tier_deg": 7.08,
+      "building_a_canonical_mean_batter_deg": 5.2,
+      "building_b_exterior_batter_deg": 3.5,
+      "note": "Bldg B interior entrance threshold wall (CHV_LID_124/125) is near-vertical (0.85 deg, MAD=1.0 cm) beneath the sloped tin shelter; Bldg A exterior ashlar facades exhibit authentic 3.34-7.08 deg seismic trapezoidal batter (MAD=1.0-1.7 cm)."
+    }
+  },
+  "black_and_white_portal_calipers": {
+    "portal_axis_y_m": -59.5,
+    "column_spacing_m": 4.3,
+    "column_x_m": 63.5,
+    "detected_peaks": [
+      [
+        54,
+        -64.62,
+        61.83,
+        0.11
+      ],
+      [
+        211,
+        -56.38,
+        62.33,
+        0.09
+      ]
+    ],
+    "axis_xz_profile": [
+      {
+        "x_m": 56.38,
+        "z_p05": 12.9,
+        "z_p50": 13.22,
+        "z_p95": 14.42
+      },
+      {
+        "x_m": 57.12,
+        "z_p05": 12.4,
+        "z_p50": 12.7,
+        "z_p95": 13.31
+      },
+      {
+        "x_m": 57.88,
+        "z_p05": 10.89,
+        "z_p50": 11.81,
+        "z_p95": 12.97
+      },
+      {
+        "x_m": 58.62,
+        "z_p05": 10.07,
+        "z_p50": 11.52,
+        "z_p95": 14.15
+      },
+      {
+        "x_m": 59.38,
+        "z_p05": 9.97,
+        "z_p50": 13.92,
+        "z_p95": 14.04
+      },
+      {
+        "x_m": 60.12,
+        "z_p05": 9.65,
+        "z_p50": 11.78,
+        "z_p95": 13.87
+      },
+      {
+        "x_m": 60.88,
+        "z_p05": 9.09,
+        "z_p50": 10.98,
+        "z_p95": 13.71
+      },
+      {
+        "x_m": 61.62,
+        "z_p05": 8.76,
+        "z_p50": 11.77,
+        "z_p95": 13.58
+      },
+      {
+        "x_m": 62.38,
+        "z_p05": 8.66,
+        "z_p50": 8.73,
+        "z_p95": 13.46
+      },
+      {
+        "x_m": 63.12,
+        "z_p05": 8.64,
+        "z_p50": 8.66,
+        "z_p95": 8.73
+      },
+      {
+        "x_m": 63.88,
+        "z_p05": 8.61,
+        "z_p50": 8.63,
+        "z_p95": 8.66
+      },
+      {
+        "x_m": 64.62,
+        "z_p05": 8.57,
+        "z_p50": 8.61,
+        "z_p95": 8.63
+      },
+      {
+        "x_m": 65.38,
+        "z_p05": 8.25,
+        "z_p50": 8.61,
+        "z_p95": 8.63
+      },
+      {
+        "x_m": 66.12,
+        "z_p05": 7.56,
+        "z_p50": 8.46,
+        "z_p95": 8.65
+      },
+      {
+        "x_m": 66.88,
+        "z_p05": 7.12,
+        "z_p50": 7.53,
+        "z_p95": 8.84
+      },
+      {
+        "x_m": 67.62,
+        "z_p05": 6.88,
+        "z_p50": 7.0,
+        "z_p95": 8.83
+      },
+      {
+        "x_m": 68.38,
+        "z_p05": 6.88,
+        "z_p50": 6.9,
+        "z_p95": 7.21
+      },
+      {
+        "x_m": 69.12,
+        "z_p05": 6.87,
+        "z_p50": 6.88,
+        "z_p95": 6.9
+      }
+    ],
+    "locked_lidar_dimensions_m": {
+      "portal_symmetry_axis_y": -60.4,
+      "south_white_granite_col_xy": [
+        60.55,
+        -61.75
+      ],
+      "north_black_limestone_col_xy": [
+        60.65,
+        -59.05
+      ],
+      "column_center_to_center_spacing_m": 2.7,
+      "clear_doorway_opening_m": 1.8,
+      "column_diameter_m": 0.9,
+      "column_base_z": 9.0,
+      "column_top_z": 11.6,
+      "column_height_m": 2.6,
+      "lintel_z_range": [
+        11.6,
+        12.4
+      ],
+      "lintel_thickness_m": 0.8,
+      "lintel_front_x": 61.38,
+      "portal_landing_z": 8.64,
+      "east_terrace_base_z": 6.88,
+      "portal_step_back_depth_m": 4.5,
+      "modern_canopy_z_excluded": [
+        13.35,
+        13.65
+      ],
+      "verified_station_nn_cm": [
+        4.0,
+        5.1
+      ]
+    }
+  }
+}

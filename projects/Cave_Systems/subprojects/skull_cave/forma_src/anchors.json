@@ -1,0 +1,188 @@
+{
+  "title": "Skull Cave Hybrid LAZ + Forma Lava Tube (Subproject 3)",
+  "bbox_min_forma": [
+    -99.2,
+    -23.2,
+    -42.8
+  ],
+  "bbox_max_forma": [
+    98.8,
+    174.8,
+    3.89
+  ],
+  "size_forma": [
+    198.0,
+    198.0,
+    46.69
+  ],
+  "height_m": 46.69,
+  "radius_xy_m": 140.0071,
+  "modules": {
+    "skull_surface_lidar": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/forma_src/skull_surface_lidar.glb",
+      "parts": 1,
+      "faces": 11396,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_min_forma": [
+        -99.2,
+        -23.2,
+        -10.7
+      ],
+      "bbox_max_forma": [
+        98.8,
+        174.8,
+        3.89
+      ]
+    },
+    "skull_lava_tube_forma": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/forma_src/skull_lava_tube_forma.glb",
+      "parts": 95,
+      "faces": 1410,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -7.8394,
+        2.8232,
+        -42.8
+      ],
+      "bbox_max_forma": [
+        16.18,
+        96.3,
+        -3.2369
+      ]
+    }
+  },
+  "anchors": {
+    "skylight_collapse_pit": {
+      "pos_forma": [
+        4.8,
+        2.8,
+        -10.7
+      ],
+      "pos_godot": [
+        4.8,
+        -10.7,
+        -2.8
+      ],
+      "meta": {
+        "utm_e": 623859.2,
+        "utm_n": 4621026.2
+      }
+    },
+    "permanent_ice_floor": {
+      "pos_forma": [
+        4.8,
+        66.8,
+        -42.0
+      ],
+      "pos_godot": [
+        4.8,
+        -42.0,
+        -66.8
+      ],
+      "meta": {
+        "note": "Permanent cold-trap ice floor (-42m)"
+      }
+    }
+  },
+  "obstacles": [],
+  "vistas": [
+    {
+      "slug": "vista_ice_chamber_eye",
+      "name": "1.75m Observer \u2014 Subterranean Ice Floor Chamber",
+      "cite": "NASA TubeX (DOI 10.1029/2019JE006138); OpenTopography OT.102024.32610.1",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          6.6,
+          47.8,
+          -42.0
+        ],
+        "target": [
+          4.3,
+          76.8,
+          -39.2
+        ]
+      },
+      "godot": {
+        "pos": [
+          6.6,
+          -42.0,
+          -47.8
+        ],
+        "yaw": 4.535,
+        "pitch": 2.067,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_stacked_cutaway",
+      "name": "Hybrid Real-LiDAR Collapse & Stacked Lava Tube Cutaway",
+      "cite": "OpenTopography OT.102024.32610.1 (CC-BY-4.0) + NASA TubeX",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          72.8,
+          40.8,
+          -14.0
+        ],
+        "target": [
+          4.8,
+          46.8,
+          -24.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          72.8,
+          -14.0,
+          -40.8
+        ],
+        "yaw": 84.958,
+        "pitch": -9.766,
+        "fly": true
+      }
+    }
+  ],
+  "lidar_dem_meta": {
+    "plain_elevation_m": 1388.37,
+    "pit_depth_m": -10.7,
+    "pit_local_x": 4.8,
+    "pit_local_y": 2.8,
+    "ground_points_used": 408328,
+    "faces": 11396,
+    "bbox_min_forma": [
+      -99.2,
+      -23.2,
+      -10.7
+    ],
+    "bbox_max_forma": [
+      98.8,
+      174.8,
+      3.89
+    ]
+  }
+}

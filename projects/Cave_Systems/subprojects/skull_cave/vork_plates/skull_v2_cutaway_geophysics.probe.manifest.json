@@ -1,0 +1,21 @@
+{
+  "slug": "skull_v2_cutaway_geophysics",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/skull_v2_cutaway_geophysics.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes",
+  "tiles": [
+    {
+      "label": "IV. Geological Cutaway \u2014 4.2m Overburden & Stacked TLS Tubes",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes/IV. Geological Cutaway \u2014 4.2m Overburden & Stacked TLS Tubes.png",
+      "time": "0/1",
+      "camera": "vista_04_cutaway_stacked",
+      "seconds": 2.225
+    },
+    {
+      "label": "VI. Geophysical Overlay \u2014 Esmaeili GPR & Bell +40m Twin Tube",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/vork_plates/probes/VI. Geophysical Overlay \u2014 Esmaeili GPR & Bell +40m Twin Tube.png",
+      "time": "0/1",
+      "camera": "vista_06_geophysics_twin_anomaly",
+      "seconds": 1.959
+    }
+  ]
+}

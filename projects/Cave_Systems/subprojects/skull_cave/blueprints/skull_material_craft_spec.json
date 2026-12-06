@@ -1,0 +1,154 @@
+{
+  "schema_version": "skull_material_craft_spec_v1",
+  "generated_utc": "2026-12-04T13:50:49.781984+00:00",
+  "zones": [
+    {
+      "id": "skull_01_west_trench_portal",
+      "source": "Waters et al. 1990 p.59; Esmaeili et al. 2020; OpenTopography OT.102024.32610.1",
+      "zone_class": "west_collapse_trench_portal",
+      "zone_conf": 1.0,
+      "build_precision": 2.31,
+      "pbr_surface_regime": "vesicular_basalt_matte_rough",
+      "pbr_conf": 1.0,
+      "geometry_source_strategy": "direct_airborne_laz_dem_mesh",
+      "geom_conf": 0.76,
+      "spec_text": "Skull Cave's entrance (41.7314 N, 121.5107 W; UTM 10N 623859.2 E, 4621026.2 N) opens at the eastern end of a dramatic 460 ft (140 m) long by 100 ft (30 m) wide west-to-east collapse trench skirting the south flank of Schonchin Butte. The high-desert volcanic plain (~1388.8 m NAVD88) exposes a blocky basalt surface flow (Mammoth/Modoc Crater unit bmc, 36 +/- 16 ka) lined with angular breakdown boulders, sagebrush, and sun-baked gray-charcoal vesicular basalt walls."
+    },
+    {
+      "id": "skull_02_upper_basalt_vault",
+      "source": "Waters et al. 1990 pp.59-60; Bell et al. 2022 Table 2 & p.11; Esmaeili et al. 2020 p.20",
+      "zone_class": "upper_basalt_vault_breakdown",
+      "zone_conf": 1.0,
+      "build_precision": 2.6,
+      "pbr_surface_regime": "vesicular_basalt_matte_rough",
+      "pbr_conf": 0.98,
+      "geometry_source_strategy": "direct_tubex_tls_interior_surface",
+      "geom_conf": 0.16,
+      "spec_text": "Extending eastward from the portal for ~480 ft (146-180 m) between two collapse trenches, the upper level forms a cavernous vaulted basalt tunnel 60-80 ft wide (Bell 2022 median width 21.2 m, half-width 10.6 m) and 30-65 ft high (median height 15.0 m; GPR Line 74 height 16.5 m at 110 ns) beneath a median basalt overburden thickness of only 4.2 m (effective radius 9.1 m, r/t = 2.17). Its floor is buried under huge angular roof-collapse basalt blocks with dark charcoal-iron surfaces."
+    },
+    {
+      "id": "skull_03_lava_fall_pit_connector",
+      "source": "Waters et al. 1990 p.59; Esmaeili et al. 2020 Fig. 5",
+      "zone_class": "east_lava_fall_connecting_pit",
+      "zone_conf": 1.0,
+      "build_precision": 1.82,
+      "pbr_surface_regime": "dripstone_lavacicle_glazed_basalt",
+      "pbr_conf": 0.95,
+      "geometry_source_strategy": "hybrid_tls_plus_forma_parametric",
+      "geom_conf": 0.85,
+      "spec_text": "At 480 ft (146 m) east of the entrance, the upper tube terminates abruptly at a blunt semicircular wall where molten lava broke through into the lower tube level. A frozen lava fall cascade survives for 25 ft curving east along the south wall while its northern half is buried beneath roof collapse rubble. A steep connecting pit descends past timber/steel explorer stairs into the stacked lower level."
+    },
+    {
+      "id": "skull_04_twin_balconies_bridge",
+      "source": "Waters et al. 1990 pp.59, 62",
+      "zone_class": "twin_lava_balconies_natural_bridge",
+      "zone_conf": 1.0,
+      "build_precision": 1.84,
+      "pbr_surface_regime": "dripstone_lavacicle_glazed_basalt",
+      "pbr_conf": 0.61,
+      "geometry_source_strategy": "hybrid_tls_plus_forma_parametric",
+      "geom_conf": 0.95,
+      "spec_text": "Visible from the descent staircase into the downstream lower tube are two dramatic lava balconies recording pauses in magma drainage: an upper balcony 32 ft (9.8 m) above the ice floor with an overhanging natural lava bridge ending in a blunt semicircular wall, and a lower balcony extending 60 ft upstream before filling to its roof, undercut by steep rubble talus slopes."
+    },
+    {
+      "id": "skull_05_lower_ice_cavern_red_tuff",
+      "source": "Waters et al. 1990 pp.60-63; Esmaeili et al. 2020 Fig. 5",
+      "zone_class": "lower_ice_cavern_red_tuff_slides",
+      "zone_conf": 1.0,
+      "build_precision": 2.42,
+      "pbr_surface_regime": "perennial_silt_stained_ice_specular",
+      "pbr_conf": 0.89,
+      "geometry_source_strategy": "hybrid_tls_plus_forma_parametric",
+      "geom_conf": 0.81,
+      "spec_text": "Plunging ~45 m below the lava plain surface (TLS floor min Z = 1328.7 m NAVD88), the lower tube (20-35 ft / 6-11 m wide, 10-45 ft / 3-14 m high, 400 ft / 122 m accessible westward beneath the upper level) acts as a cold-air gravity trap. Its flat perennial ice floor is stained with rust-red dust and silt washed from massive slides of unconsolidated red tuff, scoria, and volcanic breccia (Schonchin pyroclastics) bursting through the south wall, where spring seepage freezes into glistening ice sheets encasing the red slides and downstream cinder-block collapse."
+    },
+    {
+      "id": "skull_06_boneless_cavern_cupola",
+      "source": "Waters et al. 1990 pp.60-62",
+      "zone_class": "boneless_cavern_cupola_vents",
+      "zone_conf": 1.0,
+      "build_precision": 2.1,
+      "pbr_surface_regime": "dripstone_lavacicle_glazed_basalt",
+      "pbr_conf": 0.99,
+      "geometry_source_strategy": "hybrid_tls_plus_forma_parametric",
+      "geom_conf": 0.91,
+      "spec_text": "Separated from the eastern ice cavern by a 50 ft roof-collapse pile bypassed via a 15 ft NE crawl and 3 ft dripstone-lined slot, the >100 ft upstream Boneless Cavern preserves intact glossy basalt dripstone walls, a lavacicle ceiling, a curled 1-3 ft 'jelly-roll' plastic lava bench 2-3 ft above an ice-patched lava pool floor, red scoria slides, and a unique SW wall box-like cupola (18x7x10 ft, 8 ft up) tapering into two 2 ft x 1 ft radial dripstone-lined gas/steam vent pipes."
+    },
+    {
+      "id": "skull_07_geophysics_twin_anomaly",
+      "source": "Esmaeili et al. 2020 Table 1 & p.13,23; Bell et al. 2022 Table 2 & pp.16-19",
+      "zone_class": "geophysical_gpr_magnetic_twin_anomaly",
+      "zone_conf": 1.0,
+      "build_precision": 2.48,
+      "pbr_surface_regime": "scientific_geophysical_overlay",
+      "pbr_conf": 0.56,
+      "geometry_source_strategy": "procedural_geophysical_field_mesh",
+      "geom_conf": 0.77,
+      "spec_text": "Co-registered 100 MHz GPR profiles show an eastward radar-velocity gradient from 0.11 m/ns (Line 76) to 0.12 (Line 75), 0.135 (Lines 74 & 1), and 0.14 m/ns (Line 78) through host basalt (eps_r=6.25, lining eps_r=7.4), resolving the upper tube to 1-2 m while shielding the lower ice chamber. Surface magnetometry (kappa_eff=0.155 SI, inc=64.7 deg, dec=14.3 deg) records a -1,177 nT median (-1,500 nT peak) negative anomaly directly over Skull Cave plus an unexpected parallel -1,500 nT magnetic low ~40 m north (15-20 m separating basalt wall), indicating a candidate unmapped twin lava tube."
+    }
+  ],
+  "pbr_palette": {
+    "surface_basalt_plain": {
+      "albedo": "#48413a",
+      "rough": 0.91,
+      "metal": 0.0,
+      "coat": 0.02,
+      "note": "Modoc/Mammoth Crater weathered basalt plain"
+    },
+    "upper_vesicular_basalt": {
+      "albedo": "#262321",
+      "rough": 0.87,
+      "metal": 0.0,
+      "coat": 0.05,
+      "note": "Charcoal-iron vesicular upper tube vault"
+    },
+    "breakdown_basalt_talus": {
+      "albedo": "#393430",
+      "rough": 0.85,
+      "metal": 0.0,
+      "coat": 0.04,
+      "note": "Angular roof-collapse talus boulders"
+    },
+    "dripstone_lava_lining": {
+      "albedo": "#2d2623",
+      "rough": 0.56,
+      "metal": 0.0,
+      "coat": 0.18,
+      "note": "Glazed dripstone walls, frozen lava fall, jelly-roll bench"
+    },
+    "red_tuff_scoria_breccia": {
+      "albedo": "#7a3b28",
+      "rough": 0.92,
+      "metal": 0.0,
+      "coat": 0.02,
+      "note": "Schonchin pyroclastic red tuff & scoria slides (south wall lower level)"
+    },
+    "perennial_silt_ice_floor": {
+      "albedo": "#9ec6d4",
+      "rough": 0.08,
+      "metal": 0.52,
+      "coat": 0.9,
+      "note": "Flat permanent ice sheet with subtle red-silt mottling (Delta-R >= 0.77 vs basalt)"
+    },
+    "seepage_ice_glaze": {
+      "albedo": "#b8dce8",
+      "rough": 0.1,
+      "metal": 0.45,
+      "coat": 0.85,
+      "note": "Spring-seepage ice encasing red tuff slides & downstream collapse"
+    },
+    "timber_steel_stairs": {
+      "albedo": "#5e4a38",
+      "rough": 0.78,
+      "metal": 0.08,
+      "coat": 0.04,
+      "note": "Descent catwalk / stairs into connecting pit"
+    }
+  },
+  "roughness_contrast_check": {
+    "dry_basalt_min_rough": 0.85,
+    "ice_floor_max_rough": 0.08,
+    "delta_r": 0.77,
+    "passes_055_gate": true
+  }
+}

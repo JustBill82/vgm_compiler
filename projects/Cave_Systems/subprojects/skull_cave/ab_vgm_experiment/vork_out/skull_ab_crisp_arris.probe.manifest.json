@@ -1,0 +1,35 @@
+{
+  "slug": "skull_ab_crisp_arris",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/skull_ab_crisp_arris.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/probes",
+  "tiles": [
+    {
+      "label": "LOD0 Ground Truth (40,512 tris)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/probes/LOD0 Ground Truth (40,512 tris).png",
+      "time": "0/1",
+      "camera": "cam_arris_lod0",
+      "seconds": 3.436
+    },
+    {
+      "label": "Broken-P1 FEM L2 (1,678 tris, -95.9%, RMSE 0.00 deg)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/probes/Broken-P1 FEM L2 (1,678 tris, -95.9%, RMSE 0.00 deg).png",
+      "time": "0/1",
+      "camera": "cam_arris_broken",
+      "seconds": 0.813
+    },
+    {
+      "label": "Continuous-P1 FEM L2 (1,662 tris, -95.9%, RMSE 25.02 deg)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/probes/Continuous-P1 FEM L2 (1,662 tris, -95.9%, RMSE 25.02 deg).png",
+      "time": "0/1",
+      "camera": "cam_arris_continuous",
+      "seconds": 0.767
+    },
+    {
+      "label": "Naive QEM (1,660 tris, -95.9%, RMSE 20.95 deg)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/probes/Naive QEM (1,660 tris, -95.9%, RMSE 20.95 deg).png",
+      "time": "0/1",
+      "camera": "cam_arris_naive",
+      "seconds": 0.692
+    }
+  ]
+}

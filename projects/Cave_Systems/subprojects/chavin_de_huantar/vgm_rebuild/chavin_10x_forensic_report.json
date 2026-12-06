@@ -1,0 +1,455 @@
+{
+  "exterior": {
+    "n_train_stations": 136,
+    "n_unseen_stations": 19,
+    "side_a_forma_as_registered_exact_p2t": {
+      "n": 120635,
+      "mae_cm": 54.78,
+      "med_cm": 33.97,
+      "rmse_cm": 86.15,
+      "p90_cm": 124.38,
+      "p95_cm": 174.43,
+      "p99_cm": 321.61,
+      "lt5_pct": 13.2,
+      "lt10_pct": 23.5,
+      "lt25_pct": 42.1
+    },
+    "side_a_forma_optimal_icp_exact_p2t": {
+      "n": 120635,
+      "mae_cm": 54.2,
+      "med_cm": 28.04,
+      "rmse_cm": 84.12,
+      "p90_cm": 131.29,
+      "p95_cm": 164.32,
+      "p99_cm": 291.68,
+      "lt5_pct": 12.2,
+      "lt10_pct": 22.2,
+      "lt25_pct": 46.2
+    },
+    "side_a_icp_delta": {
+      "yaw_deg": 0.215,
+      "dt_m": [
+        -0.2708,
+        -0.3401,
+        0.3414
+      ]
+    },
+    "side_b_155_vertex_nn_biased": {
+      "n": 120635,
+      "mae_cm": 6.3,
+      "med_cm": 5.79,
+      "rmse_cm": 13.81,
+      "p90_cm": 8.66,
+      "p95_cm": 10.04,
+      "p99_cm": 15.51,
+      "lt5_pct": 36.3,
+      "lt10_pct": 94.9,
+      "lt25_pct": 99.6
+    },
+    "side_b_155_exact_p2t": {
+      "n": 120635,
+      "mae_cm": 2.8,
+      "med_cm": 1.67,
+      "rmse_cm": 11.39,
+      "p90_cm": 5.48,
+      "p95_cm": 7.67,
+      "p99_cm": 13.93,
+      "lt5_pct": 88.1,
+      "lt10_pct": 97.4,
+      "lt25_pct": 99.7
+    },
+    "side_b_leave_20_out_cv_exact_p2t": {
+      "n": 120635,
+      "mae_cm": 8.09,
+      "med_cm": 3.39,
+      "rmse_cm": 31.65,
+      "p90_cm": 12.74,
+      "p95_cm": 18.82,
+      "p99_cm": 105.38,
+      "lt5_pct": 64.4,
+      "lt10_pct": 85.0,
+      "lt25_pct": 96.4
+    }
+  },
+  "exterior_regime_decomposition": {
+    "1. Modern Excavation Shelters & Canopies": {
+      "pts_pct": 1.1,
+      "side_a_err_share_pct": 1.6,
+      "side_b_mse_share_pct": 1.1,
+      "side_a": {
+        "n": 1315,
+        "mae_cm": 78.53,
+        "med_cm": 38.69,
+        "rmse_cm": 123.45,
+        "p90_cm": 197.3,
+        "p95_cm": 291.78,
+        "p99_cm": 437.24,
+        "lt5_pct": 6.2,
+        "lt10_pct": 14.4,
+        "lt25_pct": 35.8
+      },
+      "side_b_cv": {
+        "n": 1315,
+        "mae_cm": 11.21,
+        "med_cm": 5.9,
+        "rmse_cm": 32.28,
+        "p90_cm": 16.39,
+        "p95_cm": 26.47,
+        "p99_cm": 187.4,
+        "lt5_pct": 44.3,
+        "lt10_pct": 75.8,
+        "lt25_pct": 94.6
+      }
+    },
+    "2. Shrubs, Bushes & Rough Vegetation": {
+      "pts_pct": 4.1,
+      "side_a_err_share_pct": 6.8,
+      "side_b_mse_share_pct": 29.3,
+      "side_a": {
+        "n": 4969,
+        "mae_cm": 89.59,
+        "med_cm": 54.21,
+        "rmse_cm": 139.37,
+        "p90_cm": 208.12,
+        "p95_cm": 300.87,
+        "p99_cm": 479.4,
+        "lt5_pct": 7.6,
+        "lt10_pct": 15.1,
+        "lt25_pct": 32.0
+      },
+      "side_b_cv": {
+        "n": 4969,
+        "mae_cm": 14.38,
+        "med_cm": 2.96,
+        "rmse_cm": 84.38,
+        "p90_cm": 10.88,
+        "p95_cm": 19.7,
+        "p99_cm": 303.88,
+        "lt5_pct": 70.3,
+        "lt10_pct": 88.7,
+        "lt25_pct": 95.6
+      }
+    },
+    "3. Dry/Green Grass & Flat Plazas (<20d)": {
+      "pts_pct": 58.4,
+      "side_a_err_share_pct": 48.4,
+      "side_b_mse_share_pct": 52.0,
+      "side_a": {
+        "n": 70455,
+        "mae_cm": 44.94,
+        "med_cm": 24.53,
+        "rmse_cm": 68.7,
+        "p90_cm": 124.87,
+        "p95_cm": 132.45,
+        "p99_cm": 181.99,
+        "lt5_pct": 14.5,
+        "lt10_pct": 25.9,
+        "lt25_pct": 50.8
+      },
+      "side_b_cv": {
+        "n": 70455,
+        "mae_cm": 9.1,
+        "med_cm": 4.18,
+        "rmse_cm": 29.87,
+        "p90_cm": 14.37,
+        "p95_cm": 20.95,
+        "p99_cm": 112.66,
+        "lt5_pct": 56.8,
+        "lt10_pct": 80.5,
+        "lt25_pct": 95.9
+      }
+    },
+    "4. Crumbling Slopes & Rubble (20-62d)": {
+      "pts_pct": 20.2,
+      "side_a_err_share_pct": 26.4,
+      "side_b_mse_share_pct": 14.4,
+      "side_a": {
+        "n": 24390,
+        "mae_cm": 70.75,
+        "med_cm": 46.37,
+        "rmse_cm": 102.93,
+        "p90_cm": 165.77,
+        "p95_cm": 215.51,
+        "p99_cm": 361.92,
+        "lt5_pct": 8.0,
+        "lt10_pct": 14.9,
+        "lt25_pct": 34.1
+      },
+      "side_b_cv": {
+        "n": 24390,
+        "mae_cm": 7.26,
+        "med_cm": 3.0,
+        "rmse_cm": 26.69,
+        "p90_cm": 10.71,
+        "p95_cm": 17.8,
+        "p99_cm": 102.7,
+        "lt5_pct": 69.3,
+        "lt10_pct": 88.8,
+        "lt25_pct": 96.2
+      }
+    },
+    "5. Vertical Monumental Masonry (>62d)": {
+      "pts_pct": 16.2,
+      "side_a_err_share_pct": 16.9,
+      "side_b_mse_share_pct": 3.3,
+      "side_a": {
+        "n": 19544,
+        "mae_cm": 56.45,
+        "med_cm": 26.22,
+        "rmse_cm": 86.78,
+        "p90_cm": 155.25,
+        "p95_cm": 190.4,
+        "p99_cm": 278.16,
+        "lt5_pct": 10.5,
+        "lt10_pct": 20.3,
+        "lt25_pct": 48.7
+      },
+      "side_b_cv": {
+        "n": 19544,
+        "mae_cm": 3.72,
+        "med_cm": 1.87,
+        "rmse_cm": 14.37,
+        "p90_cm": 6.13,
+        "p95_cm": 9.08,
+        "p99_cm": 32.95,
+        "lt5_pct": 85.5,
+        "lt10_pct": 95.7,
+        "lt25_pct": 98.6
+      }
+    }
+  },
+  "tail_Side B 155-station (exact p2t)": {
+    "rmse_all_cm": 11.39,
+    "rmse_p99_trimmed_cm": 3.26,
+    "pct_gt25cm": 0.307,
+    "mse_share_gt25cm_pct": 90.3,
+    "pct_gt50cm": 0.137,
+    "mse_share_gt50cm_pct": 88.7,
+    "outlier_green_veg_pct": 34.6,
+    "outlier_rough_scatter_pct": 68.4,
+    "outlier_long_ray_gt35m_pct": 51.9
+  },
+  "tail_Side B Leave-20-Out CV (exact p2t)": {
+    "rmse_all_cm": 31.65,
+    "rmse_p99_trimmed_cm": 11.38,
+    "pct_gt25cm": 3.65,
+    "mse_share_gt25cm_pct": 96.1,
+    "pct_gt50cm": 2.235,
+    "mse_share_gt50cm_pct": 94.3,
+    "outlier_green_veg_pct": 33.8,
+    "outlier_rough_scatter_pct": 11.7,
+    "outlier_long_ray_gt35m_pct": 8.6
+  },
+  "lanzon_interior": {
+    "side_a_as_registered_exact_p2t": {
+      "n": 59676,
+      "mae_cm": 10.46,
+      "med_cm": 8.4,
+      "rmse_cm": 13.69,
+      "p90_cm": 22.17,
+      "p95_cm": 30.31,
+      "p99_cm": 38.96,
+      "lt5_pct": 30.6,
+      "lt10_pct": 61.4,
+      "lt25_pct": 92.5
+    },
+    "side_a_optimal_icp_exact_p2t": {
+      "n": 59676,
+      "mae_cm": 15.32,
+      "med_cm": 13.91,
+      "rmse_cm": 19.08,
+      "p90_cm": 32.04,
+      "p95_cm": 36.97,
+      "p99_cm": 50.34,
+      "lt5_pct": 21.7,
+      "lt10_pct": 38.7,
+      "lt25_pct": 82.4
+    },
+    "side_a_icp_delta": {
+      "yaw_deg": 0.439,
+      "dt_m": [
+        -0.3048,
+        0.1006,
+        -0.1729
+      ]
+    },
+    "side_b_full_3cm_8mm_exact_p2t": {
+      "n": 59676,
+      "mae_cm": 0.38,
+      "med_cm": 0.28,
+      "rmse_cm": 0.57,
+      "p90_cm": 0.81,
+      "p95_cm": 1.03,
+      "p99_cm": 1.67,
+      "lt5_pct": 99.9,
+      "lt10_pct": 100.0,
+      "lt25_pct": 100.0
+    },
+    "side_b_leave_3_out_cv_3cm_exact_p2t": {
+      "n": 59676,
+      "mae_cm": 1.69,
+      "med_cm": 0.49,
+      "rmse_cm": 6.04,
+      "p90_cm": 1.99,
+      "p95_cm": 3.93,
+      "p99_cm": 35.96,
+      "lt5_pct": 95.9,
+      "lt10_pct": 96.7,
+      "lt25_pct": 98.0
+    },
+    "subregions": {
+      "monolith": {
+        "side_a": {
+          "n": 1078,
+          "mae_cm": 19.54,
+          "med_cm": 16.7,
+          "rmse_cm": 24.52,
+          "p90_cm": 43.42,
+          "p95_cm": 48.0,
+          "p99_cm": 51.08,
+          "lt5_pct": 18.6,
+          "lt10_pct": 35.8,
+          "lt25_pct": 67.6
+        },
+        "side_b_full": {
+          "n": 1078,
+          "mae_cm": 0.3,
+          "med_cm": 0.26,
+          "rmse_cm": 0.42,
+          "p90_cm": 0.63,
+          "p95_cm": 0.74,
+          "p99_cm": 0.93,
+          "lt5_pct": 99.9,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        },
+        "side_b_cv": {
+          "n": 1078,
+          "mae_cm": 0.6,
+          "med_cm": 0.43,
+          "rmse_cm": 0.89,
+          "p90_cm": 1.24,
+          "p95_cm": 1.64,
+          "p99_cm": 3.11,
+          "lt5_pct": 99.7,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        }
+      },
+      "corridor_walls": {
+        "side_a": {
+          "n": 29670,
+          "mae_cm": 12.19,
+          "med_cm": 9.71,
+          "rmse_cm": 15.3,
+          "p90_cm": 25.22,
+          "p95_cm": 29.68,
+          "p99_cm": 34.44,
+          "lt5_pct": 29.5,
+          "lt10_pct": 50.5,
+          "lt25_pct": 89.6
+        },
+        "side_b_full": {
+          "n": 29670,
+          "mae_cm": 0.38,
+          "med_cm": 0.3,
+          "rmse_cm": 0.52,
+          "p90_cm": 0.82,
+          "p95_cm": 1.03,
+          "p99_cm": 1.56,
+          "lt5_pct": 100.0,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        },
+        "side_b_cv": {
+          "n": 29670,
+          "mae_cm": 0.75,
+          "med_cm": 0.54,
+          "rmse_cm": 1.1,
+          "p90_cm": 1.56,
+          "p95_cm": 2.32,
+          "p99_cm": 4.01,
+          "lt5_pct": 99.8,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        }
+      },
+      "corridor_floor": {
+        "side_a": {
+          "n": 6545,
+          "mae_cm": 15.97,
+          "med_cm": 15.82,
+          "rmse_cm": 19.12,
+          "p90_cm": 30.58,
+          "p95_cm": 36.04,
+          "p99_cm": 39.06,
+          "lt5_pct": 17.3,
+          "lt10_pct": 37.4,
+          "lt25_pct": 78.6
+        },
+        "side_b_full": {
+          "n": 6545,
+          "mae_cm": 0.39,
+          "med_cm": 0.28,
+          "rmse_cm": 0.57,
+          "p90_cm": 0.83,
+          "p95_cm": 1.1,
+          "p99_cm": 1.85,
+          "lt5_pct": 99.9,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        },
+        "side_b_cv": {
+          "n": 6545,
+          "mae_cm": 0.84,
+          "med_cm": 0.49,
+          "rmse_cm": 1.31,
+          "p90_cm": 2.03,
+          "p95_cm": 2.78,
+          "p99_cm": 4.94,
+          "lt5_pct": 99.0,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        }
+      },
+      "corridor_ceiling": {
+        "side_a": {
+          "n": 1482,
+          "mae_cm": 10.23,
+          "med_cm": 11.49,
+          "rmse_cm": 11.29,
+          "p90_cm": 15.72,
+          "p95_cm": 16.58,
+          "p99_cm": 17.61,
+          "lt5_pct": 18.0,
+          "lt10_pct": 42.6,
+          "lt25_pct": 100.0
+        },
+        "side_b_full": {
+          "n": 1482,
+          "mae_cm": 0.46,
+          "med_cm": 0.33,
+          "rmse_cm": 0.64,
+          "p90_cm": 1.03,
+          "p95_cm": 1.27,
+          "p99_cm": 2.16,
+          "lt5_pct": 100.0,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        },
+        "side_b_cv": {
+          "n": 1482,
+          "mae_cm": 1.34,
+          "med_cm": 0.83,
+          "rmse_cm": 1.96,
+          "p90_cm": 3.7,
+          "p95_cm": 4.58,
+          "p99_cm": 5.74,
+          "lt5_pct": 96.4,
+          "lt10_pct": 100.0,
+          "lt25_pct": 100.0
+        }
+      }
+    }
+  }
+}

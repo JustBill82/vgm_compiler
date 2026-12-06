@@ -1,0 +1,58 @@
+{
+  "state0": {
+    "roof_to_causeway": {
+      "hits": 8,
+      "clear_through_manor": false,
+      "first_hit_m": 14.17
+    },
+    "mid_fissure_through": {
+      "hits": 6,
+      "clear_through_manor": false,
+      "first_hit_m": 14.0
+    },
+    "upper_fissure_through": {
+      "hits": 2,
+      "clear_through_manor": false,
+      "first_hit_m": 14.0
+    }
+  },
+  "state1": {
+    "roof_to_causeway": {
+      "hits": 2,
+      "clear_through_manor": false,
+      "first_hit_m": 14.17
+    },
+    "mid_fissure_through": {
+      "hits": 0,
+      "clear_through_manor": true,
+      "first_hit_m": null
+    },
+    "upper_fissure_through": {
+      "hits": 0,
+      "clear_through_manor": true,
+      "first_hit_m": null
+    }
+  },
+  "state0_3d_portal_walkability_rays": {
+    "causeway_into_hall": {
+      "hits": 0,
+      "unobstructed": true
+    },
+    "hall_into_lower_spine": {
+      "hits": 0,
+      "unobstructed": true
+    },
+    "upper_gallery_into_studio": {
+      "hits": 0,
+      "unobstructed": true
+    },
+    "upper_gallery_into_narr": {
+      "hits": 0,
+      "unobstructed": true
+    },
+    "copper_arch_into_vault": {
+      "hits": 0,
+      "unobstructed": true
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema_version": "chavin_lidar_research_notes_v1",
+  "updated_utc": "2026-12-03T23:42:59.605077+00:00",
+  "how_to_iterate": "Run `12_lock_manifest_and_lidar_iterator.py --slice CX CY PERP_DEG`, `--query TERMS`, or `--add-note ID X Y Z CAT TEXT` to continue textual/LiDAR iteration without rebuilding 3D geometry.",
+  "notes": [
+    {
+      "id": "NOTE_01_LANZON_OPTICS",
+      "category": "archaeoastronomy",
+      "title": "Lanzon 4.5 m Duct: Conchucos Ridge Blockage & Dual Mirror Regimes",
+      "pos_canonical": [
+        19.2,
+        0.0,
+        14.95
+      ],
+      "status": "verified",
+      "source": "core_stage2_3",
+      "text": "Direct horizontal sun/moon beams into the 3.6:1 tapered Lanzon Oracle Duct (+/-3.08 deg cone) are physically blocked by +16.85 deg by the +19.93 deg Conchucos eastern ridge (4,428 m ASL @ 3.48 km). Morning E->W grazing relay requires a near-horizontal mirror tilted 9.97 deg from HORIZONTAL (80.0 deg incidence); afternoon W->W retro-reflection requires a west-facing near-vertical mirror tilted 11.0 deg from VERTICAL (h>=22 deg)."
+    },
+    {
+      "id": "NOTE_02_LANZON_ACOUSTICS",
+      "category": "archaeoacoustics",
+      "title": "Lanzon Corridor Modal Resonance (177-191 Hz) & 3-Channel Pututu Ducts",
+      "pos_canonical": [
+        6.5,
+        0.0,
+        14.8
+      ],
+      "status": "verified",
+      "source": "core_stage2_3",
+      "text": "Millimeter CyArk E57 interior scans (offset-corrected by -6.20 m X, +17.93 m Y) confirm the 12 m Lanzon corridor narrows from 1.00 m (east) to 0.89 m (west) -> 177-191 Hz fundamental transverse modal resonance (Kolar et al. 2012), coupled to three tapered east ducts projecting pututu horns into the Circular Plaza."
+    },
+    {
+      "id": "NOTE_03_BW_PORTAL_CALIPERS",
+      "category": "architecture",
+      "title": "Caliper-Locked Black & White Portal (South White Granite / North Black Limestone)",
+      "pos_canonical": [
+        60.6,
+        -60.4,
+        11.2
+      ],
+      "status": "verified",
+      "source": "core_stage2_3",
+      "text": "Locked to 4.0-5.1 cm in C_BldgA_East_Portal: symmetry axis Y=-60.40 m, 2.70 m column spacing, 0.90 m col diameter, 2.60 m height, 0.80 m split dual-stone lintel, 3 upright flanking jamb slabs per wing, 5.2 deg battered Building A east facade, and flush-tucked Upper Portada Gallery behind it."
+    },
+    {
+      "id": "NOTE_04_SUMMIT_CANOPY_STRIP",
+      "category": "lidar_forensics",
+      "title": "Building A Summit: Modern 26.8-28.8 m Shed Roof Stripped vs. 22.4-25.2 m Ancient Stone Crown",
+      "pos_canonical": [
+        36.0,
+        -56.0,
+        25.2
+      ],
+      "status": "verified",
+      "source": "core_stage3_9",
+      "text": "Bimodal Z separation across 159,145 Building A summit points and overhead stations CHV_LID_258..266 proves Z=24.4-28.8 m is the modern red corrugated protective shed canopy floating 2.3-3.6 m above ancient masonry. Under-canopy stone lies at 20.5-22.4 m (North/East deck) and 24.5-25.2 m (Central-South High MA crown)."
+    },
+    {
+      "id": "NOTE_05_PLAZA_MAYOR_LUNAR_AND_DRAINAGE",
+      "category": "archaeoastronomy",
+      "title": "Plaza Mayor (-4.50 deg Stage 4): S. Minor Lunar Standstill (+1.31 deg) & 1.06 deg Drainage Plane",
+      "pos_canonical": [
+        158.0,
+        -60.0,
+        -2.0
+      ],
+      "status": "verified",
+      "source": "core_stage3_9",
+      "text": "Stage 4 Plaza Mayor (Az_true=105.19 +/- 0.42 deg) locks within +1.31 deg of 900 BCE Southern Minor Lunar Standstill (Az=106.50 deg over 20.18 deg Conchucos crest). Pure-interior plane detrending (61,932 pts) reveals a 1.06 deg eastward Mosna drainage grade (-1.84 cm/m) with 0.00% <= -20 cm troughs (falsifying Hesse LRM scarp-toe dipoles)."
+    },
+    {
+      "id": "NOTE_06_CIRCULAR_PLAZA_HUARAZ",
+      "category": "lidar_forensics",
+      "title": "Circular Plaza Floor: Dead-Level 0.36 deg Court + Post-Chavin Huaraz Enclosure (+15..81 cm)",
+      "pos_canonical": [
+        44.12,
+        0.0,
+        8.2
+      ],
+      "status": "verified",
+      "source": "core_stage3_9",
+      "text": "147,571 interior bare-earth points (R<=8.5 m) show a dead-level 0.36 deg ceremonial floor (PSD beta=1.39, Esri turf #696246) with 12.43% of points standing +15..81 cm above plane\u2014matching the documented post-Chavin Huaraz-phase domestic stone footings visible in site photography."
+    }
+  ]
+}

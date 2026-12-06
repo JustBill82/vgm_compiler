@@ -1,0 +1,1205 @@
+{
+  "schema_version": "chavin_v2_forensic_audit_jev_v1",
+  "generated_utc": "2026-12-03T22:02:48.180579+00:00",
+  "global_lidar_vs_v1_forma_stats": {
+    "valid_cells": 18132,
+    "mae_m": 1.846,
+    "rmse_m": 3.094,
+    "median_dz_m": 0.18,
+    "p90_abs_dz_m": 4.519,
+    "pct_within_1_5m": 61.31
+  },
+  "wall_azimuth_divergence_deg": {
+    "Lanzon_Gallery_Corridor (Stage 2)": {
+      "points": 421991,
+      "edge_cells": 375,
+      "dominant_skew_deg": 1.3,
+      "coherence": 0.679
+    },
+    "Building_B_Old_Temple (Stage 1-3)": {
+      "points": 93200,
+      "edge_cells": 607,
+      "dominant_skew_deg": -2.54,
+      "coherence": 0.558
+    },
+    "Circular_Plaza_Atrium (Stage 4)": {
+      "points": 351253,
+      "edge_cells": 2139,
+      "dominant_skew_deg": -5.96,
+      "coherence": 0.337
+    },
+    "Building_C_North_Wing (Stage 2-4)": {
+      "points": 47716,
+      "edge_cells": 1176,
+      "dominant_skew_deg": -0.42,
+      "coherence": 0.455
+    },
+    "Building_A_Castillo_Core (Stage 1-3)": {
+      "points": 261866,
+      "edge_cells": 3762,
+      "dominant_skew_deg": -3.02,
+      "coherence": 0.412
+    },
+    "Black_White_Portal_Zone (Stage 4)": {
+      "points": 195920,
+      "edge_cells": 1356,
+      "dominant_skew_deg": -1.71,
+      "coherence": 0.658
+    },
+    "East_Area_Terraces_DEF (Stage 3-4)": {
+      "points": 257420,
+      "edge_cells": 1494,
+      "dominant_skew_deg": -2.68,
+      "coherence": 0.423
+    },
+    "Plaza_Mayor_Square_Plaza (Stage 4)": {
+      "points": 373022,
+      "edge_cells": 1133,
+      "dominant_skew_deg": -4.5,
+      "coherence": 0.668
+    }
+  },
+  "pass1_corpus_audit": {
+    "total_passages_audited": 280,
+    "decoy_calibration": {
+      "decoy_audit_01_pub": {
+        "alignment": "contextual_only",
+        "raw": 0.04,
+        "norm": 0.013
+      },
+      "decoy_audit_02_refs": {
+        "alignment": "contextual_only",
+        "raw": 0.17,
+        "norm": 0.057
+      },
+      "decoy_audit_03_hardware": {
+        "alignment": "contextual_only",
+        "raw": 0.1,
+        "norm": 0.033
+      }
+    },
+    "alignment_counts": {
+      "contextual_only": 137,
+      "confirms_v1_build": 16,
+      "acoustic_or_sensory_pattern": 56,
+      "unmodeled_architectural_feature": 65,
+      "dimension_or_layout_mismatch": 6
+    },
+    "top_30_findings": [
+      {
+        "id": "kembel_2008_chavin_architecture#70",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 21",
+        "alignment": "dimension_or_layout_mismatch",
+        "alignment_conf": 0.66,
+        "revision_priority": 2.9,
+        "metrics": [],
+        "terms": [
+          "building a",
+          "east",
+          "expansion",
+          "gallery",
+          "north",
+          "separate mound",
+          "staircase",
+          "temple"
+        ],
+        "text": "C H A P T E R 2: S E QU E N C E , T R A N S F O R M AT I O N S , A N D C H RO N O L O G Y were incorporated into Buildings A and B during this stage. Additionally during the Expansion Stage, the orientation of the monumental center formally shifted from north to east. The temple at Chav\u00edn de Hu\u00e1ntar apparently was not originally oriented approximately east, as it was in its final stages and as Initial Period and Early Horizon U-shaped temples on the coast were (Conklin 1985:144; Williams 1980). The NEA of the Separate Mound Stage was originally oriented to architectural north, with the monumental doorway and relieving window of its grand double-staircase Escalinata Gallery opening to the north. This shift in orientation to the east during the Expansion Stage required significant deconstruction and rebuilding of the east face of the NEA in order to integrate it with new portions of Building A as well as with Buildings B and C, forming an"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#44",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 15",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.65,
+        "revision_priority": 2.84,
+        "metrics": [],
+        "terms": [
+          "building a",
+          "building b",
+          "circular plaza",
+          "expansion",
+          "gallery",
+          "level",
+          "north",
+          "separate mound",
+          "staircase",
+          "temple",
+          "terrace"
+        ],
+        "text": "Chav\u00edn de Hu\u00e1ntar\u2019s monumental center. For example, the second phases of Building A and Building B are part of one larger phase that spans and connects the two buildings within the Expansion Stage. Additionally, the Circular Plaza Terrace blocks the early monumental north-facing entrance to the double staircase of the Escalinata Gallery in the NEA (built in the Separate Mound Stage), with the base of the terrace at the level of the NEA\u2019s foundation (figure 2.20). Because the Circular Plaza Terrace and the other structures forming the Circular Plaza Atrium were built with the third phase of Building B, these relationships clearly indicate the Circular Plaza Atrium was built well after not only the NEA but also the structures of the Expansion Stage (which include the second phase of Building B), not along with them as part of the \u201cOld Temple.\u201d"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#96",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 26",
+        "alignment": "dimension_or_layout_mismatch",
+        "alignment_conf": 0.45,
+        "revision_priority": 2.84,
+        "metrics": [],
+        "terms": [
+          "axis",
+          "black and white",
+          "building a",
+          "consolidation",
+          "east",
+          "gallery",
+          "north",
+          "south",
+          "staircase"
+        ],
+        "text": "including the alignment of site axes to them as well as the major efforts to adapt older constructions to accommodate new staircases (Kembel 2001). For example, in the Consolidation Stage, the axis of Building A was centered north\u2013south within the building, at the center point between two hanging staircases, the East Face Gallery and the East Face South Staircase (figure 2.23). The Columnas Patio was aligned to this axis, centered atop the east face of Building A. An important transformation then occurred in the Black and White Stage: the axis of Building A shifted to the south (Rick et al. 1998), to the center point between a different pair of hanging staircases, the East Face North Staircase and the East Face South Staircase of Building A, forming the Black and White Axis. At the same time, the Columnas Patio was enclosed with the construction of the North Columnas-Vigas Gallery episode, obscuring the patio\u2019s centeredness."
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#68",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 20",
+        "alignment": "dimension_or_layout_mismatch",
+        "alignment_conf": 0.82,
+        "revision_priority": 2.76,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "building a",
+          "building b",
+          "building c",
+          "circular plaza",
+          "east",
+          "platform",
+          "plaza mayor",
+          "separate mound",
+          "south",
+          "wall",
+          "west"
+        ],
+        "text": "ith Building A expanded to its full southward extent and the south wall of Building C not parallel to other east\u2013west walls. It is possible that the NEA, B Platform, and an early phase of Building C were configured in a U-form of non-contiguous platforms prior to this, during the Separate Mound Stage, but evidence of such an early phase of Building C has yet to be revealed, given the building\u2019s poorly conserved upper area and buried lower portions. The site\u2019s second, larger, more formal and symmetrical U-form was constructed in the site\u2019s final monumental stage, the Black and White Stage (see figure 2.14). This U-form consisted of additions to the prominent central building (Building A) and long, low mounds to the east. It accompanied construction of the site\u2019s three known plazas\u2014the Circular Plaza, the Plaza Menor, and the Plaza Mayor\u2014as well as major constructions in Building B. While this Black and White Stage contains the first evid"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#41",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 14",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.39,
+        "revision_priority": 2.75,
+        "metrics": [],
+        "terms": [
+          "building b",
+          "building c",
+          "circular plaza",
+          "east",
+          "galleries",
+          "gallery",
+          "height",
+          "mound",
+          "north",
+          "ofrendas",
+          "staircase",
+          "terrace",
+          "west"
+        ],
+        "text": "enclosed with the construction of new gallery segments; the height of the building increases, and a centered staircase, the Circular Plaza Staircase, is built, ascending into the east face of the building from the west end of the Circular Plaza. The Circular Plaza Staircase is built together with the Circular Plaza, the surrounding Circular Plaza Terrace, and the galleries within this terrace, including the Ofrendas Gallery; these structures are grouped as the Circular Plaza Atrium Phase and are built at the same time as the third phase of Building B. The Circular Plaza Atrium and the third phase of Building B are thus built and integrated together as one larger construction phase. To the north of Building B, Building C is constructed in at least two major phases, followed by support constructions; further exploration of the largely buried exterior of this mound may reveal evidence of more construction phases. The East"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#109",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 30",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.56,
+        "revision_priority": 2.69,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "building a",
+          "gallery",
+          "north",
+          "portal",
+          "roof"
+        ],
+        "text": "It seems unlikely that these relatively crude, structural columns stood in the open patio. Rather, they appear to have been built to support roof beams when the Columnas Patio was enclosed with the construction of the North ColumnasVigas Gallery episode in the Black and White Stage. Highly unusual, these structural columns in the Columnas-Vigas Gallery are the only known curvilinear, non-rectilinear example of structural Chav\u00edn architecture; together with the columns of the Black and White Portal, they comprise the primary known examples of columnar, curvilinear architectural forms at the site. The construction of each set of columns appears to be related to the other. Not only was the Columnas Patio enclosed at the same time the Black and White Portal was constructed, but the Columnas Patio was enclosed likely due in part to the very fact that it was centered in Building A; its enclosure visually erased the patio\u2019s centeredness so that"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#82",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 23",
+        "alignment": "dimension_or_layout_mismatch",
+        "alignment_conf": 0.34,
+        "revision_priority": 2.68,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "circular plaza",
+          "galleries",
+          "gallery",
+          "plaza mayor",
+          "square plaza",
+          "temple"
+        ],
+        "text": "C H A P T E R 2: S E QU E N C E , T R A N S F O R M AT I O N S , A N D C H RO N O L O G Y Internal and External Spaces Researchers have contrasted the design of Chav\u00edn de Hu\u00e1ntar\u2019s galleries for limited access by individuals or small groups with the design of its plazas and open spaces for easier access by larger groups, citing the transition from the Old Temple with its small circular plaza to the New Temple with its large square plaza (Moore 1996; Burger 1992a). The architectural sequence presented here, however, demonstrates that this shift toward large external spaces was more drastic than previously believed, in that all the known plazas\u2014the Plaza Mayor, the Plaza Menor, and the Circular Plaza\u2014were built in the Black and White Stage, the final monumental stage, although it is possible that earlier plazas may have existed at the site. Additionally, in this same stage the gallery patios were eliminated and converted from open spaces "
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#29",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 10",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.96,
+        "revision_priority": 2.64,
+        "metrics": [],
+        "terms": [
+          "east",
+          "galleries",
+          "laberintos",
+          "murci\u00e9lagos",
+          "north",
+          "pasos perdidos",
+          "platform",
+          "staircase"
+        ],
+        "text": "NWA-High NWA-MA-SA Platform Phase Galleries: Upper Laberintos, Upper Pasos Perdidos, Marino Gonz\u00e1les Staircase, Murci\u00e9lagos, XIII, Lower L\u00edticos, Lower Portada, East Face North Staircase"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#120",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 32",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.94,
+        "revision_priority": 2.64,
+        "metrics": [],
+        "terms": [
+          "building a",
+          "doble m\u00e9nsula",
+          "east",
+          "floor",
+          "gallery",
+          "laberintos",
+          "lanz\u00f3n",
+          "south",
+          "tenon"
+        ],
+        "text": "2, the tenon-head course and the Upper Laberintos pegs, sits above the opening of the Lower Portada Gallery on Building A\u2019s formerly exterior south face, still visible internally at the location of the later abutment of the Lower Doble M\u00e9nsula Gallery. Alignment 3, consisting of the coarse-to-fine transition, the floor surface of the Lanz\u00f3n Patio and the entrance into the Lanz\u00f3n Gallery, and the pegs in the Inner Lanz\u00f3n Chamber, sits one course above the entrance to the East Face Gallery in Building A. These alignments suggest that the architecture at Chav\u00edn de Hu\u00e1ntar was divided at three levels, and that these three divisions existed both externally and internally. Internally they were marked by pegs, while externally they were marked by stonework features placed above doorways. The external placement of the alignments in relation to doorways at different levels suggests that the alignments may have been symbolically"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#35",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 12",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.76,
+        "revision_priority": 2.64,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "building a",
+          "building b",
+          "east",
+          "gallery",
+          "north",
+          "separate mound",
+          "south"
+        ],
+        "text": "Within this sequence, each major building is constructed in multiple construction phases. For example, Building A contains seven highly integrated monumental construction phases (see figure 2.15 for an example of spatial relationships within Building A). It begins as a separate mound, the NEA (the northeast corner of Building A; see Rick et al. 1998), transitioning in its second phase to a large set of stepped platforms descending to the south, east, and north into Building B. The platforms are gradually filled in by a set of block additions that includes the Columnas Patio, a gallery patio centered north\u2013south in Building A that in the Black and White Stage is itself enclosed and converted into a gallery."
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#36",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 12",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.71,
+        "revision_priority": 2.64,
+        "metrics": [],
+        "terms": [
+          "building b",
+          "cruciform",
+          "east",
+          "gallery",
+          "laberintos",
+          "lanz\u00f3n",
+          "platform",
+          "south"
+        ],
+        "text": "In contrast, Building B (figure 2.16) contains three monumental phases, beginning as a low platform topped by a freestanding rectangular structure, the Inner Lanz\u00f3n Rectangle (figure 2.17). During the building\u2019s second phase it is converted into a stepped platform (figure 2.18). At this time the Inner Lanz\u00f3n Rectangle is enclosed and transformed into a gallery, becoming the internal cruciform Inner Lanz\u00f3n Chamber. This chamber is reached via a gallery patio, the Lanz\u00f3n Patio, sitting to the east, which also connects with the entrance to another gallery to the south, the Upper Laberintos Gallery. In Building B\u2019s third and final monumental phase (figure 2.19), its gallery patio and stepped platform are"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#50",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 17",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.68,
+        "revision_priority": 2.61,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "circular plaza",
+          "galleries",
+          "gallery",
+          "lanz\u00f3n",
+          "plaza mayor"
+        ],
+        "text": "grates the changes and growth that occurred across the site\u2019s multiple buildings and areas. Along with standardized galleries, all of the site\u2019s known plazas are built in the Black and White Stage: the Plaza Mayor, the Plaza Menor, and the Circular Plaza. Additionally, during the construction of the Black and White Stage, the gallery patios, such as the Lanz\u00f3n Patio and the Columnas Patio, are enclosed and converted into standardized galleries. These patterns indicate that the transition from elaborate galleries early in the sequence to standardized galleries late in the sequence corresponds with a switch from the construction of large buildings with relatively small gallery patios to the construction of open areas with surficial structures such as sunken plazas and open staircases. Galleries in the Black and White Stage are reduced to simple forms with minimal features, while the new plazas and other surficial structures, such as"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#196",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 46",
+        "alignment": "contextual_only",
+        "alignment_conf": 0.36,
+        "revision_priority": 2.6,
+        "metrics": [],
+        "terms": [
+          "circular plaza",
+          "temple"
+        ],
+        "text": "that the monumental center at Chav\u00edn de Hu\u00e1ntar was constructed in a complex sequence of at least fifteen phases within five larger stages, significantly different from a simple Old Temple\u2013 New Temple distinction. Within this sequence, internal and external architecture were planned and constructed as part of a single design. Growth, both horizontal and vertical, was guided by principles of centeredness, symmetry, and asymmetry, and incorporated frequent modifications to adapt existing architecture to new constructions. This new sequence also demonstrates that known monumental construction at Chav\u00edn de Hu\u00e1ntar began with highland architectural forms and only later incorporated the coastal forms of the U-shaped temple and the Circular Plaza by which the site is traditionally identified. In particular, freestanding rectangular structures following highland building traditions formed an integral part of Chav\u00edn de Hu\u00e1ntar\u2019s construction. Th"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#74",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 21",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.92,
+        "revision_priority": 2.59,
+        "metrics": [],
+        "terms": [
+          "building b",
+          "building c",
+          "expansion",
+          "gallery",
+          "lanz\u00f3n",
+          "loco",
+          "separate mound"
+        ],
+        "text": " One may speculate that in this case, with the transformation of the open Inner Lanz\u00f3n Rectangle to the enclosed Inner Lanz\u00f3n Chamber during the Expansion Stage, a central fire may have been replaced or \u201cclaimed\u201d by the Lanz\u00f3n. Beginning with the construction of the Inner Lanz\u00f3n Rectangle in the Separate Mound Stage, freestanding rectangular structures were built throughout Chav\u00edn de Hu\u00e1ntar\u2019s sequence. A set of five of these structures, the Loco Rooms, was built atop Building C likely prior to the end of the Expansion Stage. Like the Inner Lanz\u00f3n Rectangle, these rooms were later enclosed and converted into part of a gallery, in this case with the construction of the rest of the Loco Gallery maintaining access to them through a later addition. In Building B, Gallery VIII (Tello 1960:Fig. 17), built above the Inner Lanz\u00f3n Chamber and wiped out by the alluvion of 1945, may also originally have been a rectangular structure, centered atop "
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#33",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 11",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.37,
+        "revision_priority": 2.59,
+        "metrics": [],
+        "terms": [
+          "building a",
+          "consolidation",
+          "expansion",
+          "galleries",
+          "platform"
+        ],
+        "text": "taining galleries and at least one freestanding rectangular structure. The Expansion Stage follows (figure 2.12), consisting of integrated stepped platforms that cover much volume and area, contain galleries that are elaborate in form and features, extend Building A to its full southward extent, and connect the earlier phases of Buildings A, B, and possibly C, creating a contiguous U-form. The following phases, grouped as the Consolidation Stage (figure 2.13), include block additions that fill in the stepped platform of Building A to become a large rectangular platform, and contain galleries whose forms and features are elaborate but becoming more standardized. In the final monu-"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#79",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 22",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.71,
+        "revision_priority": 2.58,
+        "metrics": [],
+        "terms": [
+          "depth",
+          "galleries",
+          "gallery",
+          "lanz\u00f3n",
+          "separate mound",
+          "staircase"
+        ],
+        "text": "plying further time depth for the site\u2019s architectural sequence. For example, the Escalinata Gallery, the large double-staircase within the NEA, was built with some of the most elaborate and sophisticated construction techniques, as well as sheer monumentality, contained within the site\u2019s galleries. On a related note, the NEA likely was built prior to or simultaneously with the Inner Lanz\u00f3n Rectangle, and galleries and rectangular structures were built simultaneously in later phases, suggesting that while the rectangular structures of the Kotosh-Mito tradition were converted to galleries in vertical additions, within the known architectural sequence they may not have been pure antecedent forms to the galleries. The construction sequence at Chav\u00edn de Hu\u00e1ntar is thus one of innovation and transformation as well as synthesis. It began with local highland stonework, separate mound forms, and freestanding rectangular structures, based in the"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#121",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 32",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.7,
+        "revision_priority": 2.56,
+        "metrics": [
+          "10 m"
+        ],
+        "terms": [
+          "building a",
+          "east",
+          "gallery",
+          "lanz\u00f3n",
+          "level",
+          "murci\u00e9lagos",
+          "north",
+          "platform",
+          "south",
+          "staircase",
+          "west"
+        ],
+        "text": "related to a system of transit and perhaps ritual mediation between the different levels and symbolic relationships associated with them. For example, from the doorway of Murci\u00e9lagos at the highest level, a person could emerge from the level marked by Alignment 1, walk along the platform surface, and descend to any of the levels below. Through the Lower Portada hanging staircase, the person could descend to the level below Alignment 2 and emerge at the centered opening of this hanging staircase on the south face, 10 m above the people below. Through the East Face Gallery, also a hanging staircase, the person could descend to the level below Alignment 3 on the east face; the person could also descend to this level via the Marino Gonz\u00e1les Staircase on the west face of Building A. Through the Escalinata Staircase, the person could descend to ground level on the north face. Alternatively, when standing in the Lanz\u00f3n Patio, the person would be at the boundary be-"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#118",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 32",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.89,
+        "revision_priority": 2.54,
+        "metrics": [],
+        "terms": [
+          "east",
+          "gallery",
+          "lanz\u00f3n"
+        ],
+        "text": "Alignment 3: In Lan Ch Pegs and Lanz\u00f3n Belt, Coarse-to-Fine Transition (CFT), Lanz\u00f3n Patio Surface, Directly above opening to East Face Gallery"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#103",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 27",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.61,
+        "revision_priority": 2.54,
+        "metrics": [],
+        "terms": [
+          "building b",
+          "circular plaza",
+          "east",
+          "gallery",
+          "laberintos",
+          "lanz\u00f3n",
+          "monolith",
+          "staircase"
+        ],
+        "text": " gallery within. For example, the Circular Plaza, with its elaborate procession of figures toward the Lanz\u00f3n, and the Circular Plaza Staircase, which climbed up through the east face of Building B, channeled people toward the Lanz\u00f3n Gallery. Likewise, an addition to the Lanz\u00f3n Gallery (the Outer Lanz\u00f3n episode) maintained access to the Lanz\u00f3n monolith in this new phase and connected with a concurrent addition to the Laberintos Gallery (the Lower Laberintos epi-"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#117",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 31",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.91,
+        "revision_priority": 2.52,
+        "metrics": [],
+        "terms": [
+          "cautivos",
+          "consolidation",
+          "expansion",
+          "gallery",
+          "height",
+          "level",
+          "murci\u00e9lagos",
+          "staircase",
+          "wall"
+        ],
+        "text": "ly in the Cautivos Gallery, on the former external wall of the Murci\u00e9lagos Gallery. External walls no longer exist at the height of the Cautivos pegs, precluding examination of specific alignments with external features. However, these pegs, likely placed during the Consolidation Stage during modification of the former exterior wall containing the entrance to the Murci\u00e9lagos Gallery into part of the Cautivos Gallery, probably mark the location of an exterior decorative feature that existed above the entrance to the Murci\u00e9lagos Gallery and elsewhere at this level during the Expansion Stage. Each of these three alignments sits directly above an external opening to a gallery or hanging staircase present in the Expansion Stage. From top to bottom, Alignment 1, consisting of the Cautivos pegs, sits one course directly above the entrance to the Murci\u00e9lagos Gallery. Alignment"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#52",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 18",
+        "alignment": "contextual_only",
+        "alignment_conf": 0.76,
+        "revision_priority": 2.49,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "building a",
+          "building b",
+          "circular plaza",
+          "depth",
+          "expansion",
+          "gallery",
+          "ofrendas",
+          "temple"
+        ],
+        "text": "In describing this construction sequence, it becomes clear that the three-phase sequence and terms \u201cOld Temple\u201d and \u201cNew Temple\u201d proposed by Rowe (1962, 1967a) are insufficient to describe the richness of the construction history of Chav\u00edn de Hu\u00e1ntar. The sequence presented here represents a substantially different and more complex pattern of construction. Areas previously thought to be \u201cOld Temple,\u201d such as the Circular Plaza Atrium (including the Ofrendas Gallery) and the third phase of Building B, are now shown to be part of the final monumental construction stage, the Black and White Stage. Areas previously thought to be part of the \u201cNew Temple,\u201d such as the southern portion of Building A, consist of multiple phases and contain more time depth than previously noted, extending back well into the Expansion Stage. This architectural sequence stands alone, independent of other sequences or sources of chronological data, and provides a new foundation for understanding Chav\u00edn de Hu\u00e1ntar\u2019s growth and development."
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#75",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 21",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.52,
+        "revision_priority": 2.49,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "building a",
+          "gallery",
+          "lanz\u00f3n",
+          "mound",
+          "north",
+          "south"
+        ],
+        "text": " have been a rectangular structure, centered atop the mound perhaps to replace the enclosed Inner Lanz\u00f3n Rectangle below, and incorporated as a gallery during the Black and White Stage (see figures 2.16 and 2.19). Freestanding rectangular structures also appeared in the Black and White Stage as the north and south rectangular structures atop Building A (see figure 2.23). The interiors of these rectangular structures were"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#123",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 33",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.87,
+        "revision_priority": 2.48,
+        "metrics": [],
+        "terms": [
+          "building a",
+          "east",
+          "expansion",
+          "lanz\u00f3n",
+          "level"
+        ],
+        "text": "o-fine transition at Alignment 3, and fine stonework in the middle level between Alignments 2 and 3. The division of the architecture of the Expansion Stage suggested by these alignments and visual distinctions may have corresponded with the stepped platforms of Building A during this stage as well as with iconography of the sculptures associated with the different platforms and alignments. These alignments suggest that some of the significant modifications to earlier phases were undertaken in order to communicate meaning through architecture. For example, in the Expansion Stage, part of the original rough stonework of the east face of the NEA was replaced with fine stonework to create the coarse-to-fine transition, which was then incorporated into subsequent constructions in Building A. Also during this stage, the open Inner Lanz\u00f3n Rectangle was converted into the enclosed Inner Lanz\u00f3n Chamber, causing this important space and the Lanz"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#97",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 26",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.73,
+        "revision_priority": 2.48,
+        "metrics": [],
+        "terms": [
+          "axis",
+          "black and white",
+          "building a",
+          "east",
+          "plaza mayor",
+          "portal",
+          "staircase",
+          "temple"
+        ],
+        "text": "Meanwhile, new structures of the Black and White Stage were constructed symmetrically about the Black and White Axis, including the two freestanding rectangular structures atop Building A, the Black and White Portal, the Black and White Z\u00f3calo, the Plaza Menor, the Black and White Staircase, the Plaza Mayor, and other new structures in the East Area. The dominant role of these hanging staircases in the design of the temple and in the placement of its architectural axes suggests that their use was of utmost importance. These patterns also underscore the prominent design role played by later staircases in the Plaza Mayor and surrounding area (Rick et al. 1998), built in the Black and White Stage. The analysis (below) of the placement of some of these hanging staircases within one particular stage provides further insight into their possible use, roles, and symbolic meaning within the architecture."
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#18",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 8",
+        "alignment": "contextual_only",
+        "alignment_conf": 0.69,
+        "revision_priority": 2.48,
+        "metrics": [],
+        "terms": [
+          "galleries",
+          "gallery"
+        ],
+        "text": "drains, internal and external seams, and other important external architectural features (see Kembel 2001). The result is a highly precise data set that establishes the form and absolute spatial position of each gallery and important chronological features within the site (figures 2.8 and 2.9). To determine Chav\u00edn de Hu\u00e1ntar\u2019s construction sequence, these points, as well as additional external points collected by Rick (see Rick et al. 1998), were systematically analyzed within a CAD (computer-aided design) model of the site\u2019s internal and external architecture. In order to identify and sequence individual construction phases, analysis involved four major steps: determining the number and sequence of construction episodes within each gallery; analyzing how the galleries and their construction episodes spatially relate to each other; examining how the galleries spatially relate to external seams and other chronological"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#28",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 10",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.98,
+        "revision_priority": 2.45,
+        "metrics": [],
+        "terms": [
+          "cautivos",
+          "galleries",
+          "south"
+        ],
+        "text": "High MA Phase Galleries: Cautivos, Upper L\u00edticos, Upper Portada, South Columnas-Vigas, Columnas Patio"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#37",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 12",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.62,
+        "revision_priority": 2.45,
+        "metrics": [],
+        "terms": [
+          "black and white",
+          "building a",
+          "consolidation",
+          "expansion",
+          "galleries",
+          "gallery",
+          "north",
+          "west"
+        ],
+        "text": "Figure 2.15. Examples of spatial relationships of internal and external architecture within Building A; plan and architectural north (A) and segmented west (B) profile views. This portion of Building A was built in three different construction stages. The lowest portion, the MA, was built during the Expansion Stage. The larger of the two upper portions, the High MA, was built during the Consolidation Stage and included the Columnas Patio. The North-Columnas-Vigas Gallery episode was built during the Black and White Stage, filling in the Columnas Patio. Note how access to earlier galleries was maintained during the addition of later phases by the construction of new gallery episodes. For full details of Building A\u2019s construction phases, see Kembel 2001."
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#175",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 42",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.69,
+        "revision_priority": 2.44,
+        "metrics": [],
+        "terms": [
+          "galleries",
+          "gallery",
+          "mosna",
+          "staircase"
+        ],
+        "text": "ength and complexity of the sequence prior to the final monumental stage, which was under construction around 900 to 780 B.C.; the complexity and scale of the early gallery constructions of the first known stage, particularly the monumental Escalinata Staircase in the NEA, suggesting a prior developed expertise in constructing galleries and internal staircases; the highland Preceramic antecedents of architectural forms present in the earliest known construction phases; and the strong possibility, based on patterns seen in the known phases, that earlier structures may have been covered by or deconstructed to accommodate the earliest known buildings. These points are consistent with the architectural radiocarbon dates extending into the Initial Period and suggest that earlier monumental structures at Chav\u00edn de Hu\u00e1ntar remain to be identified. Significantly, excavations led by John Wolf in 2003 in the La Banda area, across the Mosna River "
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#110",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 30",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.76,
+        "revision_priority": 2.43,
+        "metrics": [],
+        "terms": [
+          "axis",
+          "black and white",
+          "building a",
+          "ceiling",
+          "east",
+          "gallery",
+          "lintel",
+          "portal",
+          "west"
+        ],
+        "text": "e visually erased the patio\u2019s centeredness so that the new Black and White Axis could be established off-center, with the construction of the Black and White Portal (see figure 2.23 and discussion above). Consequently, one may speculate that the Columnas Patio originally may have contained four freestanding columns, the west pair perhaps spanned by a lintel, as part of a highly sacred area within the open patio, centered at the summit of Building A. When the patio was enclosed to become a gallery, structural columns were built, perhaps in place of the freestanding columns to symbolically represent them and their unique form while providing support to the new ceiling. At the same time, columns and a lintel were placed in front of the east face of Building A, perhaps as an attempt to transfer some of the meaning of those original columns from the Columnas Patio atop Building A to a lower, more visible focal point, now aligned to the Black"
+      },
+      {
+        "id": "kembel_2008_chavin_architecture#94",
+        "doc_id": "kembel_2008_chavin_architecture",
+        "page": "Page 25",
+        "alignment": "unmodeled_architectural_feature",
+        "alignment_conf": 0.57,
+        "revision_priority": 2.43,
+        "metrics": [],
+        "terms": [
+          "building a",
+          "staircase",
+          "west"
+        ],
+        "text": "ly internal. Photo: John Kembel. (Right): Internal view of the Marino Gonz\u00e1les Staircase, a hanging staircase opening to the west face of Building A. Photo: Carlos Rodriguez."
+      }
+    ]
+  },
+  "pass2_fused_anomalies": [
+    {
+      "id": "anom_09_blocked_escalinata_and_missing_galleries",
+      "title": "Unmodeled Early-Stage Galleries & Blocked Entrances (Escalinata Double Staircase, Alacenas, Portada, Murcielagos, Cautivos)",
+      "lidar_evidence": {
+        "v1_missing_count": 7,
+        "note": "Kembel documents 39 gallery construction episodes and 35 internal construction seams; V1 modeled 6 core galleries."
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 10] High MA Phase Galleries: Cautivos, Upper L\u00edticos, Upper Portada, South Columnas-Vigas, Columnas Patio",
+        "[kembel_2008_chavin_architecture Page 10] NWA-High NWA-MA-SA Platform Phase Galleries: Upper Laberintos, Upper Pasos Perdidos, Marino Gonz\u00e1les Staircase, Murci\u00e9lagos, XIII, Lower L\u00edticos, Lower Portada, East Face North Staircase"
+      ],
+      "root_cause": "kembel_phased_reorientation",
+      "root_cause_conf": 0.56,
+      "v2_3d_action": "refine_subterranean_topology",
+      "v2_3d_action_conf": 1.0,
+      "v2_impact_score": 2.8
+    },
+    {
+      "id": "anom_04_bldgA_B_expansion_connector",
+      "title": "Massive Expansion-Stage Bridge Joining Building A & Building B (404 m2, dZ=+7.89 m)",
+      "lidar_evidence": {
+        "id": "res_lidar_08",
+        "kind": "lidar_higher_than_forma",
+        "zone": "building_a_castillo",
+        "area_m2": 404.0,
+        "bbox_xy_m": [
+          -2.0,
+          50.0,
+          -36.0,
+          -15.0
+        ],
+        "centroid_xy_m": [
+          24.0,
+          -25.5
+        ],
+        "mean_dz_m": 7.89,
+        "p90_abs_dz_m": 16.84,
+        "mean_z_lidar_m": 21.37,
+        "mean_z_forma_m": 13.47
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 11] taining galleries and at least one freestanding rectangular structure. The Expansion Stage follows (figure 2.12), consisting of integrated stepped platforms that cover much volume and area, contain galleries that are elaborate in form and features, extend Building A to its full southward extent, and",
+        "[kembel_2008_chavin_architecture Page 12] Figure 2.15. Examples of spatial relationships of internal and external architecture within Building A; plan and architectural north (A) and segmented west (B) profile views. This portion of Building A was built in three different construction stages. The lowest portion, the MA, was built during the"
+      ],
+      "root_cause": "kembel_phased_reorientation",
+      "root_cause_conf": 0.49,
+      "v2_3d_action": "revise_above_ground_massing",
+      "v2_3d_action_conf": 0.93,
+      "v2_impact_score": 2.79
+    },
+    {
+      "id": "anom_02_cyark_lanzon_subcluster_offset",
+      "title": "CyArk E57 Subterranean Lanzon Registration Offset (-6.20 m X, +17.93 m Y, 0.00 m Z)",
+      "lidar_evidence": {
+        "offset_m": [
+          -6.2,
+          17.93,
+          0.0
+        ],
+        "staircase_match_z": "Exterior staircase X=24..26m at Z=14.22..15.70m matches Lanzon central duct Z=14.95m",
+        "tripod_sequence": "CHV_LID_125 at exterior south stair flank immediately precedes interior scan CHV_LID_126"
+      },
+      "literature_quotes": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics Page 22] the corridor\u2019s intersection with the gallery\u2019s eastern wall, a central duct of approximately 4.5 m length continues this alignment, at the level of the icon\u2019s carved mouth, directly connecting the gallery interior with the plaza\u2019s principal staircase outside the gallery. This alignment constitutes a"
+      ],
+      "root_cause": "survey_or_erosion_artifact",
+      "root_cause_conf": 0.92,
+      "v2_3d_action": "refine_subterranean_topology",
+      "v2_3d_action_conf": 0.91,
+      "v2_impact_score": 2.65
+    },
+    {
+      "id": "anom_14_vertical_vent_and_drainage_continuity",
+      "title": "Multi-Phase Vent & Vertical Drainage Shaft Continuity Across Building A Phases (Surface Canals -> Vertical Shafts -> Sloped Stepped Drains)",
+      "lidar_evidence": {
+        "bldgA_vertical_relief_m": 18.8,
+        "rocas_drain_drop_m": 5.0
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 18] larger constructions. Vents were intricately incorporated into the architecture as well, particularly within Building A, in which all phases containing galleries were connected to each other by vents, except the first phase of Building A, the NEA. In fact, the very placement and forms of some galler"
+      ],
+      "root_cause": "acoustic_hydraulic_engineering",
+      "root_cause_conf": 0.79,
+      "v2_3d_action": "refine_subterranean_topology",
+      "v2_3d_action_conf": 1.0,
+      "v2_impact_score": 2.56
+    },
+    {
+      "id": "anom_03_bldgA_central_summit_inversion",
+      "title": "Building A Crown Massing Inversion (Central Summit Z=26.8m vs V1 Twin Towers)",
+      "lidar_evidence": {
+        "cluster_center_plus": {
+          "id": "res_lidar_05",
+          "kind": "lidar_higher_than_forma",
+          "zone": "building_a_castillo",
+          "area_m2": 269.0,
+          "bbox_xy_m": [
+            24.0,
+            45.0,
+            -66.0,
+            -48.0
+          ],
+          "centroid_xy_m": [
+            34.5,
+            -57.0
+          ],
+          "mean_dz_m": 3.99,
+          "p90_abs_dz_m": 5.47,
+          "mean_z_lidar_m": 26.76,
+          "mean_z_forma_m": 22.77
+        },
+        "cluster_north_minus": {
+          "id": "res_forma_21",
+          "kind": "forma_higher_than_lidar",
+          "zone": "building_a_castillo",
+          "area_m2": 312.0,
+          "bbox_xy_m": [
+            18.0,
+            55.0,
+            -48.0,
+            -26.0
+          ],
+          "centroid_xy_m": [
+            36.5,
+            -37.0
+          ],
+          "mean_dz_m": -3.51,
+          "p90_abs_dz_m": 4.96,
+          "mean_z_lidar_m": 22.46,
+          "mean_z_forma_m": 25.97
+        },
+        "cluster_south_minus": {
+          "id": "res_forma_18",
+          "kind": "forma_higher_than_lidar",
+          "zone": "building_a_castillo",
+          "area_m2": 183.0,
+          "bbox_xy_m": [
+            38.0,
+            50.0,
+            -86.0,
+            -66.0
+          ],
+          "centroid_xy_m": [
+            44.0,
+            -76.0
+          ],
+          "mean_dz_m": -3.78,
+          "p90_abs_dz_m": 4.61,
+          "mean_z_lidar_m": 23.01,
+          "mean_z_forma_m": 26.79
+        }
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 10] High MA Phase Galleries: Cautivos, Upper L\u00edticos, Upper Portada, South Columnas-Vigas, Columnas Patio",
+        "[kembel_2008_chavin_architecture Page 11] taining galleries and at least one freestanding rectangular structure. The Expansion Stage follows (figure 2.12), consisting of integrated stepped platforms that cover much volume and area, contain galleries that are elaborate in form and features, extend Building A to its full southward extent, and"
+      ],
+      "root_cause": "forma_v1_blocking_mismatch",
+      "root_cause_conf": 0.76,
+      "v2_3d_action": "revise_above_ground_massing",
+      "v2_3d_action_conf": 1.0,
+      "v2_impact_score": 2.52
+    },
+    {
+      "id": "anom_13_three_channel_pututu_precedence_and_river_masking",
+      "title": "Multi-Channel Oracle Acoustic Array (3.6:1 Central + 1.6:1 Side Ducts), 3.15 m Circular Plaza River Masking & Shallapa 6-Second Valley Echo",
+      "lidar_evidence": {
+        "cp_sunken_depth_m": 3.17,
+        "central_duct_trace_x": [
+          14.35,
+          17.102
+        ]
+      },
+      "literature_quotes": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics Page 16]  performed from the tops and staircases of Chav\u00edn buildings, and on its terraces overlooking plazas, produce audible and similar-sounding echoes among elements of site architecture and the surrounding valley hills, which extend up and away from the approximately 400 to 500 meter-wide river plain set",
+        "[kolar_et_al_2012_chavin_pututus_acoustics Page 17] Fig. 10 Chav\u00edn Circular Plaza (approx. 20 m diameter), with its principal staircase (center) aligning building \u201cB\u201d, on top of which pututu players were located for echo tests with the Shallapa bedrock face (upper right). Pututu-player reliefs (detailed in Fig. 3d) can be seen in their excavated cont"
+      ],
+      "root_cause": "acoustic_hydraulic_engineering",
+      "root_cause_conf": 0.91,
+      "v2_3d_action": "refine_subterranean_topology",
+      "v2_3d_action_conf": 0.53,
+      "v2_impact_score": 2.35
+    },
+    {
+      "id": "anom_06_east_terrace_stepdown_west_shift",
+      "title": "East Area Retaining Wall & Axial Staircase Sits 6 m Further West (X=90..96m, 441 m2, dZ=-4.77 m)",
+      "lidar_evidence": {
+        "id": "res_forma_16",
+        "kind": "forma_higher_than_lidar",
+        "zone": "east_area_terrace",
+        "area_m2": 441.0,
+        "bbox_xy_m": [
+          91.0,
+          102.0,
+          -112.0,
+          -38.0
+        ],
+        "centroid_xy_m": [
+          96.5,
+          -75.0
+        ],
+        "mean_dz_m": -4.77,
+        "p90_abs_dz_m": 6.08,
+        "mean_z_lidar_m": 2.15,
+        "mean_z_forma_m": 6.92
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 26] Meanwhile, new structures of the Black and White Stage were constructed symmetrically about the Black and White Axis, including the two freestanding rectangular structures atop Building A, the Black and White Portal, the Black and White Z\u00f3calo, the Plaza Menor, the Black and White Staircase, the Pla",
+        "[kembel_2008_chavin_architecture Page 37] the Circular Plaza Atrium likely extended across the site as a whole. The construction of support walls and fill in each area of the site after the Black and White Stage corresponds with this interpretation: examples include support structures seen in Level H in the Circular Plaza (Lumbreras 1977; R"
+      ],
+      "root_cause": "forma_v1_blocking_mismatch",
+      "root_cause_conf": 0.69,
+      "v2_3d_action": "revise_above_ground_massing",
+      "v2_3d_action_conf": 1.0,
+      "v2_impact_score": 2.31
+    },
+    {
+      "id": "anom_05_plaza_mayor_lateral_mounds_open_east",
+      "title": "Plaza Mayor Symmetric North & South Framing Mounds (+3.84 m / +5.22 m) & Extended Open-East Sunken Court",
+      "lidar_evidence": {
+        "south_mound": {
+          "id": "res_lidar_00",
+          "kind": "lidar_higher_than_forma",
+          "zone": "plaza_mayor_square_plaza",
+          "area_m2": 428.0,
+          "bbox_xy_m": [
+            102.0,
+            184.0,
+            -112.0,
+            -106.0
+          ],
+          "centroid_xy_m": [
+            143.0,
+            -109.0
+          ],
+          "mean_dz_m": 5.22,
+          "p90_abs_dz_m": 8.33,
+          "mean_z_lidar_m": 2.42,
+          "mean_z_forma_m": -2.8
+        },
+        "north_mound": {
+          "id": "res_lidar_09",
+          "kind": "lidar_higher_than_forma",
+          "zone": "building_f_northeast",
+          "area_m2": 356.0,
+          "bbox_xy_m": [
+            121.0,
+            184.0,
+            -25.0,
+            -11.0
+          ],
+          "centroid_xy_m": [
+            152.5,
+            -18.0
+          ],
+          "mean_dz_m": 3.84,
+          "p90_abs_dz_m": 5.11,
+          "mean_z_lidar_m": 3.71,
+          "mean_z_forma_m": -0.13
+        },
+        "sunken_east": {
+          "id": "res_forma_17",
+          "kind": "forma_higher_than_lidar",
+          "zone": "plaza_mayor_square_plaza",
+          "area_m2": 430.0,
+          "bbox_xy_m": [
+            145.0,
+            184.0,
+            -91.0,
+            -43.0
+          ],
+          "centroid_xy_m": [
+            164.5,
+            -67.0
+          ],
+          "mean_dz_m": -2.49,
+          "p90_abs_dz_m": 2.63,
+          "mean_z_lidar_m": -2.48,
+          "mean_z_forma_m": 0.02
+        }
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 11] Figure 2.13. Chav\u00edn de Hu\u00e1ntar construction sequence, Stage 3: Consolidation Stage. The buildings in the East Area (in the foreground in front of Buildings A, B, and C) likely span the first three construction stages (see figure 2.10); they are displayed here, in the latest possible stage for their ",
+        "[kembel_2008_chavin_architecture Page 11] mental stage, the Black and White Stage (figure 2.14), site-wide additions, including plazas, terraces, and open staircases, are built with high levels of symmetry, decorated fine stonework, and standardized galleries. At the same time, gallery patios\u2014uncovered spaces atop temple platforms, with wal"
+      ],
+      "root_cause": "forma_v1_blocking_mismatch",
+      "root_cause_conf": 0.57,
+      "v2_3d_action": "revise_above_ground_massing",
+      "v2_3d_action_conf": 0.93,
+      "v2_impact_score": 2.31
+    },
+    {
+      "id": "anom_07_bldgA_east_facade_and_bw_portal_projection",
+      "title": "Building A East Facade & Black-and-White Portal Fore-Terrace Projects 4-5 m Further East (dZ=+5.14 m)",
+      "lidar_evidence": {
+        "id": "res_lidar_04",
+        "kind": "lidar_higher_than_forma",
+        "zone": "perimeter_valley_slope",
+        "area_m2": 245.0,
+        "bbox_xy_m": [
+          57.0,
+          66.0,
+          -71.0,
+          -4.0
+        ],
+        "centroid_xy_m": [
+          61.5,
+          -37.5
+        ],
+        "mean_dz_m": 5.14,
+        "p90_abs_dz_m": 9.65,
+        "mean_z_lidar_m": 13.32,
+        "mean_z_forma_m": 8.18
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 17] the Black and White Portal and the Black and White Staircase, are constructed of fine, largely granite, highly worked and sometimes decorated stonework. In sum, the early phases of the sequence are characterized by high-volume, high-area constructions that contain galleries elaborate in forms and fe",
+        "[kembel_2008_chavin_architecture Page 26] Meanwhile, new structures of the Black and White Stage were constructed symmetrically about the Black and White Axis, including the two freestanding rectangular structures atop Building A, the Black and White Portal, the Black and White Z\u00f3calo, the Plaza Menor, the Black and White Staircase, the Pla"
+      ],
+      "root_cause": "forma_v1_blocking_mismatch",
+      "root_cause_conf": 0.53,
+      "v2_3d_action": "revise_above_ground_massing",
+      "v2_3d_action_conf": 1.0,
+      "v2_impact_score": 2.29
+    },
+    {
+      "id": "anom_11_alignment_registers_tenons_and_coarse_to_fine",
+      "title": "Site-Wide Horizontal Alignment Registers (Alignment 1 Murcielagos, Alignment 2 Tenon-Head/Laberintos Pegs, Alignment 3 Coarse-to-Fine & Lanzon Patio)",
+      "lidar_evidence": {
+        "building_b_facade_z": "Z=12.5..19.6 m",
+        "lanzon_floor_z": 12.54
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 31] to be used and to convey symbolic meaning. This relationship consists of unusual horizontal alignments between external decorative features and rows of stone pegs embedded in the walls of three galleries (figures 2.26 and 2.27). First, pegs in the Inner Lanz\u00f3n Chamber (see Rick, figure 1.11, this vo",
+        "[kembel_2008_chavin_architecture Page 32] Alignment 3: In Lan Ch Pegs and Lanz\u00f3n Belt, Coarse-to-Fine Transition (CFT), Lanz\u00f3n Patio Surface, Directly above opening to East Face Gallery"
+      ],
+      "root_cause": "kembel_phased_reorientation",
+      "root_cause_conf": 0.41,
+      "v2_3d_action": "add_sculptural_craft_relief",
+      "v2_3d_action_conf": 0.87,
+      "v2_impact_score": 2.22
+    },
+    {
+      "id": "anom_01_stage_azimuth_rotation",
+      "title": "5.80-Degree Wall Azimuth Rotation Across Construction Stages (Lanzon +1.30 deg vs Plaza Mayor -4.50 deg)",
+      "lidar_evidence": {
+        "lanzon_stage2_deg": 1.3,
+        "bldg_a_stage1_3_deg": -3.02,
+        "bw_portal_stage4_deg": -1.71,
+        "plaza_mayor_stage4_deg": -4.5,
+        "total_delta_deg": -5.8
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 14] Area\u2014the area to the east of Buildings A, B, C, and the Circular Plaza Atrium\u2014is built in at least two monumental phases, followed by support constructions. Within the East Area, a set of early structures exists as separate mounds, likely spanning the first three stages (see figure 2.10). These stru",
+        "[kembel_2008_chavin_architecture Page 21] ng A as well as with Buildings B and C, forming an eastward-oriented, contiguous Ushaped complex. The incorporation of the early U-form, stepped platforms, and an east orientation by the Expansion Stage suggests that coastal influences appeared by this stage, relatively early in Chav\u00edn de Hu\u00e1ntar\u2019s "
+      ],
+      "root_cause": "kembel_phased_reorientation",
+      "root_cause_conf": 0.97,
+      "v2_3d_action": "revise_above_ground_massing",
+      "v2_3d_action_conf": 0.96,
+      "v2_impact_score": 2.11
+    },
+    {
+      "id": "anom_08_bldgB_north_bastion_and_cp_south_terrace",
+      "title": "Building B-C NW Bastion (+6.54 m) vs Circular Plaza South Terrace True Height (Z=11.1 m, dZ=-3.46 m)",
+      "lidar_evidence": {
+        "nw_bastion": {
+          "id": "res_lidar_13",
+          "kind": "lidar_higher_than_forma",
+          "zone": "building_b_old_temple",
+          "area_m2": 176.0,
+          "bbox_xy_m": [
+            7.0,
+            30.0,
+            3.0,
+            24.0
+          ],
+          "centroid_xy_m": [
+            18.5,
+            13.5
+          ],
+          "mean_dz_m": 6.54,
+          "p90_abs_dz_m": 12.51,
+          "mean_z_lidar_m": 17.38,
+          "mean_z_forma_m": 10.84
+        },
+        "cp_south_terrace": {
+          "id": "res_forma_22",
+          "kind": "forma_higher_than_lidar",
+          "zone": "perimeter_valley_slope",
+          "area_m2": 150.0,
+          "bbox_xy_m": [
+            36.0,
+            62.0,
+            -22.0,
+            -12.0
+          ],
+          "centroid_xy_m": [
+            49.0,
+            -17.0
+          ],
+          "mean_dz_m": -3.46,
+          "p90_abs_dz_m": 4.12,
+          "mean_z_lidar_m": 11.14,
+          "mean_z_forma_m": 14.6
+        }
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 14] enclosed with the construction of new gallery segments; the height of the building increases, and a centered staircase, the Circular Plaza Staircase, is built, ascending into the east face of the building from the west end of the Circular Plaza. The Circular Plaza Staircase is built together with th",
+        "[kembel_2008_chavin_architecture Page 15] Chav\u00edn de Hu\u00e1ntar\u2019s monumental center. For example, the second phases of Building A and Building B are part of one larger phase that spans and connects the two buildings within the Expansion Stage. Additionally, the Circular Plaza Terrace blocks the early monumental north-facing entrance to the doub"
+      ],
+      "root_cause": "kembel_phased_reorientation",
+      "root_cause_conf": 0.61,
+      "v2_3d_action": "revise_above_ground_massing",
+      "v2_3d_action_conf": 0.99,
+      "v2_impact_score": 2.11
+    },
+    {
+      "id": "anom_10_lanzon_corridor_slope_taper_and_modal_band",
+      "title": "Lanzon Corridor Gentle Westward Slope (13.88 -> 13.72 m), Taper (1.00 -> 0.89 m -> 177-191 Hz) & Northern Cruciform Bench",
+      "lidar_evidence": {
+        "width_west_m": 0.875,
+        "width_east_m": 0.937,
+        "modal_hz_band": [
+          181.4,
+          194.3
+        ],
+        "arms_m": {
+          "west_min_x": -2.897,
+          "north_max_y": 3.262,
+          "south_min_y": -2.131
+        }
+      },
+      "literature_quotes": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics Page 19] und energy wavelengths of consonant proportions with architectural dimensions. These architectural modal resonances are acoustic vibratory frequencies reinforced by the cyclical reflection of sound between parallel surfaces, thus \u201ctuned\u201d by the spatial dimension. To predict a spatial modal resonance",
+        "[kolar_et_al_2012_chavin_pututus_acoustics Page 19] oth clay plaster covering would be limited to sound frequencies having wavelengths of the same sizes as the unplastered surface irregularities. The differences in height and depth of mortar details and stones, typically from less than 1 cm to around 60 cm, equal a range of frequencies from about 560"
+      ],
+      "root_cause": "acoustic_hydraulic_engineering",
+      "root_cause_conf": 0.83,
+      "v2_3d_action": "refine_subterranean_topology",
+      "v2_3d_action_conf": 0.57,
+      "v2_impact_score": 1.7
+    },
+    {
+      "id": "anom_12_reused_carved_art_and_portal_iconography",
+      "title": "In-Situ Reused Carved Stones (60x21 cm Intertwined Snakes in Upper Portada), Incised Circular Plaza Orthostats & Winged-Deity Lintel",
+      "lidar_evidence": {
+        "circular_plaza_diameter_m": 21.8,
+        "portal_columns": 2
+      },
+      "literature_quotes": [
+        "[kembel_2008_chavin_architecture Page 17] the Black and White Portal and the Black and White Staircase, are constructed of fine, largely granite, highly worked and sometimes decorated stonework. In sum, the early phases of the sequence are characterized by high-volume, high-area constructions that contain galleries elaborate in forms and fe",
+        "[kembel_2008_chavin_architecture Page 24] Hanging Staircases Another prominent component of site use at Chav\u00edn de Hu\u00e1ntar is a set of hanging staircases, staircases that descend internally through the buildings and open to exterior faces well above ground level (figure 2.22). Six hanging staircases are evident at Chav\u00edn de Hu\u00e1ntar, built in"
+      ],
+      "root_cause": "kembel_phased_reorientation",
+      "root_cause_conf": 0.48,
+      "v2_3d_action": "add_sculptural_craft_relief",
+      "v2_3d_action_conf": 0.99,
+      "v2_impact_score": 1.68
+    }
+  ],
+  "pass3_v2_generation_patches": [
+    {
+      "id": "patch_03_bldgB_bastion_and_cp_terrace_calibration",
+      "linked_anomalies": [
+        "anom_08_bldgB_north_bastion_and_cp_south_terrace",
+        "anom_02_cyark_lanzon_subcluster_offset"
+      ],
+      "description": "Add Building B-C NW Bastion massing (X=[7,30], Y=[4,23], Z=17.6m) hugging the Circular Plaza NW quadrant, lower Circular Plaza South Terrace cap from Z=14.6m to exact LiDAR Z=11.15m (preserving Caracolas Gallery below at Z=8.5..10.5m), and retain the verified (-6.20m, +17.93m) forensic registration alignment locking the 4.5m Lanzon central oracle duct onto the Circular Plaza Staircase.",
+      "target_metric_reduction": "Eliminates Clusters #6 (+6.5m) and #11 (-3.5m) and locks exact 3.17 m Circular Plaza river-isolation depth",
+      "target_stage": "forma_v2_geometry_patch",
+      "target_stage_conf": 1.0,
+      "evidence_strength": 2.33
+    },
+    {
+      "id": "patch_02_east_terrace_and_plaza_mayor_reorientation",
+      "linked_anomalies": [
+        "anom_01_stage_azimuth_rotation",
+        "anom_05_plaza_mayor_lateral_mounds_open_east",
+        "anom_06_east_terrace_stepdown_west_shift"
+      ],
+      "description": "Rotate the Black-and-White-Stage East Area & Plaza Mayor complex clockwise by -4.50 deg (matching LiDAR coherence 0.668 vs +1.30 deg Lanzon = 5.80 deg Kembel reorientation); shift East Terrace retaining wall & monumental axial staircase 6m west to X=90..96m; add full-length North (Z=3.7m) and South (Z=2.4m) Plaza Mayor framing platforms; and extend the inner sunken Square Court to X=134..184m (Z=-2.35m) with open eastern Mosna River prospect.",
+      "target_metric_reduction": "Eliminates Clusters #2 (+5.2m), #3 (-4.8m), #4 (+3.8m), #9 (-2.5m) & physically embeds Kembel's Black-and-White-Stage axis shift",
+      "target_stage": "forma_v2_geometry_patch",
+      "target_stage_conf": 1.0,
+      "evidence_strength": 2.09
+    },
+    {
+      "id": "patch_04_unmodeled_galleries_seams_and_sloped_lanzon",
+      "linked_anomalies": [
+        "anom_09_blocked_escalinata_and_missing_galleries",
+        "anom_10_lanzon_corridor_slope_taper_and_modal_band",
+        "anom_14_vertical_vent_and_drainage_continuity"
+      ],
+      "description": "Add blocked Escalinata double staircase gallery (showing Circular Plaza Terrace abutment seam!), Portada Gallery (with 60x21cm snake carving niche), Alacenas & Murcielagos high-level gallery doorway, vertical roof-to-canal drainage drop shafts through Building A, and refine Lanzon central corridor with true gentle westward floor slope (13.88->13.72m), width taper (1.00->0.89m), stepped lintel beams, and north cruciform bench.",
+      "target_metric_reduction": "Encodes Kembel's stratigraphic construction seams and exact 177-191 Hz Lanzon corridor acoustics directly in strict-manifold Forma",
+      "target_stage": "forma_v2_geometry_patch",
+      "target_stage_conf": 1.0,
+      "evidence_strength": 1.1
+    },
+    {
+      "id": "patch_01_bldgA_central_summit_and_AB_bridge",
+      "linked_anomalies": [
+        "anom_03_bldgA_central_summit_inversion",
+        "anom_04_bldgA_B_expansion_connector",
+        "anom_07_bldgA_east_facade_and_bw_portal_projection"
+      ],
+      "description": "Reshape Building A crown to single central High MA summit (X=[22,46], Y=[-68,-46], Z=26.8m) lowering north/south shoulders to Z=22.6m; add the Expansion-Stage Building A-B connecting mass (X=[-2,50], Y=[-36,-15], Z=21.2m) bridging the NW Circular Plaza flank; and extend Building A's battered east facade fore-terrace to X=61.5m (Z=13.4m) with recessed Black & White Portal.",
+      "target_metric_reduction": "Eliminates Top Clusters #1 (+7.9m), #5 (+5.1m), #7 (-3.5m), #8 (+4.0m), #10 (-3.8m) -> expected MAE drop from 1.85m to <0.95m",
+      "target_stage": "forma_v2_geometry_patch",
+      "target_stage_conf": 1.0,
+      "evidence_strength": 1.0
+    },
+    {
+      "id": "patch_05_alignment_registers_and_sculpted_craft_textures",
+      "linked_anomalies": [
+        "anom_11_alignment_registers_tenons_and_coarse_to_fine",
+        "anom_12_reused_carved_art_and_portal_iconography"
+      ],
+      "description": "Encode Kembel's 3 site-wide horizontal masonry alignment registers (Alignment 1 Murcielagos, Alignment 2 Tenon-Head/Laberintos Pegs, Alignment 3 Coarse-to-Fine Transition) via procedural alternating thick-and-thin ashlar textures, sculpted tenon heads, incised feline/processional Circular Plaza orthostat relief normals, carved Lanzon monolith granite relief, polished black-limestone/white-granite portal columns & winged-deity lintel, and reused 60x21cm snake block in Upper Portada.",
+      "target_metric_reduction": "Upgrades clay blocking to museum-grade OpenPBR / Blender Cavity-AO textured stonework grounded in Kembel (2008)",
+      "target_stage": "texture_and_relief_stage",
+      "target_stage_conf": 1.0,
+      "evidence_strength": 0.87
+    },
+    {
+      "id": "patch_06_archaeoacoustic_and_chronology_sim_contract",
+      "linked_anomalies": [
+        "anom_13_three_channel_pututu_precedence_and_river_masking",
+        "anom_01_stage_azimuth_rotation",
+        "anom_10_lanzon_corridor_slope_taper_and_modal_band"
+      ],
+      "description": "Populate blueprint + anchors metadata with per-stage visibility groups (Stages 1-4 toggleable in Godot 4) and physical archaeoacoustic parameters: 3.6:1 central duct vs 1.6:1 side duct impulse filters (precedence effect), 170-191 Hz corridor modal resonance, >560 Hz mortar scattering (RT < 1 s), 3.15 m Circular Plaza river-noise attenuation zone, and 6-second Shallapa cliff echo for exterior pututu blasts.",
+      "target_metric_reduction": "Directly bridges Phase 2 geometry into Phase 4 archaeoacoustic synthesis and interactive Godot 4 exploration",
+      "target_stage": "acoustic_and_sim_stage",
+      "target_stage_conf": 0.98,
+      "evidence_strength": 0.73
+    }
+  ]
+}

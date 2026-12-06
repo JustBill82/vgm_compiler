@@ -1,0 +1,95 @@
+VGM Compiler
+Copyright 2026 VGM Compiler Contributors
+
+This product includes, builds upon, or was calibrated/tuned against the
+following third-party works, external tools, and scientific LiDAR/TLS datasets:
+
+===============================================================================
+1. Core Software & Algorithmic Attributions
+===============================================================================
+
+- webgpu-virtual-mesh (Apache License 2.0)
+  Eric Florenzano, `ericflo/webgpu-virtual-mesh`
+  https://github.com/ericflo/webgpu-virtual-mesh
+  Portions of the Macro-Cluster DAG architecture and virtual-geometry concepts
+  in `tools/vgm/vgm_forge.cpp` are adapted from and extend this work under the
+  Apache License, Version 2.0.
+
+- Godot Engine GDExtension Interface (MIT License)
+  https://godotengine.org
+  Copyright (c) 2014-present Godot Engine contributors
+  Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur
+  `tools/vgm/gdextension_interface.h` is redistributed under the MIT License
+  with its original copyright header intact.
+
+- Paul Bourke Marching Cubes Lookup Tables
+  Paul Bourke, "Polygonising a scalar field"
+  https://paulbourke.net/geometry/polygonise/
+  Classic `EDGE_TABLE` and `TRI_TABLE` lookup tables used in
+  `tools/vgm/las_to_tsdf.cpp` and `tools/vgm/ray_tsdf.cpp`.
+
+===============================================================================
+2. External Tools Integrated (Not Vendored / Installed Separately)
+===============================================================================
+This repository contains pure-Python integration wrappers for the following
+external tools. Their source code and binaries are NOT redistributed here and
+remain governed by their own licenses:
+
+- Forma (MIT License)
+  https://github.com/wrong-nebula/forma
+  Copyright (c) 2026 wrong-nebula
+  Pure-Rust headless polyhedral B-rep/CSG modeling engine (`forma 0.4+`),
+  integrated via `vgm_core/forma_engine.py` and `tools/forma_to_game.py`.
+
+- vork (vork Preview License — source-available, not open source)
+  https://pypi.org/project/vork/
+  Copyright (c) 2026 Nullframe, Inc.
+  Optional GPU path-tracing engine (`vork 0.6+`), integrated via
+  `vgm_core/vork_engine.py`.
+
+===============================================================================
+3. Scientific LiDAR, TLS & Geospatial Datasets Used for Calibration & Tuning
+===============================================================================
+Raw scan files, point clouds, and non-commercial datasets are NOT redistributed
+in this repository (excluded via `.gitignore`). The compiler kernels, TSDF
+meshers, GDExtension streamer, and morphological detectors were tuned and
+validated against the following public/open-heritage datasets:
+
+- Skull Cave Terrestrial LiDAR (NASA TubeX, Whelley et al. 2021)
+  Riegl VZ-400 interior & exterior TLS point cloud, Lava Beds National Monument
+  DOI: https://doi.org/10.13016/oxyt-vg4c
+  URL: https://drum.lib.umd.edu/items/82fd3f60-f0a5-4df6-82ef-34d2aede4aed
+  License: US Public Domain
+
+- Skull Cave / Lava Beds Airborne LiDAR & 0.5 m DEMs (OpenTopography CA23_Williams)
+  Collection ID: OT.102024.32610.1
+  DOI: https://doi.org/10.5069/G9ST7N19
+  URL: https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.102024.32610.1
+  License: CC-BY-4.0
+
+- Chavín de Huántar Terrestrial LiDAR (OpenHeritage3D / CyArk)
+  Lanzón Gallery, subterranean canals, and ceremonial plazas (E57 multi-station TLS)
+  DOI: https://doi.org/10.26301/w54r-pb82
+  URL: https://openheritage3d.org/project.php?id=w54r-pb82
+  License: CC-BY-NC-SA (raw scan isolated locally; never redistributed)
+
+- Balcony House, Mesa Verde National Park Terrestrial LiDAR (OpenHeritage3D / CyArk)
+  Z+F 5010C multi-station terrestrial LiDAR
+  DOI: https://doi.org/10.26301/az9d-mx47
+  URL: https://openheritage3d.org/project.php?id=az9d-mx47
+  License: CC-BY-NC-SA (raw scan isolated locally; never redistributed)
+
+- Subterranean Mine Tunnel LiDAR & Multi-Fidelity Benchmark (Zenodo 18835599)
+  DOI: https://doi.org/10.5281/zenodo.18835599
+  URL: https://zenodo.org/records/18835599
+  License: CC-BY-4.0
+
+- Maya Lowlands Bare-Earth LiDAR Calibration & Environmental Masks
+  - OpenTopography `MX19_Inomata` (0.5 m bare-earth LiDAR; Aguada Fénix, Pomona,
+    Moral-Reforma & Usumacinta negative controls)
+  - NASA Goddard G-LiHT (`G-LiHT` 2011-2026) & OpenTopography `MX13E_Britton` /
+    `MX13W_Britton`
+  - INEGI (Instituto Nacional de Estadística y Geografía) 1:10,000 5 m bare-earth
+    *Terreno* LiDAR catalog
+  - Copernicus GLO-30 DEM, USGS 10 m DEM, UMD Hansen Global Forest Change
+    (`GFC-2024-v1.12`), and OpenStreetMap infrastructure layers

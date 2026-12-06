@@ -1,0 +1,1659 @@
+{
+  "schema_version": "usher_spatial_atoms_v1",
+  "document": {
+    "doc_id": "pg932_house_of_usher",
+    "source_url": "https://www.gutenberg.org/cache/epub/932/pg932.txt",
+    "raw_sha256": "f1093719bbbc8115a95fd0ed8e51ee9ed5c67ad94abf3229a2a96f8ed0762bf9",
+    "clean_sha256": "95d3911247def0cdfe3d733890ec59d5c7b87585ffe9c947285c4dd532377715",
+    "char_count": 43414
+  },
+  "extraction_audit": {
+    "fts5_candidate_sentences": 85,
+    "quarantined_non_physical_or_embedded_count": 37,
+    "verified_source_atoms": 42,
+    "jev_meta": {
+      "jev_engine": "jev-1.14.0",
+      "cache_hits": 85,
+      "api_calls": 0,
+      "fallback_used": false
+    },
+    "byte_for_byte_verification": "100% exact raw_text[char_start:char_end] == verbatim_quote"
+  },
+  "atom_index": {
+    "domain_bleak_walls_sedges_trees": 1,
+    "tarn_precipitous_brink_mirror": 2,
+    "tarn_inverted_reflection": 3,
+    "pestilent_vapor_atmosphere": 4,
+    "short_causeway_approach": 5,
+    "old_causeway_escape_sightline": 6,
+    "deep_dank_tarn_at_feet": 7,
+    "excessive_antiquity": 8,
+    "grey_walls_and_turrets_over_tarn": 9,
+    "clouds_press_upon_turrets": 10,
+    "fabric_intact_no_fallen_masonry": 11,
+    "discoloration_of_ages": 12,
+    "minute_fungi_eaves_webwork": 13,
+    "specious_totality_weathered_fabric": 14,
+    "hall_carvings_tapestries_ebony_floors": 15,
+    "studio_dark_draperies_tattered_furniture": 16,
+    "guest_chamber_tattered_draperies": 17,
+    "vault_copper_sheathing": 18,
+    "gothic_archway_entrance_hall": 19,
+    "dark_intricate_passages_to_studio": 20,
+    "interior_staircases": 21,
+    "studio_door_entry": 22,
+    "studio_large_and_lofty": 23,
+    "studio_vaulted_fretted_ceiling": 24,
+    "studio_remote_door_madeline": 25,
+    "numerous_vaults_within_main_walls": 26,
+    "subterranean_vault_directly_beneath_narrator": 27,
+    "vault_donjon_long_archway_approach": 28,
+    "vault_to_upper_apartments_ascent": 29,
+    "narrator_chamber_pacing_and_door": 30,
+    "studio_high_pointed_windows_black_oak": 31,
+    "studio_trellised_panes_encrimsoned_light": 32,
+    "vault_massive_iron_door": 33,
+    "narrator_chamber_door_entry": 34,
+    "narrator_chamber_operable_casements": 35,
+    "chamber_huge_antique_ebony_doors": 36,
+    "luminous_gaseous_exhalation": 37,
+    "subterranean_acoustic_transmission": 38,
+    "vault_iron_hinges_coppered_archway_acoustics": 39,
+    "barely_perceptible_zigzag_fissure": 40,
+    "blood_red_moon_through_fissure": 41,
+    "fissure_widening_walls_asunder_collapse": 42
+  },
+  "source_atoms": [
+    {
+      "key": "domain_bleak_walls_sedges_trees",
+      "para_id": 3,
+      "sent_id": 7,
+      "char_start": 1842,
+      "char_end": 1968,
+      "verbatim_quote": "upon the bleak walls--upon the vacant\r\neye-like windows--upon a few rank sedges--and upon a few white\r\ntrunks of decayed trees",
+      "verbatim_single_line": "upon the bleak walls--upon the vacant eye-like windows--upon a few rank sedges--and upon a few white trunks of decayed trees",
+      "category": "TOPOGRAPHY",
+      "constraint_type": "exterior_landscape_elements",
+      "summary": "Exterior domain comprises bleak walls, vacant eye-like windows, rank sedges, and white trunks of decayed trees.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "NON_PHYSICAL_OR_EMBEDDED",
+        "jev_category_confidence": 0.63,
+        "jev_spatial_specificity_norm": 0.5667,
+        "jev_noul_physical_fact": 0.38
+      },
+      "atom_id": 1
+    },
+    {
+      "key": "tarn_precipitous_brink_mirror",
+      "para_id": 3,
+      "sent_id": 12,
+      "char_start": 3139,
+      "char_end": 3232,
+      "verbatim_quote": "the precipitous brink of a black and lurid tarn that lay in\r\nunruffled lustre by the dwelling",
+      "verbatim_single_line": "the precipitous brink of a black and lurid tarn that lay in unruffled lustre by the dwelling",
+      "category": "TOPOGRAPHY",
+      "constraint_type": "tarn_datum_and_bank",
+      "summary": "Black, mirror-like ('unruffled lustre') tarn lies directly beside the dwelling below a precipitous shoreline brink.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "ACOUSTIC_OPTICAL",
+        "jev_category_confidence": 0.73,
+        "jev_spatial_specificity_norm": 0.62,
+        "jev_noul_physical_fact": 0.18
+      },
+      "atom_id": 2
+    },
+    {
+      "key": "tarn_inverted_reflection",
+      "para_id": 3,
+      "sent_id": 12,
+      "char_start": 3238,
+      "char_end": 3428,
+      "verbatim_quote": "gazed down--but with a\r\nshudder even more thrilling than before--upon the remodelled and\r\ninverted images of the grey sedge, and the ghastly tree-stems,\r\nand the vacant and eye-like windows.",
+      "verbatim_single_line": "gazed down--but with a shudder even more thrilling than before--upon the remodelled and inverted images of the grey sedge, and the ghastly tree-stems, and the vacant and eye-like windows.",
+      "category": "ACOUSTIC_OPTICAL",
+      "constraint_type": "tarn_reflection_corridor",
+      "summary": "Observer at tarn brink/causeway sees inverted mirror reflection of grey sedge, white decayed tree-stems, and front vacant eye-like windows in tarn.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "ACOUSTIC_OPTICAL",
+        "jev_category_confidence": 0.73,
+        "jev_spatial_specificity_norm": 0.62,
+        "jev_noul_physical_fact": 0.18
+      },
+      "atom_id": 3
+    },
+    {
+      "key": "pestilent_vapor_atmosphere",
+      "para_id": 6,
+      "sent_id": 28,
+      "char_start": 7013,
+      "char_end": 7173,
+      "verbatim_quote": "reeked up from the decayed trees, and the grey wall,\r\nand the silent tarn--a pestilent and mystic vapour, dull,\r\nsluggish, faintly discernible, and leaden-hued.",
+      "verbatim_single_line": "reeked up from the decayed trees, and the grey wall, and the silent tarn--a pestilent and mystic vapour, dull, sluggish, faintly discernible, and leaden-hued.",
+      "category": "ACOUSTIC_OPTICAL",
+      "constraint_type": "ambient_vapor_optical",
+      "summary": "Dull, sluggish, leaden-hued vapor rises from decayed trees, grey wall, and silent tarn.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "TOPOGRAPHY",
+        "jev_category_confidence": 0.68,
+        "jev_spatial_specificity_norm": 0.51,
+        "jev_noul_physical_fact": 0.1
+      },
+      "atom_id": 4
+    },
+    {
+      "key": "short_causeway_approach",
+      "para_id": 8,
+      "sent_id": 38,
+      "char_start": 8341,
+      "char_end": 8384,
+      "verbatim_quote": "I rode over a short causeway to the\r\nhouse.",
+      "verbatim_single_line": "I rode over a short causeway to the house.",
+      "category": "TOPOGRAPHY",
+      "constraint_type": "causeway_approach",
+      "summary": "A short causeway/bridge provides mounted and pedestrian access across the tarn/basin to the front of the house.",
+      "epistemic_confidence": 0.744,
+      "jev_audit": {
+        "jev_primary_category": "TOPOGRAPHY",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.61,
+        "jev_noul_physical_fact": 0.39
+      },
+      "atom_id": 5
+    },
+    {
+      "key": "old_causeway_escape_sightline",
+      "para_id": 57,
+      "sent_id": 241,
+      "char_start": 43346,
+      "char_end": 43610,
+      "verbatim_quote": "The storm was still abroad in all its wrath as I found myself\r\ncrossing the old causeway.  Suddenly there shot along the path a\r\nwild light, and I turned to see whence a gleam so unusual could\r\nhave issued; for the vast house and its shadows were alone behind\r\nme.",
+      "verbatim_single_line": "The storm was still abroad in all its wrath as I found myself crossing the old causeway. Suddenly there shot along the path a wild light, and I turned to see whence a gleam so unusual could have issued; for the vast house and its shadows were alone behind me.",
+      "category": "TOPOGRAPHY",
+      "constraint_type": "causeway_back_sightline",
+      "summary": "From the old causeway looking back, the front facade of the vast house sits directly behind the path with unobstructed sightline to the fissure.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "TOPOGRAPHY",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.4033,
+        "jev_noul_physical_fact": 0.11
+      },
+      "atom_id": 6
+    },
+    {
+      "key": "deep_dank_tarn_at_feet",
+      "para_id": 57,
+      "sent_id": 243,
+      "char_start": 44157,
+      "char_end": 44265,
+      "verbatim_quote": "the deep and dank tarn at my feet\r\nclosed sullenly and silently over the fragments of the \"House of\r\nUsher\".",
+      "verbatim_single_line": "the deep and dank tarn at my feet closed sullenly and silently over the fragments of the \"House of Usher\".",
+      "category": "TOPOGRAPHY",
+      "constraint_type": "tarn_depth_and_adjacency",
+      "summary": "Deep, dank tarn abuts the causeway edge and front base of the house deeply enough to submerge collapsed masonry fragments.",
+      "epistemic_confidence": 0.832,
+      "jev_audit": {
+        "jev_primary_category": "STRUCTURAL_FAILURE",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.77,
+        "jev_noul_physical_fact": 0.39
+      },
+      "atom_id": 7
+    },
+    {
+      "key": "excessive_antiquity",
+      "para_id": 7,
+      "sent_id": 30,
+      "char_start": 7292,
+      "char_end": 7359,
+      "verbatim_quote": "Its\r\nprincipal feature seemed to be that of an excessive antiquity.",
+      "verbatim_single_line": "Its principal feature seemed to be that of an excessive antiquity.",
+      "category": "MASSING",
+      "constraint_type": "architectural_period",
+      "summary": "Principal architectural character is excessive feudal/Gothic antiquity.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "MASSING",
+        "jev_category_confidence": 0.75,
+        "jev_spatial_specificity_norm": 0.3267,
+        "jev_noul_physical_fact": 0.49
+      },
+      "atom_id": 8
+    },
+    {
+      "key": "grey_walls_and_turrets_over_tarn",
+      "para_id": 14,
+      "sent_id": 83,
+      "char_start": 15356,
+      "char_end": 15452,
+      "verbatim_quote": "the physique of the grey walls and turrets, and\r\nof the dim tarn into which they all looked down",
+      "verbatim_single_line": "the physique of the grey walls and turrets, and of the dim tarn into which they all looked down",
+      "category": "MASSING",
+      "constraint_type": "massing_grey_walls_turrets",
+      "summary": "Mansion massing features grey masonry walls and turrets overlooking the dim tarn.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "NON_PHYSICAL_OR_EMBEDDED",
+        "jev_category_confidence": 0.63,
+        "jev_spatial_specificity_norm": 0.4767,
+        "jev_noul_physical_fact": 0.23
+      },
+      "atom_id": 9
+    },
+    {
+      "key": "clouds_press_upon_turrets",
+      "para_id": 42,
+      "sent_id": 187,
+      "char_start": 33758,
+      "char_end": 33856,
+      "verbatim_quote": "the exceeding density of the clouds\r\n(which hung so low as to press upon the turrets of the house)",
+      "verbatim_single_line": "the exceeding density of the clouds (which hung so low as to press upon the turrets of the house)",
+      "category": "MASSING",
+      "constraint_type": "turret_crown_massing",
+      "summary": "Roofline terminates in elevated turrets rising above the main facade cornice.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "STRUCTURAL_FAILURE",
+        "jev_category_confidence": 0.45,
+        "jev_spatial_specificity_norm": 0.56,
+        "jev_noul_physical_fact": 0.36
+      },
+      "atom_id": 10
+    },
+    {
+      "key": "fabric_intact_no_fallen_masonry",
+      "para_id": 7,
+      "sent_id": 34,
+      "char_start": 7564,
+      "char_end": 7751,
+      "verbatim_quote": "No portion of the masonry had fallen; and there\r\nappeared to be a wild inconsistency between its still perfect\r\nadaptation of parts, and the crumbling condition of the\r\nindividual stones.",
+      "verbatim_single_line": "No portion of the masonry had fallen; and there appeared to be a wild inconsistency between its still perfect adaptation of parts, and the crumbling condition of the individual stones.",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "ashlar_adaptation_vs_crumbling",
+      "summary": "All masonry remains standing in tight geometric lock ('perfect adaptation of parts') despite individual porous, crumbling weathered stones.",
+      "epistemic_confidence": 0.81,
+      "jev_audit": {
+        "jev_primary_category": "MATERIAL_DECAY",
+        "jev_category_confidence": 0.91,
+        "jev_spatial_specificity_norm": 0.76,
+        "jev_noul_physical_fact": 0.49
+      },
+      "atom_id": 11
+    },
+    {
+      "key": "discoloration_of_ages",
+      "para_id": 7,
+      "sent_id": 31,
+      "char_start": 7361,
+      "char_end": 7402,
+      "verbatim_quote": "The discoloration of ages had been great.",
+      "verbatim_single_line": "The discoloration of ages had been great.",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "exterior_stone_discoloration",
+      "summary": "Heavy age-driven discoloration across the grey exterior stonework.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "MATERIAL_DECAY",
+        "jev_category_confidence": 0.81,
+        "jev_spatial_specificity_norm": 0.4233,
+        "jev_noul_physical_fact": 0.41
+      },
+      "atom_id": 12
+    },
+    {
+      "key": "minute_fungi_eaves_webwork",
+      "para_id": 7,
+      "sent_id": 32,
+      "char_start": 7404,
+      "char_end": 7500,
+      "verbatim_quote": "Minute fungi\r\noverspread the whole exterior, hanging in a fine tangled web-work\r\nfrom the eaves.",
+      "verbatim_single_line": "Minute fungi overspread the whole exterior, hanging in a fine tangled web-work from the eaves.",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "exterior_fungi_eaves",
+      "summary": "Minute fungi overspread the exterior masonry and hang in fine tangled web-work from the eaves.",
+      "epistemic_confidence": 0.776,
+      "jev_audit": {
+        "jev_primary_category": "MATERIAL_DECAY",
+        "jev_category_confidence": 0.99,
+        "jev_spatial_specificity_norm": 0.68,
+        "jev_noul_physical_fact": 0.37
+      },
+      "atom_id": 13
+    },
+    {
+      "key": "specious_totality_weathered_fabric",
+      "para_id": 7,
+      "sent_id": 35,
+      "char_start": 7781,
+      "char_end": 7951,
+      "verbatim_quote": "reminded me of\r\nthe specious totality of old wood-work which has rotted for long\r\nyears in some neglected vault, with no disturbance from the\r\nbreath of the external air.",
+      "verbatim_single_line": "reminded me of the specious totality of old wood-work which has rotted for long years in some neglected vault, with no disturbance from the breath of the external air.",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "friable_mortarless_cohesion",
+      "summary": "Masonry cohesion behaves like dry-rotted undisturbed woodwork: brittle, mortar-starved, friable joints holding shape only until disturbed.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "MATERIAL_DECAY",
+        "jev_category_confidence": 0.8,
+        "jev_spatial_specificity_norm": 0.5033,
+        "jev_noul_physical_fact": 0.07
+      },
+      "atom_id": 14
+    },
+    {
+      "key": "hall_carvings_tapestries_ebony_floors",
+      "para_id": 8,
+      "sent_id": 42,
+      "char_start": 8785,
+      "char_end": 8955,
+      "verbatim_quote": "the carvings of the ceilings,\r\nthe sombre tapestries of the walls, the ebony blackness of the\r\nfloors, and the phantasmagoric armorial trophies which rattled as\r\nI strode",
+      "verbatim_single_line": "the carvings of the ceilings, the sombre tapestries of the walls, the ebony blackness of the floors, and the phantasmagoric armorial trophies which rattled as I strode",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "interior_passage_materials",
+      "summary": "Passages/hall feature carved ceilings, sombre wall tapestries, ebony-black floors, and rattling armorial trophies.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "NON_PHYSICAL_OR_EMBEDDED",
+        "jev_category_confidence": 0.51,
+        "jev_spatial_specificity_norm": 0.5667,
+        "jev_noul_physical_fact": 0.06
+      },
+      "atom_id": 15
+    },
+    {
+      "key": "studio_dark_draperies_tattered_furniture",
+      "para_id": 9,
+      "sent_id": 51,
+      "char_start": 9993,
+      "char_end": 10102,
+      "verbatim_quote": "Dark draperies\r\nhung upon the walls.  The general furniture was profuse,\r\ncomfortless, antique, and tattered.",
+      "verbatim_single_line": "Dark draperies hung upon the walls. The general furniture was profuse, comfortless, antique, and tattered.",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "studio_wall_draperies",
+      "summary": "Studio walls carry dark draperies with profuse, antique, tattered furniture.",
+      "epistemic_confidence": 0.7167,
+      "jev_audit": {
+        "jev_primary_category": "MATERIAL_DECAY",
+        "jev_category_confidence": 0.94,
+        "jev_spatial_specificity_norm": 0.6367,
+        "jev_noul_physical_fact": 0.25
+      },
+      "atom_id": 16
+    },
+    {
+      "key": "guest_chamber_tattered_draperies",
+      "para_id": 39,
+      "sent_id": 173,
+      "char_start": 31515,
+      "char_end": 31654,
+      "verbatim_quote": "the dark and tattered\r\ndraperies, which, tortured into motion by the breath of a rising\r\ntempest, swayed fitfully to and fro upon the walls",
+      "verbatim_single_line": "the dark and tattered draperies, which, tortured into motion by the breath of a rising tempest, swayed fitfully to and fro upon the walls",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "narrator_chamber_draperies",
+      "summary": "Narrator's sleeping apartment has dark tattered wall draperies stirred by storm drafts.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "MATERIAL_DECAY",
+        "jev_category_confidence": 0.48,
+        "jev_spatial_specificity_norm": 0.5833,
+        "jev_noul_physical_fact": 0.09
+      },
+      "atom_id": 17
+    },
+    {
+      "key": "vault_copper_sheathing",
+      "para_id": 36,
+      "sent_id": 152,
+      "char_start": 28463,
+      "char_end": 28595,
+      "verbatim_quote": "a portion of its floor,\r\nand the whole interior of a long archway through which we reached\r\nit, were carefully sheathed with copper.",
+      "verbatim_single_line": "a portion of its floor, and the whole interior of a long archway through which we reached it, were carefully sheathed with copper.",
+      "category": "MATERIAL_DECAY",
+      "constraint_type": "subterranean_copper_sheathing",
+      "summary": "Portion of subterranean vault floor and the entire interior of its long approach archway are sheathed with copper.",
+      "epistemic_confidence": 0.785,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 0.58,
+        "jev_spatial_specificity_norm": 0.93,
+        "jev_noul_physical_fact": 0.47
+      },
+      "atom_id": 18
+    },
+    {
+      "key": "gothic_archway_entrance_hall",
+      "para_id": 8,
+      "sent_id": 39,
+      "char_start": 8426,
+      "char_end": 8468,
+      "verbatim_quote": "I entered the\r\nGothic archway of the hall.",
+      "verbatim_single_line": "I entered the Gothic archway of the hall.",
+      "category": "APERTURE",
+      "constraint_type": "entrance_gothic_archway",
+      "summary": "Causeway terminates at the Gothic archway portal opening into the entrance hall.",
+      "epistemic_confidence": 0.7015,
+      "jev_audit": {
+        "jev_primary_category": "APERTURE",
+        "jev_category_confidence": 0.92,
+        "jev_spatial_specificity_norm": 0.63,
+        "jev_noul_physical_fact": 0.22
+      },
+      "atom_id": 19
+    },
+    {
+      "key": "dark_intricate_passages_to_studio",
+      "para_id": 8,
+      "sent_id": 40,
+      "char_start": 8505,
+      "char_end": 8616,
+      "verbatim_quote": "conducted me, in silence, through many dark and intricate\r\npassages in my progress to the studio of his master.",
+      "verbatim_single_line": "conducted me, in silence, through many dark and intricate passages in my progress to the studio of his master.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "hall_to_studio_passages",
+      "summary": "Dark, intricate interior passages connect the entrance hall toward Roderick Usher's studio.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.4867,
+        "jev_noul_physical_fact": 0.16
+      },
+      "atom_id": 20
+    },
+    {
+      "key": "interior_staircases",
+      "para_id": 8,
+      "sent_id": 43,
+      "char_start": 9210,
+      "char_end": 9271,
+      "verbatim_quote": "On one of the staircases, I met the physician of\r\nthe family.",
+      "verbatim_single_line": "On one of the staircases, I met the physician of the family.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "interior_staircases_elevation",
+      "summary": "Interior traversal from entrance hall to Roderick's studio ascends via at least one enclosed staircase.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 0.99,
+        "jev_spatial_specificity_norm": 0.44,
+        "jev_noul_physical_fact": 0.22
+      },
+      "atom_id": 21
+    },
+    {
+      "key": "studio_door_entry",
+      "para_id": 8,
+      "sent_id": 46,
+      "char_start": 9409,
+      "char_end": 9489,
+      "verbatim_quote": "The valet now threw open a door and\r\nushered me into the presence of his master.",
+      "verbatim_single_line": "The valet now threw open a door and ushered me into the presence of his master.",
+      "category": "APERTURE",
+      "constraint_type": "studio_entry_door",
+      "summary": "A threshold door separates the upper passage/stair landing from Roderick's studio.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "APERTURE",
+        "jev_category_confidence": 0.56,
+        "jev_spatial_specificity_norm": 0.3433,
+        "jev_noul_physical_fact": 0.09
+      },
+      "atom_id": 22
+    },
+    {
+      "key": "studio_large_and_lofty",
+      "para_id": 9,
+      "sent_id": 47,
+      "char_start": 9493,
+      "char_end": 9551,
+      "verbatim_quote": "The room in which I found myself was very large and lofty.",
+      "verbatim_single_line": "The room in which I found myself was very large and lofty.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "studio_scale_lofty",
+      "summary": "Roderick's studio is a very large, lofty chamber.",
+      "epistemic_confidence": 0.7012,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.5867,
+        "jev_noul_physical_fact": 0.19
+      },
+      "atom_id": 23
+    },
+    {
+      "key": "studio_vaulted_fretted_ceiling",
+      "para_id": 9,
+      "sent_id": 49,
+      "char_start": 9858,
+      "char_end": 9991,
+      "verbatim_quote": "the eye, however,\r\nstruggled in vain to reach the remoter angles of the chamber, or\r\nthe recesses of the vaulted and fretted ceiling.",
+      "verbatim_single_line": "the eye, however, struggled in vain to reach the remoter angles of the chamber, or the recesses of the vaulted and fretted ceiling.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "studio_vaulted_ceiling",
+      "summary": "Studio spans wide/deep proportions with a high vaulted and fretted ceiling whose recesses lie in shadow.",
+      "epistemic_confidence": 0.6703,
+      "jev_audit": {
+        "jev_primary_category": "ACOUSTIC_OPTICAL",
+        "jev_category_confidence": 0.75,
+        "jev_spatial_specificity_norm": 0.7033,
+        "jev_noul_physical_fact": 0.14
+      },
+      "atom_id": 24
+    },
+    {
+      "key": "studio_remote_door_madeline",
+      "para_id": 15,
+      "sent_id": 86,
+      "char_start": 16073,
+      "char_end": 16227,
+      "verbatim_quote": "the lady Madeline (for so was\r\nshe called) passed slowly through a remote portion of the\r\napartment, and, without having noticed my presence, disappeared.",
+      "verbatim_single_line": "the lady Madeline (for so was she called) passed slowly through a remote portion of the apartment, and, without having noticed my presence, disappeared.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "studio_secondary_exit",
+      "summary": "A remote portion of the studio opens to a secondary interior door/corridor.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 0.89,
+        "jev_spatial_specificity_norm": 0.3333,
+        "jev_noul_physical_fact": 0.09
+      },
+      "atom_id": 25
+    },
+    {
+      "key": "numerous_vaults_within_main_walls",
+      "para_id": 35,
+      "sent_id": 145,
+      "char_start": 26979,
+      "char_end": 27048,
+      "verbatim_quote": "in one of the\r\nnumerous vaults within the main walls of the building.",
+      "verbatim_single_line": "in one of the numerous vaults within the main walls of the building.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "vaults_within_main_footprint",
+      "summary": "Subterranean vaults sit strictly inside the structural footprint of the main masonry walls.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 0.88,
+        "jev_spatial_specificity_norm": 0.5633,
+        "jev_noul_physical_fact": 0.15
+      },
+      "atom_id": 26
+    },
+    {
+      "key": "subterranean_vault_directly_beneath_narrator",
+      "para_id": 36,
+      "sent_id": 151,
+      "char_start": 28080,
+      "char_end": 28262,
+      "verbatim_quote": "was small, damp, and\r\nentirely without means of admission for light; lying, at great\r\ndepth, immediately beneath that portion of the building in which\r\nwas my own sleeping apartment.",
+      "verbatim_single_line": "was small, damp, and entirely without means of admission for light; lying, at great depth, immediately beneath that portion of the building in which was my own sleeping apartment.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "vault_beneath_narrator_chamber",
+      "summary": "Small, damp, lightless subterranean vault lies at great depth directly beneath the wing containing the narrator's sleeping apartment.",
+      "epistemic_confidence": 0.9452,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.9267,
+        "jev_noul_physical_fact": 0.57
+      },
+      "atom_id": 27
+    },
+    {
+      "key": "vault_donjon_long_archway_approach",
+      "para_id": 36,
+      "sent_id": 152,
+      "char_start": 28264,
+      "char_end": 28413,
+      "verbatim_quote": "It had been used, apparently, in\r\nremote feudal times, for the worst purposes of a donjon-keep, and,\r\nin later days, as a place of deposit for powder",
+      "verbatim_single_line": "It had been used, apparently, in remote feudal times, for the worst purposes of a donjon-keep, and, in later days, as a place of deposit for powder",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "vault_donjon_powder_magazine",
+      "summary": "Vault is a former feudal donjon-keep converted to a powder magazine, reached via a long copper-lined archway.",
+      "epistemic_confidence": 0.785,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 0.58,
+        "jev_spatial_specificity_norm": 0.93,
+        "jev_noul_physical_fact": 0.47
+      },
+      "atom_id": 28
+    },
+    {
+      "key": "vault_to_upper_apartments_ascent",
+      "para_id": 37,
+      "sent_id": 159,
+      "char_start": 29684,
+      "char_end": 29819,
+      "verbatim_quote": "having secured the door\r\nof iron, made our way, with toil, into the scarcely less gloomy\r\napartments of the upper portion of the house.",
+      "verbatim_single_line": "having secured the door of iron, made our way, with toil, into the scarcely less gloomy apartments of the upper portion of the house.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "vault_to_upper_stair_ascent",
+      "summary": "A strenuous ascending stair/passageway links the deep subterranean iron vault door up to the upper-story apartments.",
+      "epistemic_confidence": 0.7515,
+      "jev_audit": {
+        "jev_primary_category": "ROOM_TOPOLOGY",
+        "jev_category_confidence": 0.83,
+        "jev_spatial_specificity_norm": 0.77,
+        "jev_noul_physical_fact": 0.25
+      },
+      "atom_id": 29
+    },
+    {
+      "key": "narrator_chamber_pacing_and_door",
+      "para_id": 39,
+      "sent_id": 177,
+      "char_start": 32497,
+      "char_end": 32546,
+      "verbatim_quote": "pacing rapidly\r\nto and fro through the apartment.",
+      "verbatim_single_line": "pacing rapidly to and fro through the apartment.",
+      "category": "ROOM_TOPOLOGY",
+      "constraint_type": "narrator_chamber_habitable_span",
+      "summary": "Narrator's sleeping apartment has clear walkable floor length suitable for pacing back and forth.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "NON_PHYSICAL_OR_EMBEDDED",
+        "jev_category_confidence": 0.92,
+        "jev_spatial_specificity_norm": 0.1467,
+        "jev_noul_physical_fact": 0.03
+      },
+      "atom_id": 30
+    },
+    {
+      "key": "studio_high_pointed_windows_black_oak",
+      "para_id": 9,
+      "sent_id": 48,
+      "char_start": 9553,
+      "char_end": 9697,
+      "verbatim_quote": "The windows were long, narrow, and pointed, and at so vast a\r\ndistance from the black oaken floor as to be altogether inaccessible\r\nfrom within.",
+      "verbatim_single_line": "The windows were long, narrow, and pointed, and at so vast a distance from the black oaken floor as to be altogether inaccessible from within.",
+      "category": "APERTURE",
+      "constraint_type": "studio_inaccessible_lancet_windows",
+      "summary": "Studio lancet windows are long, narrow, pointed, and set so high above the black oaken floor that they are unreachable from within (>= 2.60 m sill).",
+      "epistemic_confidence": 0.8892,
+      "jev_audit": {
+        "jev_primary_category": "APERTURE",
+        "jev_category_confidence": 0.92,
+        "jev_spatial_specificity_norm": 0.9467,
+        "jev_noul_physical_fact": 0.31
+      },
+      "atom_id": 31
+    },
+    {
+      "key": "studio_trellised_panes_encrimsoned_light",
+      "para_id": 9,
+      "sent_id": 49,
+      "char_start": 9699,
+      "char_end": 9777,
+      "verbatim_quote": "Feeble gleams of encrimsoned light made their way\r\nthrough the trellised panes",
+      "verbatim_single_line": "Feeble gleams of encrimsoned light made their way through the trellised panes",
+      "category": "ACOUSTIC_OPTICAL",
+      "constraint_type": "studio_crimson_trellised_glazing",
+      "summary": "Trellised lancet panes admit feeble crimson-tinted ('encrimsoned') light into the studio.",
+      "epistemic_confidence": 0.6703,
+      "jev_audit": {
+        "jev_primary_category": "ACOUSTIC_OPTICAL",
+        "jev_category_confidence": 0.75,
+        "jev_spatial_specificity_norm": 0.7033,
+        "jev_noul_physical_fact": 0.14
+      },
+      "atom_id": 32
+    },
+    {
+      "key": "vault_massive_iron_door",
+      "para_id": 36,
+      "sent_id": 154,
+      "char_start": 28597,
+      "char_end": 28752,
+      "verbatim_quote": "The door, of massive\r\niron, had been, also, similarly protected.  Its immense weight\r\ncaused an unusually sharp grating sound, as it moved upon its hinges.",
+      "verbatim_single_line": "The door, of massive iron, had been, also, similarly protected. Its immense weight caused an unusually sharp grating sound, as it moved upon its hinges.",
+      "category": "APERTURE",
+      "constraint_type": "vault_massive_iron_door",
+      "summary": "Subterranean vault is closed by a copper-protected massive iron door on heavy hinges that produces a sharp grating sound.",
+      "epistemic_confidence": 0.678,
+      "jev_audit": {
+        "jev_primary_category": "APERTURE",
+        "jev_category_confidence": 0.83,
+        "jev_spatial_specificity_norm": 0.65,
+        "jev_noul_physical_fact": 0.2
+      },
+      "atom_id": 33
+    },
+    {
+      "key": "narrator_chamber_door_entry",
+      "para_id": 40,
+      "sent_id": 180,
+      "char_start": 32732,
+      "char_end": 32806,
+      "verbatim_quote": "he\r\nrapped, with a gentle touch, at my door, and entered, bearing a\r\nlamp.",
+      "verbatim_single_line": "he rapped, with a gentle touch, at my door, and entered, bearing a lamp.",
+      "category": "APERTURE",
+      "constraint_type": "narrator_chamber_door",
+      "summary": "Narrator's chamber has an interior entry door from the upper hall/passage.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "APERTURE",
+        "jev_category_confidence": 0.37,
+        "jev_spatial_specificity_norm": 0.49,
+        "jev_noul_physical_fact": 0.09
+      },
+      "atom_id": 34
+    },
+    {
+      "key": "narrator_chamber_operable_casements",
+      "para_id": 41,
+      "sent_id": 184,
+      "char_start": 33341,
+      "char_end": 33416,
+      "verbatim_quote": "he hurried to one of the\r\ncasements, and threw it freely open to the storm.",
+      "verbatim_single_line": "he hurried to one of the casements, and threw it freely open to the storm.",
+      "category": "APERTURE",
+      "constraint_type": "narrator_chamber_casement",
+      "summary": "Unlike the studio's inaccessible high lancets, the narrator's chamber has reachable operable casement windows opening to the exterior storm.",
+      "epistemic_confidence": 0.6928,
+      "jev_audit": {
+        "jev_primary_category": "APERTURE",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.5933,
+        "jev_noul_physical_fact": 0.11
+      },
+      "atom_id": 35
+    },
+    {
+      "key": "chamber_huge_antique_ebony_doors",
+      "para_id": 56,
+      "sent_id": 235,
+      "char_start": 42591,
+      "char_end": 42715,
+      "verbatim_quote": "the huge antique panels to\r\nwhich the speaker pointed, threw slowly back, upon the instant,\r\ntheir ponderous and ebony jaws.",
+      "verbatim_single_line": "the huge antique panels to which the speaker pointed, threw slowly back, upon the instant, their ponderous and ebony jaws.",
+      "category": "APERTURE",
+      "constraint_type": "ponderous_ebony_double_doors",
+      "summary": "Ponderous, tall double antique ebony paneled doors open inward at the threshold of the climactic chamber.",
+      "epistemic_confidence": 0.7195,
+      "jev_audit": {
+        "jev_primary_category": "APERTURE",
+        "jev_category_confidence": 0.98,
+        "jev_spatial_specificity_norm": 0.66,
+        "jev_noul_physical_fact": 0.09
+      },
+      "atom_id": 36
+    },
+    {
+      "key": "luminous_gaseous_exhalation",
+      "para_id": 42,
+      "sent_id": 189,
+      "char_start": 34323,
+      "char_end": 34464,
+      "verbatim_quote": "glowing in the unnatural light of a faintly\r\nluminous and distinctly visible gaseous exhalation which hung\r\nabout and enshrouded the mansion.",
+      "verbatim_single_line": "glowing in the unnatural light of a faintly luminous and distinctly visible gaseous exhalation which hung about and enshrouded the mansion.",
+      "category": "ACOUSTIC_OPTICAL",
+      "constraint_type": "storm_luminous_exhalation",
+      "summary": "Faintly luminous gaseous exhalation/miasma shrouds the exterior walls and clouds during the tempest.",
+      "epistemic_confidence": 0.7108,
+      "jev_audit": {
+        "jev_primary_category": "ACOUSTIC_OPTICAL",
+        "jev_category_confidence": 0.97,
+        "jev_spatial_specificity_norm": 0.5933,
+        "jev_noul_physical_fact": 0.3
+      },
+      "atom_id": 37
+    },
+    {
+      "key": "subterranean_acoustic_transmission",
+      "para_id": 54,
+      "sent_id": 215,
+      "char_start": 40662,
+      "char_end": 40764,
+      "verbatim_quote": "I became aware of a distinct, hollow, metallic,\r\nand clangorous, yet apparently muffled reverberation.",
+      "verbatim_single_line": "I became aware of a distinct, hollow, metallic, and clangorous, yet apparently muffled reverberation.",
+      "category": "ACOUSTIC_OPTICAL",
+      "constraint_type": "vertical_acoustic_coupling",
+      "summary": "Hollow metallic muffled reverberations from the deep copper-sheathed vault transmit upward into the narrator's apartment directly above.",
+      "epistemic_confidence": 0.7192,
+      "jev_audit": {
+        "jev_primary_category": "ACOUSTIC_OPTICAL",
+        "jev_category_confidence": 0.98,
+        "jev_spatial_specificity_norm": 0.6567,
+        "jev_noul_physical_fact": 0.1
+      },
+      "atom_id": 38
+    },
+    {
+      "key": "vault_iron_hinges_coppered_archway_acoustics",
+      "para_id": 55,
+      "sent_id": 227,
+      "char_start": 41944,
+      "char_end": 42082,
+      "verbatim_quote": "the rending of her coffin,\r\nand the grating of the iron hinges of her prison, and her\r\nstruggles within the coppered archway of the vault!",
+      "verbatim_single_line": "the rending of her coffin, and the grating of the iron hinges of her prison, and her struggles within the coppered archway of the vault!",
+      "category": "ACOUSTIC_OPTICAL",
+      "constraint_type": "vault_archway_acoustic_source",
+      "summary": "Identifies the three physical subterranean acoustic sources: coffin timber, grating iron door hinges, and metallic resonance in the coppered archway.",
+      "epistemic_confidence": 0.65,
+      "jev_audit": {
+        "jev_primary_category": "NON_PHYSICAL_OR_EMBEDDED",
+        "jev_category_confidence": 0.69,
+        "jev_spatial_specificity_norm": 0.3833,
+        "jev_noul_physical_fact": 0.04
+      },
+      "atom_id": 39
+    },
+    {
+      "key": "barely_perceptible_zigzag_fissure",
+      "para_id": 7,
+      "sent_id": 37,
+      "char_start": 8120,
+      "char_end": 8314,
+      "verbatim_quote": "a barely perceptible fissure, which, extending\r\nfrom the roof of the building in front, made its way down the\r\nwall in a zigzag direction, until it became lost in the sullen\r\nwaters of the tarn.",
+      "verbatim_single_line": "a barely perceptible fissure, which, extending from the roof of the building in front, made its way down the wall in a zigzag direction, until it became lost in the sullen waters of the tarn.",
+      "category": "STRUCTURAL_FAILURE",
+      "constraint_type": "front_wall_zigzag_fissure",
+      "summary": "Barely perceptible zigzag fissure begins at the front roof ridge, descends the causeway-facing front masonry wall in a zigzag path, and terminates in the tarn waters (z <= 0.0 m).",
+      "epistemic_confidence": 0.9508,
+      "jev_audit": {
+        "jev_primary_category": "STRUCTURAL_FAILURE",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.9233,
+        "jev_noul_physical_fact": 0.62
+      },
+      "atom_id": 40
+    },
+    {
+      "key": "blood_red_moon_through_fissure",
+      "para_id": 57,
+      "sent_id": 242,
+      "char_start": 43612,
+      "char_end": 43856,
+      "verbatim_quote": "The radiance was that of the full, setting, and blood-red\r\nmoon which now shone vividly through that once barely-discernible\r\nfissure of which I have before spoken as extending from the roof\r\nof the building, in a zigzag direction, to the base.",
+      "verbatim_single_line": "The radiance was that of the full, setting, and blood-red moon which now shone vividly through that once barely-discernible fissure of which I have before spoken as extending from the roof of the building, in a zigzag direction, to the base.",
+      "category": "STRUCTURAL_FAILURE",
+      "constraint_type": "fissure_through_wall_backlit",
+      "summary": "Full setting blood-red moon shines directly through the widening zigzag fissure from behind the mansion toward the causeway observer.",
+      "epistemic_confidence": 0.8967,
+      "jev_audit": {
+        "jev_primary_category": "STRUCTURAL_FAILURE",
+        "jev_category_confidence": 0.91,
+        "jev_spatial_specificity_norm": 0.9367,
+        "jev_noul_physical_fact": 0.42
+      },
+      "atom_id": 41
+    },
+    {
+      "key": "fissure_widening_walls_asunder_collapse",
+      "para_id": 57,
+      "sent_id": 243,
+      "char_start": 43858,
+      "char_end": 44070,
+      "verbatim_quote": "While I\r\ngazed, this fissure rapidly widened--there came a fierce breath\r\nof the whirlwind--the entire orb of the satellite burst at once\r\nupon my sight--my brain reeled as I saw the mighty walls rushing\r\nasunder",
+      "verbatim_single_line": "While I gazed, this fissure rapidly widened--there came a fierce breath of the whirlwind--the entire orb of the satellite burst at once upon my sight--my brain reeled as I saw the mighty walls rushing asunder",
+      "category": "STRUCTURAL_FAILURE",
+      "constraint_type": "binary_collapse_state_toggle",
+      "summary": "Defines State 1 structural failure: the zigzag fissure splits the front fabric completely open under whirlwind loading as the mighty walls rush asunder into the tarn.",
+      "epistemic_confidence": 0.832,
+      "jev_audit": {
+        "jev_primary_category": "STRUCTURAL_FAILURE",
+        "jev_category_confidence": 1.0,
+        "jev_spatial_specificity_norm": 0.77,
+        "jev_noul_physical_fact": 0.39
+      },
+      "atom_id": 42
+    }
+  ],
+  "quarantined_embedded_or_non_physical": [
+    {
+      "para_id": 3,
+      "sent_id": 5,
+      "char_start": 1399,
+      "char_end": 1518,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.2367,
+      "jev_noul_physical_fact": 0.12,
+      "excerpt": "I know not how it was--but, with the first glimpse of the building, a sense of insufferable gloom pervaded my spirit."
+    },
+    {
+      "para_id": 3,
+      "sent_id": 7,
+      "char_start": 1735,
+      "char_end": 2190,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.5667,
+      "jev_noul_physical_fact": 0.38,
+      "excerpt": "I looked upon the scene before me--upon the mere house, and the simple landscape features of the domain--upon the bleak walls--upon the vaca"
+    },
+    {
+      "para_id": 3,
+      "sent_id": 11,
+      "char_start": 2595,
+      "char_end": 2860,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.0367,
+      "jev_noul_physical_fact": 0.09,
+      "excerpt": "I was forced to fall back upon the unsatisfactory conclusion, that while, beyond doubt, there are combinations of very simple natural object"
+    },
+    {
+      "para_id": 4,
+      "sent_id": 13,
+      "char_start": 3432,
+      "char_end": 3521,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.2333,
+      "jev_noul_physical_fact": 0.06,
+      "excerpt": "Nevertheless, in this mansion of gloom I now proposed to myself a sojourn of some weeks."
+    },
+    {
+      "para_id": 5,
+      "sent_id": 23,
+      "char_start": 5302,
+      "char_end": 6038,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.0433,
+      "jev_noul_physical_fact": 0.14,
+      "excerpt": "It was this deficiency, I considered, while running over in thought the perfect keeping of the character of the premises with the accredited"
+    },
+    {
+      "para_id": 6,
+      "sent_id": 24,
+      "char_start": 6042,
+      "char_end": 6200,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.2567,
+      "jev_noul_physical_fact": 0.09,
+      "excerpt": "I have said that the sole effect of my somewhat childish experiment--that of looking down within the tarn--had been to deepen the first sing"
+    },
+    {
+      "para_id": 7,
+      "sent_id": 29,
+      "char_start": 7177,
+      "char_end": 7290,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.2233,
+      "jev_noul_physical_fact": 0.35,
+      "excerpt": "Shaking off from my spirit what must have been a dream, I scanned more narrowly the real aspect of the building."
+    },
+    {
+      "para_id": 7,
+      "sent_id": 30,
+      "char_start": 7292,
+      "char_end": 7359,
+      "jev_category": "MASSING",
+      "jev_spatial_specificity_norm": 0.3267,
+      "jev_noul_physical_fact": 0.49,
+      "excerpt": "Its principal feature seemed to be that of an excessive antiquity."
+    },
+    {
+      "para_id": 8,
+      "sent_id": 42,
+      "char_start": 8750,
+      "char_end": 9208,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.5667,
+      "jev_noul_physical_fact": 0.06,
+      "excerpt": "While the objects around me--while the carvings of the ceilings, the sombre tapestries of the walls, the ebony blackness of the floors, and "
+    },
+    {
+      "para_id": 8,
+      "sent_id": 46,
+      "char_start": 9409,
+      "char_end": 9489,
+      "jev_category": "APERTURE",
+      "jev_spatial_specificity_norm": 0.3433,
+      "jev_noul_physical_fact": 0.09,
+      "excerpt": "The valet now threw open a door and ushered me into the presence of his master."
+    },
+    {
+      "para_id": 10,
+      "sent_id": 61,
+      "char_start": 11092,
+      "char_end": 11634,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.0133,
+      "jev_noul_physical_fact": 0.03,
+      "excerpt": "A cadaverousness of complexion; an eye large, liquid, and luminous beyond comparison; lips somewhat thin and very pallid, but of a surpassin"
+    },
+    {
+      "para_id": 10,
+      "sent_id": 63,
+      "char_start": 11822,
+      "char_end": 11945,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.09,
+      "jev_noul_physical_fact": 0.05,
+      "excerpt": "The now ghastly pallor of the skin, and the now miraculous lustre of the eye, above all things startled and even awed me."
+    },
+    {
+      "para_id": 14,
+      "sent_id": 83,
+      "char_start": 14908,
+      "char_end": 15518,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.4767,
+      "jev_noul_physical_fact": 0.23,
+      "excerpt": "He was enchained by certain superstitious impressions in regard to the dwelling which he tenanted, and whence, for many years, he had never "
+    },
+    {
+      "para_id": 15,
+      "sent_id": 86,
+      "char_start": 16057,
+      "char_end": 16227,
+      "jev_category": "ROOM_TOPOLOGY",
+      "jev_spatial_specificity_norm": 0.3333,
+      "jev_noul_physical_fact": 0.09,
+      "excerpt": "While he spoke, the lady Madeline (for so was she called) passed slowly through a remote portion of the apartment, and, without having notic"
+    },
+    {
+      "para_id": 15,
+      "sent_id": 89,
+      "char_start": 16440,
+      "char_end": 16748,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.17,
+      "jev_noul_physical_fact": 0.05,
+      "excerpt": "When a door, at length, closed upon her, my glance sought instinctively and eagerly the countenance of the brother--but he had buried his fa"
+    },
+    {
+      "para_id": 18,
+      "sent_id": 98,
+      "char_start": 18429,
+      "char_end": 18509,
+      "jev_category": "ACOUSTIC_OPTICAL",
+      "jev_spatial_specificity_norm": 0.2567,
+      "jev_noul_physical_fact": 0.04,
+      "excerpt": "An excited and highly distempered ideality threw a sulphureous lustre over all."
+    },
+    {
+      "para_id": 19,
+      "sent_id": 106,
+      "char_start": 19736,
+      "char_end": 19898,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.1033,
+      "jev_noul_physical_fact": 0.05,
+      "excerpt": "A small picture presented the interior of an immensely long and rectangular vault or tunnel, with low walls, smooth, white, and without inte"
+    },
+    {
+      "para_id": 22,
+      "sent_id": 119,
+      "char_start": 21859,
+      "char_end": 21931,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.0967,
+      "jev_noul_physical_fact": 0.04,
+      "excerpt": "Never seraph spread a pinion Over fabric half so fair."
+    },
+    {
+      "para_id": 24,
+      "sent_id": 121,
+      "char_start": 21986,
+      "char_end": 22338,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.4267,
+      "jev_noul_physical_fact": 0.05,
+      "excerpt": "Banners yellow, glorious, golden, On its roof did float and flow; (This--all this--was in the olden Time long ago) And every gentle air that"
+    },
+    {
+      "para_id": 26,
+      "sent_id": 123,
+      "char_start": 22394,
+      "char_end": 22648,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.1467,
+      "jev_noul_physical_fact": 0.02,
+      "excerpt": "Wanderers in that happy valley Through two luminous windows saw Spirits moving musically To a lute's well tuned law, Round about a throne, w"
+    },
+    {
+      "para_id": 28,
+      "sent_id": 126,
+      "char_start": 22805,
+      "char_end": 23173,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.2767,
+      "jev_noul_physical_fact": 0.03,
+      "excerpt": "And all with pearl and ruby glowing Was the fair palace door, Through which came flowing, flowing, flowing And sparkling evermore, A troop o"
+    },
+    {
+      "para_id": 32,
+      "sent_id": 131,
+      "char_start": 23662,
+      "char_end": 24038,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.5467,
+      "jev_noul_physical_fact": 0.04,
+      "excerpt": "And travellers now within that valley, Through the red-litten windows, see Vast forms that move fantastically To a discordant melody; While,"
+    },
+    {
+      "para_id": 33,
+      "sent_id": 136,
+      "char_start": 24673,
+      "char_end": 24792,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.4233,
+      "jev_noul_physical_fact": 0.34,
+      "excerpt": "The belief, however, was connected (as I have previously hinted) with the gray stones of the home of his forefathers."
+    },
+    {
+      "para_id": 34,
+      "sent_id": 143,
+      "char_start": 26207,
+      "char_end": 26461,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.0467,
+      "jev_noul_physical_fact": 0.04,
+      "excerpt": "One favourite volume was a small octavo edition of the Directorium Inquisitorum, by the Dominican Eymeric de Gironne; and there were passage"
+    },
+    {
+      "para_id": 34,
+      "sent_id": 144,
+      "char_start": 26463,
+      "char_end": 26672,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.02,
+      "jev_noul_physical_fact": 0.05,
+      "excerpt": "His chief delight, however, was found in the perusal of an exceedingly rare and curious book in quarto Gothic--the manual of a forgotten chu"
+    },
+    {
+      "para_id": 35,
+      "sent_id": 148,
+      "char_start": 27460,
+      "char_end": 27726,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.1467,
+      "jev_noul_physical_fact": 0.05,
+      "excerpt": "I will not deny that when I called to mind the sinister countenance of the person whom I met upon the staircase, on the day of my arrival at"
+    },
+    {
+      "para_id": 38,
+      "sent_id": 163,
+      "char_start": 30049,
+      "char_end": 30127,
+      "jev_category": "ROOM_TOPOLOGY",
+      "jev_spatial_specificity_norm": 0.3033,
+      "jev_noul_physical_fact": 0.07,
+      "excerpt": "He roamed from chamber to chamber with hurried, unequal, and objectless step."
+    },
+    {
+      "para_id": 39,
+      "sent_id": 170,
+      "char_start": 31029,
+      "char_end": 31229,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.2467,
+      "jev_noul_physical_fact": 0.06,
+      "excerpt": "It was, especially, upon retiring to bed late in the night of the seventh or eighth day after the placing of the lady Madeline within the do"
+    },
+    {
+      "para_id": 39,
+      "sent_id": 177,
+      "char_start": 32234,
+      "char_end": 32546,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.1467,
+      "jev_noul_physical_fact": 0.03,
+      "excerpt": "Overpowered by an intense sentiment of horror, unaccountable yet unendurable, I threw on my clothes with haste (for I felt that I should sle"
+    },
+    {
+      "para_id": 43,
+      "sent_id": 190,
+      "char_start": 34468,
+      "char_end": 34609,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.1933,
+      "jev_noul_physical_fact": 0.07,
+      "excerpt": "\"You must not--you shall not behold this!\" said I, shudderingly, to Usher, as I led him, with a gentle violence, from the window to a seat."
+    },
+    {
+      "para_id": 44,
+      "sent_id": 195,
+      "char_start": 34999,
+      "char_end": 35321,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.0133,
+      "jev_noul_physical_fact": 0.03,
+      "excerpt": "The antique volume which I had taken up was the \"Mad Trist\" of Sir Launcelot Canning; but I had called it a favourite of Usher's more in sad"
+    },
+    {
+      "para_id": 46,
+      "sent_id": 200,
+      "char_start": 36121,
+      "char_end": 36766,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.4167,
+      "jev_noul_physical_fact": 0.03,
+      "excerpt": "\"And Ethelred, who was by nature of a doughty heart, and who was now mighty withal, on account of the powerfulness of the wine which he had "
+    },
+    {
+      "para_id": 48,
+      "sent_id": 204,
+      "char_start": 37568,
+      "char_end": 37959,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.08,
+      "jev_noul_physical_fact": 0.02,
+      "excerpt": "\"But the good champion Ethelred, now entering within the door, was sore enraged and amazed to perceive no signal of the maliceful hermit; bu"
+    },
+    {
+      "para_id": 53,
+      "sent_id": 214,
+      "char_start": 40027,
+      "char_end": 40514,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.1967,
+      "jev_noul_physical_fact": 0.02,
+      "excerpt": "\"And now, the champion, having escaped from the terrible fury of the dragon, bethinking himself of the brazen shield, and of the breaking up"
+    },
+    {
+      "para_id": 55,
+      "sent_id": 227,
+      "char_start": 41790,
+      "char_end": 42082,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.3833,
+      "jev_noul_physical_fact": 0.04,
+      "excerpt": "And now--to-night--Ethelred--ha! ha!--the breaking of the hermit's door, and the death-cry of the dragon, and the clangour of the shield!--s"
+    },
+    {
+      "para_id": 56,
+      "sent_id": 238,
+      "char_start": 42990,
+      "char_end": 43284,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.27,
+      "jev_noul_physical_fact": 0.05,
+      "excerpt": "For a moment she remained trembling and reeling to and fro upon the threshold,--then, with a low moaning cry, fell heavily inward upon the p"
+    },
+    {
+      "para_id": 57,
+      "sent_id": 239,
+      "char_start": 43288,
+      "char_end": 43344,
+      "jev_category": "NON_PHYSICAL_OR_EMBEDDED",
+      "jev_spatial_specificity_norm": 0.24,
+      "jev_noul_physical_fact": 0.11,
+      "excerpt": "From that chamber, and from that mansion, I fled aghast."
+    }
+  ],
+  "exterior_invariants": {
+    "tarn_water_datum_z_m": {
+      "value": 0.0,
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        2,
+        7
+      ],
+      "note": "Reference datum z = 0.0 m set at the unruffled surface of the black tarn."
+    },
+    "tarn_surface_optical": {
+      "specular_mirror_like": true,
+      "reflects_targets": [
+        "grey_sedge",
+        "decayed_white_tree_stems",
+        "front_vacant_eye_like_windows"
+      ],
+      "atom_ids": [
+        2,
+        3
+      ]
+    },
+    "shoreline_ecology": {
+      "rank_grey_sedges": true,
+      "decayed_white_tree_trunks": true,
+      "precipitous_brink": true,
+      "atom_ids": [
+        1,
+        2
+      ]
+    },
+    "causeway_approach": {
+      "short_causeway_to_front_portal": true,
+      "unobstructed_back_sightline_to_fissure": true,
+      "atom_ids": [
+        5,
+        6
+      ]
+    },
+    "exterior_masonry_state": {
+      "excessive_antiquity": true,
+      "heavy_age_discoloration": true,
+      "grey_stone_and_turrets": true,
+      "eaves_minute_fungi_webwork": true,
+      "no_fallen_masonry_tight_adaptation": true,
+      "individual_stones_porous_crumbling_mortar_starved": true,
+      "atom_ids": [
+        8,
+        12,
+        9,
+        10,
+        13,
+        11,
+        14
+      ]
+    },
+    "front_zigzag_fissure": {
+      "starts_on": "front_roof_ridge",
+      "traverses": "front_causeway_facing_exterior_wall",
+      "geometry": "zigzag_polyline",
+      "terminates_at": "tarn_waterline_z_le_0",
+      "visible_from_causeway_sightline": true,
+      "state_0": "barely_perceptible_intact_fissured",
+      "state_1": "widened_through_crack_backlit_by_setting_blood_red_moon_walls_rushing_asunder",
+      "atom_ids": [
+        40,
+        41,
+        42
+      ]
+    }
+  },
+  "interior_topology_graph": {
+    "nodes": [
+      {
+        "node_id": "causeway_start",
+        "kind": "EXTERIOR_APPROACH",
+        "atom_ids": [
+          5,
+          6
+        ]
+      },
+      {
+        "node_id": "entrance_hall",
+        "kind": "INTERIOR_HALL",
+        "features": [
+          "gothic_archway_portal",
+          "carved_ceilings",
+          "ebony_black_floor",
+          "armorial_trophies"
+        ],
+        "atom_ids": [
+          19,
+          15
+        ]
+      },
+      {
+        "node_id": "lower_intricate_passages",
+        "kind": "INTERIOR_PASSAGE",
+        "features": [
+          "dark",
+          "intricate",
+          "sombre_tapestries",
+          "ebony_floor",
+          "armorial_trophies"
+        ],
+        "atom_ids": [
+          20,
+          15
+        ]
+      },
+      {
+        "node_id": "main_staircase",
+        "kind": "VERTICAL_CIRCULATION",
+        "features": [
+          "enclosed_staircase",
+          "physician_encounter_beat"
+        ],
+        "atom_ids": [
+          21
+        ]
+      },
+      {
+        "node_id": "upper_gallery_passage",
+        "kind": "INTERIOR_PASSAGE",
+        "features": [
+          "connects_staircase_to_studio_and_narrator_chamber"
+        ],
+        "atom_ids": [
+          20,
+          34
+        ]
+      },
+      {
+        "node_id": "roderick_studio",
+        "kind": "HERO_CHAMBER",
+        "features": [
+          "very_large_and_lofty",
+          "vaulted_fretted_ceiling",
+          "black_oaken_floor",
+          "long_narrow_pointed_windows_inaccessible_from_within",
+          "trellised_panes_encrimsoned_light",
+          "dark_wall_draperies"
+        ],
+        "atom_ids": [
+          22,
+          23,
+          24,
+          31,
+          32,
+          16,
+          25
+        ]
+      },
+      {
+        "node_id": "narrator_chamber",
+        "kind": "GUEST_CHAMBER",
+        "features": [
+          "upper_portion_of_house",
+          "operable_exterior_casements",
+          "dark_tattered_draperies",
+          "huge_antique_ebony_double_doors",
+          "directly_above_subterranean_copper_vault"
+        ],
+        "atom_ids": [
+          27,
+          29,
+          30,
+          17,
+          34,
+          35,
+          36
+        ]
+      },
+      {
+        "node_id": "subterranean_stair_descent",
+        "kind": "VERTICAL_CIRCULATION",
+        "features": [
+          "toilsome_deep_descent_from_lower_passages_to_donjon_depth"
+        ],
+        "atom_ids": [
+          27,
+          29
+        ]
+      },
+      {
+        "node_id": "copper_vault_archway",
+        "kind": "SUBTERRANEAN_PASSAGE",
+        "features": [
+          "long_archway",
+          "whole_interior_sheathed_with_copper",
+          "metallic_resonance"
+        ],
+        "atom_ids": [
+          18,
+          28,
+          39
+        ]
+      },
+      {
+        "node_id": "subterranean_copper_vault",
+        "kind": "SUBTERRANEAN_VAULT",
+        "features": [
+          "small",
+          "damp",
+          "zero_light_apertures",
+          "great_depth_beneath_narrator_chamber",
+          "within_main_walls_footprint",
+          "portion_of_floor_sheathed_with_copper",
+          "massive_copper_protected_iron_door_grating_hinges"
+        ],
+        "atom_ids": [
+          26,
+          27,
+          28,
+          18,
+          33,
+          38,
+          39
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "causeway_start",
+        "to": "entrance_hall",
+        "portal_type": "GOTHIC_ARCHWAY",
+        "atom_ids": [
+          5,
+          19
+        ]
+      },
+      {
+        "from": "entrance_hall",
+        "to": "lower_intricate_passages",
+        "portal_type": "INTERIOR_ARCH",
+        "atom_ids": [
+          20
+        ]
+      },
+      {
+        "from": "lower_intricate_passages",
+        "to": "main_staircase",
+        "portal_type": "STAIR_FOOT",
+        "atom_ids": [
+          21
+        ]
+      },
+      {
+        "from": "main_staircase",
+        "to": "upper_gallery_passage",
+        "portal_type": "STAIR_HEAD",
+        "atom_ids": [
+          21,
+          20
+        ]
+      },
+      {
+        "from": "upper_gallery_passage",
+        "to": "roderick_studio",
+        "portal_type": "CHAMBER_DOOR",
+        "atom_ids": [
+          22
+        ]
+      },
+      {
+        "from": "upper_gallery_passage",
+        "to": "narrator_chamber",
+        "portal_type": "EBONY_DOUBLE_DOOR",
+        "atom_ids": [
+          34,
+          36
+        ]
+      },
+      {
+        "from": "lower_intricate_passages",
+        "to": "subterranean_stair_descent",
+        "portal_type": "CELLAR_STAIR_HEAD",
+        "atom_ids": [
+          29
+        ]
+      },
+      {
+        "from": "subterranean_stair_descent",
+        "to": "copper_vault_archway",
+        "portal_type": "COPPERED_ARCHWAY_ENTRY",
+        "atom_ids": [
+          18,
+          28
+        ]
+      },
+      {
+        "from": "copper_vault_archway",
+        "to": "subterranean_copper_vault",
+        "portal_type": "MASSIVE_IRON_DOOR",
+        "atom_ids": [
+          33
+        ]
+      }
+    ]
+  },
+  "relational_inequalities": [
+    {
+      "id": "REL_STUDIO_WINDOW_INACCESSIBLE",
+      "expression": "roderick_studio.window_sill_z - roderick_studio.floor_z >= 2.60",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        31
+      ]
+    },
+    {
+      "id": "REL_VAULT_BENEATH_NARRATOR_XY",
+      "expression": "area(copper_vault.xy \u2229 narrator_chamber.xy) / area(copper_vault.xy) >= 0.50",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        27
+      ]
+    },
+    {
+      "id": "REL_VAULT_GREAT_DEPTH_OVERBURDEN",
+      "expression": "copper_vault.z_max + overburden <= narrator_chamber.z_min AND copper_vault.z_max < 0.0",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        27,
+        29
+      ]
+    },
+    {
+      "id": "REL_VAULT_WITHIN_MAIN_WALLS",
+      "expression": "copper_vault.xy \u2282 manor_main_footprint.xy",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        26
+      ]
+    },
+    {
+      "id": "REL_VAULT_ZERO_APERTURES",
+      "expression": "copper_vault.exterior_window_count == 0",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        27
+      ]
+    },
+    {
+      "id": "REL_NARRATOR_CASEMENT_OPERABLE",
+      "expression": "0.75 <= narrator_chamber.window_sill_z - narrator_chamber.floor_z <= 1.25",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        35
+      ]
+    },
+    {
+      "id": "REL_FISSURE_ROOF_TO_TARN",
+      "expression": "fissure[0] on front_roof_ridge AND fissure[-1].z <= 0.0 on tarn_shoreline AND inflections >= 3",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        40,
+        41
+      ]
+    },
+    {
+      "id": "REL_CAUSEWAY_TO_FISSURE_SIGHTLINE",
+      "expression": "fissure_midpoint inside horizontal sightline cone from causeway_mid looking toward front_facade",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        6,
+        40,
+        41
+      ]
+    },
+    {
+      "id": "REL_STUDIO_LOFTIER_THAN_CHAMBER",
+      "expression": "roderick_studio.ceiling_height > narrator_chamber.ceiling_height AND roderick_studio.floor_area > copper_vault.floor_area",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        23,
+        27
+      ]
+    }
+  ]
+}

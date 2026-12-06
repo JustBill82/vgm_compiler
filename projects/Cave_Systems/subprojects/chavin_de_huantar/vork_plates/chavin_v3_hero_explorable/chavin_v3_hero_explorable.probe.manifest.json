@@ -1,0 +1,42 @@
+{
+  "slug": "chavin_v3_hero_explorable",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_explorable/chavin_v3_hero_explorable.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_explorable/probes",
+  "tiles": [
+    {
+      "label": "I. V3 Aerial + 35km Conchucos Horizon Ring",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_explorable/probes/I. V3 Aerial + 35km Conchucos Horizon Ring.png",
+      "time": "0/1",
+      "camera": "vista_site_aerial_east",
+      "seconds": 2.254
+    },
+    {
+      "label": "II. Circular Plaza Carved Champleve Orthostats",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_explorable/probes/II. Circular Plaza Carved Champleve Orthostats.png",
+      "time": "0/1",
+      "camera": "vista_circular_plaza_west",
+      "seconds": 2.461
+    },
+    {
+      "label": "III. B&W Portal (Flush Tuck + White/Black Split)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_explorable/probes/III. B&W Portal (Flush Tuck + White/Black Split).png",
+      "time": "0/1",
+      "camera": "vista_black_white_portal",
+      "seconds": 2.774
+    },
+    {
+      "label": "IV. Lanzon Narrowing Corridor (Damp Ashlar)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_explorable/probes/IV. Lanzon Narrowing Corridor (Damp Ashlar).png",
+      "time": "0/1",
+      "camera": "vista_lanzon_corridor_interior",
+      "seconds": 3.43
+    },
+    {
+      "label": "V. Lanzon Monolith (Grazing 0 deg Duct Light)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_explorable/probes/V. Lanzon Monolith (Grazing 0 deg Duct Light).png",
+      "time": "0/1",
+      "camera": "vista_lanzon_sanctum_closeup",
+      "seconds": 4.162
+    }
+  ]
+}

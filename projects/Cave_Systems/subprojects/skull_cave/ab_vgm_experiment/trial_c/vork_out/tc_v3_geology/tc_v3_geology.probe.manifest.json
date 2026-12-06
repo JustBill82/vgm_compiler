@@ -1,0 +1,14 @@
+{
+  "slug": "tc_v3_geology",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v3_geology/tc_v3_geology.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v3_geology/probes",
+  "tiles": [
+    {
+      "label": "Trial C \u2014 Vista III Corrected Geology",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v3_geology/probes/Trial C \u2014 Vista III Corrected Geology.png",
+      "time": "0/1",
+      "camera": "vista_03_ice_floor_eye",
+      "seconds": 4.78
+    }
+  ]
+}

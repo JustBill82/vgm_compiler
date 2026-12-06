@@ -1,0 +1,2207 @@
+{
+  "schema_version": "chavin_grassy_microtopography_jev_v1",
+  "generated_utc": "2026-12-03T23:15:36.930797+00:00",
+  "resolution_m": 0.4,
+  "lrm_gaussian_sigma_m": 3.2,
+  "total_grassy_open_area_m2": 3576.2,
+  "negative_calibration_decoys": {
+    "decoy_grass_01_noise": {
+      "archaeological_interpretation": {
+        "type": "choice",
+        "choice": "natural_turf_soil_microtexture",
+        "confidence": 1.0,
+        "probabilities": {
+          "buried_chavin_architecture": 0.0,
+          "sub_plaza_canal_or_drain_subsidence": 0.0,
+          "post_chavin_reoccupation_or_excavation": 0.0,
+          "natural_turf_soil_microtexture": 1.0,
+          "alluvial_scour_or_modern_footpath": 0.0
+        }
+      },
+      "construction_signal_score": {
+        "type": "score",
+        "score": 0.0,
+        "confidence": 1.0,
+        "legend": {
+          "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+          "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+          "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+          "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+        },
+        "probabilities": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "raw_score_0_3": 0.0
+      },
+      "downstream_use": {
+        "type": "choice",
+        "choice": "calibrate_ground_turf_shader",
+        "confidence": 0.98,
+        "probabilities": {
+          "flag_buried_structure_overlay": 0.01,
+          "calibrate_ground_turf_shader": 0.99,
+          "document_modern_or_reoccupation_context": 0.0
+        }
+      }
+    },
+    "decoy_grass_02_tent": {
+      "archaeological_interpretation": {
+        "type": "choice",
+        "choice": "natural_turf_soil_microtexture",
+        "confidence": 0.94,
+        "probabilities": {
+          "buried_chavin_architecture": 0.0,
+          "sub_plaza_canal_or_drain_subsidence": 0.0,
+          "post_chavin_reoccupation_or_excavation": 0.03,
+          "natural_turf_soil_microtexture": 0.95,
+          "alluvial_scour_or_modern_footpath": 0.02
+        }
+      },
+      "construction_signal_score": {
+        "type": "score",
+        "score": 0.013,
+        "confidence": 0.96,
+        "legend": {
+          "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+          "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+          "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+          "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+        },
+        "probabilities": {
+          "0": 0.96,
+          "1": 0.04,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "raw_score_0_3": 0.04
+      },
+      "downstream_use": {
+        "type": "choice",
+        "choice": "document_modern_or_reoccupation_context",
+        "confidence": 0.72,
+        "probabilities": {
+          "flag_buried_structure_overlay": 0.03,
+          "calibrate_ground_turf_shader": 0.16,
+          "document_modern_or_reoccupation_context": 0.81
+        }
+      }
+    },
+    "decoy_grass_03_footpath": {
+      "archaeological_interpretation": {
+        "type": "choice",
+        "choice": "alluvial_scour_or_modern_footpath",
+        "confidence": 1.0,
+        "probabilities": {
+          "buried_chavin_architecture": 0.0,
+          "sub_plaza_canal_or_drain_subsidence": 0.0,
+          "post_chavin_reoccupation_or_excavation": 0.0,
+          "natural_turf_soil_microtexture": 0.0,
+          "alluvial_scour_or_modern_footpath": 1.0
+        }
+      },
+      "construction_signal_score": {
+        "type": "score",
+        "score": 0.02,
+        "confidence": 0.94,
+        "legend": {
+          "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+          "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+          "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+          "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+        },
+        "probabilities": {
+          "0": 0.95,
+          "1": 0.04,
+          "2": 0.01,
+          "3": 0.0
+        },
+        "raw_score_0_3": 0.06
+      },
+      "downstream_use": {
+        "type": "choice",
+        "choice": "document_modern_or_reoccupation_context",
+        "confidence": 0.55,
+        "probabilities": {
+          "flag_buried_structure_overlay": 0.06,
+          "calibrate_ground_turf_shader": 0.24,
+          "document_modern_or_reoccupation_context": 0.7
+        }
+      }
+    }
+  },
+  "zone_ground_texture_stats": {
+    "circular_plaza_turf_floor": {
+      "area_m2": 123.5,
+      "valid_cells": 772,
+      "mean_pts_per_m2": 361.0,
+      "bare_earth_sigma_z_median_cm": 1.59,
+      "bare_earth_sigma_z_p90_cm": 12.7,
+      "turf_height_median_cm": 2.08,
+      "lrm_abs_p90_cm": 4.87,
+      "mean_slope_deg": 1.65,
+      "psd_fractal_beta": 1.39,
+      "mean_exg": 0.083,
+      "esri_mean_hex": "#696246"
+    },
+    "plaza_mayor_sunken_court": {
+      "area_m2": 1602.9,
+      "valid_cells": 10018,
+      "mean_pts_per_m2": 70.7,
+      "bare_earth_sigma_z_median_cm": 1.66,
+      "bare_earth_sigma_z_p90_cm": 3.54,
+      "turf_height_median_cm": 1.88,
+      "lrm_abs_p90_cm": 4.43,
+      "mean_slope_deg": 1.41,
+      "psd_fractal_beta": 2.39,
+      "mean_exg": 0.262,
+      "esri_mean_hex": "#61703d"
+    },
+    "plaza_mayor_outer_terraces": {
+      "area_m2": 1135.8,
+      "valid_cells": 7099,
+      "mean_pts_per_m2": 63.4,
+      "bare_earth_sigma_z_median_cm": 1.88,
+      "bare_earth_sigma_z_p90_cm": 4.61,
+      "turf_height_median_cm": 2.12,
+      "lrm_abs_p90_cm": 5.38,
+      "mean_slope_deg": 1.83,
+      "psd_fractal_beta": 2.29,
+      "mean_exg": 0.285,
+      "esri_mean_hex": "#5b6f3a"
+    },
+    "east_area_inter_building_lawns": {
+      "area_m2": 697.3,
+      "valid_cells": 4358,
+      "mean_pts_per_m2": 90.6,
+      "bare_earth_sigma_z_median_cm": 2.59,
+      "bare_earth_sigma_z_p90_cm": 5.49,
+      "turf_height_median_cm": 3.05,
+      "lrm_abs_p90_cm": 9.22,
+      "mean_slope_deg": 3.02,
+      "psd_fractal_beta": 2.65,
+      "mean_exg": 0.251,
+      "esri_mean_hex": "#61703e"
+    }
+  },
+  "classified_micro_features": [
+    {
+      "polarity": "negative_trough",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        82.78,
+        -41.31,
+        8.21
+      ],
+      "bbox_xy_m": [
+        77.8,
+        88.2,
+        -45.0,
+        -35.8
+      ],
+      "wgs84_lat_lon": [
+        -9.594199,
+        -77.177711
+      ],
+      "area_m2": 48.5,
+      "lrm_peak_cm": -19.6,
+      "lrm_mean_cm": -8.0,
+      "elongation": 1.35,
+      "coherence": 0.395,
+      "dominant_strike_mod90_deg": 3.54,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 2.24,
+      "sigma_z_median_cm": 3.71,
+      "turf_height_cm": 4.71,
+      "mean_slope_deg": 5.07,
+      "exg_index": 0.325,
+      "supporting_stations": [
+        "CHV_LID_063",
+        "CHV_LID_109",
+        "CHV_LID_074",
+        "CHV_LID_114"
+      ],
+      "feature_id": "GM_01",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 6] uld be driven by moving water (Lumbreras et al. 1976: 14-15 [transl. Kolar]). Their physical test of the \u201cacoustic canal,\u201d in which two 200-liter cylinders of water were poured through the 45-degree terracedfloor canal underlying the principal staircase of the...",
+        "[kembel_2008_chavin_architecture | Page 14] enclosed with the construction of new gallery segments; the height of the building increases, and a centered staircase, the Circular Plaza Staircase, is built, ascending into the east face of the building from the west end of the Circular Plaza. The Circular P..."
+      ],
+      "summary": "negative trough in east_area_inter_building_lawns covering 48.5 m^2 at canonical (82.78, -41.31, Z=8.21m). Hesse LRM peak=-19.6 cm (mean -8.0 cm), elongation=1.35, structure coherence=0.395, principal strike=+3.54 deg (delta=2.24 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=3.7 cm, turf height=4.7 cm, slope=5.1 deg, ExG=+0.325.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "sub_plaza_canal_or_drain_subsidence",
+          "confidence": 0.79,
+          "probabilities": {
+            "buried_chavin_architecture": 0.04,
+            "sub_plaza_canal_or_drain_subsidence": 0.83,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.1,
+            "alluvial_scour_or_modern_footpath": 0.02
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.46,
+          "confidence": 0.61,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.68,
+            "2": 0.24,
+            "3": 0.07
+          },
+          "raw_score_0_3": 1.38
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.55,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.7,
+            "calibrate_ground_turf_shader": 0.29,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        67.53,
+        -8.51,
+        9.63
+      ],
+      "bbox_xy_m": [
+        61.4,
+        69.8,
+        -13.4,
+        -5.8
+      ],
+      "wgs84_lat_lon": [
+        -9.593884,
+        -77.177792
+      ],
+      "area_m2": 19.5,
+      "lrm_peak_cm": 18.8,
+      "lrm_mean_cm": 9.2,
+      "elongation": 1.83,
+      "coherence": 0.493,
+      "dominant_strike_mod90_deg": 38.38,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 37.08,
+      "sigma_z_median_cm": 3.63,
+      "turf_height_cm": 4.5,
+      "mean_slope_deg": 5.81,
+      "exg_index": 0.32,
+      "supporting_stations": [
+        "CHV_LID_117",
+        "CHV_LID_118"
+      ],
+      "feature_id": "GM_02",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 15] Chav\u00edn de Hu\u00e1ntar\u2019s monumental center. For example, the second phases of Building A and Building B are part of one larger phase that spans and connects the two buildings within the Expansion Stage. Additionally, the Circular Plaza Terrace blocks the early monu...",
+        "[kembel_2008_chavin_architecture | Page 37] the Circular Plaza Atrium likely extended across the site as a whole. The construction of support walls and fill in each area of the site after the Black and White Stage corresponds with this interpretation: examples include support structures seen in Level H..."
+      ],
+      "summary": "positive ridge in east_area_inter_building_lawns covering 19.5 m^2 at canonical (67.53, -8.51, Z=9.63m). Hesse LRM peak=+18.8 cm (mean +9.2 cm), elongation=1.83, structure coherence=0.493, principal strike=+38.38 deg (delta=37.08 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=3.6 cm, turf height=4.5 cm, slope=5.8 deg, ExG=+0.320.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.6,
+          "probabilities": {
+            "buried_chavin_architecture": 0.68,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.29,
+            "alluvial_scour_or_modern_footpath": 0.02
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.477,
+          "confidence": 0.55,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.61,
+            "2": 0.32,
+            "3": 0.06
+          },
+          "raw_score_0_3": 1.43
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.61,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.74,
+            "calibrate_ground_turf_shader": 0.25,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        69.7,
+        -35.42,
+        9.16
+      ],
+      "bbox_xy_m": [
+        65.4,
+        75.4,
+        -41.4,
+        -29.0
+      ],
+      "wgs84_lat_lon": [
+        -9.594125,
+        -77.177818
+      ],
+      "area_m2": 45.9,
+      "lrm_peak_cm": 13.1,
+      "lrm_mean_cm": 6.7,
+      "elongation": 1.19,
+      "coherence": 0.304,
+      "dominant_strike_mod90_deg": 43.54,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 41.96,
+      "sigma_z_median_cm": 3.03,
+      "turf_height_cm": 3.69,
+      "mean_slope_deg": 2.49,
+      "exg_index": 0.212,
+      "supporting_stations": [
+        "CHV_LID_102",
+        "CHV_LID_103",
+        "CHV_LID_115",
+        "CHV_LID_100"
+      ],
+      "feature_id": "GM_03",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 15] Chav\u00edn de Hu\u00e1ntar\u2019s monumental center. For example, the second phases of Building A and Building B are part of one larger phase that spans and connects the two buildings within the Expansion Stage. Additionally, the Circular Plaza Terrace blocks the early monu...",
+        "[kembel_2008_chavin_architecture | Page 37] the Circular Plaza Atrium likely extended across the site as a whole. The construction of support walls and fill in each area of the site after the Black and White Stage corresponds with this interpretation: examples include support structures seen in Level H..."
+      ],
+      "summary": "positive ridge in east_area_inter_building_lawns covering 45.9 m^2 at canonical (69.7, -35.42, Z=9.16m). Hesse LRM peak=+13.1 cm (mean +6.7 cm), elongation=1.19, structure coherence=0.304, principal strike=+43.54 deg (delta=41.96 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=3.0 cm, turf height=3.7 cm, slope=2.5 deg, ExG=+0.212.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "natural_turf_soil_microtexture",
+          "confidence": 0.68,
+          "probabilities": {
+            "buried_chavin_architecture": 0.23,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.74,
+            "alluvial_scour_or_modern_footpath": 0.02
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.347,
+          "confidence": 0.93,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.02,
+            "1": 0.93,
+            "2": 0.05,
+            "3": 0.0
+          },
+          "raw_score_0_3": 1.04
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.56,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.71,
+            "calibrate_ground_turf_shader": 0.28,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        71.51,
+        -13.89,
+        9.04
+      ],
+      "bbox_xy_m": [
+        68.2,
+        75.4,
+        -16.6,
+        -11.4
+      ],
+      "wgs84_lat_lon": [
+        -9.593938,
+        -77.177766
+      ],
+      "area_m2": 12.0,
+      "lrm_peak_cm": -16.8,
+      "lrm_mean_cm": -7.9,
+      "elongation": 4.08,
+      "coherence": 0.542,
+      "dominant_strike_mod90_deg": 30.14,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 28.84,
+      "sigma_z_median_cm": 2.76,
+      "turf_height_cm": 3.12,
+      "mean_slope_deg": 4.92,
+      "exg_index": 0.296,
+      "supporting_stations": [
+        "CHV_LID_116",
+        "CHV_LID_117",
+        "CHV_LID_118",
+        "CHV_LID_115"
+      ],
+      "feature_id": "GM_04",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 6] uld be driven by moving water (Lumbreras et al. 1976: 14-15 [transl. Kolar]). Their physical test of the \u201cacoustic canal,\u201d in which two 200-liter cylinders of water were poured through the 45-degree terracedfloor canal underlying the principal staircase of the...",
+        "[kembel_2008_chavin_architecture | Page 14] enclosed with the construction of new gallery segments; the height of the building increases, and a centered staircase, the Circular Plaza Staircase, is built, ascending into the east face of the building from the west end of the Circular Plaza. The Circular P..."
+      ],
+      "summary": "negative trough in east_area_inter_building_lawns covering 12.0 m^2 at canonical (71.51, -13.89, Z=9.04m). Hesse LRM peak=-16.8 cm (mean -7.9 cm), elongation=4.08, structure coherence=0.542, principal strike=+30.14 deg (delta=28.84 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=2.8 cm, turf height=3.1 cm, slope=4.9 deg, ExG=+0.296.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "sub_plaza_canal_or_drain_subsidence",
+          "confidence": 0.73,
+          "probabilities": {
+            "buried_chavin_architecture": 0.03,
+            "sub_plaza_canal_or_drain_subsidence": 0.78,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.13,
+            "alluvial_scour_or_modern_footpath": 0.05
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.433,
+          "confidence": 0.67,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.02,
+            "1": 0.71,
+            "2": 0.23,
+            "3": 0.04
+          },
+          "raw_score_0_3": 1.3
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.52,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.68,
+            "calibrate_ground_turf_shader": 0.31,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        142.77,
+        -58.93,
+        -1.92
+      ],
+      "bbox_xy_m": [
+        141.8,
+        143.8,
+        -63.0,
+        -55.8
+      ],
+      "wgs84_lat_lon": [
+        -9.594454,
+        -77.177204
+      ],
+      "area_m2": 10.6,
+      "lrm_peak_cm": 12.8,
+      "lrm_mean_cm": 7.4,
+      "elongation": 2.95,
+      "coherence": 0.591,
+      "dominant_strike_mod90_deg": 2.18,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 0.88,
+      "sigma_z_median_cm": 3.26,
+      "turf_height_cm": 3.61,
+      "mean_slope_deg": 3.45,
+      "exg_index": 0.327,
+      "supporting_stations": [
+        "CHV_LID_080",
+        "CHV_LID_084",
+        "CHV_LID_081",
+        "CHV_LID_085"
+      ],
+      "feature_id": "GM_05",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 10.6 m^2 at canonical (142.77, -58.93, Z=-1.92m). Hesse LRM peak=+12.8 cm (mean +7.4 cm), elongation=2.95, structure coherence=0.591, principal strike=+2.18 deg (delta=0.88 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=3.3 cm, turf height=3.6 cm, slope=3.5 deg, ExG=+0.327.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.95,
+          "probabilities": {
+            "buried_chavin_architecture": 0.96,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.0,
+            "natural_turf_soil_microtexture": 0.04,
+            "alluvial_scour_or_modern_footpath": 0.0
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.687,
+          "confidence": 0.6,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.17,
+            "2": 0.6,
+            "3": 0.23
+          },
+          "raw_score_0_3": 2.06
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.46,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.64,
+            "calibrate_ground_turf_shader": 0.35,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        128.1,
+        -88.97,
+        0.19
+      ],
+      "bbox_xy_m": [
+        126.2,
+        129.4,
+        -90.6,
+        -87.0
+      ],
+      "wgs84_lat_lon": [
+        -9.594695,
+        -77.177386
+      ],
+      "area_m2": 8.8,
+      "lrm_peak_cm": 18.6,
+      "lrm_mean_cm": 6.5,
+      "elongation": 1.49,
+      "coherence": 0.225,
+      "dominant_strike_mod90_deg": -15.4,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 10.9,
+      "sigma_z_median_cm": 1.86,
+      "turf_height_cm": 2.25,
+      "mean_slope_deg": 2.77,
+      "exg_index": 0.239,
+      "supporting_stations": [
+        "CHV_LID_043",
+        "CHV_LID_047",
+        "CHV_LID_044",
+        "CHV_LID_046"
+      ],
+      "feature_id": "GM_06",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 8.8 m^2 at canonical (128.1, -88.97, Z=0.19m). Hesse LRM peak=+18.6 cm (mean +6.5 cm), elongation=1.49, structure coherence=0.225, principal strike=-15.40 deg (delta=10.90 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=1.9 cm, turf height=2.2 cm, slope=2.8 deg, ExG=+0.239.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.37,
+          "probabilities": {
+            "buried_chavin_architecture": 0.5,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.48,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.357,
+          "confidence": 0.91,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.91,
+            "2": 0.08,
+            "3": 0.0
+          },
+          "raw_score_0_3": 1.07
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.49,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.66,
+            "calibrate_ground_turf_shader": 0.33,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        126.08,
+        -87.62,
+        0.05
+      ],
+      "bbox_xy_m": [
+        125.0,
+        127.4,
+        -89.4,
+        -86.2
+      ],
+      "wgs84_lat_lon": [
+        -9.59468,
+        -77.177402
+      ],
+      "area_m2": 5.9,
+      "lrm_peak_cm": -23.3,
+      "lrm_mean_cm": -10.4,
+      "elongation": 1.57,
+      "coherence": 0.159,
+      "dominant_strike_mod90_deg": -8.8,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 4.3,
+      "sigma_z_median_cm": 5.64,
+      "turf_height_cm": 6.71,
+      "mean_slope_deg": 5.04,
+      "exg_index": 0.208,
+      "supporting_stations": [
+        "CHV_LID_047",
+        "CHV_LID_046",
+        "CHV_LID_045",
+        "CHV_LID_043"
+      ],
+      "feature_id": "GM_07",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "negative trough in plaza_mayor_sunken_court covering 5.9 m^2 at canonical (126.08, -87.62, Z=0.05m). Hesse LRM peak=-23.3 cm (mean -10.4 cm), elongation=1.57, structure coherence=0.159, principal strike=-8.80 deg (delta=4.30 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=5.6 cm, turf height=6.7 cm, slope=5.0 deg, ExG=+0.208.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "sub_plaza_canal_or_drain_subsidence",
+          "confidence": 0.51,
+          "probabilities": {
+            "buried_chavin_architecture": 0.07,
+            "sub_plaza_canal_or_drain_subsidence": 0.61,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.3,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.363,
+          "confidence": 0.86,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.02,
+            "1": 0.88,
+            "2": 0.08,
+            "3": 0.02
+          },
+          "raw_score_0_3": 1.09
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.56,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.71,
+            "calibrate_ground_turf_shader": 0.28,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        163.66,
+        -28.56,
+        -0.82
+      ],
+      "bbox_xy_m": [
+        160.2,
+        167.0,
+        -29.8,
+        -27.4
+      ],
+      "wgs84_lat_lon": [
+        -9.594221,
+        -77.176965
+      ],
+      "area_m2": 8.8,
+      "lrm_peak_cm": 11.8,
+      "lrm_mean_cm": 7.7,
+      "elongation": 4.48,
+      "coherence": 0.573,
+      "dominant_strike_mod90_deg": -15.11,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 10.61,
+      "sigma_z_median_cm": 3.05,
+      "turf_height_cm": 3.42,
+      "mean_slope_deg": 4.18,
+      "exg_index": 0.269,
+      "supporting_stations": [
+        "CHV_LID_054"
+      ],
+      "feature_id": "GM_08",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 8.8 m^2 at canonical (163.66, -28.56, Z=-0.82m). Hesse LRM peak=+11.8 cm (mean +7.7 cm), elongation=4.48, structure coherence=0.573, principal strike=-15.11 deg (delta=10.61 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=3.0 cm, turf height=3.4 cm, slope=4.2 deg, ExG=+0.269.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.65,
+          "probabilities": {
+            "buried_chavin_architecture": 0.72,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.26,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.463,
+          "confidence": 0.6,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.62,
+            "2": 0.36,
+            "3": 0.02
+          },
+          "raw_score_0_3": 1.39
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.46,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.64,
+            "calibrate_ground_turf_shader": 0.35,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        142.91,
+        -67.27,
+        -1.96
+      ],
+      "bbox_xy_m": [
+        141.0,
+        145.4,
+        -70.2,
+        -63.4
+      ],
+      "wgs84_lat_lon": [
+        -9.594528,
+        -77.177217
+      ],
+      "area_m2": 13.0,
+      "lrm_peak_cm": 11.1,
+      "lrm_mean_cm": 5.7,
+      "elongation": 2.14,
+      "coherence": 0.299,
+      "dominant_strike_mod90_deg": 28.98,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 27.68,
+      "sigma_z_median_cm": 2.51,
+      "turf_height_cm": 3.17,
+      "mean_slope_deg": 2.51,
+      "exg_index": 0.307,
+      "supporting_stations": [
+        "CHV_LID_081",
+        "CHV_LID_050",
+        "CHV_LID_080",
+        "CHV_LID_045"
+      ],
+      "feature_id": "GM_09",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 13.0 m^2 at canonical (142.91, -67.27, Z=-1.96m). Hesse LRM peak=+11.1 cm (mean +5.7 cm), elongation=2.14, structure coherence=0.299, principal strike=+28.98 deg (delta=27.68 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=2.5 cm, turf height=3.2 cm, slope=2.5 deg, ExG=+0.307.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.47,
+          "probabilities": {
+            "buried_chavin_architecture": 0.58,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.4,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.417,
+          "confidence": 0.72,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.76,
+            "2": 0.19,
+            "3": 0.04
+          },
+          "raw_score_0_3": 1.25
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.38,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.59,
+            "calibrate_ground_turf_shader": 0.4,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_outer_terraces",
+      "center_xy_z_m": [
+        123.45,
+        -88.11,
+        0.26
+      ],
+      "bbox_xy_m": [
+        121.8,
+        125.0,
+        -90.2,
+        -86.2
+      ],
+      "wgs84_lat_lon": [
+        -9.59468,
+        -77.177426
+      ],
+      "area_m2": 7.2,
+      "lrm_peak_cm": 13.5,
+      "lrm_mean_cm": 6.8,
+      "elongation": 1.76,
+      "coherence": 0.361,
+      "dominant_strike_mod90_deg": 21.34,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 20.04,
+      "sigma_z_median_cm": 2.29,
+      "turf_height_cm": 2.29,
+      "mean_slope_deg": 3.84,
+      "exg_index": 0.246,
+      "supporting_stations": [
+        "CHV_LID_047",
+        "CHV_LID_045",
+        "CHV_LID_046",
+        "CHV_LID_044"
+      ],
+      "feature_id": "GM_10",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 26] Meanwhile, new structures of the Black and White Stage were constructed symmetrically about the Black and White Axis, including the two freestanding rectangular structures atop Building A, the Black and White Portal, the Black and White Z\u00f3calo, the Plaza Menor...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_outer_terraces covering 7.2 m^2 at canonical (123.45, -88.11, Z=0.26m). Hesse LRM peak=+13.5 cm (mean +6.8 cm), elongation=1.76, structure coherence=0.361, principal strike=+21.34 deg (delta=20.04 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=2.3 cm, turf height=2.3 cm, slope=3.8 deg, ExG=+0.246.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "natural_turf_soil_microtexture",
+          "confidence": 0.36,
+          "probabilities": {
+            "buried_chavin_architecture": 0.49,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.49,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.403,
+          "confidence": 0.76,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.79,
+            "2": 0.17,
+            "3": 0.03
+          },
+          "raw_score_0_3": 1.21
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "calibrate_ground_turf_shader",
+          "confidence": 0.43,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.36,
+            "calibrate_ground_turf_shader": 0.62,
+            "document_modern_or_reoccupation_context": 0.02
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        143.47,
+        -54.23,
+        -1.94
+      ],
+      "bbox_xy_m": [
+        141.8,
+        144.6,
+        -55.8,
+        -52.2
+      ],
+      "wgs84_lat_lon": [
+        -9.594414,
+        -77.17719
+      ],
+      "area_m2": 4.3,
+      "lrm_peak_cm": 14.0,
+      "lrm_mean_cm": 7.4,
+      "elongation": 2.17,
+      "coherence": 0.565,
+      "dominant_strike_mod90_deg": 40.1,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 38.8,
+      "sigma_z_median_cm": 2.37,
+      "turf_height_cm": 2.37,
+      "mean_slope_deg": 2.97,
+      "exg_index": 0.3,
+      "supporting_stations": [
+        "CHV_LID_085",
+        "CHV_LID_049",
+        "CHV_LID_084",
+        "CHV_LID_080"
+      ],
+      "feature_id": "GM_11",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 4.3 m^2 at canonical (143.47, -54.23, Z=-1.94m). Hesse LRM peak=+14.0 cm (mean +7.4 cm), elongation=2.17, structure coherence=0.565, principal strike=+40.10 deg (delta=38.80 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=2.4 cm, turf height=2.4 cm, slope=3.0 deg, ExG=+0.300.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.5,
+          "probabilities": {
+            "buried_chavin_architecture": 0.6,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.02,
+            "natural_turf_soil_microtexture": 0.37,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.49,
+          "confidence": 0.48,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.02,
+            "1": 0.56,
+            "2": 0.34,
+            "3": 0.08
+          },
+          "raw_score_0_3": 1.47
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.33,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.55,
+            "calibrate_ground_turf_shader": 0.44,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        167.33,
+        -31.99,
+        -1.05
+      ],
+      "bbox_xy_m": [
+        165.4,
+        169.4,
+        -34.2,
+        -30.6
+      ],
+      "wgs84_lat_lon": [
+        -9.594257,
+        -77.176938
+      ],
+      "area_m2": 9.8,
+      "lrm_peak_cm": -11.2,
+      "lrm_mean_cm": -6.3,
+      "elongation": 1.44,
+      "coherence": 0.364,
+      "dominant_strike_mod90_deg": 36.71,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 35.41,
+      "sigma_z_median_cm": 2.61,
+      "turf_height_cm": 3.15,
+      "mean_slope_deg": 2.11,
+      "exg_index": 0.326,
+      "supporting_stations": [
+        "CHV_LID_054"
+      ],
+      "feature_id": "GM_12",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "negative trough in plaza_mayor_sunken_court covering 9.8 m^2 at canonical (167.33, -31.99, Z=-1.05m). Hesse LRM peak=-11.2 cm (mean -6.3 cm), elongation=1.44, structure coherence=0.364, principal strike=+36.71 deg (delta=35.41 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=2.6 cm, turf height=3.1 cm, slope=2.1 deg, ExG=+0.326.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "sub_plaza_canal_or_drain_subsidence",
+          "confidence": 0.54,
+          "probabilities": {
+            "buried_chavin_architecture": 0.06,
+            "sub_plaza_canal_or_drain_subsidence": 0.63,
+            "post_chavin_reoccupation_or_excavation": 0.02,
+            "natural_turf_soil_microtexture": 0.27,
+            "alluvial_scour_or_modern_footpath": 0.02
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.433,
+          "confidence": 0.69,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.75,
+            "2": 0.18,
+            "3": 0.06
+          },
+          "raw_score_0_3": 1.3
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.56,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.71,
+            "calibrate_ground_turf_shader": 0.28,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "plaza_mayor_outer_terraces",
+      "center_xy_z_m": [
+        112.07,
+        -36.87,
+        0.02
+      ],
+      "bbox_xy_m": [
+        108.2,
+        115.4,
+        -38.6,
+        -34.2
+      ],
+      "wgs84_lat_lon": [
+        -9.594208,
+        -77.177441
+      ],
+      "area_m2": 19.0,
+      "lrm_peak_cm": -9.3,
+      "lrm_mean_cm": -6.0,
+      "elongation": 2.26,
+      "coherence": 0.174,
+      "dominant_strike_mod90_deg": 10.48,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 9.18,
+      "sigma_z_median_cm": 2.98,
+      "turf_height_cm": 3.71,
+      "mean_slope_deg": 2.1,
+      "exg_index": 0.3,
+      "supporting_stations": [
+        "CHV_LID_056"
+      ],
+      "feature_id": "GM_13",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 26] Meanwhile, new structures of the Black and White Stage were constructed symmetrically about the Black and White Axis, including the two freestanding rectangular structures atop Building A, the Black and White Portal, the Black and White Z\u00f3calo, the Plaza Menor...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "negative trough in plaza_mayor_outer_terraces covering 19.0 m^2 at canonical (112.07, -36.87, Z=0.02m). Hesse LRM peak=-9.3 cm (mean -6.0 cm), elongation=2.26, structure coherence=0.174, principal strike=+10.48 deg (delta=9.18 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=3.0 cm, turf height=3.7 cm, slope=2.1 deg, ExG=+0.300.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "natural_turf_soil_microtexture",
+          "confidence": 0.52,
+          "probabilities": {
+            "buried_chavin_architecture": 0.04,
+            "sub_plaza_canal_or_drain_subsidence": 0.28,
+            "post_chavin_reoccupation_or_excavation": 0.02,
+            "natural_turf_soil_microtexture": 0.62,
+            "alluvial_scour_or_modern_footpath": 0.04
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.337,
+          "confidence": 0.94,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.03,
+            "1": 0.94,
+            "2": 0.03,
+            "3": 0.0
+          },
+          "raw_score_0_3": 1.01
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.37,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.58,
+            "calibrate_ground_turf_shader": 0.41,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        161.9,
+        -30.15,
+        -0.98
+      ],
+      "bbox_xy_m": [
+        161.0,
+        163.0,
+        -31.4,
+        -29.0
+      ],
+      "wgs84_lat_lon": [
+        -9.594232,
+        -77.176984
+      ],
+      "area_m2": 5.3,
+      "lrm_peak_cm": -13.7,
+      "lrm_mean_cm": -8.6,
+      "elongation": 1.24,
+      "coherence": 0.362,
+      "dominant_strike_mod90_deg": 12.1,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 10.8,
+      "sigma_z_median_cm": 5.47,
+      "turf_height_cm": 5.98,
+      "mean_slope_deg": 3.85,
+      "exg_index": 0.309,
+      "supporting_stations": [
+        "CHV_LID_054"
+      ],
+      "feature_id": "GM_14",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "negative trough in plaza_mayor_sunken_court covering 5.3 m^2 at canonical (161.9, -30.15, Z=-0.98m). Hesse LRM peak=-13.7 cm (mean -8.6 cm), elongation=1.24, structure coherence=0.362, principal strike=+12.10 deg (delta=10.80 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=5.5 cm, turf height=6.0 cm, slope=3.9 deg, ExG=+0.309.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "sub_plaza_canal_or_drain_subsidence",
+          "confidence": 0.45,
+          "probabilities": {
+            "buried_chavin_architecture": 0.06,
+            "sub_plaza_canal_or_drain_subsidence": 0.56,
+            "post_chavin_reoccupation_or_excavation": 0.02,
+            "natural_turf_soil_microtexture": 0.34,
+            "alluvial_scour_or_modern_footpath": 0.02
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.39,
+          "confidence": 0.79,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.02,
+            "1": 0.82,
+            "2": 0.13,
+            "3": 0.03
+          },
+          "raw_score_0_3": 1.17
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.53,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.69,
+            "calibrate_ground_turf_shader": 0.3,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        141.72,
+        -76.42,
+        -1.98
+      ],
+      "bbox_xy_m": [
+        141.0,
+        142.6,
+        -78.6,
+        -73.4
+      ],
+      "wgs84_lat_lon": [
+        -9.594607,
+        -77.177243
+      ],
+      "area_m2": 7.7,
+      "lrm_peak_cm": 8.7,
+      "lrm_mean_cm": 5.1,
+      "elongation": 3.19,
+      "coherence": 0.64,
+      "dominant_strike_mod90_deg": 2.18,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 0.88,
+      "sigma_z_median_cm": 2.29,
+      "turf_height_cm": 2.53,
+      "mean_slope_deg": 1.88,
+      "exg_index": 0.265,
+      "supporting_stations": [
+        "CHV_LID_050",
+        "CHV_LID_083",
+        "CHV_LID_044",
+        "CHV_LID_041"
+      ],
+      "feature_id": "GM_15",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 7.7 m^2 at canonical (141.72, -76.42, Z=-1.98m). Hesse LRM peak=+8.7 cm (mean +5.1 cm), elongation=3.19, structure coherence=0.640, principal strike=+2.18 deg (delta=0.88 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=2.3 cm, turf height=2.5 cm, slope=1.9 deg, ExG=+0.265.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.98,
+          "probabilities": {
+            "buried_chavin_architecture": 0.98,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.0,
+            "natural_turf_soil_microtexture": 0.02,
+            "alluvial_scour_or_modern_footpath": 0.0
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.723,
+          "confidence": 0.61,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.11,
+            "2": 0.61,
+            "3": 0.28
+          },
+          "raw_score_0_3": 2.17
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.58,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.72,
+            "calibrate_ground_turf_shader": 0.27,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        69.01,
+        -42.94,
+        8.79
+      ],
+      "bbox_xy_m": [
+        67.0,
+        70.2,
+        -45.4,
+        -40.2
+      ],
+      "wgs84_lat_lon": [
+        -9.59419,
+        -77.177837
+      ],
+      "area_m2": 9.3,
+      "lrm_peak_cm": -10.4,
+      "lrm_mean_cm": -6.3,
+      "elongation": 2.01,
+      "coherence": 0.305,
+      "dominant_strike_mod90_deg": 4.69,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 3.39,
+      "sigma_z_median_cm": 2.99,
+      "turf_height_cm": 3.83,
+      "mean_slope_deg": 2.38,
+      "exg_index": 0.184,
+      "supporting_stations": [
+        "CHV_LID_065",
+        "CHV_LID_100",
+        "CHV_LID_102",
+        "CHV_LID_064"
+      ],
+      "feature_id": "GM_16",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 6] uld be driven by moving water (Lumbreras et al. 1976: 14-15 [transl. Kolar]). Their physical test of the \u201cacoustic canal,\u201d in which two 200-liter cylinders of water were poured through the 45-degree terracedfloor canal underlying the principal staircase of the...",
+        "[kembel_2008_chavin_architecture | Page 14] enclosed with the construction of new gallery segments; the height of the building increases, and a centered staircase, the Circular Plaza Staircase, is built, ascending into the east face of the building from the west end of the Circular Plaza. The Circular P..."
+      ],
+      "summary": "negative trough in east_area_inter_building_lawns covering 9.3 m^2 at canonical (69.01, -42.94, Z=8.79m). Hesse LRM peak=-10.4 cm (mean -6.3 cm), elongation=2.01, structure coherence=0.305, principal strike=+4.69 deg (delta=3.39 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=3.0 cm, turf height=3.8 cm, slope=2.4 deg, ExG=+0.184.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "sub_plaza_canal_or_drain_subsidence",
+          "confidence": 0.74,
+          "probabilities": {
+            "buried_chavin_architecture": 0.03,
+            "sub_plaza_canal_or_drain_subsidence": 0.79,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.14,
+            "alluvial_scour_or_modern_footpath": 0.03
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.393,
+          "confidence": 0.79,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.02,
+            "1": 0.82,
+            "2": 0.13,
+            "3": 0.03
+          },
+          "raw_score_0_3": 1.18
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.61,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.74,
+            "calibrate_ground_turf_shader": 0.25,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_outer_terraces",
+      "center_xy_z_m": [
+        106.68,
+        -64.53,
+        0.29
+      ],
+      "bbox_xy_m": [
+        106.2,
+        107.8,
+        -67.8,
+        -60.6
+      ],
+      "wgs84_lat_lon": [
+        -9.594444,
+        -77.177536
+      ],
+      "area_m2": 5.8,
+      "lrm_peak_cm": 8.1,
+      "lrm_mean_cm": 5.3,
+      "elongation": 5.46,
+      "coherence": 0.735,
+      "dominant_strike_mod90_deg": -1.8,
+      "closest_chavin_stage": "Stage3_4_BldgA_Portal (-1.71 deg)",
+      "min_stage_axis_delta_deg": 0.09,
+      "sigma_z_median_cm": 1.81,
+      "turf_height_cm": 1.95,
+      "mean_slope_deg": 2.58,
+      "exg_index": 0.248,
+      "supporting_stations": [
+        "CHV_LID_071",
+        "CHV_LID_070",
+        "CHV_LID_072",
+        "CHV_LID_074"
+      ],
+      "feature_id": "GM_17",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 26] Meanwhile, new structures of the Black and White Stage were constructed symmetrically about the Black and White Axis, including the two freestanding rectangular structures atop Building A, the Black and White Portal, the Black and White Z\u00f3calo, the Plaza Menor...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_outer_terraces covering 5.8 m^2 at canonical (106.68, -64.53, Z=0.29m). Hesse LRM peak=+8.1 cm (mean +5.3 cm), elongation=5.46, structure coherence=0.735, principal strike=-1.80 deg (delta=0.09 deg from Stage3_4_BldgA_Portal (-1.71 deg)). Bare-earth scatter sigma_Z=1.8 cm, turf height=1.9 cm, slope=2.6 deg, ExG=+0.248.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.99,
+          "probabilities": {
+            "buried_chavin_architecture": 0.99,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.0,
+            "natural_turf_soil_microtexture": 0.01,
+            "alluvial_scour_or_modern_footpath": 0.0
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.797,
+          "confidence": 0.5,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.0,
+            "1": 0.05,
+            "2": 0.5,
+            "3": 0.45
+          },
+          "raw_score_0_3": 2.39
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.53,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.69,
+            "calibrate_ground_turf_shader": 0.3,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        67.83,
+        -22.26,
+        8.86
+      ],
+      "bbox_xy_m": [
+        67.0,
+        69.0,
+        -24.2,
+        -20.6
+      ],
+      "wgs84_lat_lon": [
+        -9.594006,
+        -77.177813
+      ],
+      "area_m2": 5.1,
+      "lrm_peak_cm": -12.7,
+      "lrm_mean_cm": -7.5,
+      "elongation": 2.11,
+      "coherence": 0.296,
+      "dominant_strike_mod90_deg": -9.3,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 4.8,
+      "sigma_z_median_cm": 2.08,
+      "turf_height_cm": 2.84,
+      "mean_slope_deg": 2.69,
+      "exg_index": 0.127,
+      "supporting_stations": [
+        "CHV_LID_116",
+        "CHV_LID_103"
+      ],
+      "feature_id": "GM_18",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 6] uld be driven by moving water (Lumbreras et al. 1976: 14-15 [transl. Kolar]). Their physical test of the \u201cacoustic canal,\u201d in which two 200-liter cylinders of water were poured through the 45-degree terracedfloor canal underlying the principal staircase of the...",
+        "[kembel_2008_chavin_architecture | Page 14] enclosed with the construction of new gallery segments; the height of the building increases, and a centered staircase, the Circular Plaza Staircase, is built, ascending into the east face of the building from the west end of the Circular Plaza. The Circular P..."
+      ],
+      "summary": "negative trough in east_area_inter_building_lawns covering 5.1 m^2 at canonical (67.83, -22.26, Z=8.86m). Hesse LRM peak=-12.7 cm (mean -7.5 cm), elongation=2.11, structure coherence=0.296, principal strike=-9.30 deg (delta=4.80 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=2.1 cm, turf height=2.8 cm, slope=2.7 deg, ExG=+0.127.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "sub_plaza_canal_or_drain_subsidence",
+          "confidence": 0.8,
+          "probabilities": {
+            "buried_chavin_architecture": 0.02,
+            "sub_plaza_canal_or_drain_subsidence": 0.84,
+            "post_chavin_reoccupation_or_excavation": 0.0,
+            "natural_turf_soil_microtexture": 0.12,
+            "alluvial_scour_or_modern_footpath": 0.02
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.397,
+          "confidence": 0.79,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.82,
+            "2": 0.14,
+            "3": 0.03
+          },
+          "raw_score_0_3": 1.19
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.44,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.63,
+            "calibrate_ground_turf_shader": 0.36,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        133.83,
+        -31.45,
+        -0.07
+      ],
+      "bbox_xy_m": [
+        132.6,
+        135.0,
+        -33.4,
+        -29.8
+      ],
+      "wgs84_lat_lon": [
+        -9.594197,
+        -77.177237
+      ],
+      "area_m2": 6.7,
+      "lrm_peak_cm": 10.1,
+      "lrm_mean_cm": 7.0,
+      "elongation": 1.81,
+      "coherence": 0.326,
+      "dominant_strike_mod90_deg": -11.98,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 7.48,
+      "sigma_z_median_cm": 2.27,
+      "turf_height_cm": 2.55,
+      "mean_slope_deg": 2.94,
+      "exg_index": 0.337,
+      "supporting_stations": [
+        "CHV_LID_055",
+        "CHV_LID_045",
+        "CHV_LID_056"
+      ],
+      "feature_id": "GM_19",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 6.7 m^2 at canonical (133.83, -31.45, Z=-0.07m). Hesse LRM peak=+10.1 cm (mean +7.0 cm), elongation=1.81, structure coherence=0.326, principal strike=-11.98 deg (delta=7.48 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=2.3 cm, turf height=2.5 cm, slope=2.9 deg, ExG=+0.337.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.6,
+          "probabilities": {
+            "buried_chavin_architecture": 0.68,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.31,
+            "alluvial_scour_or_modern_footpath": 0.0
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.41,
+          "confidence": 0.75,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.77,
+            "2": 0.2,
+            "3": 0.02
+          },
+          "raw_score_0_3": 1.23
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.44,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.63,
+            "calibrate_ground_turf_shader": 0.36,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        70.48,
+        -81.96,
+        8.01
+      ],
+      "bbox_xy_m": [
+        68.6,
+        71.8,
+        -83.8,
+        -79.8
+      ],
+      "wgs84_lat_lon": [
+        -9.594537,
+        -77.17789
+      ],
+      "area_m2": 7.5,
+      "lrm_peak_cm": 10.7,
+      "lrm_mean_cm": 5.6,
+      "elongation": 1.25,
+      "coherence": 0.208,
+      "dominant_strike_mod90_deg": 9.09,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 7.79,
+      "sigma_z_median_cm": 1.66,
+      "turf_height_cm": 1.66,
+      "mean_slope_deg": 3.23,
+      "exg_index": 0.073,
+      "supporting_stations": [
+        "CHV_LID_060",
+        "CHV_LID_097",
+        "CHV_LID_098",
+        "CHV_LID_114"
+      ],
+      "feature_id": "GM_20",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 15] Chav\u00edn de Hu\u00e1ntar\u2019s monumental center. For example, the second phases of Building A and Building B are part of one larger phase that spans and connects the two buildings within the Expansion Stage. Additionally, the Circular Plaza Terrace blocks the early monu...",
+        "[kembel_2008_chavin_architecture | Page 37] the Circular Plaza Atrium likely extended across the site as a whole. The construction of support walls and fill in each area of the site after the Black and White Stage corresponds with this interpretation: examples include support structures seen in Level H..."
+      ],
+      "summary": "positive ridge in east_area_inter_building_lawns covering 7.5 m^2 at canonical (70.48, -81.96, Z=8.01m). Hesse LRM peak=+10.7 cm (mean +5.6 cm), elongation=1.25, structure coherence=0.208, principal strike=+9.09 deg (delta=7.79 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=1.7 cm, turf height=1.7 cm, slope=3.2 deg, ExG=+0.073.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "natural_turf_soil_microtexture",
+          "confidence": 0.44,
+          "probabilities": {
+            "buried_chavin_architecture": 0.44,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.0,
+            "natural_turf_soil_microtexture": 0.55,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.343,
+          "confidence": 0.89,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.03,
+            "1": 0.9,
+            "2": 0.06,
+            "3": 0.01
+          },
+          "raw_score_0_3": 1.03
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.55,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.7,
+            "calibrate_ground_turf_shader": 0.29,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "east_area_inter_building_lawns",
+      "center_xy_z_m": [
+        81.07,
+        -35.45,
+        8.73
+      ],
+      "bbox_xy_m": [
+        79.4,
+        83.0,
+        -36.6,
+        -33.8
+      ],
+      "wgs84_lat_lon": [
+        -9.594144,
+        -77.177716
+      ],
+      "area_m2": 5.4,
+      "lrm_peak_cm": 11.7,
+      "lrm_mean_cm": 6.2,
+      "elongation": 2.28,
+      "coherence": 0.25,
+      "dominant_strike_mod90_deg": -27.91,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 23.41,
+      "sigma_z_median_cm": 3.6,
+      "turf_height_cm": 3.6,
+      "mean_slope_deg": 5.78,
+      "exg_index": 0.371,
+      "supporting_stations": [
+        "CHV_LID_063",
+        "CHV_LID_115",
+        "CHV_LID_064",
+        "CHV_LID_099"
+      ],
+      "feature_id": "GM_21",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 15] Chav\u00edn de Hu\u00e1ntar\u2019s monumental center. For example, the second phases of Building A and Building B are part of one larger phase that spans and connects the two buildings within the Expansion Stage. Additionally, the Circular Plaza Terrace blocks the early monu...",
+        "[kembel_2008_chavin_architecture | Page 37] the Circular Plaza Atrium likely extended across the site as a whole. The construction of support walls and fill in each area of the site after the Black and White Stage corresponds with this interpretation: examples include support structures seen in Level H..."
+      ],
+      "summary": "positive ridge in east_area_inter_building_lawns covering 5.4 m^2 at canonical (81.07, -35.45, Z=8.73m). Hesse LRM peak=+11.7 cm (mean +6.2 cm), elongation=2.28, structure coherence=0.250, principal strike=-27.91 deg (delta=23.41 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=3.6 cm, turf height=3.6 cm, slope=5.8 deg, ExG=+0.371.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "natural_turf_soil_microtexture",
+          "confidence": 0.7,
+          "probabilities": {
+            "buried_chavin_architecture": 0.2,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.76,
+            "alluvial_scour_or_modern_footpath": 0.03
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.327,
+          "confidence": 0.95,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.04,
+            "1": 0.95,
+            "2": 0.01,
+            "3": 0.0
+          },
+          "raw_score_0_3": 0.98
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.37,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.58,
+            "calibrate_ground_turf_shader": 0.41,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        158.73,
+        -45.07,
+        -2.28
+      ],
+      "bbox_xy_m": [
+        157.0,
+        161.4,
+        -46.2,
+        -44.6
+      ],
+      "wgs84_lat_lon": [
+        -9.594359,
+        -77.177037
+      ],
+      "area_m2": 4.5,
+      "lrm_peak_cm": 10.8,
+      "lrm_mean_cm": 5.5,
+      "elongation": 2.98,
+      "coherence": 0.418,
+      "dominant_strike_mod90_deg": 12.01,
+      "closest_chavin_stage": "Stage2_Lanzon (+1.30 deg)",
+      "min_stage_axis_delta_deg": 10.71,
+      "sigma_z_median_cm": 1.66,
+      "turf_height_cm": 1.66,
+      "mean_slope_deg": 2.75,
+      "exg_index": 0.207,
+      "supporting_stations": [
+        "CHV_LID_086",
+        "CHV_LID_051"
+      ],
+      "feature_id": "GM_22",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_sunken_court covering 4.5 m^2 at canonical (158.73, -45.07, Z=-2.28m). Hesse LRM peak=+10.8 cm (mean +5.5 cm), elongation=2.98, structure coherence=0.418, principal strike=+12.01 deg (delta=10.71 deg from Stage2_Lanzon (+1.30 deg)). Bare-earth scatter sigma_Z=1.7 cm, turf height=1.7 cm, slope=2.8 deg, ExG=+0.207.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "buried_chavin_architecture",
+          "confidence": 0.5,
+          "probabilities": {
+            "buried_chavin_architecture": 0.6,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.38,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.42,
+          "confidence": 0.71,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.01,
+            "1": 0.74,
+            "2": 0.22,
+            "3": 0.03
+          },
+          "raw_score_0_3": 1.26
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.26,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.51,
+            "calibrate_ground_turf_shader": 0.48,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "positive_ridge",
+      "zone": "plaza_mayor_outer_terraces",
+      "center_xy_z_m": [
+        104.11,
+        -88.23,
+        0.68
+      ],
+      "bbox_xy_m": [
+        103.0,
+        106.6,
+        -90.2,
+        -86.2
+      ],
+      "wgs84_lat_lon": [
+        -9.594648,
+        -77.177599
+      ],
+      "area_m2": 7.5,
+      "lrm_peak_cm": 10.3,
+      "lrm_mean_cm": 6.4,
+      "elongation": 1.05,
+      "coherence": 0.192,
+      "dominant_strike_mod90_deg": -36.51,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 32.01,
+      "sigma_z_median_cm": 1.98,
+      "turf_height_cm": 2.2,
+      "mean_slope_deg": 2.5,
+      "exg_index": 0.203,
+      "supporting_stations": [
+        "CHV_LID_075",
+        "CHV_LID_077"
+      ],
+      "feature_id": "GM_23",
+      "literature_priors": [
+        "[kembel_2008_chavin_architecture | Page 26] Meanwhile, new structures of the Black and White Stage were constructed symmetrically about the Black and White Axis, including the two freestanding rectangular structures atop Building A, the Black and White Portal, the Black and White Z\u00f3calo, the Plaza Menor...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "positive ridge in plaza_mayor_outer_terraces covering 7.5 m^2 at canonical (104.11, -88.23, Z=0.68m). Hesse LRM peak=+10.3 cm (mean +6.4 cm), elongation=1.05, structure coherence=0.192, principal strike=-36.51 deg (delta=32.01 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=2.0 cm, turf height=2.2 cm, slope=2.5 deg, ExG=+0.203.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "natural_turf_soil_microtexture",
+          "confidence": 0.76,
+          "probabilities": {
+            "buried_chavin_architecture": 0.17,
+            "sub_plaza_canal_or_drain_subsidence": 0.0,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.81,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.33,
+          "confidence": 0.97,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.02,
+            "1": 0.97,
+            "2": 0.01,
+            "3": 0.0
+          },
+          "raw_score_0_3": 0.99
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "calibrate_ground_turf_shader",
+          "confidence": 0.35,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.42,
+            "calibrate_ground_turf_shader": 0.57,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    },
+    {
+      "polarity": "negative_trough",
+      "zone": "plaza_mayor_sunken_court",
+      "center_xy_z_m": [
+        136.63,
+        -33.49,
+        -0.27
+      ],
+      "bbox_xy_m": [
+        135.0,
+        138.6,
+        -35.4,
+        -31.0
+      ],
+      "wgs84_lat_lon": [
+        -9.594219,
+        -77.177216
+      ],
+      "area_m2": 7.0,
+      "lrm_peak_cm": -9.2,
+      "lrm_mean_cm": -5.5,
+      "elongation": 1.18,
+      "coherence": 0.272,
+      "dominant_strike_mod90_deg": -31.51,
+      "closest_chavin_stage": "Stage4_PlazaMayor (-4.50 deg)",
+      "min_stage_axis_delta_deg": 27.01,
+      "sigma_z_median_cm": 3.63,
+      "turf_height_cm": 4.71,
+      "mean_slope_deg": 2.57,
+      "exg_index": 0.358,
+      "supporting_stations": [
+        "CHV_LID_055"
+      ],
+      "feature_id": "GM_24",
+      "literature_priors": [
+        "[kolar_et_al_2012_chavin_pututus_acoustics | Page 23] Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater sett...",
+        "[kembel_2008_chavin_architecture | Page 33] power and location of internal symbols and activities. These vertical alignments and distinctions were continued across subsequent additions to Building A. Interestingly, however, when the builders at Chav\u00edn de Hu\u00e1ntar completed the gradual fill-in of the step..."
+      ],
+      "summary": "negative trough in plaza_mayor_sunken_court covering 7.0 m^2 at canonical (136.63, -33.49, Z=-0.27m). Hesse LRM peak=-9.2 cm (mean -5.5 cm), elongation=1.18, structure coherence=0.272, principal strike=-31.51 deg (delta=27.01 deg from Stage4_PlazaMayor (-4.50 deg)). Bare-earth scatter sigma_Z=3.6 cm, turf height=4.7 cm, slope=2.6 deg, ExG=+0.358.",
+      "jev": {
+        "archaeological_interpretation": {
+          "type": "choice",
+          "choice": "natural_turf_soil_microtexture",
+          "confidence": 0.4,
+          "probabilities": {
+            "buried_chavin_architecture": 0.02,
+            "sub_plaza_canal_or_drain_subsidence": 0.44,
+            "post_chavin_reoccupation_or_excavation": 0.01,
+            "natural_turf_soil_microtexture": 0.52,
+            "alluvial_scour_or_modern_footpath": 0.01
+          }
+        },
+        "construction_signal_score": {
+          "type": "score",
+          "score": 0.33,
+          "confidence": 0.95,
+          "legend": {
+            "0": "No credible construction signal; consistent with stochastic turf hummocks, grass noise, modern footpaths, or natural valley erosion.",
+            "1": "Ambiguous weak micro-relief; possible buried stone or disturbance, but low coherence, shallow amplitude, or unaligned geometry prevents confident attribution.",
+            "2": "Probable anthropogenic micro-structure; coherent rectilinear ridge, axial alignment, or crisp linear trough strongly consistent with buried construction or excavation.",
+            "3": "Compelling diagnostic archaeological signature; sharp multi-metric relief aligned to monumental stages, known canal trajectories, or documented plaza reoccupation."
+          },
+          "probabilities": {
+            "0": 0.03,
+            "1": 0.95,
+            "2": 0.02,
+            "3": 0.0
+          },
+          "raw_score_0_3": 0.99
+        },
+        "downstream_use": {
+          "type": "choice",
+          "choice": "flag_buried_structure_overlay",
+          "confidence": 0.61,
+          "probabilities": {
+            "flag_buried_structure_overlay": 0.74,
+            "calibrate_ground_turf_shader": 0.25,
+            "document_modern_or_reoccupation_context": 0.01
+          }
+        }
+      }
+    }
+  ]
+}

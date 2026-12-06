@@ -1,0 +1,5570 @@
+{
+  "source_glb": "chavin_v3_subterranean_textured.glb",
+  "box_count": 428,
+  "boxes": [
+    {
+      "name": "bldgA_shaft_A12",
+      "center": [
+        55.4,
+        -57.0,
+        15.55
+      ],
+      "size": [
+        1.1,
+        1.1,
+        4.9
+      ]
+    },
+    {
+      "name": "bldgA_shaft_A14",
+      "center": [
+        56.0,
+        -50.4,
+        12.75
+      ],
+      "size": [
+        0.92,
+        0.92,
+        3.7
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_0_capn",
+      "center": [
+        38.5,
+        -12.99,
+        9.39
+      ],
+      "size": [
+        1.84,
+        0.42,
+        2.64
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_0_fl",
+      "center": [
+        38.5,
+        -14.44,
+        8.21
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.28
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_0_roof",
+      "center": [
+        38.5,
+        -14.44,
+        10.53
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.36
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_0_we_0",
+      "center": [
+        39.21,
+        -14.44,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_0_ww_0",
+      "center": [
+        37.79,
+        -14.44,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_1_capn",
+      "center": [
+        49.5,
+        -12.99,
+        9.39
+      ],
+      "size": [
+        1.84,
+        0.42,
+        2.64
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_1_fl",
+      "center": [
+        49.5,
+        -14.44,
+        8.21
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.28
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_1_roof",
+      "center": [
+        49.5,
+        -14.44,
+        10.53
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.36
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_1_we_0",
+      "center": [
+        50.21,
+        -14.44,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_leg_n_1_ww_0",
+      "center": [
+        48.79,
+        -14.44,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_0_caps",
+      "center": [
+        38.5,
+        -19.41,
+        9.39
+      ],
+      "size": [
+        1.84,
+        0.42,
+        2.64
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_0_fl",
+      "center": [
+        38.5,
+        -17.96,
+        8.21
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.28
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_0_roof",
+      "center": [
+        38.5,
+        -17.96,
+        10.53
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.36
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_0_we_0",
+      "center": [
+        39.21,
+        -17.96,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_0_ww_0",
+      "center": [
+        37.79,
+        -17.96,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_1_caps",
+      "center": [
+        49.5,
+        -19.41,
+        9.39
+      ],
+      "size": [
+        1.84,
+        0.42,
+        2.64
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_1_fl",
+      "center": [
+        49.5,
+        -17.96,
+        8.21
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.28
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_1_roof",
+      "center": [
+        49.5,
+        -17.96,
+        10.53
+      ],
+      "size": [
+        1.84,
+        2.48,
+        0.36
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_1_we_0",
+      "center": [
+        50.21,
+        -17.96,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_leg_s_1_ww_0",
+      "center": [
+        48.79,
+        -17.96,
+        9.35
+      ],
+      "size": [
+        0.42,
+        2.48,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_spine_cape",
+      "center": [
+        54.21,
+        -16.2,
+        9.39
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.64
+      ]
+    },
+    {
+      "name": "caracolas_spine_capw",
+      "center": [
+        33.79,
+        -16.2,
+        9.39
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.64
+      ]
+    },
+    {
+      "name": "caracolas_spine_fl",
+      "center": [
+        44.0,
+        -16.2,
+        8.21
+      ],
+      "size": [
+        20.0,
+        1.89,
+        0.28
+      ]
+    },
+    {
+      "name": "caracolas_spine_roof",
+      "center": [
+        44.0,
+        -16.2,
+        10.53
+      ],
+      "size": [
+        20.0,
+        1.89,
+        0.36
+      ]
+    },
+    {
+      "name": "caracolas_spine_wn_0",
+      "center": [
+        36.0,
+        -15.465,
+        9.35
+      ],
+      "size": [
+        4.0,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_spine_wn_1",
+      "center": [
+        44.0,
+        -15.465,
+        9.35
+      ],
+      "size": [
+        10.0,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_spine_wn_2",
+      "center": [
+        52.0,
+        -15.465,
+        9.35
+      ],
+      "size": [
+        4.0,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_spine_ws_0",
+      "center": [
+        36.0,
+        -16.935,
+        9.35
+      ],
+      "size": [
+        4.0,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_spine_ws_1",
+      "center": [
+        44.0,
+        -16.935,
+        9.35
+      ],
+      "size": [
+        10.0,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "caracolas_spine_ws_2",
+      "center": [
+        52.0,
+        -16.935,
+        9.35
+      ],
+      "size": [
+        4.0,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "castillo_drain_s00_fl",
+      "center": [
+        27.4,
+        -60.4,
+        5.36
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s00_roof",
+      "center": [
+        27.4,
+        -60.4,
+        7.13
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s00_wn_0",
+      "center": [
+        27.4,
+        -59.715,
+        6.225
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s00_ws_0",
+      "center": [
+        27.4,
+        -61.085,
+        6.225
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s01_fl",
+      "center": [
+        38.15,
+        -60.4,
+        4.76
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s01_roof",
+      "center": [
+        38.15,
+        -60.4,
+        6.53
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s01_wn_0",
+      "center": [
+        38.15,
+        -59.715,
+        5.625
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s01_ws_0",
+      "center": [
+        38.15,
+        -61.085,
+        5.625
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s02_fl",
+      "center": [
+        48.9,
+        -60.4,
+        4.16
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s02_roof",
+      "center": [
+        48.9,
+        -60.4,
+        5.93
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s02_wn_0",
+      "center": [
+        48.9,
+        -59.715,
+        5.025
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s02_ws_0",
+      "center": [
+        48.9,
+        -61.085,
+        5.025
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s03_fl",
+      "center": [
+        59.65,
+        -60.4,
+        3.56
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s03_roof",
+      "center": [
+        59.65,
+        -60.4,
+        5.33
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s03_wn_0",
+      "center": [
+        59.65,
+        -59.715,
+        4.425
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s03_ws_0",
+      "center": [
+        59.65,
+        -61.085,
+        4.425
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s04_fl",
+      "center": [
+        70.4,
+        -60.4,
+        2.96
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s04_roof",
+      "center": [
+        70.4,
+        -60.4,
+        4.73
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s04_wn_0",
+      "center": [
+        70.4,
+        -59.715,
+        3.825
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s04_ws_0",
+      "center": [
+        70.4,
+        -61.085,
+        3.825
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s05_fl",
+      "center": [
+        81.15,
+        -60.4,
+        2.36
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s05_roof",
+      "center": [
+        81.15,
+        -60.4,
+        4.13
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s05_wn_0",
+      "center": [
+        81.15,
+        -59.715,
+        3.225
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s05_ws_0",
+      "center": [
+        81.15,
+        -61.085,
+        3.225
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s06_fl",
+      "center": [
+        91.9,
+        -60.4,
+        1.76
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s06_roof",
+      "center": [
+        91.9,
+        -60.4,
+        3.53
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s06_wn_0",
+      "center": [
+        91.9,
+        -59.715,
+        2.625
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s06_ws_0",
+      "center": [
+        91.9,
+        -61.085,
+        2.625
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s07_fl",
+      "center": [
+        102.65,
+        -60.4,
+        1.16
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_drain_s07_roof",
+      "center": [
+        102.65,
+        -60.4,
+        2.93
+      ],
+      "size": [
+        10.8,
+        1.69,
+        0.36
+      ]
+    },
+    {
+      "name": "castillo_drain_s07_wn_0",
+      "center": [
+        102.65,
+        -59.715,
+        2.025
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_drain_s07_ws_0",
+      "center": [
+        102.65,
+        -61.085,
+        2.025
+      ],
+      "size": [
+        10.8,
+        0.32,
+        1.45
+      ]
+    },
+    {
+      "name": "castillo_water_s00",
+      "center": [
+        27.4,
+        -60.4,
+        5.66
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_water_s01",
+      "center": [
+        38.15,
+        -60.4,
+        5.06
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_water_s02",
+      "center": [
+        48.9,
+        -60.4,
+        4.46
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_water_s03",
+      "center": [
+        59.65,
+        -60.4,
+        3.86
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_water_s04",
+      "center": [
+        70.4,
+        -60.4,
+        3.26
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_water_s05",
+      "center": [
+        81.15,
+        -60.4,
+        2.66
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_water_s06",
+      "center": [
+        91.9,
+        -60.4,
+        2.06
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "castillo_water_s07",
+      "center": [
+        102.65,
+        -60.4,
+        1.46
+      ],
+      "size": [
+        10.8,
+        0.96,
+        0.28
+      ]
+    },
+    {
+      "name": "colvigas_col_0",
+      "center": [
+        42.5,
+        -56.0,
+        20.125
+      ],
+      "size": [
+        0.72,
+        0.72,
+        2.65
+      ]
+    },
+    {
+      "name": "colvigas_col_1",
+      "center": [
+        42.5,
+        -60.0,
+        20.125
+      ],
+      "size": [
+        0.72,
+        0.72,
+        2.65
+      ]
+    },
+    {
+      "name": "colvigas_col_2",
+      "center": [
+        47.5,
+        -56.0,
+        20.125
+      ],
+      "size": [
+        0.72,
+        0.72,
+        2.65
+      ]
+    },
+    {
+      "name": "colvigas_col_3",
+      "center": [
+        47.5,
+        -60.0,
+        20.125
+      ],
+      "size": [
+        0.72,
+        0.72,
+        2.65
+      ]
+    },
+    {
+      "name": "colvigas_floor",
+      "center": [
+        45.0,
+        -58.0,
+        18.625
+      ],
+      "size": [
+        14.0,
+        10.0,
+        0.35
+      ]
+    },
+    {
+      "name": "colvigas_roof",
+      "center": [
+        44.7,
+        -58.0,
+        21.7
+      ],
+      "size": [
+        14.6,
+        11.2,
+        0.5
+      ]
+    },
+    {
+      "name": "colvigas_west_lintel",
+      "center": [
+        42.5,
+        -58.0,
+        21.3
+      ],
+      "size": [
+        1.0,
+        6.0,
+        0.5
+      ]
+    },
+    {
+      "name": "colvigas_wn",
+      "center": [
+        45.0,
+        -52.7,
+        20.125
+      ],
+      "size": [
+        14.0,
+        0.6,
+        2.65
+      ]
+    },
+    {
+      "name": "colvigas_ws",
+      "center": [
+        45.0,
+        -63.3,
+        20.125
+      ],
+      "size": [
+        14.0,
+        0.6,
+        2.65
+      ]
+    },
+    {
+      "name": "colvigas_ww",
+      "center": [
+        37.7,
+        -58.0,
+        20.125
+      ],
+      "size": [
+        0.6,
+        11.2,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_capn",
+      "center": [
+        30.0,
+        -44.79,
+        14.965
+      ],
+      "size": [
+        1.99,
+        0.42,
+        3.29
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_caps",
+      "center": [
+        30.0,
+        -63.21,
+        14.965
+      ],
+      "size": [
+        1.99,
+        0.42,
+        3.29
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_fl",
+      "center": [
+        30.0,
+        -54.0,
+        13.46
+      ],
+      "size": [
+        1.99,
+        18.0,
+        0.28
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_roof",
+      "center": [
+        30.0,
+        -54.0,
+        16.43
+      ],
+      "size": [
+        1.99,
+        18.0,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_we_0",
+      "center": [
+        30.785,
+        -58.81,
+        14.925
+      ],
+      "size": [
+        0.42,
+        8.38,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_we_1",
+      "center": [
+        30.785,
+        -49.19,
+        14.925
+      ],
+      "size": [
+        0.42,
+        8.38,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_ww_0",
+      "center": [
+        29.215,
+        -58.81,
+        14.925
+      ],
+      "size": [
+        0.42,
+        8.38,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_cross_ww_1",
+      "center": [
+        29.215,
+        -49.19,
+        14.925
+      ],
+      "size": [
+        0.42,
+        8.38,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cape",
+      "center": [
+        44.21,
+        -54.0,
+        14.965
+      ],
+      "size": [
+        0.42,
+        2.04,
+        3.29
+      ]
+    },
+    {
+      "name": "doble_mensula_main_capw",
+      "center": [
+        19.79,
+        -54.0,
+        14.965
+      ],
+      "size": [
+        0.42,
+        2.04,
+        3.29
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cn1_0",
+      "center": [
+        24.72,
+        -53.46,
+        15.92
+      ],
+      "size": [
+        9.36,
+        0.16,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cn1_1",
+      "center": [
+        37.28,
+        -53.46,
+        15.92
+      ],
+      "size": [
+        13.36,
+        0.16,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cn2_0",
+      "center": [
+        24.72,
+        -53.52,
+        16.14
+      ],
+      "size": [
+        9.36,
+        0.28,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cn2_1",
+      "center": [
+        37.28,
+        -53.52,
+        16.14
+      ],
+      "size": [
+        13.36,
+        0.28,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cs1_0",
+      "center": [
+        24.72,
+        -54.54,
+        15.92
+      ],
+      "size": [
+        9.36,
+        0.16,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cs1_1",
+      "center": [
+        37.28,
+        -54.54,
+        15.92
+      ],
+      "size": [
+        13.36,
+        0.16,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cs2_0",
+      "center": [
+        24.72,
+        -54.48,
+        16.14
+      ],
+      "size": [
+        9.36,
+        0.28,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_cs2_1",
+      "center": [
+        37.28,
+        -54.48,
+        16.14
+      ],
+      "size": [
+        13.36,
+        0.28,
+        0.22
+      ]
+    },
+    {
+      "name": "doble_mensula_main_fl",
+      "center": [
+        32.0,
+        -54.0,
+        13.46
+      ],
+      "size": [
+        24.0,
+        2.04,
+        0.28
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_00",
+      "center": [
+        20.82,
+        -54.0,
+        16.4
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_01",
+      "center": [
+        22.82,
+        -54.0,
+        16.43
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_02",
+      "center": [
+        24.82,
+        -54.0,
+        16.46
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_03",
+      "center": [
+        26.82,
+        -54.0,
+        16.4
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_04",
+      "center": [
+        28.82,
+        -54.0,
+        16.43
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_05",
+      "center": [
+        30.82,
+        -54.0,
+        16.46
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_06",
+      "center": [
+        32.82,
+        -54.0,
+        16.4
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_07",
+      "center": [
+        34.82,
+        -54.0,
+        16.43
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_08",
+      "center": [
+        36.82,
+        -54.0,
+        16.46
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_09",
+      "center": [
+        38.82,
+        -54.0,
+        16.4
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_10",
+      "center": [
+        40.82,
+        -54.0,
+        16.43
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_lintel_11",
+      "center": [
+        42.82,
+        -54.0,
+        16.46
+      ],
+      "size": [
+        1.56,
+        2.04,
+        0.36
+      ]
+    },
+    {
+      "name": "doble_mensula_main_roof_cap",
+      "center": [
+        32.0,
+        -54.0,
+        16.735
+      ],
+      "size": [
+        24.0,
+        2.04,
+        0.19
+      ]
+    },
+    {
+      "name": "doble_mensula_main_wn_0",
+      "center": [
+        24.7,
+        -53.19,
+        14.925
+      ],
+      "size": [
+        9.4,
+        0.42,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_main_wn_1",
+      "center": [
+        37.3,
+        -53.19,
+        14.925
+      ],
+      "size": [
+        13.4,
+        0.42,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_main_ws_0",
+      "center": [
+        24.7,
+        -54.81,
+        14.925
+      ],
+      "size": [
+        9.4,
+        0.42,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_main_ws_1",
+      "center": [
+        37.3,
+        -54.81,
+        14.925
+      ],
+      "size": [
+        13.4,
+        0.42,
+        2.65
+      ]
+    },
+    {
+      "name": "doble_mensula_vent_0",
+      "center": [
+        25.0,
+        -54.0,
+        19.35
+      ],
+      "size": [
+        0.64,
+        0.64,
+        6.2
+      ]
+    },
+    {
+      "name": "doble_mensula_vent_1",
+      "center": [
+        39.0,
+        -54.0,
+        19.35
+      ],
+      "size": [
+        0.64,
+        0.64,
+        6.2
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s0_bot",
+      "center": [
+        15.272,
+        0.0,
+        14.7
+      ],
+      "size": [
+        1.145,
+        0.584,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s0_n",
+      "center": [
+        15.272,
+        0.222,
+        14.95
+      ],
+      "size": [
+        1.145,
+        0.14,
+        0.361
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s0_s",
+      "center": [
+        15.272,
+        -0.222,
+        14.95
+      ],
+      "size": [
+        1.145,
+        0.14,
+        0.361
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s0_top",
+      "center": [
+        15.272,
+        0.0,
+        15.2
+      ],
+      "size": [
+        1.145,
+        0.584,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s1_bot",
+      "center": [
+        16.398,
+        0.0,
+        14.739
+      ],
+      "size": [
+        1.145,
+        0.531,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s1_n",
+      "center": [
+        16.398,
+        0.196,
+        14.95
+      ],
+      "size": [
+        1.145,
+        0.14,
+        0.282
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s1_s",
+      "center": [
+        16.398,
+        -0.196,
+        14.95
+      ],
+      "size": [
+        1.145,
+        0.14,
+        0.282
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s1_top",
+      "center": [
+        16.398,
+        0.0,
+        15.161
+      ],
+      "size": [
+        1.145,
+        0.531,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s2_bot",
+      "center": [
+        17.523,
+        0.0,
+        14.778
+      ],
+      "size": [
+        1.145,
+        0.479,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s2_n",
+      "center": [
+        17.523,
+        0.169,
+        14.95
+      ],
+      "size": [
+        1.145,
+        0.14,
+        0.203
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s2_s",
+      "center": [
+        17.523,
+        -0.169,
+        14.95
+      ],
+      "size": [
+        1.145,
+        0.14,
+        0.203
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s2_top",
+      "center": [
+        17.523,
+        0.0,
+        15.122
+      ],
+      "size": [
+        1.145,
+        0.479,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s3_bot",
+      "center": [
+        18.637,
+        0.0,
+        14.818
+      ],
+      "size": [
+        1.125,
+        0.426,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s3_n",
+      "center": [
+        18.637,
+        0.143,
+        14.95
+      ],
+      "size": [
+        1.125,
+        0.14,
+        0.124
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s3_s",
+      "center": [
+        18.637,
+        -0.143,
+        14.95
+      ],
+      "size": [
+        1.125,
+        0.14,
+        0.124
+      ]
+    },
+    {
+      "name": "duct_oracle_central_s3_top",
+      "center": [
+        18.637,
+        0.0,
+        15.082
+      ],
+      "size": [
+        1.125,
+        0.426,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s0_bot",
+      "center": [
+        15.585,
+        3.75,
+        14.809
+      ],
+      "size": [
+        1.77,
+        0.585,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s0_n",
+      "center": [
+        15.585,
+        3.972,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.343
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s0_s",
+      "center": [
+        15.585,
+        3.527,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.343
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s0_top",
+      "center": [
+        15.585,
+        3.75,
+        15.291
+      ],
+      "size": [
+        1.77,
+        0.585,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s1_bot",
+      "center": [
+        17.335,
+        3.75,
+        14.826
+      ],
+      "size": [
+        1.77,
+        0.555,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s1_n",
+      "center": [
+        17.335,
+        3.958,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.308
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s1_s",
+      "center": [
+        17.335,
+        3.542,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.308
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s1_top",
+      "center": [
+        17.335,
+        3.75,
+        15.274
+      ],
+      "size": [
+        1.77,
+        0.555,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s2_bot",
+      "center": [
+        19.085,
+        3.75,
+        14.844
+      ],
+      "size": [
+        1.77,
+        0.525,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s2_n",
+      "center": [
+        19.085,
+        3.942,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.273
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s2_s",
+      "center": [
+        19.085,
+        3.558,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.273
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s2_top",
+      "center": [
+        19.085,
+        3.75,
+        15.256
+      ],
+      "size": [
+        1.77,
+        0.525,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s3_bot",
+      "center": [
+        20.825,
+        3.75,
+        14.861
+      ],
+      "size": [
+        1.75,
+        0.495,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s3_n",
+      "center": [
+        20.825,
+        3.928,
+        15.05
+      ],
+      "size": [
+        1.75,
+        0.14,
+        0.238
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s3_s",
+      "center": [
+        20.825,
+        3.572,
+        15.05
+      ],
+      "size": [
+        1.75,
+        0.14,
+        0.238
+      ]
+    },
+    {
+      "name": "duct_oracle_north_s3_top",
+      "center": [
+        20.825,
+        3.75,
+        15.239
+      ],
+      "size": [
+        1.75,
+        0.495,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s0_bot",
+      "center": [
+        15.585,
+        -3.65,
+        14.809
+      ],
+      "size": [
+        1.77,
+        0.585,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s0_n",
+      "center": [
+        15.585,
+        -3.428,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.343
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s0_s",
+      "center": [
+        15.585,
+        -3.872,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.343
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s0_top",
+      "center": [
+        15.585,
+        -3.65,
+        15.291
+      ],
+      "size": [
+        1.77,
+        0.585,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s1_bot",
+      "center": [
+        17.335,
+        -3.65,
+        14.826
+      ],
+      "size": [
+        1.77,
+        0.555,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s1_n",
+      "center": [
+        17.335,
+        -3.442,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.308
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s1_s",
+      "center": [
+        17.335,
+        -3.857,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.308
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s1_top",
+      "center": [
+        17.335,
+        -3.65,
+        15.274
+      ],
+      "size": [
+        1.77,
+        0.555,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s2_bot",
+      "center": [
+        19.085,
+        -3.65,
+        14.844
+      ],
+      "size": [
+        1.77,
+        0.525,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s2_n",
+      "center": [
+        19.085,
+        -3.457,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.273
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s2_s",
+      "center": [
+        19.085,
+        -3.843,
+        15.05
+      ],
+      "size": [
+        1.77,
+        0.14,
+        0.273
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s2_top",
+      "center": [
+        19.085,
+        -3.65,
+        15.256
+      ],
+      "size": [
+        1.77,
+        0.525,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s3_bot",
+      "center": [
+        20.825,
+        -3.65,
+        14.861
+      ],
+      "size": [
+        1.75,
+        0.495,
+        0.14
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s3_n",
+      "center": [
+        20.825,
+        -3.473,
+        15.05
+      ],
+      "size": [
+        1.75,
+        0.14,
+        0.238
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s3_s",
+      "center": [
+        20.825,
+        -3.827,
+        15.05
+      ],
+      "size": [
+        1.75,
+        0.14,
+        0.238
+      ]
+    },
+    {
+      "name": "duct_oracle_south_s3_top",
+      "center": [
+        20.825,
+        -3.65,
+        15.239
+      ],
+      "size": [
+        1.75,
+        0.495,
+        0.14
+      ]
+    },
+    {
+      "name": "escalinata_blocked_seam_wall",
+      "center": [
+        29.0,
+        -13.55,
+        12.1
+      ],
+      "size": [
+        2.8,
+        0.9,
+        3.6
+      ]
+    },
+    {
+      "name": "escalinata_double_stair_caps",
+      "center": [
+        29.0,
+        -26.21,
+        12.14
+      ],
+      "size": [
+        2.09,
+        0.42,
+        3.64
+      ]
+    },
+    {
+      "name": "escalinata_double_stair_fl",
+      "center": [
+        29.0,
+        -20.0,
+        10.46
+      ],
+      "size": [
+        2.09,
+        12.0,
+        0.28
+      ]
+    },
+    {
+      "name": "escalinata_double_stair_roof",
+      "center": [
+        29.0,
+        -20.0,
+        13.78
+      ],
+      "size": [
+        2.09,
+        12.0,
+        0.36
+      ]
+    },
+    {
+      "name": "escalinata_double_stair_we_0",
+      "center": [
+        29.835,
+        -20.0,
+        12.1
+      ],
+      "size": [
+        0.42,
+        12.0,
+        3.0
+      ]
+    },
+    {
+      "name": "escalinata_double_stair_ww_0",
+      "center": [
+        28.165,
+        -20.0,
+        12.1
+      ],
+      "size": [
+        0.42,
+        12.0,
+        3.0
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s00",
+      "center": [
+        29.0,
+        -14.77,
+        10.575
+      ],
+      "size": [
+        1.2,
+        1.14,
+        0.55
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s01",
+      "center": [
+        29.0,
+        -15.89,
+        10.7
+      ],
+      "size": [
+        1.2,
+        1.14,
+        0.8
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s02",
+      "center": [
+        29.0,
+        -17.01,
+        10.825
+      ],
+      "size": [
+        1.2,
+        1.14,
+        1.05
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s03",
+      "center": [
+        29.0,
+        -18.13,
+        10.95
+      ],
+      "size": [
+        1.2,
+        1.14,
+        1.3
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s04",
+      "center": [
+        29.0,
+        -19.25,
+        11.075
+      ],
+      "size": [
+        1.2,
+        1.14,
+        1.55
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s05",
+      "center": [
+        29.0,
+        -20.37,
+        11.2
+      ],
+      "size": [
+        1.2,
+        1.14,
+        1.8
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s06",
+      "center": [
+        29.0,
+        -21.49,
+        11.325
+      ],
+      "size": [
+        1.2,
+        1.14,
+        2.05
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s07",
+      "center": [
+        29.0,
+        -22.61,
+        11.45
+      ],
+      "size": [
+        1.2,
+        1.14,
+        2.3
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s08",
+      "center": [
+        29.0,
+        -23.73,
+        11.575
+      ],
+      "size": [
+        1.2,
+        1.14,
+        2.55
+      ]
+    },
+    {
+      "name": "escalinata_steps_n_s09",
+      "center": [
+        29.0,
+        -24.85,
+        11.7
+      ],
+      "size": [
+        1.2,
+        1.14,
+        2.8
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_cape",
+      "center": [
+        25.21,
+        -24.0,
+        13.915
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.79
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_capw",
+      "center": [
+        7.79,
+        -24.0,
+        13.915
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.79
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_fl",
+      "center": [
+        16.5,
+        -24.0,
+        12.66
+      ],
+      "size": [
+        17.0,
+        1.89,
+        0.28
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_roof",
+      "center": [
+        16.5,
+        -24.0,
+        15.13
+      ],
+      "size": [
+        17.0,
+        1.89,
+        0.36
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_wn_0",
+      "center": [
+        10.575,
+        -23.265,
+        13.875
+      ],
+      "size": [
+        5.15,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_wn_1",
+      "center": [
+        19.625,
+        -23.265,
+        13.875
+      ],
+      "size": [
+        10.75,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_ws_0",
+      "center": [
+        10.575,
+        -24.735,
+        13.875
+      ],
+      "size": [
+        5.15,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_m_ws_1",
+      "center": [
+        19.625,
+        -24.735,
+        13.875
+      ],
+      "size": [
+        10.75,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_cape",
+      "center": [
+        24.21,
+        -14.5,
+        13.915
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.79
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_capw",
+      "center": [
+        5.79,
+        -14.5,
+        13.915
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.79
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_fl",
+      "center": [
+        15.0,
+        -14.5,
+        12.66
+      ],
+      "size": [
+        18.0,
+        1.89,
+        0.28
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_roof",
+      "center": [
+        15.0,
+        -14.5,
+        15.13
+      ],
+      "size": [
+        18.0,
+        1.89,
+        0.36
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_wn_0",
+      "center": [
+        9.575,
+        -13.765,
+        13.875
+      ],
+      "size": [
+        7.15,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_wn_1",
+      "center": [
+        19.125,
+        -13.765,
+        13.875
+      ],
+      "size": [
+        9.75,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_ws_0",
+      "center": [
+        9.575,
+        -15.235,
+        13.875
+      ],
+      "size": [
+        7.15,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_n_ws_1",
+      "center": [
+        19.125,
+        -15.235,
+        13.875
+      ],
+      "size": [
+        9.75,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_s_cape",
+      "center": [
+        25.21,
+        -32.0,
+        13.915
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.79
+      ]
+    },
+    {
+      "name": "laberintos_ew_s_fl",
+      "center": [
+        19.62,
+        -32.0,
+        12.66
+      ],
+      "size": [
+        10.76,
+        1.89,
+        0.28
+      ]
+    },
+    {
+      "name": "laberintos_ew_s_roof",
+      "center": [
+        19.62,
+        -32.0,
+        15.13
+      ],
+      "size": [
+        10.76,
+        1.89,
+        0.36
+      ]
+    },
+    {
+      "name": "laberintos_ew_s_wn_0",
+      "center": [
+        19.62,
+        -31.265,
+        13.875
+      ],
+      "size": [
+        10.76,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ew_s_ws_0",
+      "center": [
+        19.62,
+        -32.735,
+        13.875
+      ],
+      "size": [
+        10.76,
+        0.42,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_capn",
+      "center": [
+        13.7,
+        -8.79,
+        13.915
+      ],
+      "size": [
+        1.92,
+        0.42,
+        2.79
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_caps",
+      "center": [
+        13.7,
+        -34.21,
+        13.915
+      ],
+      "size": [
+        1.92,
+        0.42,
+        2.79
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_fl",
+      "center": [
+        13.7,
+        -21.5,
+        12.66
+      ],
+      "size": [
+        1.92,
+        25.0,
+        0.28
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_roof",
+      "center": [
+        13.7,
+        -21.5,
+        15.13
+      ],
+      "size": [
+        1.92,
+        25.0,
+        0.36
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_we_0",
+      "center": [
+        14.45,
+        -33.275,
+        13.875
+      ],
+      "size": [
+        0.42,
+        1.45,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_we_1",
+      "center": [
+        14.45,
+        -28.0,
+        13.875
+      ],
+      "size": [
+        0.42,
+        6.9,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_we_2",
+      "center": [
+        14.45,
+        -19.25,
+        13.875
+      ],
+      "size": [
+        0.42,
+        8.4,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_we_3",
+      "center": [
+        14.45,
+        -11.475,
+        13.875
+      ],
+      "size": [
+        0.42,
+        4.95,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_ww_0",
+      "center": [
+        12.95,
+        -29.275,
+        13.875
+      ],
+      "size": [
+        0.42,
+        9.45,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_ww_1",
+      "center": [
+        12.95,
+        -19.25,
+        13.875
+      ],
+      "size": [
+        0.42,
+        8.4,
+        2.15
+      ]
+    },
+    {
+      "name": "laberintos_ns_main_ww_2",
+      "center": [
+        12.95,
+        -11.475,
+        13.875
+      ],
+      "size": [
+        0.42,
+        4.95,
+        2.15
+      ]
+    },
+    {
+      "name": "lanzon_alcove_n_capw",
+      "center": [
+        10.89,
+        3.75,
+        14.87
+      ],
+      "size": [
+        0.42,
+        1.94,
+        2.58
+      ]
+    },
+    {
+      "name": "lanzon_alcove_n_fl",
+      "center": [
+        11.91,
+        3.75,
+        13.72
+      ],
+      "size": [
+        1.62,
+        1.94,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_alcove_n_roof",
+      "center": [
+        11.91,
+        3.75,
+        15.98
+      ],
+      "size": [
+        1.62,
+        1.94,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_alcove_n_wn_0",
+      "center": [
+        11.91,
+        4.51,
+        14.83
+      ],
+      "size": [
+        1.62,
+        0.42,
+        1.94
+      ]
+    },
+    {
+      "name": "lanzon_alcove_n_ws_0",
+      "center": [
+        11.91,
+        2.99,
+        14.83
+      ],
+      "size": [
+        1.62,
+        0.42,
+        1.94
+      ]
+    },
+    {
+      "name": "lanzon_alcove_s_capw",
+      "center": [
+        10.89,
+        -3.75,
+        14.87
+      ],
+      "size": [
+        0.42,
+        1.94,
+        2.58
+      ]
+    },
+    {
+      "name": "lanzon_alcove_s_fl",
+      "center": [
+        11.91,
+        -3.75,
+        13.72
+      ],
+      "size": [
+        1.62,
+        1.94,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_alcove_s_roof",
+      "center": [
+        11.91,
+        -3.75,
+        15.98
+      ],
+      "size": [
+        1.62,
+        1.94,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_alcove_s_wn_0",
+      "center": [
+        11.91,
+        -2.99,
+        14.83
+      ],
+      "size": [
+        1.62,
+        0.42,
+        1.94
+      ]
+    },
+    {
+      "name": "lanzon_alcove_s_ws_0",
+      "center": [
+        11.91,
+        -4.51,
+        14.83
+      ],
+      "size": [
+        1.62,
+        0.42,
+        1.94
+      ]
+    },
+    {
+      "name": "lanzon_arm_north_capn",
+      "center": [
+        0.0,
+        3.51,
+        14.21
+      ],
+      "size": [
+        1.88,
+        0.42,
+        3.9
+      ]
+    },
+    {
+      "name": "lanzon_arm_north_fl",
+      "center": [
+        0.0,
+        2.15,
+        12.4
+      ],
+      "size": [
+        1.88,
+        2.3,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_arm_north_roof",
+      "center": [
+        0.0,
+        2.15,
+        15.98
+      ],
+      "size": [
+        1.88,
+        2.3,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_arm_north_we_0",
+      "center": [
+        0.73,
+        2.15,
+        14.17
+      ],
+      "size": [
+        0.42,
+        2.3,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_arm_north_ww_0",
+      "center": [
+        -0.73,
+        2.15,
+        14.17
+      ],
+      "size": [
+        0.42,
+        2.3,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_arm_south_caps",
+      "center": [
+        0.0,
+        -3.51,
+        14.21
+      ],
+      "size": [
+        1.88,
+        0.42,
+        3.9
+      ]
+    },
+    {
+      "name": "lanzon_arm_south_fl",
+      "center": [
+        0.0,
+        -2.15,
+        12.4
+      ],
+      "size": [
+        1.88,
+        2.3,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_arm_south_roof",
+      "center": [
+        0.0,
+        -2.15,
+        15.98
+      ],
+      "size": [
+        1.88,
+        2.3,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_arm_south_we_0",
+      "center": [
+        0.73,
+        -2.15,
+        14.17
+      ],
+      "size": [
+        0.42,
+        2.3,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_arm_south_ww_0",
+      "center": [
+        -0.73,
+        -2.15,
+        14.17
+      ],
+      "size": [
+        0.42,
+        2.3,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_arm_west_capw",
+      "center": [
+        -3.26,
+        0.0,
+        14.21
+      ],
+      "size": [
+        0.42,
+        1.94,
+        3.9
+      ]
+    },
+    {
+      "name": "lanzon_arm_west_fl",
+      "center": [
+        -2.025,
+        0.0,
+        12.4
+      ],
+      "size": [
+        2.05,
+        1.94,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_arm_west_roof",
+      "center": [
+        -2.025,
+        0.0,
+        15.98
+      ],
+      "size": [
+        2.05,
+        1.94,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_arm_west_wn_0",
+      "center": [
+        -2.025,
+        0.76,
+        14.17
+      ],
+      "size": [
+        2.05,
+        0.42,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_arm_west_ws_0",
+      "center": [
+        -2.025,
+        -0.76,
+        14.17
+      ],
+      "size": [
+        2.05,
+        0.42,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_base_collar",
+      "center": [
+        0.32,
+        0.0,
+        12.61
+      ],
+      "size": [
+        0.84,
+        0.84,
+        0.14
+      ]
+    },
+    {
+      "name": "lanzon_ch_ceil_e",
+      "center": [
+        1.1,
+        0.0,
+        16.01
+      ],
+      "size": [
+        0.7,
+        2.9,
+        0.42
+      ]
+    },
+    {
+      "name": "lanzon_ch_ceil_n",
+      "center": [
+        0.15,
+        1.0,
+        16.01
+      ],
+      "size": [
+        1.2,
+        0.9,
+        0.42
+      ]
+    },
+    {
+      "name": "lanzon_ch_ceil_s",
+      "center": [
+        0.15,
+        -1.0,
+        16.01
+      ],
+      "size": [
+        1.2,
+        0.9,
+        0.42
+      ]
+    },
+    {
+      "name": "lanzon_ch_ceil_w",
+      "center": [
+        -0.95,
+        0.0,
+        16.01
+      ],
+      "size": [
+        1.0,
+        2.9,
+        0.42
+      ]
+    },
+    {
+      "name": "lanzon_ch_floor_c",
+      "center": [
+        0.0,
+        0.0,
+        12.365
+      ],
+      "size": [
+        2.9,
+        2.9,
+        0.35
+      ]
+    },
+    {
+      "name": "lanzon_ch_pier_ne",
+      "center": [
+        0.985,
+        0.955,
+        14.17
+      ],
+      "size": [
+        0.93,
+        0.99,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_ch_pier_nw",
+      "center": [
+        -0.985,
+        1.0,
+        14.17
+      ],
+      "size": [
+        0.93,
+        0.9,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_ch_pier_se",
+      "center": [
+        0.985,
+        -0.955,
+        14.17
+      ],
+      "size": [
+        0.93,
+        0.99,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_ch_pier_sw",
+      "center": [
+        -0.985,
+        -1.0,
+        14.17
+      ],
+      "size": [
+        0.93,
+        0.9,
+        3.26
+      ]
+    },
+    {
+      "name": "lanzon_ch_steps_s00",
+      "center": [
+        1.785,
+        0.0,
+        12.608
+      ],
+      "size": [
+        0.47,
+        0.88,
+        0.336
+      ]
+    },
+    {
+      "name": "lanzon_ch_steps_s01",
+      "center": [
+        2.235,
+        0.0,
+        12.726
+      ],
+      "size": [
+        0.47,
+        0.88,
+        0.572
+      ]
+    },
+    {
+      "name": "lanzon_ch_steps_s02",
+      "center": [
+        2.685,
+        0.0,
+        12.844
+      ],
+      "size": [
+        0.47,
+        0.88,
+        0.808
+      ]
+    },
+    {
+      "name": "lanzon_ch_steps_s03",
+      "center": [
+        3.135,
+        0.0,
+        12.962
+      ],
+      "size": [
+        0.47,
+        0.88,
+        1.044
+      ]
+    },
+    {
+      "name": "lanzon_ch_steps_s04",
+      "center": [
+        3.585,
+        0.0,
+        13.08
+      ],
+      "size": [
+        0.47,
+        0.88,
+        1.28
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_fl",
+      "center": [
+        5.41,
+        0.0,
+        13.6
+      ],
+      "size": [
+        3.12,
+        1.75,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_lintel_00",
+      "center": [
+        4.133,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.487,
+        1.75,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_lintel_01",
+      "center": [
+        4.757,
+        0.0,
+        15.92
+      ],
+      "size": [
+        0.487,
+        1.75,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_lintel_02",
+      "center": [
+        5.381,
+        0.0,
+        15.95
+      ],
+      "size": [
+        0.487,
+        1.75,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_lintel_03",
+      "center": [
+        6.005,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.487,
+        1.75,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_lintel_04",
+      "center": [
+        6.629,
+        0.0,
+        15.92
+      ],
+      "size": [
+        0.487,
+        1.75,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_roof_cap",
+      "center": [
+        5.41,
+        0.0,
+        16.225
+      ],
+      "size": [
+        3.12,
+        1.75,
+        0.19
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_wn_0",
+      "center": [
+        5.41,
+        0.665,
+        14.74
+      ],
+      "size": [
+        3.12,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "lanzon_corr_b0_ws_0",
+      "center": [
+        5.41,
+        -0.665,
+        14.74
+      ],
+      "size": [
+        3.12,
+        0.42,
+        2.0
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_fl",
+      "center": [
+        8.51,
+        0.0,
+        13.66
+      ],
+      "size": [
+        3.12,
+        1.79,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_lintel_00",
+      "center": [
+        7.233,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.487,
+        1.79,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_lintel_01",
+      "center": [
+        7.857,
+        0.0,
+        15.92
+      ],
+      "size": [
+        0.487,
+        1.79,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_lintel_02",
+      "center": [
+        8.481,
+        0.0,
+        15.95
+      ],
+      "size": [
+        0.487,
+        1.79,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_lintel_03",
+      "center": [
+        9.105,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.487,
+        1.79,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_lintel_04",
+      "center": [
+        9.729,
+        0.0,
+        15.92
+      ],
+      "size": [
+        0.487,
+        1.79,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_roof_cap",
+      "center": [
+        8.51,
+        0.0,
+        16.225
+      ],
+      "size": [
+        3.12,
+        1.79,
+        0.19
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_wn_0",
+      "center": [
+        8.51,
+        0.685,
+        14.77
+      ],
+      "size": [
+        3.12,
+        0.42,
+        1.94
+      ]
+    },
+    {
+      "name": "lanzon_corr_b1_ws_0",
+      "center": [
+        8.51,
+        -0.685,
+        14.77
+      ],
+      "size": [
+        3.12,
+        0.42,
+        1.94
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_fl",
+      "center": [
+        11.585,
+        0.0,
+        13.72
+      ],
+      "size": [
+        3.07,
+        1.83,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_lintel_00",
+      "center": [
+        10.329,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.479,
+        1.83,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_lintel_01",
+      "center": [
+        10.943,
+        0.0,
+        15.92
+      ],
+      "size": [
+        0.479,
+        1.83,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_lintel_02",
+      "center": [
+        11.557,
+        0.0,
+        15.95
+      ],
+      "size": [
+        0.479,
+        1.83,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_lintel_03",
+      "center": [
+        12.171,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.479,
+        1.83,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_lintel_04",
+      "center": [
+        12.785,
+        0.0,
+        15.92
+      ],
+      "size": [
+        0.479,
+        1.83,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_roof_cap",
+      "center": [
+        11.585,
+        0.0,
+        16.225
+      ],
+      "size": [
+        3.07,
+        1.83,
+        0.19
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_wn_0",
+      "center": [
+        11.585,
+        0.705,
+        14.8
+      ],
+      "size": [
+        3.07,
+        0.42,
+        1.88
+      ]
+    },
+    {
+      "name": "lanzon_corr_b2_ws_0",
+      "center": [
+        11.585,
+        -0.705,
+        14.8
+      ],
+      "size": [
+        3.07,
+        0.42,
+        1.88
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_fl",
+      "center": [
+        2.65,
+        0.0,
+        12.4
+      ],
+      "size": [
+        2.4,
+        1.73,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_lintel_00",
+      "center": [
+        1.724,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.468,
+        1.73,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_lintel_01",
+      "center": [
+        2.324,
+        0.0,
+        15.92
+      ],
+      "size": [
+        0.468,
+        1.73,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_lintel_02",
+      "center": [
+        2.924,
+        0.0,
+        15.95
+      ],
+      "size": [
+        0.468,
+        1.73,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_lintel_03",
+      "center": [
+        3.524,
+        0.0,
+        15.89
+      ],
+      "size": [
+        0.468,
+        1.73,
+        0.36
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_roof_cap",
+      "center": [
+        2.65,
+        0.0,
+        16.225
+      ],
+      "size": [
+        2.4,
+        1.73,
+        0.19
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_wn_0",
+      "center": [
+        2.65,
+        0.655,
+        14.14
+      ],
+      "size": [
+        2.4,
+        0.42,
+        3.2
+      ]
+    },
+    {
+      "name": "lanzon_corr_step_seg_ws_0",
+      "center": [
+        2.65,
+        -0.655,
+        14.14
+      ],
+      "size": [
+        2.4,
+        0.42,
+        3.2
+      ]
+    },
+    {
+      "name": "lanzon_ec_capn",
+      "center": [
+        13.7,
+        5.41,
+        14.905
+      ],
+      "size": [
+        2.04,
+        0.42,
+        2.69
+      ]
+    },
+    {
+      "name": "lanzon_ec_caps",
+      "center": [
+        13.7,
+        -5.6,
+        14.905
+      ],
+      "size": [
+        2.04,
+        0.4,
+        2.69
+      ]
+    },
+    {
+      "name": "lanzon_ec_floor",
+      "center": [
+        13.7,
+        -0.2,
+        13.71
+      ],
+      "size": [
+        2.04,
+        11.2,
+        0.3
+      ]
+    },
+    {
+      "name": "lanzon_ec_roof",
+      "center": [
+        13.7,
+        -0.09,
+        16.45
+      ],
+      "size": [
+        2.04,
+        11.42,
+        0.4
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_c_above",
+      "center": [
+        14.51,
+        0.0,
+        15.7
+      ],
+      "size": [
+        0.42,
+        0.34,
+        1.1
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_c_below",
+      "center": [
+        14.51,
+        0.0,
+        14.305
+      ],
+      "size": [
+        0.42,
+        0.34,
+        0.89
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_mid1",
+      "center": [
+        14.51,
+        -1.825,
+        15.055
+      ],
+      "size": [
+        0.42,
+        3.31,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_mid2",
+      "center": [
+        14.51,
+        1.875,
+        15.055
+      ],
+      "size": [
+        0.42,
+        3.41,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_n1",
+      "center": [
+        14.51,
+        4.66,
+        15.055
+      ],
+      "size": [
+        0.42,
+        1.48,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_n_above",
+      "center": [
+        14.51,
+        3.75,
+        15.75
+      ],
+      "size": [
+        0.42,
+        0.34,
+        1.0
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_n_below",
+      "center": [
+        14.51,
+        3.75,
+        14.355
+      ],
+      "size": [
+        0.42,
+        0.34,
+        0.99
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_s1",
+      "center": [
+        14.51,
+        -3.96,
+        15.055
+      ],
+      "size": [
+        0.42,
+        0.28,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_s_above",
+      "center": [
+        14.51,
+        -3.65,
+        15.75
+      ],
+      "size": [
+        0.42,
+        0.34,
+        1.0
+      ]
+    },
+    {
+      "name": "lanzon_ec_we_s_below",
+      "center": [
+        14.51,
+        -3.65,
+        14.355
+      ],
+      "size": [
+        0.42,
+        0.34,
+        0.99
+      ]
+    },
+    {
+      "name": "lanzon_ec_ww_0",
+      "center": [
+        12.89,
+        -5.05,
+        15.055
+      ],
+      "size": [
+        0.42,
+        1.5,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_ec_ww_1",
+      "center": [
+        12.89,
+        -1.85,
+        15.055
+      ],
+      "size": [
+        0.42,
+        2.7,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_ec_ww_2",
+      "center": [
+        12.89,
+        1.85,
+        15.055
+      ],
+      "size": [
+        0.42,
+        2.7,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_ec_ww_3",
+      "center": [
+        12.89,
+        4.85,
+        15.055
+      ],
+      "size": [
+        0.42,
+        1.1,
+        2.39
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s00",
+      "center": [
+        14.56,
+        -4.75,
+        13.821
+      ],
+      "size": [
+        0.42,
+        1.22,
+        0.542
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s01",
+      "center": [
+        14.96,
+        -4.75,
+        13.938
+      ],
+      "size": [
+        0.42,
+        1.22,
+        0.775
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s02",
+      "center": [
+        15.36,
+        -4.75,
+        14.054
+      ],
+      "size": [
+        0.42,
+        1.22,
+        1.007
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s03",
+      "center": [
+        15.76,
+        -4.75,
+        14.17
+      ],
+      "size": [
+        0.42,
+        1.22,
+        1.24
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s04",
+      "center": [
+        16.16,
+        -4.75,
+        14.286
+      ],
+      "size": [
+        0.42,
+        1.22,
+        1.472
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s05",
+      "center": [
+        16.56,
+        -4.75,
+        14.402
+      ],
+      "size": [
+        0.42,
+        1.22,
+        1.705
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s06",
+      "center": [
+        16.96,
+        -4.75,
+        14.519
+      ],
+      "size": [
+        0.42,
+        1.22,
+        1.937
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s07",
+      "center": [
+        17.36,
+        -4.75,
+        14.635
+      ],
+      "size": [
+        0.42,
+        1.22,
+        2.17
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s08",
+      "center": [
+        17.76,
+        -4.75,
+        14.751
+      ],
+      "size": [
+        0.42,
+        1.22,
+        2.402
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s09",
+      "center": [
+        18.16,
+        -4.75,
+        14.867
+      ],
+      "size": [
+        0.42,
+        1.22,
+        2.635
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s10",
+      "center": [
+        18.56,
+        -4.75,
+        14.984
+      ],
+      "size": [
+        0.42,
+        1.22,
+        2.867
+      ]
+    },
+    {
+      "name": "lanzon_entry_steps_s11",
+      "center": [
+        18.96,
+        -4.75,
+        15.1
+      ],
+      "size": [
+        0.42,
+        1.22,
+        3.1
+      ]
+    },
+    {
+      "name": "lanzon_entry_tunnel_fl",
+      "center": [
+        16.75,
+        -4.75,
+        13.72
+      ],
+      "size": [
+        4.9,
+        2.12,
+        0.28
+      ]
+    },
+    {
+      "name": "lanzon_entry_tunnel_wn_0",
+      "center": [
+        16.75,
+        -3.9,
+        16.03
+      ],
+      "size": [
+        4.9,
+        0.42,
+        4.34
+      ]
+    },
+    {
+      "name": "lanzon_entry_tunnel_ws_0",
+      "center": [
+        16.75,
+        -5.6,
+        16.03
+      ],
+      "size": [
+        4.9,
+        0.42,
+        4.34
+      ]
+    },
+    {
+      "name": "lanzon_monolith_body",
+      "center": [
+        0.415,
+        0.0,
+        14.805
+      ],
+      "size": [
+        0.71,
+        0.572,
+        4.53
+      ]
+    },
+    {
+      "name": "lanzon_north_arm_bench",
+      "center": [
+        0.0,
+        2.755,
+        12.8
+      ],
+      "size": [
+        0.96,
+        1.01,
+        0.52
+      ]
+    },
+    {
+      "name": "lanzon_notch_cap",
+      "center": [
+        0.15,
+        0.0,
+        17.36
+      ],
+      "size": [
+        1.6,
+        1.5,
+        0.4
+      ]
+    },
+    {
+      "name": "lanzon_notch_e",
+      "center": [
+        0.85,
+        0.0,
+        16.48
+      ],
+      "size": [
+        0.2,
+        1.3,
+        1.36
+      ]
+    },
+    {
+      "name": "lanzon_notch_n",
+      "center": [
+        0.15,
+        0.65,
+        16.48
+      ],
+      "size": [
+        1.2,
+        0.2,
+        1.36
+      ]
+    },
+    {
+      "name": "lanzon_notch_s",
+      "center": [
+        0.15,
+        -0.65,
+        16.48
+      ],
+      "size": [
+        1.2,
+        0.2,
+        1.36
+      ]
+    },
+    {
+      "name": "lanzon_notch_w",
+      "center": [
+        -0.55,
+        0.0,
+        16.48
+      ],
+      "size": [
+        0.2,
+        1.3,
+        1.36
+      ]
+    },
+    {
+      "name": "lanzon_sconce_0",
+      "center": [
+        1.3,
+        -0.43,
+        14.17
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.06
+      ]
+    },
+    {
+      "name": "lanzon_sconce_1",
+      "center": [
+        1.3,
+        0.43,
+        14.17
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.06
+      ]
+    },
+    {
+      "name": "lanzon_sconce_2",
+      "center": [
+        7.5,
+        -0.44,
+        15.0
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.06
+      ]
+    },
+    {
+      "name": "lanzon_sconce_3",
+      "center": [
+        13.6,
+        -2.0,
+        15.2
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.06
+      ]
+    },
+    {
+      "name": "lanzon_sconce_4",
+      "center": [
+        13.6,
+        2.0,
+        15.2
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.06
+      ]
+    },
+    {
+      "name": "ofrendas_cell_0_capn",
+      "center": [
+        37.5,
+        19.01,
+        9.865
+      ],
+      "size": [
+        1.89,
+        0.42,
+        2.69
+      ]
+    },
+    {
+      "name": "ofrendas_cell_0_fl",
+      "center": [
+        37.5,
+        16.96,
+        8.66
+      ],
+      "size": [
+        1.89,
+        3.68,
+        0.28
+      ]
+    },
+    {
+      "name": "ofrendas_cell_0_roof",
+      "center": [
+        37.5,
+        16.96,
+        11.03
+      ],
+      "size": [
+        1.89,
+        3.68,
+        0.36
+      ]
+    },
+    {
+      "name": "ofrendas_cell_0_we_0",
+      "center": [
+        38.235,
+        16.96,
+        9.825
+      ],
+      "size": [
+        0.42,
+        3.68,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_cell_0_ww_0",
+      "center": [
+        36.765,
+        16.96,
+        9.825
+      ],
+      "size": [
+        0.42,
+        3.68,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_cell_1_capn",
+      "center": [
+        44.0,
+        19.01,
+        9.865
+      ],
+      "size": [
+        1.89,
+        0.42,
+        2.69
+      ]
+    },
+    {
+      "name": "ofrendas_cell_1_fl",
+      "center": [
+        44.0,
+        16.96,
+        8.66
+      ],
+      "size": [
+        1.89,
+        3.68,
+        0.28
+      ]
+    },
+    {
+      "name": "ofrendas_cell_1_roof",
+      "center": [
+        44.0,
+        16.96,
+        11.03
+      ],
+      "size": [
+        1.89,
+        3.68,
+        0.36
+      ]
+    },
+    {
+      "name": "ofrendas_cell_1_we_0",
+      "center": [
+        44.735,
+        16.96,
+        9.825
+      ],
+      "size": [
+        0.42,
+        3.68,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_cell_1_ww_0",
+      "center": [
+        43.265,
+        16.96,
+        9.825
+      ],
+      "size": [
+        0.42,
+        3.68,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_cell_2_capn",
+      "center": [
+        50.5,
+        19.01,
+        9.865
+      ],
+      "size": [
+        1.89,
+        0.42,
+        2.69
+      ]
+    },
+    {
+      "name": "ofrendas_cell_2_fl",
+      "center": [
+        50.5,
+        16.96,
+        8.66
+      ],
+      "size": [
+        1.89,
+        3.68,
+        0.28
+      ]
+    },
+    {
+      "name": "ofrendas_cell_2_roof",
+      "center": [
+        50.5,
+        16.96,
+        11.03
+      ],
+      "size": [
+        1.89,
+        3.68,
+        0.36
+      ]
+    },
+    {
+      "name": "ofrendas_cell_2_we_0",
+      "center": [
+        51.235,
+        16.96,
+        9.825
+      ],
+      "size": [
+        0.42,
+        3.68,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_cell_2_ww_0",
+      "center": [
+        49.765,
+        16.96,
+        9.825
+      ],
+      "size": [
+        0.42,
+        3.68,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_0_fl",
+      "center": [
+        46.3,
+        13.9,
+        12.86
+      ],
+      "size": [
+        1.01,
+        5.4,
+        0.28
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_0_roof",
+      "center": [
+        46.3,
+        13.9,
+        13.93
+      ],
+      "size": [
+        1.01,
+        5.4,
+        0.36
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_0_we_0",
+      "center": [
+        46.715,
+        13.9,
+        13.375
+      ],
+      "size": [
+        0.18,
+        5.4,
+        0.75
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_0_ww_0",
+      "center": [
+        45.885,
+        13.9,
+        13.375
+      ],
+      "size": [
+        0.18,
+        5.4,
+        0.75
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_1_fl",
+      "center": [
+        49.0,
+        13.9,
+        12.86
+      ],
+      "size": [
+        1.01,
+        5.4,
+        0.28
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_1_roof",
+      "center": [
+        49.0,
+        13.9,
+        13.93
+      ],
+      "size": [
+        1.01,
+        5.4,
+        0.36
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_1_we_0",
+      "center": [
+        49.415,
+        13.9,
+        13.375
+      ],
+      "size": [
+        0.18,
+        5.4,
+        0.75
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_1_ww_0",
+      "center": [
+        48.585,
+        13.9,
+        13.375
+      ],
+      "size": [
+        0.18,
+        5.4,
+        0.75
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_2_fl",
+      "center": [
+        51.4,
+        13.9,
+        12.86
+      ],
+      "size": [
+        1.01,
+        5.4,
+        0.28
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_2_roof",
+      "center": [
+        51.4,
+        13.9,
+        13.93
+      ],
+      "size": [
+        1.01,
+        5.4,
+        0.36
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_2_we_0",
+      "center": [
+        51.815,
+        13.9,
+        13.375
+      ],
+      "size": [
+        0.18,
+        5.4,
+        0.75
+      ]
+    },
+    {
+      "name": "ofrendas_north_bore_2_ww_0",
+      "center": [
+        50.985,
+        13.9,
+        13.375
+      ],
+      "size": [
+        0.18,
+        5.4,
+        0.75
+      ]
+    },
+    {
+      "name": "ofrendas_spine_cape",
+      "center": [
+        54.21,
+        14.6,
+        9.865
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.69
+      ]
+    },
+    {
+      "name": "ofrendas_spine_capw",
+      "center": [
+        33.79,
+        14.6,
+        9.865
+      ],
+      "size": [
+        0.42,
+        1.89,
+        2.69
+      ]
+    },
+    {
+      "name": "ofrendas_spine_fl",
+      "center": [
+        44.0,
+        14.6,
+        8.66
+      ],
+      "size": [
+        20.0,
+        1.89,
+        0.28
+      ]
+    },
+    {
+      "name": "ofrendas_spine_roof",
+      "center": [
+        44.0,
+        14.6,
+        11.03
+      ],
+      "size": [
+        20.0,
+        1.89,
+        0.36
+      ]
+    },
+    {
+      "name": "ofrendas_spine_wn_0",
+      "center": [
+        35.48,
+        15.335,
+        9.825
+      ],
+      "size": [
+        2.96,
+        0.42,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_spine_wn_1",
+      "center": [
+        40.75,
+        15.335,
+        9.825
+      ],
+      "size": [
+        5.42,
+        0.42,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_spine_wn_2",
+      "center": [
+        47.25,
+        15.335,
+        9.825
+      ],
+      "size": [
+        5.42,
+        0.42,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_spine_wn_3",
+      "center": [
+        52.52,
+        15.335,
+        9.825
+      ],
+      "size": [
+        2.96,
+        0.42,
+        2.05
+      ]
+    },
+    {
+      "name": "ofrendas_spine_ws_0",
+      "center": [
+        44.0,
+        13.865,
+        9.825
+      ],
+      "size": [
+        20.0,
+        0.42,
+        2.05
+      ]
+    },
+    {
+      "name": "rocas_canal_s00_fl",
+      "center": [
+        21.525,
+        -14.0,
+        5.01
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s00_roof",
+      "center": [
+        21.525,
+        -14.0,
+        6.88
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s00_wn_0",
+      "center": [
+        21.525,
+        -13.25,
+        5.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s00_ws_0",
+      "center": [
+        21.525,
+        -14.75,
+        5.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s01_fl",
+      "center": [
+        32.525,
+        -14.0,
+        4.51
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s01_roof",
+      "center": [
+        32.525,
+        -14.0,
+        6.38
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s01_wn_0",
+      "center": [
+        32.525,
+        -13.25,
+        5.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s01_ws_0",
+      "center": [
+        32.525,
+        -14.75,
+        5.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s02_fl",
+      "center": [
+        43.525,
+        -14.0,
+        4.01
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s02_roof",
+      "center": [
+        43.525,
+        -14.0,
+        5.88
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s02_wn_0",
+      "center": [
+        43.525,
+        -13.25,
+        4.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s02_ws_0",
+      "center": [
+        43.525,
+        -14.75,
+        4.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s03_fl",
+      "center": [
+        54.525,
+        -14.0,
+        3.51
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s03_roof",
+      "center": [
+        54.525,
+        -14.0,
+        5.38
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s03_wn_0",
+      "center": [
+        54.525,
+        -13.25,
+        4.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s03_ws_0",
+      "center": [
+        54.525,
+        -14.75,
+        4.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s04_fl",
+      "center": [
+        65.525,
+        -14.0,
+        3.01
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s04_roof",
+      "center": [
+        65.525,
+        -14.0,
+        4.88
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s04_wn_0",
+      "center": [
+        65.525,
+        -13.25,
+        3.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s04_ws_0",
+      "center": [
+        65.525,
+        -14.75,
+        3.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s05_fl",
+      "center": [
+        76.525,
+        -14.0,
+        2.51
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s05_roof",
+      "center": [
+        76.525,
+        -14.0,
+        4.38
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s05_wn_0",
+      "center": [
+        76.525,
+        -13.25,
+        3.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s05_ws_0",
+      "center": [
+        76.525,
+        -14.75,
+        3.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s06_fl",
+      "center": [
+        87.525,
+        -14.0,
+        2.01
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s06_roof",
+      "center": [
+        87.525,
+        -14.0,
+        3.88
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s06_wn_0",
+      "center": [
+        87.525,
+        -13.25,
+        2.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s06_ws_0",
+      "center": [
+        87.525,
+        -14.75,
+        2.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s07_fl",
+      "center": [
+        98.525,
+        -14.0,
+        1.51
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s07_roof",
+      "center": [
+        98.525,
+        -14.0,
+        3.38
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s07_wn_0",
+      "center": [
+        98.525,
+        -13.25,
+        2.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s07_ws_0",
+      "center": [
+        98.525,
+        -14.75,
+        2.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s08_fl",
+      "center": [
+        109.525,
+        -14.0,
+        1.01
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s08_roof",
+      "center": [
+        109.525,
+        -14.0,
+        2.88
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s08_wn_0",
+      "center": [
+        109.525,
+        -13.25,
+        1.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s08_ws_0",
+      "center": [
+        109.525,
+        -14.75,
+        1.925
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s09_fl",
+      "center": [
+        120.525,
+        -14.0,
+        0.51
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.28
+      ]
+    },
+    {
+      "name": "rocas_canal_s09_roof",
+      "center": [
+        120.525,
+        -14.0,
+        2.38
+      ],
+      "size": [
+        11.05,
+        1.85,
+        0.36
+      ]
+    },
+    {
+      "name": "rocas_canal_s09_wn_0",
+      "center": [
+        120.525,
+        -13.25,
+        1.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_canal_s09_ws_0",
+      "center": [
+        120.525,
+        -14.75,
+        1.425
+      ],
+      "size": [
+        11.05,
+        0.35,
+        1.55
+      ]
+    },
+    {
+      "name": "rocas_water_s00",
+      "center": [
+        21.525,
+        -14.0,
+        5.33
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s01",
+      "center": [
+        32.525,
+        -14.0,
+        4.83
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s02",
+      "center": [
+        43.525,
+        -14.0,
+        4.33
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s03",
+      "center": [
+        54.525,
+        -14.0,
+        3.83
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s04",
+      "center": [
+        65.525,
+        -14.0,
+        3.33
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s05",
+      "center": [
+        76.525,
+        -14.0,
+        2.83
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s06",
+      "center": [
+        87.525,
+        -14.0,
+        2.33
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s07",
+      "center": [
+        98.525,
+        -14.0,
+        1.83
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s08",
+      "center": [
+        109.525,
+        -14.0,
+        1.33
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "rocas_water_s09",
+      "center": [
+        120.525,
+        -14.0,
+        0.83
+      ],
+      "size": [
+        11.05,
+        1.08,
+        0.32
+      ]
+    },
+    {
+      "name": "upper_portada_gallery_capw",
+      "center": [
+        50.29,
+        -57.35,
+        17.44
+      ],
+      "size": [
+        0.42,
+        2.14,
+        3.04
+      ]
+    },
+    {
+      "name": "upper_portada_gallery_fl",
+      "center": [
+        53.95,
+        -57.35,
+        16.06
+      ],
+      "size": [
+        6.9,
+        2.14,
+        0.28
+      ]
+    },
+    {
+      "name": "upper_portada_gallery_roof",
+      "center": [
+        53.95,
+        -57.35,
+        18.78
+      ],
+      "size": [
+        6.9,
+        2.14,
+        0.36
+      ]
+    },
+    {
+      "name": "upper_portada_gallery_wn_0",
+      "center": [
+        53.95,
+        -56.49,
+        17.4
+      ],
+      "size": [
+        6.9,
+        0.42,
+        2.4
+      ]
+    },
+    {
+      "name": "upper_portada_gallery_ws_0",
+      "center": [
+        53.95,
+        -58.21,
+        17.4
+      ],
+      "size": [
+        6.9,
+        0.42,
+        2.4
+      ]
+    },
+    {
+      "name": "upper_portada_snake_block",
+      "center": [
+        50.55,
+        -57.35,
+        17.405
+      ],
+      "size": [
+        0.18,
+        0.6,
+        0.21
+      ]
+    }
+  ]
+}

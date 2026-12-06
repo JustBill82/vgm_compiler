@@ -1,0 +1,14 @@
+{
+  "slug": "chavin_v3_hero_cutaway",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_cutaway/chavin_v3_hero_cutaway.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_cutaway/probes",
+  "tiles": [
+    {
+      "label": "VI. V3 Textured Master Cutaway (Above + Below)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_hero_cutaway/probes/VI. V3 Textured Master Cutaway (Above + Below).png",
+      "time": "0/1",
+      "camera": "vista_cutaway_labyrinth",
+      "seconds": 2.397
+    }
+  ]
+}

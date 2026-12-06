@@ -1,0 +1,1145 @@
+{
+  "schema_version": "chavin_jev_corpus_v1",
+  "generated_utc": "2026-12-03T21:30:12.896681+00:00",
+  "papers_ingested": {
+    "kembel_2008_chavin_architecture": 207,
+    "kolar_et_al_2012_chavin_pututus_acoustics": 163,
+    "gotsis_2002_reconstructing_chavin": 22
+  },
+  "pass1_candidates": 145,
+  "pass2_high_signal": 48,
+  "decoy_calibration": {
+    "decoy_01_admin_ack": {
+      "domain": "reconstruction_pedagogy_context",
+      "raw_score": 0.0,
+      "norm_score": 0.0
+    },
+    "decoy_02_bibliographic": {
+      "domain": "reconstruction_pedagogy_context",
+      "raw_score": 0.0,
+      "norm_score": 0.0
+    },
+    "decoy_03_web_ui_compat": {
+      "domain": "reconstruction_pedagogy_context",
+      "raw_score": 0.0,
+      "norm_score": 0.0
+    }
+  },
+  "summary_by_domain": {
+    "subterranean_galleries_canals": 18,
+    "construction_chronology_materials": 44,
+    "monumental_surface_architecture": 20,
+    "reconstruction_pedagogy_context": 12,
+    "archaeoacoustics_pututu_light": 51
+  },
+  "summary_by_stratum": {
+    "vertical_interface_conduit": 21,
+    "above_ground_plaza_facade": 12,
+    "site_wide_sequence_palette": 5,
+    "below_ground_gallery_core": 10
+  },
+  "findings": [
+    {
+      "id": "kembel_2008_chavin_architecture#46",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 16",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.95,
+      "specificity": 1.71,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.37,
+      "blocking_priority": 2.63,
+      "metrics": [],
+      "terms": [
+        "alacenas",
+        "circular plaza",
+        "gallery",
+        "north",
+        "terrace",
+        "west"
+      ],
+      "text": "Figure 2.20. The Circular Plaza Terrace and the structures of the Circular Plaza Atrium block the entrance to the Escalinata Gallery (Esc); plan and architectural north (A) and west (B) profile views. The Alacenas Gallery and the Zanja Gallery are not shown in view (A)."
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#53",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 18",
+      "domain": "subterranean_galleries_canals",
+      "domain_conf": 0.91,
+      "specificity": 1.54,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.92,
+      "blocking_priority": 2.62,
+      "metrics": [],
+      "terms": [
+        "building a",
+        "drainage",
+        "galleries",
+        "platform",
+        "temple"
+      ],
+      "text": "larger constructions. Vents were intricately incorporated into the architecture as well, particularly within Building A, in which all phases containing galleries were connected to each other by vents, except the first phase of Building A, the NEA. In fact, the very placement and forms of some galleries appear to have been partly determined by both a need to continue vents from older structures through new ones to the exterior and a design in which vents exited at visually significant exterior places. Also integrated within Building A was a sophisticated vertical drainage system that channeled heavy rainy-season runoff from the platform surfaces into a system of a small canals, down stone-lined vertical shafts, and through the temple via carefully constructed, sloped and stepped stone-lined internal canals. Construction of this drainage system consistently followed this intricate internal-external design across phases. In sum, internal architecture was carefully planned along with the external architecture and was constructed as an integral part of the full construction sequence."
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#36",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 12",
+      "domain": "construction_chronology_materials",
+      "domain_conf": 0.32,
+      "specificity": 1.72,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.89,
+      "blocking_priority": 2.55,
+      "metrics": [],
+      "terms": [
+        "building b",
+        "cruciform",
+        "east",
+        "gallery",
+        "laberintos",
+        "lanz\u00f3n",
+        "platform",
+        "south"
+      ],
+      "text": "In contrast, Building B (figure 2.16) contains three monumental phases, beginning as a low platform topped by a freestanding rectangular structure, the Inner Lanz\u00f3n Rectangle (figure 2.17). During the building\u2019s second phase it is converted into a stepped platform (figure 2.18). At this time the Inner Lanz\u00f3n Rectangle is enclosed and transformed into a gallery, becoming the internal cruciform Inner Lanz\u00f3n Chamber. This chamber is reached via a gallery patio, the Lanz\u00f3n Patio, sitting to the east, which also connects with the entrance to another gallery to the south, the Upper Laberintos Gallery. In Building B\u2019s third and final monumental phase (figure 2.19), its gallery patio and stepped platform are"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#41",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 14",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.49,
+      "specificity": 1.52,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.69,
+      "blocking_priority": 2.5,
+      "metrics": [],
+      "terms": [
+        "building b",
+        "building c",
+        "circular plaza",
+        "east",
+        "galleries",
+        "gallery",
+        "height",
+        "mound",
+        "north",
+        "ofrendas",
+        "staircase",
+        "terrace",
+        "west"
+      ],
+      "text": "enclosed with the construction of new gallery segments; the height of the building increases, and a centered staircase, the Circular Plaza Staircase, is built, ascending into the east face of the building from the west end of the Circular Plaza. The Circular Plaza Staircase is built together with the Circular Plaza, the surrounding Circular Plaza Terrace, and the galleries within this terrace, including the Ofrendas Gallery; these structures are grouped as the Circular Plaza Atrium Phase and are built at the same time as the third phase of Building B. The Circular Plaza Atrium and the third phase of Building B are thus built and integrated together as one larger construction phase. To the north of Building B, Building C is constructed in at least two major phases, followed by support constructions; further exploration of the largely buried exterior of this mound may reveal evidence of more construction phases. The East"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#44",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 15",
+      "domain": "construction_chronology_materials",
+      "domain_conf": 0.77,
+      "specificity": 1.62,
+      "stratum": "site_wide_sequence_palette",
+      "stratum_conf": 0.43,
+      "blocking_priority": 2.48,
+      "metrics": [],
+      "terms": [
+        "building a",
+        "building b",
+        "circular plaza",
+        "expansion",
+        "gallery",
+        "level",
+        "north",
+        "separate mound",
+        "staircase",
+        "temple",
+        "terrace"
+      ],
+      "text": "Chav\u00edn de Hu\u00e1ntar\u2019s monumental center. For example, the second phases of Building A and Building B are part of one larger phase that spans and connects the two buildings within the Expansion Stage. Additionally, the Circular Plaza Terrace blocks the early monumental north-facing entrance to the double staircase of the Escalinata Gallery in the NEA (built in the Separate Mound Stage), with the base of the terrace at the level of the NEA\u2019s foundation (figure 2.20). Because the Circular Plaza Terrace and the other structures forming the Circular Plaza Atrium were built with the third phase of Building B, these relationships clearly indicate the Circular Plaza Atrium was built well after not only the NEA but also the structures of the Expansion Stage (which include the second phase of Building B), not along with them as part of the \u201cOld Temple.\u201d"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#121",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 32",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.86,
+      "specificity": 2.1,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.53,
+      "blocking_priority": 2.35,
+      "metrics": [
+        "10 m"
+      ],
+      "terms": [
+        "building a",
+        "east",
+        "gallery",
+        "lanz\u00f3n",
+        "level",
+        "murci\u00e9lagos",
+        "north",
+        "platform",
+        "south",
+        "staircase",
+        "west"
+      ],
+      "text": "related to a system of transit and perhaps ritual mediation between the different levels and symbolic relationships associated with them. For example, from the doorway of Murci\u00e9lagos at the highest level, a person could emerge from the level marked by Alignment 1, walk along the platform surface, and descend to any of the levels below. Through the Lower Portada hanging staircase, the person could descend to the level below Alignment 2 and emerge at the centered opening of this hanging staircase on the south face, 10 m above the people below. Through the East Face Gallery, also a hanging staircase, the person could descend to the level below Alignment 3 on the east face; the person could also descend to this level via the Marino Gonz\u00e1les Staircase on the west face of Building A. Through the Escalinata Staircase, the person could descend to ground level on the north face. Alternatively, when standing in the Lanz\u00f3n Patio, the person would be at the boundary be-"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#99",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 26",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.99,
+      "specificity": 1.78,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.72,
+      "blocking_priority": 2.32,
+      "metrics": [],
+      "terms": [
+        "building a",
+        "east",
+        "gallery",
+        "south",
+        "staircase"
+      ],
+      "text": "East Face Gallery and East Face South Staircase symmetric about center-line of Building A East Face Gallery centered in NEA"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#96",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 26",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.59,
+      "specificity": 1.61,
+      "stratum": "site_wide_sequence_palette",
+      "stratum_conf": 0.31,
+      "blocking_priority": 2.1,
+      "metrics": [],
+      "terms": [
+        "axis",
+        "black and white",
+        "building a",
+        "consolidation",
+        "east",
+        "gallery",
+        "north",
+        "south",
+        "staircase"
+      ],
+      "text": "including the alignment of site axes to them as well as the major efforts to adapt older constructions to accommodate new staircases (Kembel 2001). For example, in the Consolidation Stage, the axis of Building A was centered north\u2013south within the building, at the center point between two hanging staircases, the East Face Gallery and the East Face South Staircase (figure 2.23). The Columnas Patio was aligned to this axis, centered atop the east face of Building A. An important transformation then occurred in the Black and White Stage: the axis of Building A shifted to the south (Rick et al. 1998), to the center point between a different pair of hanging staircases, the East Face North Staircase and the East Face South Staircase of Building A, forming the Black and White Axis. At the same time, the Columnas Patio was enclosed with the construction of the North Columnas-Vigas Gallery episode, obscuring the patio\u2019s centeredness."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#104",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 22",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.7,
+      "specificity": 2.94,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 1.0,
+      "blocking_priority": 2.08,
+      "metrics": [
+        "12 cm",
+        "33 cm",
+        "4.5 m",
+        "40 cm",
+        "8.5 cm"
+      ],
+      "terms": [
+        "duct",
+        "gallery",
+        "length",
+        "level",
+        "staircase",
+        "wall"
+      ],
+      "text": "the corridor\u2019s intersection with the gallery\u2019s eastern wall, a central duct of approximately 4.5 m length continues this alignment, at the level of the icon\u2019s carved mouth, directly connecting the gallery interior with the plaza\u2019s principal staircase outside the gallery. This alignment constitutes a line-of-sight, and perhaps symbolically, a \u201cline-of-speech,\u201d between the mouth of the \u201cGreat Image\u201d and the exterior world of the plaza (Fig. 12). The shape of this central duct is notable: while other Chav\u00edn ventilation shafts narrow slightly toward their exterior openings, the tapering of this central duct is exceptional. Its interior opening measures about 33 cm wide by 40 cm high, and its exterior opening is 12 cm wide by 8.5 cm high, an aperture smaller by a factor of about 3.6:1, an extreme narrowing of the duct as it reaches the plaza outside. Because the duct terminates on the staircase, an architectural element not altered by modern"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#11",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 5",
+      "domain": "subterranean_galleries_canals",
+      "domain_conf": 0.44,
+      "specificity": 2.06,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.97,
+      "blocking_priority": 2.05,
+      "metrics": [
+        "4.5 m"
+      ],
+      "terms": [
+        "cruciform",
+        "gallery",
+        "granite",
+        "lanz\u00f3n",
+        "monolith"
+      ],
+      "text": "Fig. 1 The \u201cLanz\u00f3n\u201d/\u201dGreat Image\u201d of Chav\u00edn: reliefcarved granite monolith, approx. 4.5 m high, within its extant cruciform room in the Lanz\u00f3n Gallery. Photo by Jos\u00e9 Luis Cruzado Coronel."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#105",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 22",
+      "domain": "subterranean_galleries_canals",
+      "domain_conf": 0.4,
+      "specificity": 2.35,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.92,
+      "blocking_priority": 2.01,
+      "metrics": [
+        "7 m"
+      ],
+      "terms": [
+        "duct",
+        "east",
+        "gallery",
+        "lanz\u00f3n",
+        "staircase",
+        "wall"
+      ],
+      "text": "se, an architectural element not altered by modern reconstruction (verified by Kolar with the excavating archaeologist, Lumbreras, 9 September 2011), it is likely that ancient architecture is preserved here, although exterior constructions may have enclosed part of the staircase.11 Two flanking ducts, originating at interior locations near both ends of the Lanz\u00f3n Gallery\u2019s eastern corridor, run parallel with this central duct, but exit at longer distances, about 7 m on the partially intact walls at either side of the staircase. In a minimal reconstruction of the ancient plaza surroundings, based on extant wall fragments and data from Kembel (2001: 293-295) and Lumbreras (2007: 150, 170), these side ducts would terminate several meters farther east, at almost double the distance of the central duct, on high walls that no longer exist. The extant, incomplete terminations of the side ducts are shown within estimated walls in a reconstructi"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#102",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 21",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.9,
+      "specificity": 2.37,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.67,
+      "blocking_priority": 1.97,
+      "metrics": [
+        "12 m",
+        "4.5 m"
+      ],
+      "terms": [
+        "acoustic",
+        "circular plaza",
+        "monolith"
+      ],
+      "text": "opened and acoustically damped during acoustic measurement sessions). Beyond question, this icon holds symbolic value in its decoration, surrounding architecture, and location within the complex, meanings obscured from our presentday vantage. However, vital physical clues converge to suggest, from an acoustic perspective, a new interpretation that offers a functional hypothesis. Historical references to a Chav\u00edn oracle (see, for example, Paulsen 1974; Lumbreras et al. 1976; Burger 1988; Moore 1996; Lumbreras 2007) justify mechanical examination: how might this \u201cGreat Image\u201d invoke a \u201cGreat Voice\u201d? The physical orientation and setting of the 4.5 m-tall monolith merit attention: its engraved anthro-zoomorphic mouth is centered on the approximately 12 m-long interior corridor that leads eastward, toward the exterior Circular Plaza. At"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#47",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 16",
+      "domain": "subterranean_galleries_canals",
+      "domain_conf": 0.98,
+      "specificity": 1.5,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.92,
+      "blocking_priority": 1.88,
+      "metrics": [],
+      "terms": [
+        "black and white",
+        "galleries",
+        "gallery",
+        "laberintos",
+        "lanz\u00f3n",
+        "ofrendas",
+        "temple"
+      ],
+      "text": "branching off both sides, like an \u201cH\u201d form. In both forms the feature set is limited almost exclusively to simple, single vents that directly connect to the exterior. The E-form galleries are oriented such that upon entering the gallery, the segments extend to the left. The H-form galleries appear to be entered from one end, rather than from the middle of the gallery. The standardized galleries of the Black and White Stage are linked by similar architectural chronology, not necessarily by similar function. For example, the Ofrendas Gallery was filled with offerings in an area of the temple that likely would have seen few visitors\u2014and the form of its entrance suggests it was designed to be sealed (Lumbreras 1993). In contrast, the Outer Lanz\u00f3n Gallery episode and the Lower Laberintos Gallery episode served as entrance passageways to two primary galleries and likely were frequently"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#9",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 4",
+      "domain": "construction_chronology_materials",
+      "domain_conf": 0.69,
+      "specificity": 2.09,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.93,
+      "blocking_priority": 1.85,
+      "metrics": [
+        "4.5 m"
+      ],
+      "terms": [
+        "granite",
+        "lanz\u00f3n",
+        "temple"
+      ],
+      "text": "texts from the 17th century identify Chav\u00edn as a temple and oracle site (Lumbreras 2007): its 4.5 m-high relief-carved granite monolith1 known as the \u201cLanz\u00f3n\u201d (a Spanish-language reference to its spear-like form) or \u201cthe Great Image\u201d (Rowe 1962: 8-9), is considered the likely phys-"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#120",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 32",
+      "domain": "subterranean_galleries_canals",
+      "domain_conf": 0.71,
+      "specificity": 1.78,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.69,
+      "blocking_priority": 1.82,
+      "metrics": [],
+      "terms": [
+        "building a",
+        "doble m\u00e9nsula",
+        "east",
+        "floor",
+        "gallery",
+        "laberintos",
+        "lanz\u00f3n",
+        "south",
+        "tenon"
+      ],
+      "text": "2, the tenon-head course and the Upper Laberintos pegs, sits above the opening of the Lower Portada Gallery on Building A\u2019s formerly exterior south face, still visible internally at the location of the later abutment of the Lower Doble M\u00e9nsula Gallery. Alignment 3, consisting of the coarse-to-fine transition, the floor surface of the Lanz\u00f3n Patio and the entrance into the Lanz\u00f3n Gallery, and the pegs in the Inner Lanz\u00f3n Chamber, sits one course above the entrance to the East Face Gallery in Building A. These alignments suggest that the architecture at Chav\u00edn de Hu\u00e1ntar was divided at three levels, and that these three divisions existed both externally and internally. Internally they were marked by pegs, while externally they were marked by stonework features placed above doorways. The external placement of the alignments in relation to doorways at different levels suggests that the alignments may have been symbolically"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#125",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 25",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.99,
+      "specificity": 1.66,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.99,
+      "blocking_priority": 1.78,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "axis",
+        "duct",
+        "gallery",
+        "horn",
+        "monolith",
+        "sound",
+        "transmission"
+      ],
+      "text": "om deep within the building, as if from the place of the mouth of the monolith or oracle (and actually aligned with it). The central duct\u2019s shape facilitates this heightened projection of reality, leveraging the so-called \u201cprecedence effect\u201d (see, for example, Litovsky et al. 1997, 1999; Blauert 1997) that causes a listener to perceive the source of a sound from the direction of its first arriving acoustic wavefront: the central duct is the shortest transmission path for sound produced inside the gallery, on its central axis, to enter the outside world (as illustrated in Fig. 14). This duct\u2019s filtering structure further emphasizes selected frequencies in the third harmonic articulatory range of the Chav\u00edn pututus so that shell horn sounds arrive with greater definition at the exterior than any incidental dispersed sound from inside the gallery that arrives later, at lower amplitude, via the two parallel side ducts. The result, due to th"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#92",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 24",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.89,
+      "specificity": 2.5,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.33,
+      "blocking_priority": 1.71,
+      "metrics": [
+        "1.3 m",
+        "10 m"
+      ],
+      "terms": [
+        "east",
+        "facade",
+        "gallery",
+        "height",
+        "level",
+        "staircase"
+      ],
+      "text": "factors\u2014such as the staircases\u2019 chronology of construction, their placement relative to other staircases, and the placement of their facade openings up to 10 m above ground level\u2014suggests that that these hanging staircases were entered from above rather than from additional external staircases below (see Kembel 2001). The form of these staircases may provide some insight into their use. All but one of the hanging staircases are \u201cbent,\u201d meaning they descend internally parallel to the facade, turn at a landing, and then descend perpendicularly to open at the facade. This bent form suggests that a person could descend the staircase unseen and then turn and emerge to people watching below, perhaps in a ritual display, as suggested by Burger (1992a:177). Alternatively, or perhaps additionally, in the earliest-built hanging staircase (the East Face Gallery in the NEA), both the short height of its facade opening (1.3 m high) and a ledge (0.63"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#106",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 27",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.96,
+      "specificity": 1.88,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.79,
+      "blocking_priority": 1.61,
+      "metrics": [],
+      "terms": [
+        "black and white",
+        "building a",
+        "gallery",
+        "lintel",
+        "north",
+        "portal",
+        "south",
+        "west"
+      ],
+      "text": "Black and White Portal, and that at least the west pair supported a decorated lintel. In comparison, in the Columnas-Vigas Gallery, which sits west of the Black and White Portal in the upper portion of Building A, stand four structural columns, the west pair of which supports a large lintel. These columns stand in the portion of the gallery that originally was an open patio, the Columnas Patio, which was centered north\u2013 south atop Building A (see figures 2.15 and 2.23)."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#78",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 17",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.69,
+      "specificity": 2.22,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.97,
+      "blocking_priority": 1.6,
+      "metrics": [
+        "20 m"
+      ],
+      "terms": [
+        "circular plaza",
+        "diameter",
+        "pututu",
+        "roof",
+        "staircase",
+        "wall"
+      ],
+      "text": "Fig. 10 Chav\u00edn Circular Plaza (approx. 20 m diameter), with its principal staircase (center) aligning building \u201cB\u201d, on top of which pututu players were located for echo tests with the Shallapa bedrock face (upper right). Pututu-player reliefs (detailed in Fig. 3d) can be seen in their excavated context on the plaza wall under the modern roof (right of principal staircase). Photo by Jos\u00e9 Luis Cruzado Coronel."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#126",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 25",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.99,
+      "specificity": 1.54,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.97,
+      "blocking_priority": 1.57,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "duct",
+        "gallery",
+        "lanz\u00f3n",
+        "length",
+        "sound",
+        "staircase"
+      ],
+      "text": "the two parallel side ducts. The result, due to the central duct\u2019s acoustic path length and its equalization, is that sound produced inside the Lanz\u00f3n gallery impresses an outside listener most prominently from the direction and location of the central duct\u2019s opening on the staircase.15 Perceptually, sound would seem to emerge from the location of the Lanz\u00f3n, the \u201cGreat Voice\u201d of Chav\u00edn, its proposed oracle. In contrast, sound produced near the interior openings of the side ducts would arrive with a different timbre, or quality, at the exterior, compared"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#114",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 23",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.74,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.99,
+      "blocking_priority": 1.42,
+      "metrics": [
+        "20 dB",
+        "40 dB",
+        "45-55 dB",
+        "575-706 Hz",
+        "800-900 Hz",
+        "826-1046 Hz"
+      ],
+      "terms": [
+        "duct",
+        "frequency",
+        "level",
+        "resonance",
+        "sound",
+        "strombus"
+      ],
+      "text": "s, noting peaks at the second harmonic (H2), from 575-706 Hz, and at the third harmonic (H3), from 826-1046 Hz, in the 19 site-excavated shell horns. At the exterior openings of all three ducts, the pututus\u2019 H2 frequencies are suppressed by about 40 dB relative to the H2 level recorded at their interior openings, but while the side ducts further suppress the H3 frequencies by 45-55 dB, the central duct gives another resonance peak at H3 of about 20 dB in the region of 800-900 Hz, equal to a suppression of only about 20 dB between interior and exterior. H3 frequencies, important to the articulation and character of the shell horns, are transmitted through the central duct. Because it emphasizes this important articulatory frequency component of the sound of the Chav\u00edn pututus, the central duct realistically transmits the sound of Strombus shell horns played from interior to exterior, projecting it with \u201cpresence\u201d and realism not matched "
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#117",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 31",
+      "domain": "construction_chronology_materials",
+      "domain_conf": 0.51,
+      "specificity": 1.81,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.23,
+      "blocking_priority": 1.39,
+      "metrics": [],
+      "terms": [
+        "cautivos",
+        "consolidation",
+        "expansion",
+        "gallery",
+        "height",
+        "level",
+        "murci\u00e9lagos",
+        "staircase",
+        "wall"
+      ],
+      "text": "ly in the Cautivos Gallery, on the former external wall of the Murci\u00e9lagos Gallery. External walls no longer exist at the height of the Cautivos pegs, precluding examination of specific alignments with external features. However, these pegs, likely placed during the Consolidation Stage during modification of the former exterior wall containing the entrance to the Murci\u00e9lagos Gallery into part of the Cautivos Gallery, probably mark the location of an exterior decorative feature that existed above the entrance to the Murci\u00e9lagos Gallery and elsewhere at this level during the Expansion Stage. Each of these three alignments sits directly above an external opening to a gallery or hanging staircase present in the Expansion Stage. From top to bottom, Alignment 1, consisting of the Cautivos pegs, sits one course directly above the entrance to the Murci\u00e9lagos Gallery. Alignment"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#116",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 31",
+      "domain": "subterranean_galleries_canals",
+      "domain_conf": 0.57,
+      "specificity": 1.81,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.63,
+      "blocking_priority": 1.36,
+      "metrics": [],
+      "terms": [
+        "building a",
+        "east",
+        "galleries",
+        "gallery",
+        "laberintos",
+        "lanz\u00f3n",
+        "level",
+        "monolith",
+        "south",
+        "tenon",
+        "west"
+      ],
+      "text": "to be used and to convey symbolic meaning. This relationship consists of unusual horizontal alignments between external decorative features and rows of stone pegs embedded in the walls of three galleries (figures 2.26 and 2.27). First, pegs in the Inner Lanz\u00f3n Chamber (see Rick, figure 1.11, this volume) align with the level of the coarse-to-fine transition, the prominent shift between courses of rough stonework and courses of fine stonework visible on the east, south, and west faces of Building A. They also align with the surface of the Lanz\u00f3n Patio and the waist and feline-head belt of the Lanz\u00f3n monolith itself. Second, above this level, pegs in the Upper Laberintos Gallery (see figure 2.7) align with the tenon-head course of humanfeline heads, stone sculptures that were embedded in external walls of Building A along a single course of stonework. Third, higher still sit pegs current-"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#117",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 23",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.99,
+      "specificity": 2.13,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.88,
+      "blocking_priority": 1.33,
+      "metrics": [
+        "20 m"
+      ],
+      "terms": [
+        "acoustic",
+        "circular plaza",
+        "diameter",
+        "duct",
+        "floor",
+        "gallery",
+        "lanz\u00f3n",
+        "sound",
+        "square plaza"
+      ],
+      "text": "Acoustic measurements demonstrate that the central duct connecting the Lanz\u00f3n Gallery with the Circular Plaza selectively filters, thus emphasizes, the sound of the Chav\u00edn pututus. How does this acoustic design element function with respect to the greater setting where its sound is dispersed? The floor of the approximately 20 m-diameter Circular Plaza is located below surrounding terraces and building facades; \u201csunken\u201d to the extent that environmental sounds \u2013 notably, the roar of the two adjoining rivers \u2013 practically disappear, and site architecture dominates one\u2019s vision on all sides. No other exterior location in the extant monumental complex so silences the outside environment. A quiet environment would be important in commanding listener attention for ritual focus, plausibly heightened in the Circular Plaza as opposed to the larger Square Plaza, in part due to the improvement in background noise reduction.14 Acoustic focussing eff"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#122",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 33",
+      "domain": "construction_chronology_materials",
+      "domain_conf": 0.49,
+      "specificity": 1.64,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.28,
+      "blocking_priority": 1.28,
+      "metrics": [],
+      "terms": [
+        "building a",
+        "circular plaza",
+        "gallery",
+        "lanz\u00f3n",
+        "level",
+        "monolith",
+        "murci\u00e9lagos",
+        "temple"
+      ],
+      "text": "C H A P T E R 2: S E QU E N C E , T R A N S F O R M AT I O N S , A N D C H RO N O L O G Y tween levels, perhaps preparing to visit the Lanz\u00f3n monolith, which spans Alignment 3. The remains of colored plaster in seams marking the former gallery patio walls (with white plaster found in the Lanz\u00f3n Gallery\u2019s Lan-E-3 seam; see figures 2.4, 2.5, and 2.16) and red plaster found in the Columnas-Vigas Gallery\u2019s Col-E-2 seam (see figure 2.15), as well as the fallen plaster in the refuse found immediately above the Circular Plaza (Lumbreras 1977), suggest that some of the external surfaces of the temple were plastered in varying colors, possibly creating even more visual distinctions between levels. Stonework alternates between the three levels as well, particularly in Building A, with rough stonework at the level of the Murci\u00e9lagos Gallery entrance between Alignments 1 and 2 and below the coarse-to-fine transition at Alignment 3, and fine stonewo"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#93",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 24",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.99,
+      "specificity": 2.65,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.77,
+      "blocking_priority": 1.26,
+      "metrics": [
+        "0.63 m",
+        "1.3 m"
+      ],
+      "terms": [
+        "east",
+        "facade",
+        "height"
+      ],
+      "text": " its facade opening (1.3 m high) and a ledge (0.63 m deep) at this opening (which is centered in the east face of the NEA) suggest that it originally could have been used to display objects, such as sculptures, ritual objects, or even ancestral mummy bundles. Of course, different hanging staircases may have had different uses, perhaps based on location and height above the ground, and the use of the staircases may have changed over time as well. Many factors suggest that these hanging staircases were central to the design and use of the site,"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#122",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 25",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.11,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.99,
+      "blocking_priority": 1.24,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "duct",
+        "gallery",
+        "pututu",
+        "sound",
+        "strombus"
+      ],
+      "text": "terior aperture difference of about 1.6:1 for the side ducts, versus 3.6:1 for the central duct, could boost some frequencies in the exterior response of the flanking ducts. Abel (pers. com.) has suggested that these three ducts could have had an ancient function analogous to a modern multi-channel loudspeaker system, to project sound from inside the gallery out to the plaza, with exterior listeners\u2019 perceptual focus forced by selective equalization. Panning effects (the multiple-loudspeaker simulation that sound moves from one location to another) could be created by manipulating the delivery of interior sound sources. For example, the directionality of the Strombus horns could be leveraged in combination with the architectural acoustic filtering dynamic of the ducts. Our current analysis shows that sounds produced in the gallery, near the duct openings, containing primarily the filtered frequencies (such as pututu tones), pass through"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#20",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 6",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.89,
+      "specificity": 2.07,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.93,
+      "blocking_priority": 1.21,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "canal",
+        "circular plaza",
+        "sound",
+        "staircase",
+        "water"
+      ],
+      "text": "uld be driven by moving water (Lumbreras et al. 1976: 14-15 [transl. Kolar]). Their physical test of the \u201cacoustic canal,\u201d in which two 200-liter cylinders of water were poured through the 45-degree terracedfloor canal underlying the principal staircase of the Circular Plaza, produced a sound effect that observers described as \u201ca crowd applauding [...] in no way associated with a torrent [of water]\u201d (ibid., 35 [transl. Kolar])."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#74",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 16",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.79,
+      "specificity": 2.73,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.81,
+      "blocking_priority": 1.18,
+      "metrics": [
+        "110 m",
+        "120 m"
+      ],
+      "terms": [
+        "axis",
+        "floor",
+        "platform"
+      ],
+      "text": "ront of a Pyramid or a tall basement [sunken plaza], some 15,000 to 20,000 standing people can be comfortably accommodated within a floor area of 100 x 100 mts., where the farthest person would be located at just little over 110 m. away from the speaker [on top of the pyramid], considering him to be within at an angle of 30 degrees to either side from the main axis of the speaker voice radiation, so this is a kind of a crowd that a single person can address without the use of electronic amplification, provided there are no obstacles or intruding noise. [...] It can be concluded that the higher the platform, the longer the useful distance, up to a practical maximum of some 120 m. due to the effects of atmospheric conditions [...] and noise\u201d (Beristain 2010). The Square Pla-"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#120",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 24",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 1.77,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 1.0,
+      "blocking_priority": 1.18,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "circular plaza",
+        "duct",
+        "frequency",
+        "gallery",
+        "lanz\u00f3n"
+      ],
+      "text": "Fig. 13 Measured acoustic frequency response magnitudes (\u201cEQ-curves\u201d) for the 3 ducts connecting Chav\u00edn\u2018s Lanz\u00f3n Gallery and Circular Plaza. The top graphs show filtering at all measured locations within each duct, for three tests per duct (overlapping data confirms repeatability). The lower graph compares equalization at the exterior openings of the three ducts: the central duct emphasizes the pututus\u2018 3rd harmonic (boxed area). Diagram by Miriam Kolar and Jonathan Abel."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#108",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 22",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 1.83,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 1.0,
+      "blocking_priority": 1.11,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "circular plaza",
+        "frequency",
+        "impulse",
+        "pututu",
+        "sound"
+      ],
+      "text": "sitioned at their interior openings, acoustic energy traveling through the ducts toward the Circular Plaza was measured by Kolar, recorded via four omnidirectional microphones (Countryman B6) located at various positions within the ducts, near both ends. Quantitative results are shown here as acoustic frequency response diagrams (Fig. 13); note that sound frequency (x-axes) is shown on a logarithmic scale to represent perceptual scaling; amplitude (y-axes) is shown in decibels (dB). Each graphed line corresponds to a measured impulse response from one of the four microphones aligning the ducts; three consecutive tests are plotted, with near-perfect overlap demonstrating the repeatability of this method. Analyses show that all three ducts substantially filter sound: frequencies in the range of the Chav\u00edn pututu sounding tones are emphasized relative to other frequencies (noted in Fig. 13, boxed areas in top 3 graphs). This effect, which "
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#121",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 25",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.99,
+      "specificity": 1.86,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.95,
+      "blocking_priority": 1.05,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "duct",
+        "gallery",
+        "lanz\u00f3n",
+        "length",
+        "sound",
+        "transmission",
+        "wall"
+      ],
+      "text": "za\u2019s ancient sound environment. Such research will be necessary to explore our hypotheses regarding acoustic transmission and filtering in the Lanz\u00f3n gallery-duct-plaza network, and to test the perceptual results for listeners, especially to compare several reconstruction possibilities. However, given data from extant measurements, we anticipate certain acoustic effects and auditory implications. The following measurement-based estimates for ancient acoustic features derive from data analyses and our projections of established acoustic principles. The acoustic measurements discussed earlier provide data for the side ducts in their extant condition. If the side ducts were longer, we expect that sound amplitude at their exterior wall openings would be further decreased relative to the central duct (whose extant length terminates at an assumed ancient structure). However, the exterior-to-interior aperture difference of about 1.6:1 for the "
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#109",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 22",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.43,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 1.0,
+      "blocking_priority": 1.03,
+      "metrics": [
+        "10 dB",
+        "10-20 dB",
+        "100-400 Hz",
+        "272340 Hz"
+      ],
+      "terms": [
+        "circular plaza",
+        "gallery",
+        "lanz\u00f3n",
+        "sound",
+        "transmission"
+      ],
+      "text": " boxed areas in top 3 graphs). This effect, which can be compared to an \u201cequalization\u201d or \u201cEQ\u201d boost in audio equipment or software processing, accentuates sound frequencies in the range of 100-400 Hz by more than 10-20 dB above the rest of the audible spectrum, a proportion that can be understood perceptually as one to two doublings of amplitude (to a listener, 10 dB is twice as loud). Thus, the amplitude of these selected sound frequencies is preserved, and higher frequencies are suppressed, over the course of sound transmission from inside the Lanz\u00f3n Gallery to the exterior ends of the ducts at the Circular Plaza. While the measured sounding frequencies of the Chav\u00edn pututus range from 272340 Hz, player hand insertion in the instrument bell readily lowers these tones such that the manually shifted frequencies coincide with the lower range of the resonant peak of the ducts. This instrumental intonation technique allows a player to mat"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#88",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 19",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.98,
+      "specificity": 2.51,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.91,
+      "blocking_priority": 1.02,
+      "metrics": [
+        "1 m",
+        "170 Hz",
+        "340 m"
+      ],
+      "terms": [
+        "acoustic",
+        "frequency",
+        "gallery",
+        "resonance",
+        "sound"
+      ],
+      "text": "und energy wavelengths of consonant proportions with architectural dimensions. These architectural modal resonances are acoustic vibratory frequencies reinforced by the cyclical reflection of sound between parallel surfaces, thus \u201ctuned\u201d by the spatial dimension. To predict a spatial modal resonance, a theoretical estimation can be made, and if the structure exists, the resonance may be verified empirically by measurement. For an approximation of the spatial fundamental resonant frequency, the lowest tone that is amplified by acoustic reflections between two parallel surfaces, one divides the speed of sound by twice the dimension.8 For example, in a Chav\u00edn gallery corridor whose side walls span 1 meter, the calculation is: 340 m/s, divided by twice 1 m, equals 170 Hz, a frequency that should be amplified. In fieldwork, we frequently incorporate such estimation in our practical scientific process: step (1) researchers visit a site area a"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#160",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 40",
+      "domain": "monumental_surface_architecture",
+      "domain_conf": 0.87,
+      "specificity": 2.11,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.36,
+      "blocking_priority": 0.92,
+      "metrics": [
+        "60 \u00d7 21 cm"
+      ],
+      "terms": [
+        "staircase",
+        "wall",
+        "west"
+      ],
+      "text": "Figure 2.29. Carving of intertwined snakes located in the west wall of the Upper Portada staircase. Block measures 60 \u00d7 21 cm."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#79",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 17",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.27,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.47,
+      "blocking_priority": 0.9,
+      "metrics": [
+        "1 km",
+        "2 km"
+      ],
+      "terms": [
+        "acoustic",
+        "circular plaza",
+        "gallery",
+        "horn",
+        "lanz\u00f3n",
+        "north",
+        "pututu",
+        "sound",
+        "staircase",
+        "strombus",
+        "transmission",
+        "west"
+      ],
+      "text": "about 341 meters per second. Two replica Strombus horns were played atop buildings \u201cA\u201d, \u201cB\u201d, and \u201cC\u201d, with varying tone durations and bell orientations. Similar-sounding echoes were observed from all directions, including a 360-degree motion effect. Echoes with observed durations of 6 seconds indicate a sound transmission path totaling more than 2 km: this sound event confirms the plausibility of pututu tone reception as far away as 1 km. Analysis of the recorded waveforms from these measurements verifies acoustic interaction with various landforms, notably the Shallapa bedrock feature,7 when one pututu was played from atop building \u201cB\u201d, over the Lanz\u00f3n Gallery and west of the Circular Plaza staircase. The greatest sound effect was perceived and recorded when the shell horn\u2019s bell was oriented west-north-west, toward this prominent rock face (a setting shown in Fig. 10), and the instrument was played with short, articulated \u201cblasts.\u201d"
+    },
+    {
+      "id": "kembel_2008_chavin_architecture#164",
+      "doc_id": "kembel_2008_chavin_architecture",
+      "page": "Page 40",
+      "domain": "construction_chronology_materials",
+      "domain_conf": 0.68,
+      "specificity": 2.26,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.81,
+      "blocking_priority": 0.88,
+      "metrics": [
+        "60cm"
+      ],
+      "terms": [
+        "black and white",
+        "circular plaza",
+        "galleries",
+        "gallery",
+        "portal",
+        "wall",
+        "west"
+      ],
+      "text": "e Black and White Stage structures near this area, such as the Circular Plaza or the Black and White Portal. This process is consistent with the patterns of deconstruction and modification seen across the sequence. Another example of how artwork may have been moved and reused exists in the Upper Portada Gallery. In this case, however, the artwork appears to have been reused as building material rather than as artwork. Embedded in the west wall of the Upper Portada Gallery is a 60cm-wide \u00d7 21-cm-tall stone block carved with two intertwined snakes, documented during mapping in the 1998 season (figure 2.29). The face of the stone is quite eroded but clearly displays two snakes facing opposite directions, each with a protruding tongue. This carved image is one of four examples of art found in situ in the galleries, the"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#91",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 19",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 0.96,
+      "specificity": 2.57,
+      "stratum": "below_ground_gallery_core",
+      "stratum_conf": 0.91,
+      "blocking_priority": 0.83,
+      "metrics": [
+        "1 cm",
+        "560 Hz",
+        "60 cm"
+      ],
+      "terms": [
+        "acoustic",
+        "depth",
+        "gallery",
+        "height",
+        "reverberation",
+        "sound"
+      ],
+      "text": "oth clay plaster covering would be limited to sound frequencies having wavelengths of the same sizes as the unplastered surface irregularities. The differences in height and depth of mortar details and stones, typically from less than 1 cm to around 60 cm, equal a range of frequencies from about 560 Hz to more than the limit of human hearing, higher than the base modal resonant frequencies related to architectural dimensions (as discussed earlier). The physical effect of these surface irregularities is that acoustic energy at the related frequencies gets scattered at many angles, with some higher frequencies further absorbed by frictional effects within the small cavities of surface features, contributing to the extant gallery acoustic that we have characterized as a \u201cdiffuse\u201d sonic environment with reverberation times less than 1 second for most frequencies (Abel et al. 2008). In order to compare the acoustic reflective and absorptive "
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#50",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 12",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 1.53,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.44,
+      "blocking_priority": 0.66,
+      "metrics": [],
+      "terms": [
+        "acoustic",
+        "horn",
+        "pututu",
+        "sound",
+        "strombus"
+      ],
+      "text": "Fig. 7 Acoustic radiation pattern (sound energy directionality) for Chav\u00edn Strombus #2, with pututu performer located at the center of each polar diagram. Insets of a modern replica Strombus horn indicate orientation. Gross directional measurements (from 6 coordinates) were made at the Museo Nacional Chav\u00edn, Sept. 2008. Diagram by Miriam Kolar 2012 (adapted from Cook et al. 2010)."
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#13",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 5",
+      "domain": "subterranean_galleries_canals",
+      "domain_conf": 0.91,
+      "specificity": 1.62,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.61,
+      "blocking_priority": 0.62,
+      "metrics": [
+        "180 m",
+        "2.5 km",
+        "400-500 m"
+      ],
+      "terms": [
+        "canal",
+        "gallery",
+        "level"
+      ],
+      "text": "that encloses kilometers of passageways: gallery corridors that turn at right angles, interlaced by horizontal ducts, often many meters above the extensive subterranean canal system of stonelined drains that potentially served various functions (Lumbreras 1974; Lumbreras et al. 1976). In its valley location in the Peruvian Andes at about 3,180 m above sea level, the site occupies the southern end of a visually central river plain (400-500 m wide by about 2.5 km long) that has been extensively shaped by humans across time (Diessl 2004; Kembel and Rick 2004; Contreras 2007; Sayre 2010). From the perspective of modern linguistic reference, the name Chav\u00edn plausibly derives from Quechua language \u201cChawpi, Chaupin,\u201d which indicates \u201ccentral point,\u201d \u201ccenter,\u201d \u201cmiddle,\u201d or plural possessive \u201chalf\u201d (Parker and Ch\u00e1vez 1976; Pino Dur\u00e1n 2005; Anonymous 2008), a place of union and centrality. The story of Chav\u00edn is continually reconstructed as new e"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#77",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 16",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.5,
+      "stratum": "site_wide_sequence_palette",
+      "stratum_conf": 0.45,
+      "blocking_priority": 0.49,
+      "metrics": [
+        "200 m",
+        "400 m"
+      ],
+      "terms": [
+        "acoustic",
+        "acoustics",
+        "sound"
+      ],
+      "text": "f 200 m requires an acoustic round-trip of 400 m to hear or record an echo received near the sound production location. By recording the ambient temperature and humidity at the time of echo testing, an accurate speed of sound can be calculated (sound speed in air is affected by humidity and temperature, but not altitude, Rossing et al. 2002: 47). From the audio recording, the echo duration can be computed, which together with the ambience data, allows a close estimate of the physical distance between instrument player and contributing landform reflecting surface. One such distance-acoustics measurement is described here. On 12 September 2011, at 5 pm, the documented conditions were 41% humidity, 16 degrees Celsius, which gives a speed of sound"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#80",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 17",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.71,
+      "stratum": "site_wide_sequence_palette",
+      "stratum_conf": 0.64,
+      "blocking_priority": 0.43,
+      "metrics": [
+        "1.234 s",
+        "210 m",
+        "341 m",
+        "420 m"
+      ],
+      "terms": [
+        "sound",
+        "strombus"
+      ],
+      "text": "In the corresponding audio recording, an echo start time is identified 1.234 seconds following the peak of the initial sound event; the distance of the reflection is calculated by multiplying the time difference by the speed of sound (1.234 s x 341 m/s), resulting in a 420 m roundtrip distance for the sound to reach the rock face and travel back to the co-located source/recorder location. Therefore, the acoustically estimated distance between this landform (probably its lowest, closest surface) and the player\u2019s location is 210 m, nearly equal to the approximation from Diessl, and further verified using Google Maps to confirm gross distance relationships. The prominent audible effect of echoes among locations within the Chav\u00edn complex and surrounding landscape is exploited by the Strombus horns, which can produce distinctive, highenergy sounds that can have sharp articulation as well as several-second duration. Our empiri-"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#39",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 10",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.45,
+      "stratum": "site_wide_sequence_palette",
+      "stratum_conf": 0.37,
+      "blocking_priority": 0.42,
+      "metrics": [
+        "1 m",
+        "4 km"
+      ],
+      "terms": [
+        "acoustic",
+        "sound"
+      ],
+      "text": "Evaluating the Sound-Production Potential of the Chav\u00edn Pututus Initial acoustic evaluation of the Chav\u00edn pututus was made by John Rick and David Lubman, who measured levels around 111 dBA at 1 m from the instrument, and estimated a long-distance reception range exceeding 4 km, not taking into consideration environmental and landform interaction effects (Rick and Lubman 2002; conference paper presented by Lubman and Rick 2002). Their study provided important insights about the instruments\u2019 sonic potential, and indicated the utility of making future comprehensive and contextualized analyses. In 2008, our archaeoacoustics team made physical examinations and acoustic measurements of 19 of the 20 intact site-excavated shell horns (those on display at the Museo Nacional Chav\u00edn).5 We also recorded and studied the pututus as handled and played by Andean instrumentalist and scholar Tito La Rosa, who provided an intuitive, performative complemen"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#42",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 10",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.51,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.28,
+      "blocking_priority": 0.41,
+      "metrics": [
+        "272 Hz",
+        "340 Hz"
+      ],
+      "terms": [
+        "acoustic",
+        "sound",
+        "strombus"
+      ],
+      "text": "us galeatus horns, with or without the characteristic vnotch, are suitable substitutes for making observational tests and measurements in site contexts and laboratory settings, as their acoustic characteristics are within the same range as the site-excavated instruments. First, we recorded the intrinsic sound-production capability of the site-excavated Strombus horns as produced by Cook (Fig. 6). For the 19 available Chav\u00edn pututus, which range in size, we found that player-blown tones had fundamental frequencies (\u201cH1\u201d) ranging from about 272 Hz to 340 Hz. To give the reader a modern musical"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#76",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 16",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.42,
+      "stratum": "above_ground_plaza_facade",
+      "stratum_conf": 0.41,
+      "blocking_priority": 0.41,
+      "metrics": [
+        "200 m",
+        "261 km",
+        "261.2 km",
+        "3300 m",
+        "400 m",
+        "8939 km",
+        "8939.5 km"
+      ],
+      "terms": [
+        "acoustic",
+        "castillo"
+      ],
+      "text": " performed from the tops and staircases of Chav\u00edn buildings, and on its terraces overlooking plazas, produce audible and similar-sounding echoes among elements of site architecture and the surrounding valley hills, which extend up and away from the approximately 400 to 500 meter-wide river plain setting (Diessl 2004). To quantify longer-distance acoustic effects, Kolar recorded and measured these echoes between pututus performed on the complex and landforms in the valleys surrounding the Chav\u00edn complex. From general locational data reported by Diessl, it is possible to estimate the physical span of echos generated between complex locations atop buildings \u201cA\u201d, \u201cB\u201d, and \u201cC\u201d, and corresponding landforms. For example, between the \u201cCastillo UTM: 261.2 km E, 8939 km N\u201d and the prominent rock feature \u201cShallapa UTM: 261 km E, 8939.5 km N, 3300 m alt.\u201d (ibid.), the approximate airborne distance of 200 m requires an acoustic round-trip of 400 m t"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#51",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 12",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 1.87,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.65,
+      "blocking_priority": 0.35,
+      "metrics": [
+        "1 m"
+      ],
+      "terms": [
+        "acoustic",
+        "acoustics",
+        "sound"
+      ],
+      "text": "field locations (such as Chav\u00edn) or may otherwise be logistically prohibitive, though both techniques used in conjunction would offer the most complete data set. The instrument\u2019s acoustic radiation pattern, a measure of the directionality of sound energy it produces, is an important characteristic that influences its interaction dynamic with external acoustics. We measured the acoustic radiation from each of the Chav\u00edn pututus by arranging six omnidirectional microphones around the player in a configuration approximating coordinates of a 1 m-sphere, to record the sound energy above, below, in front of, behind, and to the left and right of the player with instrument. To estimate the overall directionality across frequencies, we compared the signal received by each external microphone to the microphone located at its bell. As expected, the greatest amount of sound energy radiates directly from the bell opening (in our chosen instrument ha"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#45",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 11",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.07,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.6,
+      "blocking_priority": 0.3,
+      "metrics": [
+        "553 Hz",
+        "696 Hz"
+      ],
+      "terms": [
+        "acoustic",
+        "frequency",
+        "sound",
+        "strombus"
+      ],
+      "text": "player-blown measurements, using a range of customary and extended techniques, show that the pututus readily produce a second harmonic, \u201cH2\u201d, (or first \u201covertone\u201d) roughly double the fundamental frequency, about 553 Hz to 696 Hz. Other blown acoustic excitations were used, including noise injected into the bore by the player blowing through constricted lips, and a lip \u201cfry\u201d signal, a non-periodic chain of near-impulses. These extended-technique excitations, as well as the second-harmonic production, are important to the comprehensive documentation of the sounding potential of the instruments, to thoroughly characterize each instrument\u2019s spectrum, the physical basis for its perceived timbre or sound quality. The Chav\u00edn Strombus bore impedance measurements were taken using impulses generated by slapping (and holding in place through the sound decay) an open, flattened palm of the hand against the mouthpiece, which provides an acoustic exc"
+    },
+    {
+      "id": "kolar_et_al_2012_chavin_pututus_acoustics#48",
+      "doc_id": "kolar_et_al_2012_chavin_pututus_acoustics",
+      "page": "Page 11",
+      "domain": "archaeoacoustics_pututu_light",
+      "domain_conf": 1.0,
+      "specificity": 2.14,
+      "stratum": "vertical_interface_conduit",
+      "stratum_conf": 0.45,
+      "blocking_priority": 0.09,
+      "metrics": [
+        "2.5 mm"
+      ],
+      "terms": [
+        "acoustic",
+        "diameter",
+        "pututu",
+        "strombus"
+      ],
+      "text": "ur assumption that the Chav\u00edn Strombus bores all share the exponentially flaring spiral form, and thus, these shell horns can all be considered various-sized instruments of the same family. This is consistent with the observation that the shells are all specimens of Strombus galeatus gastropods. Our instrument-internal multi-microphone measurement technique (Cook et al. 2010) used to record all measured acoustic excitations allowed us to capture spatially sequential moments of each sounding event, as the excitation passed microphones (1) in the player\u2019s mouth (only for blown measures), (2) in the instrument\u2019s mouthpiece, (3) inside the bore, and finally (4) at the end opening of the pututu bell (the external lip of the shell) (Fig. 6b). For the blown measures, the mouth-located, 2.5 mm-diameter Countryman E6 omnidirectional microphone is anticipated to create a small effect on the airstream and impedance measurements, which will be expl"
+    }
+  ]
+}

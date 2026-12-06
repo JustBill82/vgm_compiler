@@ -1,0 +1,14 @@
+{
+  "slug": "chavin_v3_astro_zenith",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_astro_zenith/chavin_v3_astro_zenith.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_astro_zenith/probes",
+  "tiles": [
+    {
+      "label": "1. 900 BCE Solar Zenith Dawn (Az 97.0, 19.4 deg Crest)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_astro_zenith/probes/1. 900 BCE Solar Zenith Dawn (Az 97.0, 19.4 deg Crest).png",
+      "time": "0/1",
+      "camera": "cam_zenith_cp",
+      "seconds": 1.918
+    }
+  ]
+}

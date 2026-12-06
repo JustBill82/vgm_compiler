@@ -1,0 +1,153 @@
+{
+  "cached_rids_final": 741,
+  "evicted_rids_total": 0,
+  "frame0_cold_jumps": [
+    {
+      "desired_tris": 740630,
+      "drawn_tris": 137648,
+      "missing_holes": 0,
+      "native_cut_us": 55.9,
+      "wp": "1: Sunken Circular Plaza"
+    },
+    {
+      "desired_tris": 892197,
+      "drawn_tris": 125586,
+      "missing_holes": 0,
+      "native_cut_us": 61.7,
+      "wp": "2: Black & White Portal (3.5 cm Fixed Seal)"
+    },
+    {
+      "desired_tris": 1660857,
+      "drawn_tris": 287893,
+      "missing_holes": 0,
+      "native_cut_us": 70.2,
+      "wp": "3: Plaza Mayor & El Castillo"
+    },
+    {
+      "desired_tris": 716788,
+      "drawn_tris": 165962,
+      "missing_holes": 0,
+      "native_cut_us": 36.1,
+      "wp": "4: Building B Slope & Lanzon Entrance"
+    },
+    {
+      "desired_tris": 838995,
+      "drawn_tris": 127362,
+      "missing_holes": 0,
+      "native_cut_us": 69.4,
+      "wp": "5: Lanzon Exit Stairwell (12cm -> 3cm)"
+    },
+    {
+      "desired_tris": 554794,
+      "drawn_tris": 158019,
+      "missing_holes": 0,
+      "native_cut_us": 34.4,
+      "wp": "6: Lanzon Gallery Corridor (3 cm + 2.8m East Duct)"
+    },
+    {
+      "desired_tris": 354292,
+      "drawn_tris": 109965,
+      "missing_holes": 0,
+      "native_cut_us": 34.1,
+      "wp": "7: 4.53m Lanzon Monolith (8 mm Granite, 0.49mm Grid)"
+    },
+    {
+      "desired_tris": 1607452,
+      "drawn_tris": 489397,
+      "missing_holes": 0,
+      "native_cut_us": 111.5,
+      "wp": "8: Chavin de Huantar Aerial Overview (v4)"
+    }
+  ],
+  "idle_hits": 0,
+  "indexed_raw_corners": 3932172,
+  "indexed_unique_verts": 1820082,
+  "indexed_vertex_reduction_x": 2.16,
+  "max_cached_rids": 900,
+  "max_stream_per_frame": 4,
+  "root_clusters_prewarmed": 165,
+  "settled_landmarks": [
+    {
+      "active_cls": 88,
+      "desired_tris": 740630,
+      "drawn_tris": 152751,
+      "missing_holes": 0,
+      "native_cut_us": 37.0,
+      "stream_q": 167,
+      "total_step_ms": 1.92,
+      "wp": "1: Sunken Circular Plaza"
+    },
+    {
+      "active_cls": 88,
+      "desired_tris": 892197,
+      "drawn_tris": 150256,
+      "missing_holes": 0,
+      "native_cut_us": 47.0,
+      "stream_q": 228,
+      "total_step_ms": 1.73,
+      "wp": "2: Black & White Portal (3.5 cm Fixed Seal)"
+    },
+    {
+      "active_cls": 193,
+      "desired_tris": 1660857,
+      "drawn_tris": 339349,
+      "missing_holes": 0,
+      "native_cut_us": 48.6,
+      "stream_q": 323,
+      "total_step_ms": 1.22,
+      "wp": "3: Plaza Mayor & El Castillo"
+    },
+    {
+      "active_cls": 117,
+      "desired_tris": 716788,
+      "drawn_tris": 212451,
+      "missing_holes": 0,
+      "native_cut_us": 28.2,
+      "stream_q": 249,
+      "total_step_ms": 0.95,
+      "wp": "4: Building B Slope & Lanzon Entrance"
+    },
+    {
+      "active_cls": 76,
+      "desired_tris": 838995,
+      "drawn_tris": 128700,
+      "missing_holes": 0,
+      "native_cut_us": 56.4,
+      "stream_q": 236,
+      "total_step_ms": 1.58,
+      "wp": "5: Lanzon Exit Stairwell (12cm -> 3cm)"
+    },
+    {
+      "active_cls": 97,
+      "desired_tris": 554794,
+      "drawn_tris": 176861,
+      "missing_holes": 0,
+      "native_cut_us": 40.4,
+      "stream_q": 184,
+      "total_step_ms": 1.71,
+      "wp": "6: Lanzon Gallery Corridor (3 cm + 2.8m East Duct)"
+    },
+    {
+      "active_cls": 59,
+      "desired_tris": 354292,
+      "drawn_tris": 110656,
+      "missing_holes": 0,
+      "native_cut_us": 19.9,
+      "stream_q": 130,
+      "total_step_ms": 0.92,
+      "wp": "7: 4.53m Lanzon Monolith (8 mm Granite, 0.49mm Grid)"
+    },
+    {
+      "active_cls": 282,
+      "desired_tris": 1607452,
+      "drawn_tris": 500918,
+      "missing_holes": 0,
+      "native_cut_us": 76.8,
+      "stream_q": 449,
+      "total_step_ms": 1.64,
+      "wp": "8: Chavin de Huantar Aerial Overview (v4)"
+    }
+  ],
+  "startup_header_ms": 20.9,
+  "total_missing_holes": 0
+}

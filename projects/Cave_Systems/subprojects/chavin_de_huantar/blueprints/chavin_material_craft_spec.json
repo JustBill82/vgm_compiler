@@ -1,0 +1,162 @@
+{
+  "schema_version": "chavin_material_craft_spec_v1",
+  "zones": [
+    {
+      "id": "chavin_01_building_b",
+      "zone": "building_b_old_temple_core",
+      "zone_conf": 1.0,
+      "precision_score": 1.38,
+      "surface_regime": "battered_coursed_ashlar_masonry",
+      "surface_conf": 1.0,
+      "geometry_split": "macro_stepped_forma_plus_coursed_maps",
+      "source": "Kembel 2008 pp. 12-15, 32 + CyArk E57",
+      "spec_text": "Building B (Old Temple core) evolved across three monumental phases from a low platform topped by the freestanding Inner Lanz\u00f3n Rectangle into a massive battered stepped ashlar temple enclosing the cruciform Lanz\u00f3n Gallery. Exterior masonry exhibits alternating thick-and-thin quartzite, sandstone, and dark limestone coursing (#736c61 to #59554e) with a projecting cornice band and carved stone tenon heads socketed along the upper register."
+    },
+    {
+      "id": "chavin_02_circular_plaza",
+      "zone": "circular_plaza_atrium",
+      "zone_conf": 1.0,
+      "precision_score": 2.04,
+      "surface_regime": "carved_monolith_and_paving",
+      "surface_conf": 1.0,
+      "geometry_split": "macro_stepped_forma_plus_coursed_maps",
+      "source": "Kembel 2008 pp. 14-16 + Kolar et al. 2012 pp. 21-27 + Gotsis 2002",
+      "spec_text": "The sunken 20 m-diameter Circular Plaza sits recessed below the Circular Plaza Terrace and flanking north-south atrium walls, isolating listeners from the roar of the Mosna and Wacheqsa rivers. Paved in pale yellow-buff sandstone flagstones (#a89a7e) inlaid with two marine snail fossils, its curved revetment wall is clad in finely dressed pale granite and incised feline/processional relief orthostats bisected by axial west and east staircases, with Ofrendas and Caracolas galleries built into the terrace."
+    },
+    {
+      "id": "chavin_03_building_a_portal",
+      "zone": "building_a_castillo_portal",
+      "zone_conf": 1.0,
+      "precision_score": 1.74,
+      "surface_regime": "dual_polished_limestone_granite",
+      "surface_conf": 0.99,
+      "geometry_split": "hero_forma_carving_plus_relief_ao",
+      "source": "Kembel 2008 pp. 11-17, 24-32",
+      "spec_text": "Building A (El Castillo / New Temple) grew through seven monumental phases (NEA Separate Mound -> Expansion MA -> Consolidation High MA with Columnas Patio -> Black and White Stage) into the tallest battered masonry platform on site. Its east facade culminates in the dualistic Black and White Portal: fine dark black limestone (#323539) on the north half paired against white-gray granite (#bdb8ae) on the south half, fronted by two carved cylindrical columns supporting a winged-deity granite lintel, flanked by hanging staircases (1.3 m wide, up to 10 m above grade)."
+    },
+    {
+      "id": "chavin_04_plaza_mayor_east",
+      "zone": "east_area_plaza_mayor",
+      "zone_conf": 1.0,
+      "precision_score": 1.19,
+      "surface_regime": "carved_monolith_and_paving",
+      "surface_conf": 0.59,
+      "geometry_split": "macro_stepped_forma_plus_coursed_maps",
+      "source": "Kembel 2008 pp. 11, 14-17 + Kolar et al. 2012 p. 16",
+      "spec_text": "The East Area and Black and White Stage monumental plazas organize Buildings C, D, E, and F around sunken rectangular courts culminating in the expansive sunken Square Plaza (Plaza Mayor) to the east. Broad axial staircases link terraced stone platforms and retaining walls overlooking the Mosna River, creating open one-to-many ceremonial amphitheaters where pututu shell horns played atop Buildings A, B, and C project clear tones over 1 km and generate 6-second valley echoes off the Shallapa cliff."
+    },
+    {
+      "id": "chavin_05_lanzon_sanctum",
+      "zone": "lanzon_cruciform_sanctum",
+      "zone_conf": 1.0,
+      "precision_score": 1.84,
+      "surface_regime": "carved_monolith_and_paving",
+      "surface_conf": 0.59,
+      "geometry_split": "hero_forma_carving_plus_relief_ao",
+      "source": "Kembel 2008 pp. 12-16 + Kolar et al. 2012 pp. 4-5, 21-25",
+      "spec_text": "Deep inside Building B lies the subterranean cruciform Inner Lanz\u00f3n Chamber reached via an approximately 12 m-long narrowing eastern stone corridor. Centered in the sunken cruciform sanctum stands the 4.5 m-tall relief-carved pale granite Lanz\u00f3n monolith (Great Image), wedged floor-to-ceiling through a stone lintel socket with its carved anthro-zoomorphic mouth oriented directly east along the corridor axis toward the Circular Plaza."
+    },
+    {
+      "id": "chavin_06_subterranean_galleries",
+      "zone": "subterranean_gallery_labyrinth",
+      "zone_conf": 1.0,
+      "precision_score": 2.09,
+      "surface_regime": "damp_subterranean_corbel_stone",
+      "surface_conf": 0.99,
+      "geometry_split": "hollow_forma_corridors_plus_lintel_ribs",
+      "source": "Kembel 2008 pp. 4-18, 32-40 + Kolar et al. 2012 pp. 19-20",
+      "spec_text": "Across Buildings A, B, C, and the Circular Plaza Terrace run 39 gallery construction episodes across multi-level stone-lined corridors including Upper/Lower Laberintos, Doble M\u00e9nsula (double-corbeled lintel roofs), Ofrendas (E-form), Caracolas (H-form, repository of 20 Strombus pututus), Alacenas, Escalinata, and Columnas-Vigas (4 stone pillars). Corridors average ~1.0 m width (170 Hz fundamental modal resonance) and 1.8-2.4 m height with stepped lintel beams, wall pegs, niches, and 1-60 cm stone relief irregularities yielding diffuse reverberation times under 1 second."
+    },
+    {
+      "id": "chavin_07_acoustic_ducts_canals",
+      "zone": "acoustic_ducts_and_canals",
+      "zone_conf": 1.0,
+      "precision_score": 2.47,
+      "surface_regime": "hydraulic_duct_and_canal_stone",
+      "surface_conf": 1.0,
+      "geometry_split": "precision_forma_conduits_plus_apertures",
+      "source": "Kembel 2008 p. 18 + Kolar et al. 2012 pp. 5, 22-26",
+      "spec_text": "Linking the subterranean galleries to the exterior plazas is an engineered network of horizontal acoustic/light ducts, vertical ventilation shafts, and sloped stone-lined drainage canals (Rocas Canal). Directly aligned with the Lanz\u00f3n's mouth runs a 4.5 m central duct tapering 3.6:1 from 33 x 40 cm interior to 12 x 8.5 cm exterior on the Circular Plaza Staircase, flanked by two 7 m parallel side ducts (1.6:1 taper), acting as a 3-channel frequency-filtering horn array leveraging the precedence effect."
+    }
+  ],
+  "material_palette": {
+    "chavin_ashlar_warm": {
+      "hex": "#7b7263",
+      "rough": 0.86,
+      "metal": 0.0,
+      "role": "Battered thick/thin quartzite-sandstone walls"
+    },
+    "chavin_ashlar_dark": {
+      "hex": "#54504a",
+      "rough": 0.88,
+      "metal": 0.0,
+      "role": "Lower coarse stonework & shadowed terraces"
+    },
+    "chavin_white_granite": {
+      "hex": "#c2bcb0",
+      "rough": 0.72,
+      "metal": 0.0,
+      "role": "South Black-and-White Portal, Circular Plaza orthostats, Lanzon monolith"
+    },
+    "chavin_black_limestone": {
+      "hex": "#2f3338",
+      "rough": 0.58,
+      "metal": 0.04,
+      "role": "North Black-and-White Portal & dark accent courses"
+    },
+    "chavin_plaza_sandstone": {
+      "hex": "#a8997c",
+      "rough": 0.82,
+      "metal": 0.0,
+      "role": "Circular Plaza & Plaza Mayor flagstones"
+    },
+    "chavin_gallery_stone": {
+      "hex": "#5f5a52",
+      "rough": 0.86,
+      "metal": 0.0,
+      "role": "Subterranean gallery walls & corbelled lintels"
+    },
+    "chavin_gallery_floor": {
+      "hex": "#46423c",
+      "rough": 0.84,
+      "metal": 0.0,
+      "role": "Subterranean gallery stone paving"
+    },
+    "chavin_lanzon_granite": {
+      "hex": "#d0c8b8",
+      "rough": 0.64,
+      "metal": 0.02,
+      "role": "4.5 m relief-carved Lanzon granite monolith"
+    },
+    "chavin_duct_stone": {
+      "hex": "#3c3935",
+      "rough": 0.82,
+      "metal": 0.0,
+      "role": "Tapered acoustic ducts, vents, & vertical shafts"
+    },
+    "chavin_canal_water": {
+      "hex": "#25404b",
+      "rough": 0.05,
+      "metal": 0.08,
+      "role": "Rocas & internal subterranean drainage water flow"
+    },
+    "chavin_valley_earth": {
+      "hex": "#665c47",
+      "rough": 0.94,
+      "metal": 0.0,
+      "role": "Andean valley floor & Mosna/Wacheqsa terraces"
+    },
+    "chavin_torch_flame": {
+      "hex": "#ffad42",
+      "rough": 0.16,
+      "metal": 0.0,
+      "role": "Subterranean ritual resin-torch / hearth accents"
+    }
+  },
+  "roughness_contrast_check": {
+    "dry_masonry_rough": 0.86,
+    "canal_water_rough": 0.05,
+    "delta_r": 0.81,
+    "meets_min_055": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "arch_throat_5cm_physics_bubble": {
+    "hits": 989,
+    "raycasts": 1000,
+    "us_per_ray": 1.62
+  },
+  "godot_version": "4.7.1-stable (fedora)",
+  "monograph_1bit_toggle_us": 2.0,
+  "persistent_gpu_120hz_flythrough": {
+    "dma_budget_kb": 4096,
+    "final_resident_slots": 1280,
+    "frames_simulated": 120,
+    "gdscript_cut_avg_ms": 2,
+    "ghost_ancestor_fallbacks_total": 4417,
+    "max_dma_kb_any_frame": 4096.0,
+    "max_resident_slots": 1280,
+    "rid_recreations": 0,
+    "steady_avg_dma_kb_per_frame": 386.0,
+    "steady_avg_draws": 494.9,
+    "steady_avg_tris": 258231,
+    "surface_allocations": 0,
+    "total_dag_clusters": 8420
+  },
+  "physics_engine": "Jolt Physics",
+  "stats": {
+    "layer1_loaded": true,
+    "layer1_phys_bubble_colliders": 3,
+    "layer2_jolt_primitives": 29,
+    "layer3_multimesh_nodes": 3,
+    "layer3_total_instances": 135,
+    "monograph_040m_loaded": true
+  }
+}

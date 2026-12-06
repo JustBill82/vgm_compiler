@@ -1,0 +1,413 @@
+{
+  "title": "Skull Cave v2 Forensic Digital Twin (OpenTopography LAZ + NASA TubeX TLS + Forma)",
+  "bbox_min_forma": [
+    -219.5,
+    -179.5,
+    -36.45
+  ],
+  "bbox_max_forma": [
+    338.5,
+    178.5,
+    11.1036
+  ],
+  "size_forma": [
+    558.0,
+    358.0,
+    47.5536
+  ],
+  "height_m": 47.5536,
+  "radius_xy_m": 331.4845,
+  "modules": {
+    "skull_v2_forma_craft": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/forma_src/skull_v2_forma_craft.glb",
+      "parts": 53,
+      "faces": 1070,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -4.0,
+        0.5,
+        -36.45
+      ],
+      "bbox_max_forma": [
+        162.0,
+        20.5,
+        -13.9
+      ]
+    },
+    "skull_v2_geophysics_overlay": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/forma_src/skull_v2_geophysics_overlay.glb",
+      "parts": 17,
+      "faces": 1182,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        15.35,
+        -5.23,
+        -21.6
+      ],
+      "bbox_max_forma": [
+        170.65,
+        57.6,
+        2.8
+      ]
+    }
+  },
+  "anchors": {
+    "west_collapse_portal": {
+      "pos_forma": [
+        0.0,
+        10.0,
+        -9.0
+      ],
+      "pos_godot": [
+        0.0,
+        -9.0,
+        -10.0
+      ],
+      "note": "East end of 140m collapse trench (41.7314N, 121.5107W)"
+    },
+    "upper_basalt_vault": {
+      "pos_forma": [
+        64.0,
+        17.7,
+        -20.0
+      ],
+      "pos_godot": [
+        64.0,
+        -20.0,
+        -17.7
+      ],
+      "note": "20.3-21.2m wide x 15.0m high upper vault (Bell 2022 + TLS)"
+    },
+    "east_ice_floor": {
+      "pos_forma": [
+        149.0,
+        6.2,
+        -31.0
+      ],
+      "pos_godot": [
+        149.0,
+        -31.0,
+        -6.2
+      ],
+      "note": "East lower ice floor at stair foot (z_rel=-31.00m)"
+    },
+    "west_boneless_ice_floor": {
+      "pos_forma": [
+        71.0,
+        10.7,
+        -36.2
+      ],
+      "pos_godot": [
+        71.0,
+        -36.2,
+        -10.7
+      ],
+      "note": "West Boneless Cavern flat ice floor (z_rel=-36.20m)"
+    }
+  },
+  "obstacles": [],
+  "vistas": [
+    {
+      "slug": "vista_01_west_trench_portal",
+      "name": "I. West Collapse Trench & Skull Cave Portal (OpenTopography 1.0m LAZ)",
+      "cite": "Williams 2024 OT.102024.32610.1; Waters et al. 1990 USGS B1673",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -58.0,
+          -34.0,
+          4.5
+        ],
+        "target": [
+          8.0,
+          10.5,
+          -10.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          -58.0,
+          4.5,
+          34.0
+        ],
+        "yaw": -56.01,
+        "pitch": -11.538,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_02_upper_vault_tls",
+      "name": "II. Upper Basalt Vault \u2014 Looking West to Portal (NASA TubeX Riegl TLS)",
+      "cite": "Bell et al. 2022 Table 2 (r=9.08m TLS vs 9.1m); Whelley et al. 2021 TLS",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          62.0,
+          17.5,
+          -16.8
+        ],
+        "target": [
+          4.0,
+          11.0,
+          -9.8
+        ]
+      },
+      "godot": {
+        "pos": [
+          62.0,
+          -16.8,
+          -17.5
+        ],
+        "yaw": 96.394,
+        "pitch": 5.14,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_03_ice_floor_eye",
+      "name": "III. Lower Permanent Ice Floor & Schonchin Red Tuff Slides (1.75m Eye)",
+      "cite": "Esmaeili et al. 2020 Fig. 5; Waters et al. 1990 pp.60-63",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          137.8,
+          6.4,
+          -30.2
+        ],
+        "target": [
+          164.0,
+          6.0,
+          -29.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          137.8,
+          -30.2,
+          -6.4
+        ],
+        "yaw": -90.875,
+        "pitch": -1.202,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_04_cutaway_stacked",
+      "name": "IV. Geological Cutaway \u2014 4.37m Overburden & Stacked Upper/Lower TLS Tubes",
+      "cite": "Esmaeili 2020; Bell 2022; Whelley 2021 Riegl VZ-400 TLS",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          86.0,
+          -102.0,
+          -3.0
+        ],
+        "target": [
+          86.0,
+          12.0,
+          -18.5
+        ]
+      },
+      "godot": {
+        "pos": [
+          86.0,
+          -3.0,
+          102.0
+        ],
+        "yaw": -0.0,
+        "pitch": -8.604,
+        "fly": true
+      }
+    },
+    {
+      "slug": "vista_05_aerial_trenches_shasta",
+      "name": "V. Aerial Twin Collapse Trenches & Schonchin/Shasta Horizon",
+      "cite": "OpenTopography OT.102024.32610.1 + USGS10m + COP30",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          295.0,
+          118.0,
+          92.0
+        ],
+        "target": [
+          35.0,
+          -6.0,
+          -4.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          295.0,
+          92.0,
+          -118.0
+        ],
+        "yaw": 115.498,
+        "pitch": -18.744,
+        "fly": true
+      }
+    },
+    {
+      "slug": "vista_06_geophysics_twin_anomaly",
+      "name": "VI. Geophysical Overlay \u2014 Esmaeili GPR Velocities & Bell +40m Twin Tube",
+      "cite": "Esmaeili et al. 2020 (0.11->0.14 m/ns); Bell et al. 2022 (-1,500 nT Twin Anomaly)",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          92.0,
+          -148.0,
+          118.0
+        ],
+        "target": [
+          92.0,
+          26.0,
+          -8.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          92.0,
+          118.0,
+          148.0
+        ],
+        "yaw": -0.0,
+        "pitch": -36.286,
+        "fly": true
+      }
+    }
+  ],
+  "skull_v2_meta": {
+    "surface": {
+      "plain_z": 1387.4900000000002,
+      "faces_full": 99850,
+      "faces_cutaway": 79178,
+      "bbox_min": [
+        -219.5,
+        -179.5,
+        -14.446666666666943
+      ],
+      "bbox_max": [
+        338.5,
+        178.5,
+        11.103636363636042
+      ]
+    },
+    "vault": {
+      "portal_xy": [
+        0.0,
+        10.0
+      ],
+      "median_y": 11.774999618530273,
+      "cut_y": 9.5,
+      "east_ice_z": -31.0,
+      "west_ice_z": -36.2,
+      "ice_z": -31.0,
+      "counts_full": {
+        "skull_vesicular_vault": 39548,
+        "skull_breakdown_talus": 24351,
+        "skull_dripstone_lining": 5330,
+        "skull_red_tuff_breccia": 3521,
+        "skull_seepage_ice_glaze": 2083,
+        "skull_perennial_ice": 2394
+      },
+      "counts_cutaway": {
+        "skull_vesicular_vault": 25516,
+        "skull_breakdown_talus": 18460,
+        "skull_dripstone_lining": 5330,
+        "skull_red_tuff_breccia": 928,
+        "skull_seepage_ice_glaze": 620,
+        "skull_perennial_ice": 2163
+      },
+      "bbox_min": [
+        -1.42,
+        -4.6,
+        -36.8
+      ],
+      "bbox_max": [
+        167.67,
+        28.62,
+        -2.44
+      ]
+    },
+    "ice_floor": {
+      "ice_x_range_m": [
+        132.0,
+        166.0
+      ],
+      "ice_y_range_m": [
+        1.0,
+        11.0
+      ],
+      "east_ice_z": -31.0,
+      "west_ice_z": -36.2
+    },
+    "torch_lights_bl": [
+      [
+        139.0,
+        4.7,
+        -28.85
+      ],
+      [
+        139.0,
+        7.7,
+        -28.85
+      ],
+      [
+        151.0,
+        3.6,
+        -28.95
+      ],
+      [
+        158.0,
+        8.2,
+        -28.95
+      ],
+      [
+        124.0,
+        8.4,
+        -23.4
+      ],
+      [
+        72.0,
+        10.7,
+        -34.15
+      ]
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "subproject": "zenodo_mine_tunnel",
+  "title": "Subterranean Mine Tunnel Digital-Twin Benchmark (Zenodo 18835599)",
+  "license": "CC-BY-4.0 (100% Commercial-Clean)",
+  "source_doi": "10.5281/zenodo.18835599",
+  "archive_size_mb": 645.48,
+  "selective_extract_mb": 1.97,
+  "faces": 39403,
+  "extents_m": [
+    97.0,
+    43.34,
+    13.78
+  ],
+  "centerline_stations": [
+    [
+      -36.848,
+      5.119,
+      4.232,
+      8.342
+    ],
+    [
+      -24.561,
+      -5.927,
+      4.101,
+      7.507
+    ],
+    [
+      -12.273,
+      -3.287,
+      -0.518,
+      6.388
+    ],
+    [
+      0.014,
+      -8.361,
+      3.866,
+      6.203
+    ],
+    [
+      12.301,
+      -5.48,
+      3.739,
+      6.085
+    ],
+    [
+      24.588,
+      -4.454,
+      3.477,
+      7.513
+    ],
+    [
+      36.876,
+      -6.342,
+      2.42,
+      7.446
+    ]
+  ]
+}

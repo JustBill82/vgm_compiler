@@ -1,0 +1,61 @@
+{
+  "state0": {
+    "stem": "usher_manor_state0",
+    "glb_path": "/home/bill/Documents/Projects/stopmo_studio/projects/house_of_usher_vgm/out/layer2_manor/usher_manor_state0.glb",
+    "vgm_macro_path": "/home/bill/Documents/Projects/stopmo_studio/projects/house_of_usher_vgm/out/vgm2/usher_manor_state0.vgm_macro",
+    "vgm_zst_path": "/home/bill/Documents/Projects/stopmo_studio/projects/house_of_usher_vgm/out/vgm2/usher_manor_state0.vgm_macro.zst",
+    "lod0_tris": 4358,
+    "cut1px_tris": 4358,
+    "step_mm": 7.812,
+    "n_clusters": 44,
+    "n_levels": 7,
+    "open_edges_lod0": 0,
+    "open_edges_root": 0,
+    "delta_open_edges_root": 0,
+    "broken_p1_lod0_median_angle_deg": 0.0,
+    "broken_p1_lod0_p90_angle_deg": 3.2395,
+    "broken_p1_cut1px_median_angle_deg": 0.0,
+    "broken_p1_cut1px_p90_angle_deg": 3.2395,
+    "bbox_zup_min": [
+      -13.25,
+      -2.25,
+      -5.5
+    ],
+    "bbox_zup_max": [
+      13.25,
+      19.5,
+      26.75
+    ]
+  },
+  "state1": {
+    "stem": "usher_manor_state1",
+    "glb_path": "/home/bill/Documents/Projects/stopmo_studio/projects/house_of_usher_vgm/out/layer2_manor/usher_manor_state1.glb",
+    "vgm_macro_path": "/home/bill/Documents/Projects/stopmo_studio/projects/house_of_usher_vgm/out/vgm2/usher_manor_state1.vgm_macro",
+    "vgm_zst_path": "/home/bill/Documents/Projects/stopmo_studio/projects/house_of_usher_vgm/out/vgm2/usher_manor_state1.vgm_macro.zst",
+    "lod0_tris": 4366,
+    "cut1px_tris": 4366,
+    "step_mm": 7.812,
+    "n_clusters": 43,
+    "n_levels": 7,
+    "open_edges_lod0": 0,
+    "open_edges_root": 0,
+    "delta_open_edges_root": 0,
+    "broken_p1_lod0_median_angle_deg": 0.0,
+    "broken_p1_lod0_p90_angle_deg": 3.1931,
+    "broken_p1_cut1px_median_angle_deg": 0.0,
+    "broken_p1_cut1px_p90_angle_deg": 3.1931,
+    "bbox_zup_min": [
+      -13.25,
+      -2.25,
+      -5.5
+    ],
+    "bbox_zup_max": [
+      13.25,
+      19.5,
+      26.75
+    ]
+  },
+  "cutaway": {
+    "glb_path": "/home/bill/Documents/Projects/stopmo_studio/projects/house_of_usher_vgm/out/layer2_manor/usher_manor_cutaway.glb"
+  }
+}

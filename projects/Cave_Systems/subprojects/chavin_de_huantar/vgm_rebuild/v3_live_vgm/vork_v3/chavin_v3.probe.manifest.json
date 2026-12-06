@@ -1,0 +1,63 @@
+{
+  "slug": "chavin_v3",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/chavin_v3.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes",
+  "tiles": [
+    {
+      "label": "1. Aerial Overview (12cm Clean Site, Tin Roofs Stripped)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/1. Aerial Overview (12cm Clean Site, Tin Roofs Stripped).png",
+      "time": "0/1",
+      "camera": "v1",
+      "seconds": 7.094
+    },
+    {
+      "label": "2. Circular Plaza (Tin Shelter & Ghosts Stripped, De-Lit)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/2. Circular Plaza (Tin Shelter & Ghosts Stripped, De-Lit).png",
+      "time": "0/1",
+      "camera": "v2",
+      "seconds": 4.278
+    },
+    {
+      "label": "3. Black & White Portal (3.5cm Open Sunlight, No Tin Roof!)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/3. Black & White Portal (3.5cm Open Sunlight, No Tin Roof!).png",
+      "time": "0/1",
+      "camera": "v3",
+      "seconds": 4.963
+    },
+    {
+      "label": "4. Plaza Mayor & El Castillo (Crumbling Ruins + Bushes)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/4. Plaza Mayor & El Castillo (Crumbling Ruins + Bushes).png",
+      "time": "0/1",
+      "camera": "v4",
+      "seconds": 4.855
+    },
+    {
+      "label": "5. Bldg B Slope (Zero Pompeii Ghosts, Entrance Throat)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/5. Bldg B Slope (Zero Pompeii Ghosts, Entrance Throat).png",
+      "time": "0/1",
+      "camera": "v5",
+      "seconds": 4.28
+    },
+    {
+      "label": "6. Lanzon Exit CHV_LID_126 (2.4% Blue Fringe, Warm Stone)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/6. Lanzon Exit CHV_LID_126 (2.4% Blue Fringe, Warm Stone).png",
+      "time": "0/1",
+      "camera": "v6",
+      "seconds": 4.488
+    },
+    {
+      "label": "7. Lanzon Corridor (3cm Watertight + 2.8m Open East Duct)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/7. Lanzon Corridor (3cm Watertight + 2.8m Open East Duct).png",
+      "time": "0/1",
+      "camera": "v7",
+      "seconds": 4.698
+    },
+    {
+      "label": "8. 4.53m Lanzon Monolith (8mm Carved Granite, 0.49mm Grid)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v3_live_vgm/vork_v3/probes/8. 4.53m Lanzon Monolith (8mm Carved Granite, 0.49mm Grid).png",
+      "time": "0/1",
+      "camera": "v8",
+      "seconds": 6.168
+    }
+  ]
+}

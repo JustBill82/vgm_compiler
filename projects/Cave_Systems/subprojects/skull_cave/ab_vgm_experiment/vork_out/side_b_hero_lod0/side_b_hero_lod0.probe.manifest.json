@@ -1,0 +1,28 @@
+{
+  "slug": "side_b_hero_lod0",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_hero_lod0/side_b_hero_lod0.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_hero_lod0/probes",
+  "tiles": [
+    {
+      "label": "Side B \u2014 I. West Trench & Portal (1.0m DEM, 401k tris)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_hero_lod0/probes/Side B \u2014 I. West Trench & Portal (1.0m DEM, 401k tris).png",
+      "time": "0/1",
+      "camera": "vista_01_west_trench_portal",
+      "seconds": 2.233
+    },
+    {
+      "label": "Side B \u2014 II. Upper Vault (0.15m TLS 1.32M + 135 Instanced Boulders)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_hero_lod0/probes/Side B \u2014 II. Upper Vault (0.15m TLS 1.32M + 135 Instanced Boulders).png",
+      "time": "0/1",
+      "camera": "vista_02_upper_vault_tls",
+      "seconds": 5.534
+    },
+    {
+      "label": "Side B \u2014 III. Lower Ice & Red Tuff (0.15m TLS Continuous COLOR_0)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_hero_lod0/probes/Side B \u2014 III. Lower Ice & Red Tuff (0.15m TLS Continuous COLOR_0).png",
+      "time": "0/1",
+      "camera": "vista_03_ice_floor_eye",
+      "seconds": 4.649
+    }
+  ]
+}

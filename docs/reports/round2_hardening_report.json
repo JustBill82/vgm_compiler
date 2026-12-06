@@ -1,0 +1,206 @@
+{
+  "schema_version": "vgm_round2_hardening_v1",
+  "generated_utc": "2026-12-05T21:09:00Z",
+  "test_suite": {
+    "script": "tools/test_vgm_engine.py",
+    "passed": 10,
+    "total": 10,
+    "subject_agnostic_leaks": 0
+  },
+  "workstream_1_vgm_forge_skull_cave": {
+    "input_mesh": "projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/skull_tls_015m.vmh1",
+    "tris": 1809700,
+    "before": {
+      "wall_sec": 5.23,
+      "dag_build_sec": 3.83,
+      "cpu_user_sec": 30.55,
+      "peak_rss_kb": 736124,
+      "debug_vmh2_mb": 469.0
+    },
+    "after_step1a_ring_lb_only": {
+      "wall_sec": 4.35,
+      "dag_build_sec": 2.67,
+      "cpu_user_sec": 16.99,
+      "cmp_bit_identical": true
+    },
+    "after_full_workstream1": {
+      "wall_sec": 3.41,
+      "dag_build_sec": 2.60,
+      "cpu_user_sec": 16.61,
+      "peak_rss_kb": 536720,
+      "debug_vmh2_mb": 0.0,
+      "cmp_bit_identical": true,
+      "wall_reduction_pct": 34.8,
+      "cpu_reduction_pct": 45.6,
+      "archive_bytes": 149515398
+    },
+    "landed_fixes": [
+      "Exact inner-face FEM grid ring lower bound with boundary skip + 1e-6*hMin slack",
+      "--emit <csv> gating (default none) + studio/vgm_engine.py emit=()",
+      "0 <= dyadicDepth <= 30 guard using 1ull<<d + hard-error on int16 quantization clamp",
+      "Flat std::vector<uint64_t> sort-scan countOpenEdgesExact + exact packed int16 lattice weld",
+      "Pre-sized clBuf archive writer + arc.good() close verification",
+      "write_vrp1 float [0,1] RGB x255 scaling + origin_offset= + |coord|>2e4 guard",
+      "make_nested_volume_clip_shader_gdshader union-AABB early-Z guard"
+    ]
+  },
+  "workstream_2_ray_tsdf_and_chavin_v4": {
+    "ray_tsdf_hardening": [
+      "--ground-seal temporary state=3 -> 1 promotion (eliminates 28x downward column cascade)",
+      "Float carveRatio * max(1, hc) comparison (fixes uint16 overflow UB >4681 hits) + removed redundant ac>=6 shortcut",
+      "Lock-free saturating uint16 CAS satInc16 + atomic_ref<uint8_t> packed curFlags",
+      "Unified validated VRP1 reader + acceptPoint (--exclude-box, range, bbox, .good()) across Pass 1 and Pass 2",
+      "Ray-AABB slab clipping before narrow-band and free-space marching",
+      "Clamped scan-reach sub-box commit sweep O(scan_subbox) + reordered vector lifetimes (15 B/voxel peak)"
+    ],
+    "chavin_disk_footprint": {
+      "before_bytes": 10497022827,
+      "before_gb": 10.50,
+      "before_vmh2_gb": 7.90,
+      "after_bytes": 2085519673,
+      "after_gb": 2.09,
+      "after_vmh2_count": 0,
+      "saved_gb": 8.41,
+      "reduction_pct": 80.1,
+      "v4_raw_vgm_macro_mb": 652.9,
+      "v4_zst_vgm_macro_mb": 178.5
+    },
+    "chavin_head_to_head_p2t": {
+      "n_gt_ancient_stone": 124268,
+      "v2_baseline": {
+        "params": "res=0.13m, maxR=58m, carve=14, minW=0.18 (cascading seal)",
+        "mae_cm": 3.28,
+        "mae_within_1m_cm": 2.29,
+        "rmse_within_1m_cm": 4.98,
+        "rmse_all_cm": 34.87,
+        "p90_cm": 4.13,
+        "p99_cm": 19.98,
+        "gt25_pct": 0.74,
+        "coverage_within_1m_pct": 99.846,
+        "n_unreconstructed_gt1m": 191
+      },
+      "v3_baseline": {
+        "params": "res=0.12m, maxR=38m, carve=10, minW=0.22 (cascading seal)",
+        "mae_cm": 4.19,
+        "mae_within_1m_cm": 2.25,
+        "rmse_within_1m_cm": 5.17,
+        "rmse_all_cm": 59.38,
+        "p90_cm": 3.99,
+        "p99_cm": 23.36,
+        "gt25_pct": 0.913,
+        "coverage_within_1m_pct": 99.808,
+        "n_unreconstructed_gt1m": 239
+      },
+      "v4_final_dag": {
+        "params": "res=0.12m, maxR=58m, carve=14, minW=0.16, state=3 seal, Pass-2 exclude-box, prune_islands=24",
+        "mae_cm": 2.85,
+        "mae_within_1m_cm": 2.12,
+        "rmse_within_1m_cm": 4.45,
+        "rmse_all_cm": 28.40,
+        "p90_cm": 3.91,
+        "p99_cm": 17.38,
+        "gt25_pct": 0.582,
+        "coverage_within_1m_pct": 99.878,
+        "n_unreconstructed_gt1m": 151,
+        "pompeii_ghosts": 0,
+        "tin_roof_bleed": 0,
+        "east_duct_open_m": 2.8
+      }
+    },
+    "bw_portal_ground_seal_ab": {
+      "v3_cascading_seal_curtain_m2": 22.94,
+      "v3_cascading_seal_curtain_pct": 11.26,
+      "v3_p2t_mae_cm": 0.50,
+      "v4_fixed_state3_curtain_m2": 21.16,
+      "v4_fixed_state3_curtain_pct": 9.97,
+      "v4_p2t_mae_cm": 0.48,
+      "v4_p2t_rmse_cm": 1.57,
+      "sealed_voxels_before": 2728775,
+      "sealed_voxels_after": 97960,
+      "oversealing_reduction_x": 27.86
+    },
+    "vork_8panel_strip": "projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v4_live_vgm/chavin_v4_final_8panel.strip.png"
+  },
+  "workstream_3_godot_gdextension_residency_stress": {
+    "binary": "tools/vgm/libvgm2_native.so",
+    "compile_flags": "g++ -O3 -std=c++20 -shared -fPIC -fvisibility=hidden -Wall (no -march=native)",
+    "binary_kb": 82,
+    "exported_symbols": ["vgm2_gdext_init"],
+    "abi_hardening": {
+      "truncated_mmap_rejected": true,
+      "int_to_float_coercion_verified": true,
+      "builtin_method_hashes_null_checked": true
+    },
+    "kaanul_e16a64c2_cold_jump_stress": {
+      "total_lod0_tris": 7202886,
+      "total_dag_clusters": 63804,
+      "forced_max_stream_clusters_per_frame": 4,
+      "max_cached_rids_cap": 450,
+      "startup_header_ms": 27.06,
+      "missing_hole_clusters": 0,
+      "frame0_drawn_tris_range": [23956, 36872],
+      "steady_drawn_tris_range": [25542, 37371],
+      "desired_cut_tris_range": [222852, 299174],
+      "native_cut_us_range": [63.5, 110.5],
+      "total_step_ms_range": [0.20, 0.36],
+      "evicted_rids_total": 141,
+      "leaked_rids": 0,
+      "indexed_raw_corners": 368835,
+      "indexed_unique_verts": 124580,
+      "indexed_vertex_reduction_ratio": 2.96
+    },
+    "usher_cold_jump_stress": {
+      "total_lod0_tris": 529988,
+      "total_dag_clusters": 4601,
+      "forced_max_stream_clusters_per_frame": 4,
+      "startup_header_ms": 1.16,
+      "missing_hole_clusters": 0,
+      "frame0_drawn_tris_range": [5158, 12746],
+      "native_cut_us_range": [20.7, 44.6],
+      "total_step_ms_range": [0.15, 0.32],
+      "leaked_rids": 0,
+      "indexed_vertex_reduction_ratio": 2.61,
+      "broken_p1_lod0_median_angle_deg": 0.0,
+      "broken_p1_cut1px_median_angle_deg": 0.0
+    }
+  },
+  "workstream_4_kaanul_vork_instancing": {
+    "scene_08_forma_canopy": {
+      "n_trees_instanced": 11500,
+      "unique_archetypes": 3,
+      "unique_tris": 2892,
+      "instanced_tris": 10094480,
+      "tree_buffer_before_mb": 1200.0,
+      "tree_buffer_after_mb": 0.99,
+      "tree_buffer_reduction_x": 1212.1,
+      "total_buffers_bin_before_mb": 1390.0,
+      "total_buffers_bin_after_mb": 48.0,
+      "total_buffers_reduction_x": 28.96,
+      "render_time_sec_std_final": 16.11,
+      "warnings": 0,
+      "forma_srgb_to_linear_applied": true
+    },
+    "scenes_02_to_07_cut1px_and_dedup": {
+      "scene_02_mb": 42.0,
+      "scene_04_shared_bin": "02_rsq007_vgm2_bare.buffers.bin (0 MB duplicate)",
+      "all_vork_ab_buffers_before_mb": 2147.0,
+      "all_vork_ab_buffers_after_mb": 293.0,
+      "vork_ab_reduction_pct": 86.4,
+      "render_times_sec": {
+        "02_rsq007_vgm2_bare": 1.12,
+        "03_rsq007_vgm2_canopy": 0.54,
+        "04_rsq007_vgm2_layer2": 0.42,
+        "05_isl005_vgm2_bare": 0.37,
+        "06_corridor_2p5m_panorama": 0.45,
+        "07_rsq007_q2_microkarst": 0.88,
+        "08_rsq007_q3_forma_canopy": 16.11
+      }
+    },
+    "project_out_disk_mb": {
+      "kaanul_before_mb": 2368.5,
+      "kaanul_after_mb": 1573.2,
+      "usher_before_mb": 327.9,
+      "usher_after_mb": 294.2
+    }
+  }
+}

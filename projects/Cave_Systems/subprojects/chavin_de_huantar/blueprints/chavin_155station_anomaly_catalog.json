@@ -1,0 +1,1434 @@
+{
+  "schema_version": "chavin_155station_anomaly_catalog_v1",
+  "generated_utc": "2026-12-03T22:11:19.895030+00:00",
+  "stations_swept": 155,
+  "incidence_filter_policy": {
+    "max_incidence_deg": 72.0,
+    "max_ray_spread_m": 0.18,
+    "max_isotropy": 0.16,
+    "albedo_intensity_used": false,
+    "qa_totals": {
+      "raw_sampled": 1055884,
+      "kept": 756198,
+      "rejected_grazing": 148726,
+      "rejected_mixed_pixel": 264439,
+      "rejected_diffuse_foliage": 7231
+    }
+  },
+  "jev_decoy_calibration": {
+    "decoy_anom_01_canopy": {
+      "hypothesis": "architectural_mortise_or_seam",
+      "norm_conf": 0.007
+    },
+    "decoy_anom_02_shrub": {
+      "hypothesis": "registration_offset",
+      "norm_conf": 0.007
+    },
+    "decoy_anom_03_albedo": {
+      "hypothesis": "architectural_mortise_or_seam",
+      "norm_conf": 0.057
+    }
+  },
+  "hypothesis_counts": {
+    "registration_offset": 7,
+    "sub_plaza_conduit": 3,
+    "unmapped_gallery_or_duct": 18,
+    "sealed_doorway": 2,
+    "architectural_mortise_or_seam": 1
+  },
+  "total_anomalies": 31,
+  "anomalies": [
+    {
+      "id": "anom_pose_jump_CHV_LID_125_CHV_LID_126",
+      "detector": "unlinked_pose_jump",
+      "zone": "building_b_old_temple",
+      "aligned_bbox_m": [
+        13.75,
+        20.78,
+        -21.48,
+        -4.77,
+        15.1,
+        16.55
+      ],
+      "canonical_bbox_m": [
+        7.55,
+        14.58,
+        -3.55,
+        13.16,
+        15.1,
+        16.55
+      ],
+      "bore_or_normal_vec": [
+        -0.387,
+        0.919,
+        -0.08
+      ],
+      "inclination_deg": -4.6,
+      "supporting_stations": [
+        "CHV_LID_125",
+        "CHV_LID_126"
+      ],
+      "metrics": {
+        "pose_jump_m": 18.18,
+        "cross_overlap_25cm_pct": 0.0,
+        "crosses_exterior_subterranean_boundary": true
+      },
+      "summary": "Sequential station jump CHV_LID_125 -> CHV_LID_126 of 18.2 m with 0.0% overlap (EXACT exterior-to-Lanzon sub-cluster registration break (-6.20m X, +17.93m Y)!).",
+      "hypothesis": "registration_offset",
+      "hypothesis_conf": 1.0,
+      "physical_confidence": 2.94
+    },
+    {
+      "id": "anom_recess_bldgC_south_face_03",
+      "detector": "deep_ray_bundle",
+      "zone": "perimeter_valley_slope",
+      "aligned_bbox_m": [
+        54.61,
+        55.65,
+        -6.76,
+        -1.54,
+        13.37,
+        13.7
+      ],
+      "canonical_bbox_m": [
+        48.41,
+        49.45,
+        11.17,
+        16.39,
+        13.37,
+        13.7
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_004",
+        "CHV_LID_005",
+        "CHV_LID_006",
+        "CHV_LID_007",
+        "CHV_LID_024",
+        "CHV_LID_025",
+        "CHV_LID_026"
+      ],
+      "metrics": {
+        "facade": "bldgC_south_face",
+        "width_m": 1.05,
+        "height_m": 0.7,
+        "mean_depth_m": 3.25,
+        "max_depth_m": 5.07,
+        "aspect_h_over_w": 0.67,
+        "median_inc_deg": 45.5,
+        "filtered_pts": 387
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgC_south_face (1.05m W x 0.70m H, max depth 5.07m into masonry, median incidence 45.5 deg, 7 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.96,
+      "physical_confidence": 2.91
+    },
+    {
+      "id": "anom_recess_bldgC_south_face_04",
+      "detector": "deep_ray_bundle",
+      "zone": "perimeter_valley_slope",
+      "aligned_bbox_m": [
+        51.8,
+        53.2,
+        -6.51,
+        -0.85,
+        13.52,
+        14.01
+      ],
+      "canonical_bbox_m": [
+        45.6,
+        47.0,
+        11.42,
+        17.08,
+        13.52,
+        14.01
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_003",
+        "CHV_LID_004",
+        "CHV_LID_005",
+        "CHV_LID_006",
+        "CHV_LID_007",
+        "CHV_LID_024",
+        "CHV_LID_025"
+      ],
+      "metrics": {
+        "facade": "bldgC_south_face",
+        "width_m": 1.4,
+        "height_m": 0.7,
+        "mean_depth_m": 3.54,
+        "max_depth_m": 5.49,
+        "aspect_h_over_w": 0.5,
+        "median_inc_deg": 45.1,
+        "filtered_pts": 572
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgC_south_face (1.40m W x 0.70m H, max depth 5.49m into masonry, median incidence 45.1 deg, 7 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.95,
+      "physical_confidence": 2.9
+    },
+    {
+      "id": "anom_recess_bldgA_east_facade_09",
+      "detector": "deep_ray_bundle",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        60.17,
+        65.69,
+        -76.17,
+        -74.44,
+        16.21,
+        18.79
+      ],
+      "canonical_bbox_m": [
+        53.97,
+        59.49,
+        -58.24,
+        -56.51,
+        16.21,
+        18.79
+      ],
+      "bore_or_normal_vec": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_108",
+        "CHV_LID_110",
+        "CHV_LID_111",
+        "CHV_LID_112",
+        "CHV_LID_113"
+      ],
+      "metrics": {
+        "facade": "bldgA_east_facade",
+        "width_m": 1.75,
+        "height_m": 2.8,
+        "mean_depth_m": 2.04,
+        "max_depth_m": 3.11,
+        "aspect_h_over_w": 1.6,
+        "median_inc_deg": 35.3,
+        "filtered_pts": 395
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgA_east_facade (1.75m W x 2.80m H, max depth 3.11m into masonry, median incidence 35.3 deg, 5 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.91,
+      "physical_confidence": 2.9
+    },
+    {
+      "id": "anom_recess_bldgC_south_face_02",
+      "detector": "deep_ray_bundle",
+      "zone": "perimeter_valley_slope",
+      "aligned_bbox_m": [
+        57.05,
+        58.1,
+        -6.92,
+        -2.14,
+        12.88,
+        13.37
+      ],
+      "canonical_bbox_m": [
+        50.85,
+        51.9,
+        11.01,
+        15.79,
+        12.88,
+        13.37
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_005",
+        "CHV_LID_006",
+        "CHV_LID_007",
+        "CHV_LID_008",
+        "CHV_LID_009",
+        "CHV_LID_025",
+        "CHV_LID_026"
+      ],
+      "metrics": {
+        "facade": "bldgC_south_face",
+        "width_m": 1.05,
+        "height_m": 0.7,
+        "mean_depth_m": 3.3,
+        "max_depth_m": 4.64,
+        "aspect_h_over_w": 0.67,
+        "median_inc_deg": 52.8,
+        "filtered_pts": 157
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgC_south_face (1.05m W x 0.70m H, max depth 4.64m into masonry, median incidence 52.8 deg, 7 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.95,
+      "physical_confidence": 2.88
+    },
+    {
+      "id": "anom_recess_bldgA_east_facade_01",
+      "detector": "deep_ray_bundle",
+      "zone": "perimeter_valley_slope",
+      "aligned_bbox_m": [
+        63.64,
+        72.2,
+        -96.13,
+        -94.38,
+        8.5,
+        9.89
+      ],
+      "canonical_bbox_m": [
+        57.44,
+        66.0,
+        -78.2,
+        -76.45,
+        8.5,
+        9.89
+      ],
+      "bore_or_normal_vec": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_097",
+        "CHV_LID_098",
+        "CHV_LID_114"
+      ],
+      "metrics": {
+        "facade": "bldgA_east_facade",
+        "width_m": 1.75,
+        "height_m": 1.4,
+        "mean_depth_m": 2.43,
+        "max_depth_m": 3.91,
+        "aspect_h_over_w": 0.8,
+        "median_inc_deg": 44.0,
+        "filtered_pts": 1020
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgA_east_facade (1.75m W x 1.40m H, max depth 3.91m into masonry, median incidence 44.0 deg, 3 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.95,
+      "physical_confidence": 2.86
+    },
+    {
+      "id": "anom_recess_bldgA_east_facade_16",
+      "detector": "deep_ray_bundle",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        56.29,
+        62.94,
+        -49.93,
+        -47.48,
+        19.41,
+        20.4
+      ],
+      "canonical_bbox_m": [
+        50.09,
+        56.74,
+        -32.0,
+        -29.55,
+        19.41,
+        20.4
+      ],
+      "bore_or_normal_vec": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_260",
+        "CHV_LID_261"
+      ],
+      "metrics": {
+        "facade": "bldgA_east_facade",
+        "width_m": 2.45,
+        "height_m": 1.05,
+        "mean_depth_m": 2.34,
+        "max_depth_m": 5.23,
+        "aspect_h_over_w": 0.43,
+        "median_inc_deg": 60.0,
+        "filtered_pts": 724
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgA_east_facade (2.45m W x 1.05m H, max depth 5.23m into masonry, median incidence 60.0 deg, 2 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.94,
+      "physical_confidence": 2.77
+    },
+    {
+      "id": "anom_recess_bldgA_south_facade_02",
+      "detector": "deep_ray_bundle",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        59.16,
+        60.19,
+        -106.89,
+        -101.95,
+        20.89,
+        21.51
+      ],
+      "canonical_bbox_m": [
+        52.96,
+        53.99,
+        -88.96,
+        -84.02,
+        20.89,
+        21.51
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_272",
+        "CHV_LID_273"
+      ],
+      "metrics": {
+        "facade": "bldgA_south_facade",
+        "width_m": 1.05,
+        "height_m": 0.7,
+        "mean_depth_m": 2.81,
+        "max_depth_m": 4.45,
+        "aspect_h_over_w": 0.67,
+        "median_inc_deg": 54.7,
+        "filtered_pts": 133
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgA_south_facade (1.05m W x 0.70m H, max depth 4.45m into masonry, median incidence 54.7 deg, 2 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.95,
+      "physical_confidence": 2.75
+    },
+    {
+      "id": "anom_lanzon_lanzon_capstone_vertical_chimney",
+      "detector": "deep_ray_bundle",
+      "zone": "lanzon_gallery_core",
+      "aligned_bbox_m": [
+        -0.49,
+        1.0,
+        -0.8,
+        0.8,
+        15.87,
+        17.08
+      ],
+      "canonical_bbox_m": [
+        -0.49,
+        1.0,
+        -0.8,
+        0.8,
+        15.87,
+        17.08
+      ],
+      "bore_or_normal_vec": [
+        -0.121,
+        -0.991,
+        0.053
+      ],
+      "inclination_deg": 3.0,
+      "supporting_stations": [
+        "CHV_LID_157",
+        "CHV_LID_158",
+        "CHV_LID_159",
+        "CHV_LID_160",
+        "CHV_LID_161",
+        "CHV_LID_162",
+        "CHV_LID_163",
+        "CHV_LID_164"
+      ],
+      "metrics": {
+        "penetration_len_m": 2.5,
+        "median_inc_deg": 14.7,
+        "filtered_pts": 2214
+      },
+      "summary": "Vertical ceiling capstone mortise/socket extending 1.36 m above Lanzon Chamber ceiling housing upper monolith tang (observed penetration 2.50 m, median incidence 14.7 deg, 8 scans).",
+      "hypothesis": "architectural_mortise_or_seam",
+      "hypothesis_conf": 0.94,
+      "physical_confidence": 2.63
+    },
+    {
+      "id": "anom_recess_bldgB_east_facade_06",
+      "detector": "deep_ray_bundle",
+      "zone": "perimeter_valley_slope",
+      "aligned_bbox_m": [
+        26.97,
+        29.72,
+        -32.41,
+        -31.38,
+        15.3,
+        15.61
+      ],
+      "canonical_bbox_m": [
+        20.77,
+        23.52,
+        -14.48,
+        -13.45,
+        15.3,
+        15.61
+      ],
+      "bore_or_normal_vec": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_122",
+        "CHV_LID_123"
+      ],
+      "metrics": {
+        "facade": "bldgB_east_facade",
+        "width_m": 1.05,
+        "height_m": 0.7,
+        "mean_depth_m": 1.58,
+        "max_depth_m": 1.99,
+        "aspect_h_over_w": 0.67,
+        "median_inc_deg": 53.6,
+        "filtered_pts": 37
+      },
+      "summary": "Deep narrow penetrating recess/bore on bldgB_east_facade (1.05m W x 0.70m H, max depth 1.99m into masonry, median incidence 53.6 deg, 2 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.91,
+      "physical_confidence": 2.58
+    },
+    {
+      "id": "anom_lanzon_lanzon_south_side_duct_or_entry",
+      "detector": "deep_ray_bundle",
+      "zone": "lanzon_gallery_core",
+      "aligned_bbox_m": [
+        14.25,
+        18.71,
+        -5.71,
+        -3.8,
+        13.96,
+        18.18
+      ],
+      "canonical_bbox_m": [
+        14.25,
+        18.71,
+        -5.71,
+        -3.8,
+        13.96,
+        18.18
+      ],
+      "bore_or_normal_vec": [
+        0.637,
+        -0.143,
+        0.758
+      ],
+      "inclination_deg": 49.3,
+      "supporting_stations": [
+        "CHV_Chavin.1_Scan_005",
+        "CHV_Chavin.1_Scan_006",
+        "CHV_Chavin.1_Scan_007",
+        "CHV_LID_126"
+      ],
+      "metrics": {
+        "penetration_len_m": 6.43,
+        "median_inc_deg": 39.6,
+        "filtered_pts": 2495
+      },
+      "summary": "South flanking duct / ascending entrance stairwell exiting east wall of Lanzon Cross-Corridor (observed penetration 6.43 m, median incidence 39.6 deg, 4 scans).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.87,
+      "physical_confidence": 2.5
+    },
+    {
+      "id": "anom_bore_vertical_shaft_bore_09",
+      "detector": "vertical_or_45deg_bore",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        61.03,
+        62.99,
+        -75.92,
+        -74.07,
+        13.12,
+        17.96
+      ],
+      "canonical_bbox_m": [
+        54.83,
+        56.79,
+        -57.99,
+        -56.14,
+        13.12,
+        17.96
+      ],
+      "bore_or_normal_vec": [
+        0.338,
+        -0.065,
+        -0.939
+      ],
+      "inclination_deg": 69.9,
+      "supporting_stations": [
+        "CHV_LID_099",
+        "CHV_LID_110",
+        "CHV_LID_111",
+        "CHV_LID_112",
+        "CHV_LID_113"
+      ],
+      "metrics": {
+        "bore_geometry": "vertical_shaft_bore",
+        "area_m2": 2.4,
+        "max_depth_m": 4.78,
+        "plunge_deg_below_horiz": 69.9,
+        "median_inc_deg": 38.4,
+        "filtered_pts": 311
+      },
+      "summary": "Unmodeled vertical_shaft_bore penetrating 4.78 m into building_a_castillo (plunge 69.9 deg, area 2.40 m2, vector [0.34, -0.06, -0.94], 5 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.98,
+      "physical_confidence": 2.49
+    },
+    {
+      "id": "anom_recess_bldgB_east_facade_01",
+      "detector": "rectilinear_wall_recess",
+      "zone": "perimeter_valley_slope",
+      "aligned_bbox_m": [
+        27.96,
+        35.16,
+        -24.38,
+        -21.94,
+        10.86,
+        13.65
+      ],
+      "canonical_bbox_m": [
+        21.76,
+        28.96,
+        -6.45,
+        -4.01,
+        10.86,
+        13.65
+      ],
+      "bore_or_normal_vec": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_019",
+        "CHV_LID_020",
+        "CHV_LID_033",
+        "CHV_LID_034",
+        "CHV_LID_035",
+        "CHV_LID_036",
+        "CHV_LID_037",
+        "CHV_LID_038",
+        "CHV_LID_255"
+      ],
+      "metrics": {
+        "facade": "bldgB_east_facade",
+        "width_m": 2.45,
+        "height_m": 2.8,
+        "mean_depth_m": 2.42,
+        "max_depth_m": 3.42,
+        "aspect_h_over_w": 1.14,
+        "median_inc_deg": 36.3,
+        "filtered_pts": 695
+      },
+      "summary": "Rectilinear wall recess/slot on bldgB_east_facade (2.45m W x 2.80m H, max depth 3.42m into masonry, median incidence 36.3 deg, 9 stations).",
+      "hypothesis": "sealed_doorway",
+      "hypothesis_conf": 0.75,
+      "physical_confidence": 2.46
+    },
+    {
+      "id": "anom_bore_vertical_shaft_bore_13",
+      "detector": "vertical_or_45deg_bore",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        64.74,
+        65.8,
+        -69.53,
+        -67.13,
+        10.89,
+        14.58
+      ],
+      "canonical_bbox_m": [
+        58.54,
+        59.6,
+        -51.6,
+        -49.2,
+        10.89,
+        14.58
+      ],
+      "bore_or_normal_vec": [
+        0.174,
+        0.135,
+        -0.975
+      ],
+      "inclination_deg": 77.3,
+      "supporting_stations": [
+        "CHV_LID_062",
+        "CHV_LID_066",
+        "CHV_LID_095",
+        "CHV_LID_099",
+        "CHV_LID_100",
+        "CHV_LID_107",
+        "CHV_LID_108"
+      ],
+      "metrics": {
+        "bore_geometry": "vertical_shaft_bore",
+        "area_m2": 2.24,
+        "max_depth_m": 4.2,
+        "plunge_deg_below_horiz": 77.3,
+        "median_inc_deg": 52.7,
+        "filtered_pts": 937
+      },
+      "summary": "Unmodeled vertical_shaft_bore penetrating 4.20 m into building_a_castillo (plunge 77.3 deg, area 2.24 m2, vector [0.17, 0.13, -0.98], 7 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.98,
+      "physical_confidence": 2.41
+    },
+    {
+      "id": "anom_recess_bldgB_east_facade_02",
+      "detector": "rectilinear_wall_recess",
+      "zone": "perimeter_valley_slope",
+      "aligned_bbox_m": [
+        26.64,
+        34.84,
+        -17.73,
+        -12.48,
+        10.85,
+        13.65
+      ],
+      "canonical_bbox_m": [
+        20.44,
+        28.64,
+        0.2,
+        5.45,
+        10.85,
+        13.65
+      ],
+      "bore_or_normal_vec": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_016",
+        "CHV_LID_031",
+        "CHV_LID_033",
+        "CHV_LID_034",
+        "CHV_LID_035",
+        "CHV_LID_036",
+        "CHV_LID_037",
+        "CHV_LID_038",
+        "CHV_LID_255"
+      ],
+      "metrics": {
+        "facade": "bldgB_east_facade",
+        "width_m": 5.25,
+        "height_m": 2.8,
+        "mean_depth_m": 1.5,
+        "max_depth_m": 2.86,
+        "aspect_h_over_w": 0.53,
+        "median_inc_deg": 36.7,
+        "filtered_pts": 4076
+      },
+      "summary": "Rectilinear wall recess/slot on bldgB_east_facade (5.25m W x 2.80m H, max depth 2.86m into masonry, median incidence 36.7 deg, 9 stations).",
+      "hypothesis": "sealed_doorway",
+      "hypothesis_conf": 0.77,
+      "physical_confidence": 2.41
+    },
+    {
+      "id": "anom_bore_vertical_shaft_bore_18",
+      "detector": "vertical_or_45deg_bore",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        65.64,
+        66.59,
+        -56.73,
+        -53.53,
+        9.73,
+        13.3
+      ],
+      "canonical_bbox_m": [
+        59.44,
+        60.39,
+        -38.8,
+        -35.6,
+        9.73,
+        13.3
+      ],
+      "bore_or_normal_vec": [
+        0.12,
+        0.065,
+        -0.991
+      ],
+      "inclination_deg": 82.1,
+      "supporting_stations": [
+        "CHV_LID_063",
+        "CHV_LID_065",
+        "CHV_LID_100",
+        "CHV_LID_102",
+        "CHV_LID_103",
+        "CHV_LID_106",
+        "CHV_LID_107",
+        "CHV_LID_115"
+      ],
+      "metrics": {
+        "bore_geometry": "vertical_shaft_bore",
+        "area_m2": 2.88,
+        "max_depth_m": 4.62,
+        "plunge_deg_below_horiz": 82.1,
+        "median_inc_deg": 51.8,
+        "filtered_pts": 807
+      },
+      "summary": "Unmodeled vertical_shaft_bore penetrating 4.62 m into building_a_castillo (plunge 82.1 deg, area 2.88 m2, vector [0.12, 0.07, -0.99], 8 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.98,
+      "physical_confidence": 2.4
+    },
+    {
+      "id": "anom_bore_vertical_shaft_bore_24",
+      "detector": "vertical_or_45deg_bore",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        65.93,
+        66.52,
+        -49.53,
+        -46.74,
+        10.32,
+        14.71
+      ],
+      "canonical_bbox_m": [
+        59.73,
+        60.32,
+        -31.6,
+        -28.81,
+        10.32,
+        14.71
+      ],
+      "bore_or_normal_vec": [
+        0.069,
+        -0.03,
+        -0.997
+      ],
+      "inclination_deg": 85.7,
+      "supporting_stations": [
+        "CHV_LID_063",
+        "CHV_LID_064",
+        "CHV_LID_102",
+        "CHV_LID_103",
+        "CHV_LID_115"
+      ],
+      "metrics": {
+        "bore_geometry": "vertical_shaft_bore",
+        "area_m2": 2.24,
+        "max_depth_m": 4.39,
+        "plunge_deg_below_horiz": 85.7,
+        "median_inc_deg": 24.1,
+        "filtered_pts": 343
+      },
+      "summary": "Unmodeled vertical_shaft_bore penetrating 4.39 m into building_a_castillo (plunge 85.7 deg, area 2.24 m2, vector [0.07, -0.03, -1.0], 5 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.95,
+      "physical_confidence": 2.38
+    },
+    {
+      "id": "anom_lanzon_lanzon_central_oracle_duct",
+      "detector": "deep_ray_bundle",
+      "zone": "lanzon_gallery_core",
+      "aligned_bbox_m": [
+        14.25,
+        15.86,
+        -0.44,
+        0.44,
+        14.4,
+        15.6
+      ],
+      "canonical_bbox_m": [
+        14.25,
+        15.86,
+        -0.44,
+        0.44,
+        14.4,
+        15.6
+      ],
+      "bore_or_normal_vec": [
+        0.33,
+        0.009,
+        -0.944
+      ],
+      "inclination_deg": 70.7,
+      "supporting_stations": [
+        "CHV_Chavin.1_Scan_006",
+        "CHV_LID_165",
+        "CHV_LID_167"
+      ],
+      "metrics": {
+        "penetration_len_m": 2.19,
+        "median_inc_deg": 49.7,
+        "filtered_pts": 354
+      },
+      "summary": "Central 3.6:1 tapered Lanzon oracle acoustic duct shooting straight +X from Lanzon mouth to Circular Plaza Staircase (observed penetration 2.19 m, median incidence 49.7 deg, 3 scans).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.98,
+      "physical_confidence": 2.26
+    },
+    {
+      "id": "anom_trough_east_area_upper_terrace_03",
+      "detector": "plaza_subsidence_trough",
+      "zone": "black_and_white_portal",
+      "aligned_bbox_m": [
+        72.7,
+        81.64,
+        -79.92,
+        -70.11,
+        6.82,
+        8.04
+      ],
+      "canonical_bbox_m": [
+        66.5,
+        75.44,
+        -61.99,
+        -52.18,
+        6.82,
+        8.04
+      ],
+      "bore_or_normal_vec": [
+        0.624,
+        0.781,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_062",
+        "CHV_LID_066",
+        "CHV_LID_067",
+        "CHV_LID_095",
+        "CHV_LID_096",
+        "CHV_LID_099"
+      ],
+      "metrics": {
+        "area_m2": 59.2,
+        "mean_depth_m": -0.951,
+        "max_depth_m": -1.266,
+        "elongation_ratio": 1.3,
+        "median_inc_deg": 46.0,
+        "filtered_pts": 4529
+      },
+      "summary": "Localized subsidence trough on east_area_upper_terrace (59.2 m2, depth -0.95 m, max -1.27 m, elongation 1.3:1 along (+0.62,+0.78)), supported by 6 stations.",
+      "hypothesis": "sub_plaza_conduit",
+      "hypothesis_conf": 1.0,
+      "physical_confidence": 2.23
+    },
+    {
+      "id": "anom_trough_east_area_upper_terrace_01",
+      "detector": "plaza_subsidence_trough",
+      "zone": "black_and_white_portal",
+      "aligned_bbox_m": [
+        72.21,
+        80.2,
+        -90.36,
+        -79.94,
+        6.85,
+        7.73
+      ],
+      "canonical_bbox_m": [
+        66.01,
+        74.0,
+        -72.43,
+        -62.01,
+        6.85,
+        7.73
+      ],
+      "bore_or_normal_vec": [
+        0.056,
+        0.998,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_067",
+        "CHV_LID_095",
+        "CHV_LID_096",
+        "CHV_LID_097",
+        "CHV_LID_098",
+        "CHV_LID_099"
+      ],
+      "metrics": {
+        "area_m2": 58.8,
+        "mean_depth_m": -0.659,
+        "max_depth_m": -0.954,
+        "elongation_ratio": 1.27,
+        "median_inc_deg": 47.7,
+        "filtered_pts": 4399
+      },
+      "summary": "Localized subsidence trough on east_area_upper_terrace (58.8 m2, depth -0.66 m, max -0.95 m, elongation 1.3:1 along (+0.06,+1.00)), supported by 6 stations.",
+      "hypothesis": "sub_plaza_conduit",
+      "hypothesis_conf": 1.0,
+      "physical_confidence": 2.09
+    },
+    {
+      "id": "anom_bore_subhorizontal_aperture_14",
+      "detector": "vertical_or_45deg_bore",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        65.03,
+        65.79,
+        -64.33,
+        -58.73,
+        10.07,
+        13.71
+      ],
+      "canonical_bbox_m": [
+        58.83,
+        59.59,
+        -46.4,
+        -40.8,
+        10.07,
+        13.71
+      ],
+      "bore_or_normal_vec": [
+        0.063,
+        0.988,
+        -0.139
+      ],
+      "inclination_deg": 8.0,
+      "supporting_stations": [
+        "CHV_LID_063",
+        "CHV_LID_065",
+        "CHV_LID_100",
+        "CHV_LID_102",
+        "CHV_LID_106",
+        "CHV_LID_107",
+        "CHV_LID_108",
+        "CHV_LID_262",
+        "CHV_LID_263"
+      ],
+      "metrics": {
+        "bore_geometry": "subhorizontal_aperture",
+        "area_m2": 4.48,
+        "max_depth_m": 3.69,
+        "plunge_deg_below_horiz": 8.0,
+        "median_inc_deg": 40.2,
+        "filtered_pts": 3981
+      },
+      "summary": "Unmodeled subhorizontal_aperture penetrating 3.69 m into building_a_castillo (plunge 8.0 deg, area 4.48 m2, vector [0.06, 0.99, -0.14], 9 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.96,
+      "physical_confidence": 2.07
+    },
+    {
+      "id": "anom_trough_east_area_upper_terrace_04",
+      "detector": "plaza_subsidence_trough",
+      "zone": "east_area_terrace",
+      "aligned_bbox_m": [
+        85.2,
+        97.2,
+        -79.43,
+        -69.96,
+        5.96,
+        7.5
+      ],
+      "canonical_bbox_m": [
+        79.0,
+        91.0,
+        -61.5,
+        -52.03,
+        5.96,
+        7.5
+      ],
+      "bore_or_normal_vec": [
+        0.968,
+        0.25,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_062",
+        "CHV_LID_072",
+        "CHV_LID_073",
+        "CHV_LID_095"
+      ],
+      "metrics": {
+        "area_m2": 77.2,
+        "mean_depth_m": -0.574,
+        "max_depth_m": -0.79,
+        "elongation_ratio": 1.6,
+        "median_inc_deg": 50.3,
+        "filtered_pts": 6425
+      },
+      "summary": "Localized subsidence trough on east_area_upper_terrace (77.2 m2, depth -0.57 m, max -0.79 m, elongation 1.6:1 along (+0.97,+0.25)), supported by 4 stations.",
+      "hypothesis": "sub_plaza_conduit",
+      "hypothesis_conf": 1.0,
+      "physical_confidence": 2.0
+    },
+    {
+      "id": "anom_bore_subhorizontal_aperture_42",
+      "detector": "vertical_or_45deg_bore",
+      "zone": "circular_plaza_atrium",
+      "aligned_bbox_m": [
+        37.0,
+        40.6,
+        -15.13,
+        -12.73,
+        9.0,
+        11.71
+      ],
+      "canonical_bbox_m": [
+        30.8,
+        34.4,
+        2.8,
+        5.2,
+        9.0,
+        11.71
+      ],
+      "bore_or_normal_vec": [
+        0.975,
+        0.215,
+        -0.059
+      ],
+      "inclination_deg": 3.4,
+      "supporting_stations": [
+        "CHV_LID_000",
+        "CHV_LID_001",
+        "CHV_LID_002",
+        "CHV_LID_017",
+        "CHV_LID_018",
+        "CHV_LID_019",
+        "CHV_LID_020",
+        "CHV_LID_021",
+        "CHV_LID_022",
+        "CHV_LID_029"
+      ],
+      "metrics": {
+        "bore_geometry": "subhorizontal_aperture",
+        "area_m2": 5.76,
+        "max_depth_m": 3.07,
+        "plunge_deg_below_horiz": 3.4,
+        "median_inc_deg": 39.8,
+        "filtered_pts": 1467
+      },
+      "summary": "Unmodeled subhorizontal_aperture penetrating 3.07 m into circular_plaza_atrium (plunge 3.4 deg, area 5.76 m2, vector [0.97, 0.21, -0.06], 17 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.91,
+      "physical_confidence": 2.0
+    },
+    {
+      "id": "anom_recess_east_retain_wall_03",
+      "detector": "deep_ray_bundle",
+      "zone": "east_area_terrace",
+      "aligned_bbox_m": [
+        96.97,
+        101.84,
+        -90.18,
+        -89.13,
+        7.0,
+        7.7
+      ],
+      "canonical_bbox_m": [
+        90.77,
+        95.64,
+        -72.25,
+        -71.2,
+        7.0,
+        7.7
+      ],
+      "bore_or_normal_vec": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "inclination_deg": 0.0,
+      "supporting_stations": [
+        "CHV_LID_074"
+      ],
+      "metrics": {
+        "facade": "east_retain_wall",
+        "width_m": 1.05,
+        "height_m": 0.7,
+        "mean_depth_m": 2.11,
+        "max_depth_m": 3.3,
+        "aspect_h_over_w": 0.67,
+        "median_inc_deg": 45.9,
+        "filtered_pts": 626
+      },
+      "summary": "Deep narrow penetrating recess/bore on east_retain_wall (1.05m W x 0.70m H, max depth 3.30m into masonry, median incidence 45.9 deg, 1 stations).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.92,
+      "physical_confidence": 1.91
+    },
+    {
+      "id": "anom_isolated_station_CHV_LID_265",
+      "detector": "station_overlap_anomaly",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        51.05,
+        55.05,
+        -72.95,
+        -68.95,
+        21.43,
+        25.43
+      ],
+      "canonical_bbox_m": [
+        44.85,
+        48.85,
+        -55.02,
+        -51.02,
+        21.43,
+        25.43
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inclination_deg": 90.0,
+      "supporting_stations": [
+        "CHV_LID_265"
+      ],
+      "metrics": {
+        "peer_median_nn_cm": 134.3,
+        "peer_overlap_25cm_pct": 0.8
+      },
+      "summary": "Station CHV_LID_265 shows elevated leave-one-out peer mismatch (median NN=134.3 cm, <25cm=0.8%) indicating either enclosed-room occlusion or local registration drift.",
+      "hypothesis": "registration_offset",
+      "hypothesis_conf": 0.91,
+      "physical_confidence": 1.25
+    },
+    {
+      "id": "anom_isolated_station_CHV_LID_264",
+      "detector": "station_overlap_anomaly",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        57.75,
+        61.75,
+        -69.86,
+        -65.86,
+        20.08,
+        24.08
+      ],
+      "canonical_bbox_m": [
+        51.55,
+        55.55,
+        -51.93,
+        -47.93,
+        20.08,
+        24.08
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inclination_deg": 90.0,
+      "supporting_stations": [
+        "CHV_LID_264"
+      ],
+      "metrics": {
+        "peer_median_nn_cm": 204.3,
+        "peer_overlap_25cm_pct": 5.4
+      },
+      "summary": "Station CHV_LID_264 shows elevated leave-one-out peer mismatch (median NN=204.3 cm, <25cm=5.4%) indicating either enclosed-room occlusion or local registration drift.",
+      "hypothesis": "registration_offset",
+      "hypothesis_conf": 0.86,
+      "physical_confidence": 1.22
+    },
+    {
+      "id": "anom_isolated_station_CHV_LID_258",
+      "detector": "station_overlap_anomaly",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        40.31,
+        44.31,
+        -52.75,
+        -48.75,
+        21.87,
+        25.87
+      ],
+      "canonical_bbox_m": [
+        34.11,
+        38.11,
+        -34.82,
+        -30.82,
+        21.87,
+        25.87
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inclination_deg": 90.0,
+      "supporting_stations": [
+        "CHV_LID_258"
+      ],
+      "metrics": {
+        "peer_median_nn_cm": 78.8,
+        "peer_overlap_25cm_pct": 13.8
+      },
+      "summary": "Station CHV_LID_258 shows elevated leave-one-out peer mismatch (median NN=78.8 cm, <25cm=13.8%) indicating either enclosed-room occlusion or local registration drift.",
+      "hypothesis": "registration_offset",
+      "hypothesis_conf": 0.9,
+      "physical_confidence": 1.19
+    },
+    {
+      "id": "anom_lanzon_lanzon_north_side_duct",
+      "detector": "deep_ray_bundle",
+      "zone": "lanzon_gallery_core",
+      "aligned_bbox_m": [
+        14.25,
+        14.78,
+        3.11,
+        4.4,
+        14.4,
+        15.79
+      ],
+      "canonical_bbox_m": [
+        14.25,
+        14.78,
+        3.11,
+        4.4,
+        14.4,
+        15.79
+      ],
+      "bore_or_normal_vec": [
+        0.029,
+        0.138,
+        -0.99
+      ],
+      "inclination_deg": 81.9,
+      "supporting_stations": [
+        "CHV_Chavin.1_Scan_005"
+      ],
+      "metrics": {
+        "penetration_len_m": 1.97,
+        "median_inc_deg": 36.2,
+        "filtered_pts": 533
+      },
+      "summary": "North flanking 1.6:1 acoustic duct penetrating east wall of Lanzon Cross-Corridor (observed penetration 1.97 m, median incidence 36.2 deg, 1 scans).",
+      "hypothesis": "unmapped_gallery_or_duct",
+      "hypothesis_conf": 0.99,
+      "physical_confidence": 1.17
+    },
+    {
+      "id": "anom_isolated_station_CHV_LID_260",
+      "detector": "station_overlap_anomaly",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        52.41,
+        56.41,
+        -53.19,
+        -49.19,
+        20.13,
+        24.13
+      ],
+      "canonical_bbox_m": [
+        46.21,
+        50.21,
+        -35.26,
+        -31.26,
+        20.13,
+        24.13
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inclination_deg": 90.0,
+      "supporting_stations": [
+        "CHV_LID_260"
+      ],
+      "metrics": {
+        "peer_median_nn_cm": 78.6,
+        "peer_overlap_25cm_pct": 19.0
+      },
+      "summary": "Station CHV_LID_260 shows elevated leave-one-out peer mismatch (median NN=78.6 cm, <25cm=19.0%) indicating either enclosed-room occlusion or local registration drift.",
+      "hypothesis": "registration_offset",
+      "hypothesis_conf": 0.89,
+      "physical_confidence": 1.15
+    },
+    {
+      "id": "anom_isolated_station_CHV_LID_259",
+      "detector": "station_overlap_anomaly",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        47.58,
+        51.58,
+        -53.11,
+        -49.11,
+        20.59,
+        24.59
+      ],
+      "canonical_bbox_m": [
+        41.38,
+        45.38,
+        -35.18,
+        -31.18,
+        20.59,
+        24.59
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inclination_deg": 90.0,
+      "supporting_stations": [
+        "CHV_LID_259"
+      ],
+      "metrics": {
+        "peer_median_nn_cm": 87.9,
+        "peer_overlap_25cm_pct": 19.3
+      },
+      "summary": "Station CHV_LID_259 shows elevated leave-one-out peer mismatch (median NN=87.9 cm, <25cm=19.3%) indicating either enclosed-room occlusion or local registration drift.",
+      "hypothesis": "registration_offset",
+      "hypothesis_conf": 0.89,
+      "physical_confidence": 1.14
+    },
+    {
+      "id": "anom_isolated_station_CHV_LID_120",
+      "detector": "station_overlap_anomaly",
+      "zone": "building_a_castillo",
+      "aligned_bbox_m": [
+        33.88,
+        37.88,
+        -46.46,
+        -42.46,
+        22.36,
+        26.36
+      ],
+      "canonical_bbox_m": [
+        27.68,
+        31.68,
+        -28.54,
+        -24.54,
+        22.36,
+        26.36
+      ],
+      "bore_or_normal_vec": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "inclination_deg": 90.0,
+      "supporting_stations": [
+        "CHV_LID_120"
+      ],
+      "metrics": {
+        "peer_median_nn_cm": 26.9,
+        "peer_overlap_25cm_pct": 47.7
+      },
+      "summary": "Station CHV_LID_120 shows elevated leave-one-out peer mismatch (median NN=26.9 cm, <25cm=47.7%) indicating either enclosed-room occlusion or local registration drift.",
+      "hypothesis": "registration_offset",
+      "hypothesis_conf": 0.81,
+      "physical_confidence": 1.11
+    }
+  ]
+}

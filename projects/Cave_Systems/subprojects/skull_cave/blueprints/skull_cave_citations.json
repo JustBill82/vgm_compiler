@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019JE006138",
+      "title": "Esmaeili et al. (2020) — Resolution of Lava Tubes With Ground Penetrating Radar: The TubeX Project (JGR: Planets, NASA NTRS 20205000768)",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "text": "Figure 5: LiDAR data of Skull Cave (LBNM) that shows a side view of the surface and two different mapped levels. Ice forms the flat floor of the deeper level. Entrance is on the left (west) side of the figure. Depth from the surface to floor of the lower level is almost 45 m.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "For time-to-depth conversion of GPR images at the Skull Cave (Figure 8, entrance on western end), wave velocity of 0.11, 0.12, 0.135, 0.135 and 0.14 (m/ns) were used for lines 76, 75, 74, 1 and 78 respectively",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "The down-up travel time through the cave (110 ns) corresponds to 16.5 m, in good agreement with the mapped cave height.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "Clearly, when the correct lava tube boundaries are incorporated in the velocity model, the migrated GPR data show strong returns that closely follow (to within 1-2 meters depth) the ceiling and floor.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "there is no indication of the lower level in the unmigrated or migrated data",
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021JE007140",
+      "title": "Bell et al. (2022) — Field Mapping and Modeling of Terrestrial Lava Tube Magnetic Anomalies as an Analog for Lunar Lava Tube Exploration (JGR: Planets)",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "text": "Skull Cave is approximately 180 m in length, with a maximum depth below ground surface to the ceiling of about 36 m. Skull Cave has the largest diameter of all three tubes (primary portion is ∼18–20 m) and has multiple levels.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "At Skull Cave, two approximately −1,500 nT east-west parallel magnetically low anomalies flank an approximately +1,500 nT anomaly, as seen in Figure 4e.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "with magnetic inclination 64.7° and declination 14.3°.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "For example, the width based on the observed magnetic gradient plot can be estimated to be approximately 20 m across, which is similar to the true median observed width of 21.2 m (based on Table 2, row 7).",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "For this model, we duplicated the Skull Cave LiDAR survey to the north of its true location, at an offset of 40 m from the southern wall. This geometry separates the twin lava tubes with a wall thickness varying between approximately 15–20 m.",
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://pubs.usgs.gov/bul/1673/report.pdf",
+      "title": "Waters, Donnelly-Nolan & Rogers (1990) — Selected Caves and Lava-Tube Systems in and near Lava Beds National Monument, California (USGS Bulletin 1673)",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "text": "The entrance into Skull Cave (fig. 47) is at the east end of an impressive collapse trench, 460 ft long and 100 ft wide. The upper level resembles a huge tunnel, 60-80 ft wide and 30-65 ft high. At a point 480 ft east of the entrance the upper tube ends abruptly at a semicircular wall.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "The higher balcony, 32ft above the ice floor at the foot of the stairs, records events shortly after the collapse of the upper tube into the lower tube.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "In addition, the ice floors are particularly dirty because of the red dust and silt washed in from the slides during the spring rains and snowmelt.",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "Set back into the wall at a height of 8 ft above the floor is a box-like cupola 18ft long, 7ft wide, and 10ft high.",
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://doi.org/10.13016/oxyt-vg4c",
+      "title": "Whelley, Garry, Young & Richardson (2021) — Skull Cave LiDAR Point Cloud - TubeX (Riegl VZ-400 TLS, UMD DRUM)",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "text": "The instrument used to collect the LiDAR data was a Riegl VZ-400 tripod mounted terrestrial laser scanner (TLS).",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "LiDAR scans were taken inside and outside the lava tube.",
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://doi.org/10.5069/G9ST7N19",
+      "title": "Williams (2024) — Lidar Survey of Lava Tubes, CA 2023 (NCALM / OpenTopography OT.102024.32610.1)",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "text": "Lidar Survey of Lava Tubes, CA 2023",
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://tubexproject.github.io/skull.html",
+      "title": "TubeX Project — Skull Cave Data & GPR/LiDAR Survey Portal",
+      "accessed": "2026-12-04",
+      "quotes": [
+        {
+          "text": "Skull Cave (entrance, 41.7314 N, 121.5107 W) is a multilevel segment of a 36 ± 16 ka 16 km-long lava tube system that originates from Modoc crater",
+          "added": "2026-12-04"
+        },
+        {
+          "text": "The cave entrance is the western end of the larger, upper level. This opening is on the eastern end of a collapse trench about 137 m long.",
+          "added": "2026-12-04"
+        }
+      ]
+    }
+  ]
+}

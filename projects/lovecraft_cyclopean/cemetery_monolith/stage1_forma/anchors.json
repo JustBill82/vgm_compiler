@@ -1,0 +1,386 @@
+{
+  "title": "lovecraft_cemetery_monolith_v2",
+  "bbox_min_forma": [
+    -30.0722,
+    -14.7058,
+    -5.8098
+  ],
+  "bbox_max_forma": [
+    29.7306,
+    39.2013,
+    22.6
+  ],
+  "size_forma": [
+    59.8028,
+    53.9071,
+    28.4098
+  ],
+  "height_m": 28.4098,
+  "radius_xy_m": 40.2565,
+  "modules": {
+    "hero_monolith": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage1_forma/hero_monolith.glb",
+      "parts": 41,
+      "faces": 1506,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -2.2574,
+        -2.6177,
+        -5.8098
+      ],
+      "bbox_max_forma": [
+        2.9199,
+        2.233,
+        12.9908
+      ]
+    },
+    "earth_rupture": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage1_forma/earth_rupture.glb",
+      "parts": 27,
+      "faces": 804,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -4.5859,
+        -4.5449,
+        -0.9233
+      ],
+      "bbox_max_forma": [
+        4.4011,
+        4.5443,
+        1.3913
+      ]
+    },
+    "cemetery_headstones_and_vault": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage1_forma/cemetery_headstones_and_vault.glb",
+      "parts": 160,
+      "faces": 2938,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -11.6153,
+        -13.2252,
+        -0.2378
+      ],
+      "bbox_max_forma": [
+        10.0082,
+        9.8294,
+        4.02
+      ]
+    },
+    "iron_fence_and_lanterns": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage1_forma/iron_fence_and_lanterns.glb",
+      "parts": 182,
+      "faces": 3140,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -14.5,
+        -14.7058,
+        -0.2
+      ],
+      "bbox_max_forma": [
+        14.5,
+        -12.74,
+        3.06
+      ]
+    },
+    "gothic_church_and_trees": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage1_forma/gothic_church_and_trees.glb",
+      "parts": 76,
+      "faces": 322834,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -30.0722,
+        -9.3106,
+        -0.55
+      ],
+      "bbox_max_forma": [
+        29.7306,
+        39.2013,
+        22.6
+      ]
+    }
+  },
+  "anchors": {
+    "monolith_base": {
+      "pos_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pos_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "note": "R'lyeh monolith eruption rift (tcoc_ch03:84; mountain_mad_ch09:54)"
+    },
+    "monolith_portal": {
+      "pos_forma": [
+        -0.1,
+        -2.06,
+        2.65
+      ],
+      "pos_godot": [
+        -0.1,
+        2.65,
+        2.06
+      ],
+      "note": "Diagonal carven R'lyeh portal (tcoc_ch03:96,99)"
+    },
+    "monolith_crown": {
+      "pos_forma": [
+        -1.0,
+        -0.55,
+        11.8
+      ],
+      "pos_godot": [
+        -1.0,
+        11.8,
+        0.55
+      ],
+      "note": "Elder-Thing 5-fold crown & Witch-House violet prism (mountain_mad_ch05:63; witch_house_text:245)"
+    },
+    "hyde_vault": {
+      "pos_forma": [
+        -8.8,
+        2.4,
+        1.6
+      ],
+      "pos_godot": [
+        -8.8,
+        1.6,
+        -2.4
+      ],
+      "note": "Hyde Family granite vault & rusted iron gate (tomb_text:20)"
+    },
+    "lantern_left": {
+      "pos_forma": [
+        -2.45,
+        -13.2,
+        2.68
+      ],
+      "pos_godot": [
+        -2.45,
+        2.68,
+        13.2
+      ],
+      "note": "New England wrought-iron gate lantern (dexter_ward_b1ch02:28)"
+    },
+    "lantern_right": {
+      "pos_forma": [
+        2.45,
+        -13.2,
+        2.68
+      ],
+      "pos_godot": [
+        2.45,
+        2.68,
+        13.2
+      ],
+      "note": "New England wrought-iron gate lantern (dexter_ward_b1ch02:28)"
+    },
+    "church_steeple": {
+      "pos_forma": [
+        9.5,
+        24.0,
+        14.0
+      ],
+      "pos_godot": [
+        9.5,
+        14.0,
+        -24.0
+      ],
+      "note": "Federal Hill abandoned Gothic church steeple (haunter_dark_text:35,56,80)"
+    }
+  },
+  "obstacles": [],
+  "vistas": [],
+  "lovecraft_v2_provenance": {
+    "source_dataset": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/lovecraft_curated_dataset_v2.json",
+    "v2_passages_total": 214,
+    "v2_verified_claims_total": 1232,
+    "v2_verbatim_rate": 0.9833,
+    "cited_passages": {
+      "tf_text.xhtml:29": {
+        "story": "Tf Text",
+        "motif": "non_architectural",
+        "specificity": 1.81,
+        "madness": 0.95,
+        "site": "Antique New England House",
+        "verbatim_rate": 1.0
+      },
+      "tf_text.xhtml:50": {
+        "story": "Tf Text",
+        "motif": "conical_curved_pnakotus",
+        "specificity": 1.64,
+        "madness": 1.86,
+        "site": "Kingsport church crypt and spiral staircase",
+        "verbatim_rate": 1.0
+      },
+      "tcoc_ch03.xhtml:84": {
+        "story": "The Call of Cthulhu",
+        "motif": "non_euclidean_rlyeh",
+        "specificity": 1.46,
+        "madness": 2.34,
+        "site": "monolith-crowned citadel of Cthulhu",
+        "verbatim_rate": 1.0
+      },
+      "tcoc_ch03.xhtml:96": {
+        "story": "The Call of Cthulhu",
+        "motif": "non_euclidean_rlyeh",
+        "specificity": 1.58,
+        "madness": 1.98,
+        "site": "Monolith with Carved Door",
+        "verbatim_rate": 0.9091
+      },
+      "tcoc_ch03.xhtml:99": {
+        "story": "The Call of Cthulhu",
+        "motif": "non_euclidean_rlyeh",
+        "specificity": 1.61,
+        "madness": 2.04,
+        "site": "monstrously carven portal",
+        "verbatim_rate": 1.0
+      },
+      "witch_house_text.xhtml:29": {
+        "story": "Witch House Text",
+        "motif": "non_euclidean_rlyeh",
+        "specificity": 2.0,
+        "madness": 1.06,
+        "site": "Gilman's room",
+        "verbatim_rate": 1.0
+      },
+      "witch_house_text.xhtml:131": {
+        "story": "Witch House Text",
+        "motif": "five_fold_star_citadel",
+        "specificity": 2.68,
+        "madness": 1.97,
+        "site": "Witch House balustrade",
+        "verbatim_rate": 1.0
+      },
+      "witch_house_text.xhtml:245": {
+        "story": "Witch House Text",
+        "motif": "non_euclidean_rlyeh",
+        "specificity": 1.6,
+        "madness": 1.99,
+        "site": "cramped violet-litten peaked space",
+        "verbatim_rate": 1.0
+      },
+      "haunter_dark_text.xhtml:35": {
+        "story": "Haunter Dark Text",
+        "motif": "non_architectural",
+        "specificity": 1.8,
+        "madness": 0.84,
+        "site": "Federal Hill Church",
+        "verbatim_rate": 0.9474
+      },
+      "haunter_dark_text.xhtml:56": {
+        "story": "Haunter Dark Text",
+        "motif": "non_architectural",
+        "specificity": 1.79,
+        "madness": 1.02,
+        "site": "Vacant Church",
+        "verbatim_rate": 1.0
+      },
+      "haunter_dark_text.xhtml:203": {
+        "story": "Haunter Dark Text",
+        "motif": "non_architectural",
+        "specificity": 1.73,
+        "madness": 1.16,
+        "site": "the tower",
+        "verbatim_rate": 1.0
+      },
+      "mountain_mad_ch05.xhtml:63": {
+        "story": "At the Mountains of Madness",
+        "motif": "five_fold_star_citadel",
+        "specificity": 2.54,
+        "madness": 0.65,
+        "site": "Star-shaped Rampart",
+        "verbatim_rate": 0.6667
+      },
+      "mountain_mad_ch06.xhtml:27": {
+        "story": "At the Mountains of Madness",
+        "motif": "carved_relief_sanctum",
+        "specificity": 2.59,
+        "madness": 1.71,
+        "site": null,
+        "verbatim_rate": 1.0
+      },
+      "mountain_mad_ch09.xhtml:54": {
+        "story": "At the Mountains of Madness",
+        "motif": "five_fold_star_citadel",
+        "specificity": 1.6,
+        "madness": 1.75,
+        "site": "five-pointed structure",
+        "verbatim_rate": 1.0
+      },
+      "dexter_ward_b1ch02.xhtml:28": {
+        "story": "Dexter Ward B1Ch02",
+        "motif": "non_architectural",
+        "specificity": 1.29,
+        "madness": 0.57,
+        "site": "Providence Old Town",
+        "verbatim_rate": 1.0
+      },
+      "dexter_ward_b5ch04.xhtml:49": {
+        "story": "Dexter Ward B5Ch04",
+        "motif": "carved_relief_sanctum",
+        "specificity": 2.15,
+        "madness": 1.8,
+        "site": "Ward family chamber",
+        "verbatim_rate": 1.0
+      },
+      "tomb_text.xhtml:20": {
+        "story": "Tomb Text",
+        "motif": "carved_relief_sanctum",
+        "specificity": 1.65,
+        "madness": 1.03,
+        "site": "The Vault / Hyde Tomb",
+        "verbatim_rate": 1.0
+      }
+    }
+  }
+}

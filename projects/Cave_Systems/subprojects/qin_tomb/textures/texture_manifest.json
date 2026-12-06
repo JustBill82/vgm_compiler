@@ -1,0 +1,45 @@
+{
+  "hangtu_rammed_earth": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/hangtu_rammed_earth_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/hangtu_rammed_earth_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/hangtu_rammed_earth_rough.png",
+    "height16": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/hangtu_rammed_earth_height16.png"
+  },
+  "xianyang_mural_frieze": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/xianyang_mural_frieze_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/xianyang_mural_frieze_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/xianyang_mural_frieze_rough.png",
+    "height16": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/xianyang_mural_frieze_height16.png"
+  },
+  "kongxinzhuan_brick": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/kongxinzhuan_brick_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/kongxinzhuan_brick_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/kongxinzhuan_brick_rough.png",
+    "height16": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/kongxinzhuan_brick_height16.png"
+  },
+  "bronze_patina_casemate": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/bronze_patina_casemate_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/bronze_patina_casemate_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/bronze_patina_casemate_rough.png",
+    "height16": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/bronze_patina_casemate_height16.png"
+  },
+  "mercury_ripple": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/mercury_ripple_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/mercury_ripple_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/mercury_ripple_rough.png",
+    "height16": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/mercury_ripple_height16.png"
+  },
+  "astronomical_vault": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/astronomical_vault_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/astronomical_vault_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/astronomical_vault_rough.png",
+    "height16": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/astronomical_vault_height16.png",
+    "emissive": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/astronomical_vault_emissive.png"
+  },
+  "gravel_mudao": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/gravel_mudao_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/gravel_mudao_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/gravel_mudao_rough.png",
+    "height16": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/textures/gravel_mudao_height16.png"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "chavin_flyaround_sub",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/chavin_flyaround_sub.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/probes",
+  "tiles": [
+    {
+      "label": "7. Lanzon East Cross-Corridor & 3 Duct Mouths",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/probes/7. Lanzon East Cross-Corridor & 3 Duct Mouths.png",
+      "time": "0/1",
+      "camera": "sub_lanzon_cross",
+      "seconds": 2.802
+    },
+    {
+      "label": "8. Doble Mensula Double-Corbel & Cross Junction",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/probes/8. Doble Mensula Double-Corbel & Cross Junction.png",
+      "time": "0/1",
+      "camera": "sub_doble_mensula",
+      "seconds": 2.468
+    },
+    {
+      "label": "9. Laberintos N-S Corridor & E-W T-Intersections",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/probes/9. Laberintos N-S Corridor & E-W T-Intersections.png",
+      "time": "0/1",
+      "camera": "sub_laberintos",
+      "seconds": 2.632
+    },
+    {
+      "label": "10. Columnas-Vigas 4-Pillar Hall & West Lintel",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/probes/10. Columnas-Vigas 4-Pillar Hall & West Lintel.png",
+      "time": "0/1",
+      "camera": "sub_col_vigas",
+      "seconds": 2.316
+    },
+    {
+      "label": "11. Ofrendas E-Form Spine & North Side Cell Mouths",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/probes/11. Ofrendas E-Form Spine & North Side Cell Mouths.png",
+      "time": "0/1",
+      "camera": "sub_ofrendas",
+      "seconds": 2.335
+    },
+    {
+      "label": "12. Rocas Flowing Stepped Subterranean Canal",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_sub/probes/12. Rocas Flowing Stepped Subterranean Canal.png",
+      "time": "0/1",
+      "camera": "sub_rocas_canal",
+      "seconds": 2.321
+    }
+  ]
+}

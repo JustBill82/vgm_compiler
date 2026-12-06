@@ -1,0 +1,43 @@
+{
+  "farm": "colab-l4",
+  "engine": "vork",
+  "profile": "std/final",
+  "samples": 16,
+  "slug": "qin_digong_walkthrough_v5_1080p72",
+  "workers": 1,
+  "total_frames": 4320,
+  "wall_seconds": 7922.85,
+  "cu_before": 1046.85,
+  "cu_after": 1040.94,
+  "cu_spent": 5.91,
+  "worker_receipts": [
+    {
+      "farm": "colab-l4",
+      "gpu": "NVIDIA L4, 580.82.07, 23034 MiB",
+      "engine": "vork",
+      "slug": "qin_digong_walkthrough_v5_1080p72",
+      "profile": "std/final",
+      "samples": 16,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps_render": 72,
+      "frame_start": 0,
+      "frame_end": 4319,
+      "frames_rendered": 4320,
+      "render_seconds": 6918.196,
+      "sec_per_frame": 1.601,
+      "total_vm_seconds": 7385.15,
+      "warnings": [],
+      "first_frame_sha": "74e045403e56e950",
+      "last_frame_sha": "cd3e15b5a7c773dc",
+      "artifacts": [
+        "qin_digong_walkthrough_v5_1080p72.strip.png",
+        "qin_digong_walkthrough_v5_1080p72.mp4",
+        "qin_digong_walkthrough_v5_1080p72.discord.mp4"
+      ]
+    }
+  ],
+  "out_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/walkthrough/l4_v5_72fps"
+}

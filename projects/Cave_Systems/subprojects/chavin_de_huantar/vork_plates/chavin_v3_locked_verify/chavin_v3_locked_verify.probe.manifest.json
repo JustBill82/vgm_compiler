@@ -1,0 +1,21 @@
+{
+  "slug": "chavin_v3_locked_verify",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_locked_verify/chavin_v3_locked_verify.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_locked_verify/probes",
+  "tiles": [
+    {
+      "label": "I. Locked Aerial (Ancient 25.2m Crown + Twin B&W Summit Structures)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_locked_verify/probes/I. Locked Aerial (Ancient 25.2m Crown + Twin B&W Summit Structures).png",
+      "time": "0/1",
+      "camera": "vista_site_aerial_east",
+      "seconds": 1.923
+    },
+    {
+      "label": "II. Locked B&W Portal (Seamless Continuous Battered East Wall)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v3_locked_verify/probes/II. Locked B&W Portal (Seamless Continuous Battered East Wall).png",
+      "time": "0/1",
+      "camera": "vista_black_white_portal",
+      "seconds": 1.928
+    }
+  ]
+}

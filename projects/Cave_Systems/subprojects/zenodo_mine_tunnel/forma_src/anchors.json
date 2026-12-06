@@ -1,0 +1,221 @@
+{
+  "title": "Zenodo 18835599 Subterranean Mine Tunnel Benchmark (Subproject 2)",
+  "bbox_min_forma": [
+    -48.4886,
+    -24.3374,
+    -3.0208
+  ],
+  "bbox_max_forma": [
+    48.5161,
+    19.0073,
+    10.758
+  ],
+  "size_forma": [
+    97.0047,
+    43.3447,
+    13.7788
+  ],
+  "height_m": 13.7788,
+  "radius_xy_m": 53.1241,
+  "modules": {
+    "mine_tunnel_lod_scan": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/zenodo_mine_tunnel/forma_src/mine_tunnel_lod_scan.glb",
+      "parts": 1,
+      "faces": 39403,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bbox_min_forma": [
+        -48.4886,
+        -24.3374,
+        -3.0208
+      ],
+      "bbox_max_forma": [
+        48.5161,
+        19.0073,
+        10.758
+      ]
+    },
+    "mine_tunnel_forma_props": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/zenodo_mine_tunnel/forma_src/mine_tunnel_forma_props.glb",
+      "parts": 38,
+      "faces": 708,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -36.99,
+        -5.5231,
+        -0.52
+      ],
+      "bbox_max_forma": [
+        37.02,
+        6.2031,
+        6.03
+      ]
+    }
+  },
+  "anchors": {
+    "tunnel_portal_a": {
+      "pos_forma": [
+        -36.848,
+        5.119,
+        5.982
+      ],
+      "pos_godot": [
+        -36.848,
+        5.982,
+        -5.119
+      ]
+    },
+    "tunnel_midpoint": {
+      "pos_forma": [
+        0.014,
+        -8.361,
+        5.616
+      ],
+      "pos_godot": [
+        0.014,
+        5.616,
+        8.361
+      ]
+    },
+    "tunnel_portal_b": {
+      "pos_forma": [
+        36.876,
+        -6.342,
+        4.17
+      ],
+      "pos_godot": [
+        36.876,
+        4.17,
+        6.342
+      ]
+    }
+  },
+  "obstacles": [],
+  "vistas": [
+    {
+      "slug": "vista_interior_bore",
+      "name": "Interior Tunnel Bore Sightline (Real LiDAR STL + Forma Rails)",
+      "cite": "Zenodo 18835599 (CC-BY-4.0) Cave_Segment1_simplified[30-10].stl",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -36.848,
+          5.119,
+          4.232
+        ],
+        "target": [
+          36.876,
+          -6.342,
+          4.17
+        ]
+      },
+      "godot": {
+        "pos": [
+          -36.848,
+          4.232,
+          -5.119
+        ],
+        "yaw": -98.836,
+        "pitch": -1.391,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_exterior_cutaway",
+      "name": "Exterior 3D Tunnel Shell Overview",
+      "cite": "Zenodo 18835599 (CC-BY-4.0)",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -43.638,
+          -72.754,
+          30.313
+        ],
+        "target": [
+          0.014,
+          -8.361,
+          5.035
+        ]
+      },
+      "godot": {
+        "pos": [
+          -43.638,
+          30.313,
+          72.754
+        ],
+        "yaw": -34.134,
+        "pitch": -19.159,
+        "fly": true
+      }
+    }
+  ],
+  "centerline_stations": [
+    [
+      -36.848,
+      5.119,
+      4.232,
+      8.342
+    ],
+    [
+      -24.561,
+      -5.927,
+      4.101,
+      7.507
+    ],
+    [
+      -12.273,
+      -3.287,
+      -0.518,
+      6.388
+    ],
+    [
+      0.014,
+      -8.361,
+      3.866,
+      6.203
+    ],
+    [
+      12.301,
+      -5.48,
+      3.739,
+      6.085
+    ],
+    [
+      24.588,
+      -4.454,
+      3.477,
+      7.513
+    ],
+    [
+      36.876,
+      -6.342,
+      2.42,
+      7.446
+    ]
+  ],
+  "source_archive_bytes": 645482816,
+  "extracted_stl_bytes": 1970234
+}

@@ -1,0 +1,10 @@
+config_version=5
+
+[application]
+config/name="House of Usher — Poe PG #932 Three-Layer VGM2 Native Explorer"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[rendering]
+renderer/rendering_method="forward_plus"
+environment/defaults/default_clear_color=Color(0.05, 0.06, 0.08, 1)

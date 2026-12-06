@@ -1,0 +1,1669 @@
+{
+  "epub": "H P Lovecraft - The Complete Fiction.epub",
+  "total_passages_parsed": 3498,
+  "candidates_scored_by_jev": 286,
+  "jev_cache_hits": 0,
+  "jev_live_calls": 286,
+  "jev_wall_s": 3.2,
+  "architectural_passages_found": 76,
+  "motif_counts": {
+    "conical_curved_pnakotus": 33,
+    "cyclopean_bridges_terrace": 24,
+    "carved_relief_sanctum": 11,
+    "five_fold_star_citadel": 5,
+    "non_euclidean_rlyeh": 3
+  },
+  "top_stories": {
+    "At the Mountains of Madness": 29,
+    "Dream Quest Text": 16,
+    "The Shadow Out of Time": 14,
+    "Haunter Dark Text": 3,
+    "Dexter Ward B5Ch02": 2,
+    "The Call of Cthulhu": 2,
+    "He Text": 2,
+    "V. A Nightmare and a Cataclysm": 1,
+    "Temple Text": 1,
+    "Dexter Ward B5Ch03": 1,
+    "Tnc Text": 1,
+    "Witch House Text": 1,
+    "The Whisperer in Darkness": 1,
+    "Rats Walls Text": 1,
+    "Doom Sarnath Text": 1
+  },
+  "top_by_motif": {
+    "carved_relief_sanctum": [
+      {
+        "id": 1417,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch06.xhtml",
+        "local_line": 27,
+        "motif": "carved_relief_sanctum",
+        "confidence": 1.0,
+        "specificity": 2.8,
+        "matched_terms": [
+          "cartouches"
+        ],
+        "text": "The arabesque tracery consisted altogether of depressed lines whose depth on unweathered walls varied from one to two inches. When cartouches with dot-groups appeared\u2014evidently as inscriptions in some unknown and primordial language and alphabet\u2014the depression of the smooth surface was perhaps an inch and a half, and of the dots perhaps a half-inch more. The pictorial bands were in counter-sunk low relief, their background being depressed about two inches from the original wall surface. In some specimens marks of a former colouration could be detected, though for the most part the untold aeons had disintegrated and banished any pigments which may have been applied. The more one studied the marvellous technique the more one admired the things. Beneath their strict conventionalisation one could grasp the minute and accurate observation and graphic skill of the artists; and indeed, the very conventions themselves served to symbolise and accentuate the real essence or vital differentiation of every object delineated. We felt, too, that besides these recognisable excellences there were others lurking beyond the reach of our perceptions. Certain touches here and there gave vague hints of latent symbols and stimuli which another mental and emotional background, and a fuller or different sensory equipment, might have made of profound and poignant significance to us."
+      },
+      {
+        "id": 1415,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch06.xhtml",
+        "local_line": 21,
+        "motif": "carved_relief_sanctum",
+        "confidence": 1.0,
+        "specificity": 2.53,
+        "matched_terms": [
+          "cartouches"
+        ],
+        "text": "We cannot yet explain the engineering principles used in the anomalous balancing and adjustment of the vast rock masses, though the function of the arch was clearly much relied on. The rooms we visited were wholly bare of all portable contents, a circumstance which sustained our belief in the city\u2019s deliberate desertion. The prime decorative feature was the almost universal system of mural sculpture; which tended to run in continuous horizontal bands three feet wide and arranged from floor to ceiling in alternation with bands of equal width given over to geometrical arabesques. There were exceptions to this rule of arrangement, but its preponderance was overwhelming. Often, however, a series of smooth cartouches containing oddly patterned groups of dots would be sunk along one of the arabesque bands."
+      },
+      {
+        "id": 1499,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch10.xhtml",
+        "local_line": 42,
+        "motif": "carved_relief_sanctum",
+        "confidence": 0.41,
+        "specificity": 2.28,
+        "matched_terms": [
+          "cartouches",
+          "galleries",
+          "masonry",
+          "megalithic"
+        ],
+        "text": "Entering the tunnel, we saw that its outline was\u2014at least at the start\u2014about fifteen feet each way; sides, floor, and arched roof composed of the usual megalithic masonry. The sides were sparsely decorated with cartouches of conventional designs in a late, decadent style; and all the construction and carving were marvellously well preserved. The floor was quite clear, except for a slight detritus bearing outgoing penguin tracks and the inward tracks of those others. The farther one advanced, the warmer it became; so that we were soon unbuttoning our heavy garments. We wondered whether there were any actually igneous manifestations below, and whether the waters of that sunless sea were hot. After a short distance the masonry gave place to solid rock, though the tunnel kept the same proportions and presented the same aspect of carved regularity. Occasionally its varying grade became so steep that grooves were cut in the floor. Several times we noted the mouths of small lateral galleries not recorded in our diagrams; none of them such as to complicate the problem of our return, and all of them welcome as possible refuges in case we met unwelcome entities on their way back from the abyss. The nameless scent of such things was very distinct. Doubtless it was suicidally foolish to venture into that tunnel under the known conditions, but the lure of the unplumbed is stronger in certain persons than most suspect\u2014indeed, it was just such a lure which had brought us to this unearthly polar waste in the first place. We saw several penguins as we passed along, and speculated on the distance we would have to traverse. The carvings had led us to expect a steep downhill walk of about a mile to the abyss, but our previous wanderings had shewn us that matters of scale were not wholly to be depended on."
+      },
+      {
+        "id": 2432,
+        "story": "Dream Quest Text",
+        "file": "dream_quest_text.xhtml",
+        "local_line": 524,
+        "motif": "carved_relief_sanctum",
+        "confidence": 0.8,
+        "specificity": 2.14,
+        "matched_terms": [
+          "bas-reliefs",
+          "crypts",
+          "cyclopean",
+          "pedestals"
+        ],
+        "text": "So Carter began another silent crawl through the ruins, edging slowly toward the great central plaza and the winged lions. It was ticklish work, but the moon-beasts were pleasantly busy and did not hear the slight noises which he twice made by accident among the scattered stones. At last he reached the open space and picked his way among the stunted trees and briers that had grown up therein. The gigantic lions loomed terrible above him in the sickly glow of the phosphorescent night clouds, but he manfully persisted toward them and presently crept round to their faces, knowing it was on that side he would find the mighty darkness which they guard. Ten feet apart crouched the mocking-faced beasts of diorite, brooding on Cyclopean pedestals whose sides were chiselled into fearsome bas-reliefs. Betwixt them was a tiled court with a central space which had once been railed with balusters of onyx. Midway in this space a black well opened, and Carter soon saw that he had indeed reached the yawning gulf whose crusted and mouldy stone steps lead down to the crypts of nightmare."
+      },
+      {
+        "id": 3071,
+        "story": "Temple Text",
+        "file": "temple_text.xhtml",
+        "local_line": 80,
+        "motif": "carved_relief_sanctum",
+        "confidence": 0.96,
+        "specificity": 2.09,
+        "matched_terms": [
+          "columns",
+          "facade",
+          "frieze"
+        ],
+        "text": "In about two hours the boat rested in a paved plaza close to the rocky wall of the valley. On one side I could view the entire city as it sloped from the plaza down to the old river-bank; on the other side, in startling proximity, I was confronted by the richly ornate and perfectly preserved facade of a great building, evidently a temple, hollowed from the solid rock. Of the original workmanship of this titanic thing I can only make conjectures. The facade, of immense magnitude, apparently covers a continuous hollow recess; for its windows are many and widely distributed. In the centre yawns a great open door, reached by an impressive flight of steps, and surrounded by exquisite carvings like the figures of Bacchanals in relief. Foremost of all are the great columns and frieze, both decorated with sculptures of inexpressible beauty; obviously portraying idealised pastoral scenes and processions of priests and priestesses bearing strange ceremonial devices in adoration of a radiant god. The art is of the most phenomenal perfection, largely Hellenic in idea, yet strangely individual. It imparts an impression of terrible antiquity, as though it were the remotest rather than the immediate ancestor of Greek art. Nor can I doubt that every detail of this massive product was fashioned from the virgin hillside rock of our planet. It is palpably a part of the valley wall, though how the vast interior was ever excavated I cannot imagine. Perhaps a cavern or series of caverns furnished the nucleus. Neither age nor submersion has corroded the pristine grandeur of this awful fane\u2014for fane indeed it must be\u2014and today after thousands of years it rests untarnished and inviolate in the endless night and silence of an ocean chasm."
+      },
+      {
+        "id": 2422,
+        "story": "Dream Quest Text",
+        "file": "dream_quest_text.xhtml",
+        "local_line": 494,
+        "motif": "carved_relief_sanctum",
+        "confidence": 0.98,
+        "specificity": 2.07,
+        "matched_terms": [
+          "bas-reliefs",
+          "crypt"
+        ],
+        "text": "The slant-eyed merchant had now prodded Carter into a great domed space whose walls were carved in shocking bas-reliefs, and whose centre held a gaping circular pit surrounded by six malignly stained stone altars in a ring. There was no light in this vast and evil-smelling crypt, and the small lamp of the sinister merchant shone so feebly that one could grasp details only little by little. At the farther end was a high stone dais reached by five steps; and there on a golden throne sat a lumpish figure robed in yellow silk figured with red and having a yellow silken mask over its face. To this being the slant-eyed man made certain signs with his hands, and the lurker in the dark replied by raising a disgustingly carven flute of ivory in silk-covered paws and blowing certain loathsome sounds from beneath its flowing yellow mask. This colloquy went on for some time, and to Carter there was something sickeningly familiar in the sound of that flute and the stench of the malodorous place. It made him think of a frightful red-litten city and of the revolting procession that once filed through it; of that, and of an awful climb through lunar countryside beyond, before the rescuing rush of earth\u2019s friendly cats. He knew that the creature on the dais was without doubt the high-priest not to be described, of which legend whispers such fiendish and abnormal possibilities, but he feared to think just what that abhorred high-priest might be."
+      },
+      {
+        "id": 1503,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch10.xhtml",
+        "local_line": 54,
+        "motif": "carved_relief_sanctum",
+        "confidence": 0.99,
+        "specificity": 2.04,
+        "matched_terms": [
+          "cartouches"
+        ],
+        "text": "This new and degenerate work was coarse, bold, and wholly lacking in delicacy of detail. It was counter-sunk with exaggerated depth in bands following the same general line as the sparse cartouches of the earlier sections, but the height of the reliefs did not reach the level of the general surface. Danforth had the idea that it was a second carving\u2014a sort of palimpsest formed after the obliteration of a previous design. In nature it was wholly decorative and conventional; and consisted of crude spirals and angles roughly following the quintile mathematical tradition of the Old Ones, yet seeming more like a parody than a perpetuation of that tradition. We could not get it out of our minds that some subtly but profoundly alien element had been added to the aesthetic feeling behind the technique\u2014an alien element, Danforth guessed, that was responsible for the manifestly laborious substitution. It was like, yet disturbingly unlike, what we had come to recognise as the Old Ones\u2019 art; and I was persistently reminded of such hybrid things as the ungainly Palmyrene sculptures fashioned in the Roman manner. That others had recently noticed this belt of carving was hinted by the presence of a used torch battery on the floor in front of one of the most characteristic designs."
+      },
+      {
+        "id": 37,
+        "story": "Tnc Text",
+        "file": "tnc_text.xhtml",
+        "local_line": 112,
+        "motif": "carved_relief_sanctum",
+        "confidence": 0.76,
+        "specificity": 1.85,
+        "matched_terms": [
+          "bas-reliefs",
+          "vaults"
+        ],
+        "text": "Reaching down from the passage into the abyss was the head of a steep flight of steps\u2014small numerous steps like those of black passages I had traversed\u2014but after a few feet the glowing vapours concealed everything. Swung back open against the left-hand wall of the passage was a massive door of brass, incredibly thick and decorated with fantastic bas-reliefs, which could if closed shut the whole inner world of light away from the vaults and passages of rock. I looked at the steps, and for the nonce dared not try them. I touched the open brass door, and could not move it. Then I sank prone to the stone floor, my mind aflame with prodigious reflections which not even a death-like exhaustion could banish."
+      }
+    ],
+    "five_fold_star_citadel": [
+      {
+        "id": 1414,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch06.xhtml",
+        "local_line": 18,
+        "motif": "five_fold_star_citadel",
+        "confidence": 0.75,
+        "specificity": 2.67,
+        "matched_terms": [
+          "cyclopean",
+          "five-pointed",
+          "ramps"
+        ],
+        "text": "The building which we had entered was one of great size and elaborateness, and gave us an impressive notion of the architecture of that nameless geologic past. The inner partitions were less massive than the outer walls, but on the lower levels were excellently preserved. Labyrinthine complexity, involving curiously irregular differences in floor levels, characterised the entire arrangement; and we should certainly have been lost at the very outset but for the trail of torn paper left behind us. We decided to explore the more decrepit upper parts first of all, hence climbed aloft in the maze for a distance of some 100 feet, to where the topmost tier of chambers yawned snowily and ruinously open to the polar sky. Ascent was effected over the steep, transversely ribbed stone ramps or inclined planes which everywhere served in lieu of stairs. The rooms we encountered were of all imaginable shapes and proportions, ranging from five-pointed stars to triangles and perfect cubes. It might be safe to say that their general average was about 30 \u00d7 30 feet in floor area, and 20 feet in height; though many larger apartments existed. After thoroughly examining the upper regions and the glacial level we descended story by story into the submerged part, where indeed we soon saw we were in a continuous maze of connected chambers and passages probably leading over unlimited areas outside this particular building. The Cyclopean massiveness and giganticism of everything about us became curiously oppressive; and there was something vaguely but deeply unhuman in all the contours, dimensions, proportions, decorations, and constructional nuances of the blasphemously archaic stonework. We soon realised from what the carvings revealed that this monstrous city was many million years old."
+      },
+      {
+        "id": 1400,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch05.xhtml",
+        "local_line": 63,
+        "motif": "five_fold_star_citadel",
+        "confidence": 1.0,
+        "specificity": 2.61,
+        "matched_terms": [
+          "bas-reliefs",
+          "masonry",
+          "rampart"
+        ],
+        "text": "This rampart, shaped like a star and perhaps 300 feet from point to point, was built of Jurassic sandstone blocks of irregular size, averaging 6 \u00d7 8 feet in surface. There was a row of arched loopholes or windows about four feet wide and five feet high; spaced quite symmetrically along the points of the star and at its inner angles, and with the bottoms about four feet from the glaciated surface. Looking through these, we could see that the masonry was fully five feet thick, that there were no partitions remaining within, and that there were traces of banded carvings or bas-reliefs on the interior walls; facts we had indeed guessed before, when flying low over this rampart and others like it. Though lower parts must have originally existed, all traces of such things were now wholly obscured by the deep layer of ice and snow at this point."
+      },
+      {
+        "id": 1399,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch05.xhtml",
+        "local_line": 60,
+        "motif": "five_fold_star_citadel",
+        "confidence": 0.99,
+        "specificity": 2.0,
+        "matched_terms": [
+          "cyclopean",
+          "five-pointed",
+          "rampart"
+        ],
+        "text": "Walking cautiously downhill over the crusted snow toward the stupendous stone labyrinth that loomed against the opalescent west, we felt almost as keen a sense of imminent marvels as we had felt on approaching the unfathomed mountain pass four hours previously. True, we had become visually familiar with the incredible secret concealed by the barrier peaks; yet the prospect of actually entering primordial walls reared by conscious beings perhaps millions of years ago\u2014before any known race of men could have existed\u2014was none the less awesome and potentially terrible in its implications of cosmic abnormality. Though the thinness of the air at this prodigious altitude made exertion somewhat more difficult than usual; both Danforth and I found ourselves bearing up very well, and felt equal to almost any task which might fall to our lot. It took only a few steps to bring us to a shapeless ruin worn level with the snow, while ten or fifteen rods farther on there was a huge roofless rampart still complete in its gigantic five-pointed outline and rising to an irregular height of ten or eleven feet. For this latter we headed; and when at last we were able actually to touch its weathered Cyclopean blocks, we felt that we had established an unprecedented and almost blasphemous link with forgotten aeons normally closed to our species."
+      },
+      {
+        "id": 1469,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch09.xhtml",
+        "local_line": 21,
+        "motif": "five_fold_star_citadel",
+        "confidence": 1.0,
+        "specificity": 1.82,
+        "matched_terms": [
+          "five-pointed"
+        ],
+        "text": "According to the carvings from which we had made our map, the desired tunnel-mouth could not be much more than a quarter-mile from where we stood; the intervening space shewing solid-looking buildings quite likely to be penetrable still at a sub-glacial level. The opening itself would be in the basement\u2014on the angle nearest the foothills\u2014of a vast five-pointed structure of evidently public and perhaps ceremonial nature, which we tried to identify from our a\u00ebrial survey of the ruins. No such structure came to our minds as we recalled our flight, hence we concluded that its upper parts had been greatly damaged, or that it had been totally shattered in an ice-rift we had noticed. In the latter case the tunnel would probably turn out to be choked, so that we would have to try the next nearest one\u2014the one less than a mile to the north. The intervening river-course prevented our trying any of the more southerly tunnels on this trip; and indeed, if both of the neighbouring ones were choked it was doubtful whether our batteries would warrant an attempt on the next northerly one\u2014about a mile beyond our second choice."
+      },
+      {
+        "id": 1480,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch09.xhtml",
+        "local_line": 54,
+        "motif": "five_fold_star_citadel",
+        "confidence": 0.64,
+        "specificity": 1.62,
+        "matched_terms": [
+          "cylindrical",
+          "five-pointed"
+        ],
+        "text": "A mad Gedney might have made the groups of dots in imitation of those found on the greenish soapstones, just as the dots on those insane five-pointed grave-mounds might have been made; and he might conceivably have prepared rough, hasty sketches\u2014varying in their accuracy or lack of it\u2014which outlined the neighbouring parts of the city and traced the way from a circularly represented place outside our previous route\u2014a place we identified as a great cylindrical tower in the carvings and as a vast circular gulf glimpsed in our a\u00ebrial survey\u2014to the present five-pointed structure and the tunnel-mouth therein. He might, I repeat, have prepared such sketches; for those before us were quite obviously compiled as our own had been from late sculptures somewhere in the glacial labyrinth, though not from the ones which we had seen and used. But what this art-blind bungler could never have done was to execute those sketches in a strange and assured technique perhaps superior, despite haste and carelessness, to any of the decadent carvings from which they were taken\u2014the characteristic and unmistakable technique of the Old Ones themselves in the dead city\u2019s heyday."
+      }
+    ],
+    "conical_curved_pnakotus": [
+      {
+        "id": 1351,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch03.xhtml",
+        "local_line": 42,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 0.87,
+        "specificity": 2.55,
+        "matched_terms": [
+          "cyclopean",
+          "cylindrical",
+          "five-pointed",
+          "masonry",
+          "pyramids",
+          "spires",
+          "terraced",
+          "truncated"
+        ],
+        "text": "The effect was that of a Cyclopean city of no architecture known to man or to human imagination, with vast aggregations of night-black masonry embodying monstrous perversions of geometrical laws and attaining the most grotesque extremes of sinister bizarrerie. There were truncated cones, sometimes terraced or fluted, surmounted by tall cylindrical shafts here and there bulbously enlarged and often capped with tiers of thinnish scalloped discs; and strange, beetling, table-like constructions suggesting piles of multitudinous rectangular slabs or circular plates or five-pointed stars with each one overlapping the one beneath. There were composite cones and pyramids either alone or surmounting cylinders or cubes or flatter truncated cones and pyramids, and occasional needle-like spires in curious clusters of five. All of these febrile structures seemed knit together by tubular bridges crossing from one to the other at various dizzy heights, and the implied scale of the whole was terrifying and oppressive in its sheer giganticism. The general type of mirage was not unlike some of the wilder forms observed and drawn by the Arctic whaler Scoresby in 1820; but at this time and place, with those dark, unknown mountain peaks soaring stupendously ahead, that anomalous elder-world discovery in our minds, and the pall of probable disaster enveloping the greater part of our expedition, we all seemed to find in it a taint of latent malignity and infinitely evil portent."
+      },
+      {
+        "id": 1487,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch09.xhtml",
+        "local_line": 75,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 1.0,
+        "specificity": 2.48,
+        "matched_terms": [
+          "archways",
+          "masonry",
+          "ramp",
+          "spires"
+        ],
+        "text": "As we stepped out into the awesome half-daylight of this monstrous cylinder-bottom\u2014fifty million years old, and without doubt the most primally ancient structure ever to meet our eyes\u2014we saw that the ramp-traversed sides stretched dizzily up to a height of fully sixty feet. This, we recalled from our a\u00ebrial survey, meant an outside glaciation of some forty feet; since the yawning gulf we had seen from the plane had been at the top of an approximately twenty-foot mound of crumbled masonry, somewhat sheltered for three-fourths of its circumference by the massive curving walls of a line of higher ruins. According to the sculptures the original tower had stood in the centre of an immense circular plaza; and had been perhaps 500 or 600 feet high, with tiers of horizontal discs near the top, and a row of needle-like spires along the upper rim. Most of the masonry had obviously toppled outward rather than inward\u2014a fortunate happening, since otherwise the ramp might have been shattered and the whole interior choked. As it was, the ramp shewed sad battering; whilst the choking was such that all the archways at the bottom seemed to have been recently half-cleared."
+      },
+      {
+        "id": 1497,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch10.xhtml",
+        "local_line": 36,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 0.96,
+        "specificity": 2.46,
+        "matched_terms": [
+          "archways",
+          "corridor",
+          "vault"
+        ],
+        "text": "Not long afterward a steep descent in a long, low, doorless, and peculiarly sculptureless corridor led us to believe that we were approaching the tunnel-mouth at last. We had passed two more penguins, and heard others immediately ahead. Then the corridor ended in a prodigious open space which made us gasp involuntarily\u2014a perfect inverted hemisphere, obviously deep underground; fully an hundred feet in diameter and fifty feet high, with low archways opening around all parts of the circumference but one, and that one yawning cavernously with a black arched aperture which broke the symmetry of the vault to a height of nearly fifteen feet. It was the entrance to the great abyss."
+      },
+      {
+        "id": 1389,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch05.xhtml",
+        "local_line": 30,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 0.5,
+        "specificity": 2.41,
+        "matched_terms": [
+          "conical",
+          "five-pointed",
+          "pyramidal",
+          "schist",
+          "terraced"
+        ],
+        "text": "The nameless stone labyrinth consisted, for the most part, of walls from 10 to 150 feet in ice-clear height, and of a thickness varying from five to ten feet. It was composed mostly of prodigious blocks of dark primordial slate, schist, and sandstone\u2014blocks in many cases as large as 4 \u00d7 6 \u00d7 8 feet\u2014though in several places it seemed to be carved out of a solid, uneven bed-rock of pre-Cambrian slate. The buildings were far from equal in size; there being innumerable honeycomb-arrangements of enormous extent as well as smaller separate structures. The general shape of these things tended to be conical, pyramidal, or terraced; though there were many perfect cylinders, perfect cubes, clusters of cubes, and other rectangular forms, and a peculiar sprinkling of angled edifices whose five-pointed ground plan roughly suggested modern fortifications. The builders had made constant and expert use of the principle of the arch, and domes had probably existed in the city\u2019s heyday."
+      },
+      {
+        "id": 1485,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch09.xhtml",
+        "local_line": 69,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 0.8,
+        "specificity": 2.35,
+        "matched_terms": [
+          "archways",
+          "corridor",
+          "megalithic",
+          "vaulted"
+        ],
+        "text": "About 9:30 P.M., while traversing a vaulted corridor whose increasingly glaciated floor seemed somewhat below the ground level and whose roof grew lower as we advanced, we began to see strong daylight ahead and were able to turn off our torch. It appeared that we were coming to the vast circular place, and that our distance from the upper air could not be very great. The corridor ended in an arch surprisingly low for these megalithic ruins, but we could see much through it even before we emerged. Beyond there stretched a prodigious round space\u2014fully 200 feet in diameter\u2014strown with debris and containing many choked archways corresponding to the one we were about to cross. The walls were\u2014in available spaces\u2014boldly sculptured into a spiral band of heroic proportions; and displayed, despite the destructive weathering caused by the openness of the spot, an artistic splendour far beyond anything we had encountered before. The littered floor was quite heavily glaciated, and we fancied that the true bottom lay at a considerably lower depth."
+      },
+      {
+        "id": 1430,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch07.xhtml",
+        "local_line": 21,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 0.94,
+        "specificity": 2.34,
+        "matched_terms": [
+          "bas-reliefs",
+          "corridors",
+          "cylindrical",
+          "pyramid",
+          "spires"
+        ],
+        "text": "With the aid of the shoggoths, whose expansions could be made to lift prodigious weights, the small, low cities under the sea grew to vast and imposing labyrinths of stone not unlike those which later rose on land. Indeed, the highly adaptable Old Ones had lived much on land in other parts of the universe, and probably retained many traditions of land construction. As we studied the architecture of all these sculptured palaeogean cities, including that whose aeon-dead corridors we were even then traversing, we were impressed by a curious coincidence which we have not yet tried to explain, even to ourselves. The tops of the buildings, which in the actual city around us had of course been weathered into shapeless ruins ages ago, were clearly displayed in the bas-reliefs; and shewed vast clusters of needle-like spires, delicate finials on certain cone and pyramid apexes, and tiers of thin, horizontal scalloped discs capping cylindrical shafts. This was exactly what we had seen in that monstrous and portentous mirage, cast by a dead city whence such skyline features had been absent for thousands and tens of thousands of years, which loomed on our ignorant eyes across the unfathomed mountains of madness as we first approached poor Lake\u2019s ill-fated camp."
+      },
+      {
+        "id": 1116,
+        "story": "The Shadow Out of Time",
+        "file": "shadow_time_ch02.xhtml",
+        "local_line": 51,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 0.77,
+        "specificity": 2.26,
+        "matched_terms": [
+          "masonry",
+          "megalithic",
+          "octagonal",
+          "pedestals",
+          "vaulted"
+        ],
+        "text": "The glimpses themselves were at first merely strange rather than horrible. I would seem to be in an enormous vaulted chamber whose lofty stone groinings were well-nigh lost in the shadows overhead. In whatever time or place the scene might be, the principle of the arch was known as fully and used as extensively as by the Romans. There were colossal round windows and high arched doors, and pedestals or tables each as tall as the height of an ordinary room. Vast shelves of dark wood lined the walls, holding what seemed to be volumes of immense size with strange hieroglyphs on their backs. The exposed stonework held curious carvings, always in curvilinear mathematical designs, and there were chiselled inscriptions in the same characters that the huge books bore. The dark granite masonry was of a monstrous megalithic type, with lines of convex-topped blocks fitting the concave-bottomed courses which rested upon them. There were no chairs, but the tops of the vast pedestals were littered with books, papers, and what seemed to be writing materials\u2014oddly figured jars of a purplish metal, and rods with stained tips. Tall as the pedestals were, I seemed at times able to view them from above. On some of them were great globes of luminous crystal serving as lamps, and inexplicable machines formed of vitreous tubes and metal rods. The windows were glazed, and latticed with stout-looking bars. Though I dared not approach and peer out them, I could see from where I was the waving tops of singular fern-like growths. The floor was of massive octagonal flagstones, while rugs and hangings were entirely lacking."
+      },
+      {
+        "id": 1211,
+        "story": "The Shadow Out of Time",
+        "file": "shadow_time_ch06.xhtml",
+        "local_line": 54,
+        "motif": "conical_curved_pnakotus",
+        "confidence": 0.94,
+        "specificity": 2.14,
+        "matched_terms": [
+          "corridor",
+          "cyclopean",
+          "masonry",
+          "octagonal",
+          "vaulted"
+        ],
+        "text": "Mounting at a low place, I clambered laboriously over the heap; here and there clearing away the sand with my fingers, and constantly striving to interpret varieties of size, shape, and style, and relationships of design. After a while I could vaguely guess at the nature of the bygone structure, and at the designs which had once stretched over the vast surfaces of the primal masonry. The perfect identity of the whole with some of my dream-glimpses appalled and unnerved me. This was once a Cyclopean corridor thirty feet tall, paved with octagonal blocks and solidly vaulted overhead. There would have been rooms opening off on the right, and at the farther end one of those strange inclined planes would have wound down to still lower depths."
+      }
+    ],
+    "cyclopean_bridges_terrace": [
+      {
+        "id": 1409,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch05.xhtml",
+        "local_line": 90,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 0.99,
+        "specificity": 2.46,
+        "matched_terms": [
+          "archway",
+          "archways",
+          "terraces"
+        ],
+        "text": "Finally, though, we did encounter exactly the opening we wished; an archway about six feet wide and ten feet high, marking the former end of an a\u00ebrial bridge which had spanned an alley about five feet above the present level of glaciation. These archways, of course, were flush with upper-story floors; and in this case one of the floors still existed. The building thus accessible was a series of rectangular terraces on our left facing westward. That across the alley, where the other archway yawned, was a decrepit cylinder with no windows and with a curious bulge about ten feet above the aperture. It was totally dark inside, and the archway seemed to open on a well of illimitable emptiness."
+      },
+      {
+        "id": 2391,
+        "story": "Dream Quest Text",
+        "file": "dream_quest_text.xhtml",
+        "local_line": 401,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 0.6,
+        "specificity": 2.26,
+        "matched_terms": [
+          "basalt",
+          "minarets",
+          "pyramids",
+          "spires",
+          "terraced"
+        ],
+        "text": "Two mornings after that there loomed far ahead and to the east a line of great grey peaks whose tops were lost in the changeless clouds of that twilight world. And at the sight of them the sailors sang glad songs, and some knelt down on the deck to pray; so that Carter knew they were come to the land of Inganok and would soon be moored to the basalt quays of the great town bearing that land\u2019s name. Toward noon a dark coast-line appeared, and before three o\u2019clock there stood out against the north the bulbous domes and fantastic spires of the onyx city. Rare and curious did that archaic city rise above its walls and quays, all of delicate black with scrolls, flutings, and arabesques of inlaid gold. Tall and many-windowed were the houses, and carved on every side with flowers and patterns whose dark symmetries dazzled the eye with a beauty more poignant than light. Some ended in swelling domes that tapered to a point, others in terraced pyramids whereon rose clustered minarets displaying every phase of strangeness and imagination. The walls were low, and pierced by frequent gates, each under a great arch rising high above the general level and capped by the head of a god chiselled with that same skill displayed in the monstrous face on distant Ngranek. On a hill in the centre rose a sixteen-angled tower greater than all the rest and bearing a high pinnacled belfry resting on a flattened dome. This, the seamen said, was the Temple of the Elder Ones, and was ruled by an old high-priest sad with inner secrets."
+      },
+      {
+        "id": 1118,
+        "story": "The Shadow Out of Time",
+        "file": "shadow_time_ch02.xhtml",
+        "local_line": 57,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 0.71,
+        "specificity": 2.2,
+        "matched_terms": [
+          "masonry",
+          "parapet",
+          "parapets",
+          "terraces"
+        ],
+        "text": "Still later my dreams included vistas from the great round windows, and from the titanic flat roof, with its curious gardens, wide barren area, and high, scalloped parapet of stone, to which the topmost of the inclined planes led. There were almost endless leagues of giant buildings, each in its garden, and ranged along paved roads fully two hundred feet wide. They differed greatly in aspect, but few were less than five hundred feet square or a thousand feet high. Many seemed so limitless that they must have had a frontage of several thousand feet, while some shot up to mountainous altitudes in the grey, steamy heavens. They seemed to be mainly of stone or concrete, and most of them embodied the oddly curvilinear type of masonry noticeable in the building that held me. Roofs were flat and garden-covered, and tended to have scalloped parapets. Sometimes there were terraces and higher levels, and wide cleared spaces amidst the gardens. The great roads held hints of motion, but in the earlier visions I could not resolve this impression into details."
+      },
+      {
+        "id": 2398,
+        "story": "Dream Quest Text",
+        "file": "dream_quest_text.xhtml",
+        "local_line": 422,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 0.96,
+        "specificity": 2.11,
+        "matched_terms": [
+          "bas-reliefs",
+          "basalt",
+          "buttresses",
+          "colonnaded",
+          "columns",
+          "pedestalled",
+          "terraces"
+        ],
+        "text": "The ways to the onyx palace are steep and narrow, all but that broad curving one where the king and his companions ride on yaks or in yak-drawn chariots. Carter and his guide climbed up an alley that was all steps, between inlaid walls bearing strange signs in gold, and under balconies and oriels whence sometimes floated soft strains of music or breaths of exotic fragrance. Always ahead loomed those titan walls, mighty buttresses, and clustered and bulbous domes for which the Veiled King\u2019s palace is famous; and at length they passed under a great black arch and emerged in the gardens of the monarch\u2019s pleasure. There Carter paused in faintness at so much of beauty; for the onyx terraces and colonnaded walks, the gay parterres and delicate flowering trees espaliered to golden lattices, the brazen urns and tripods with cunning bas-reliefs, the pedestalled and almost breathing statues of veined black marble, the basalt-bottomed lagoons and tiled fountains with luminous fish, the tiny temples of iridescent singing birds atop carven columns, the marvellous scrollwork of the great bronze gates, and the blossoming vines trained along every inch of the polished walls all joined to form a sight whose loveliness was beyond reality, and half-fabulous even in the land of dream. There it shimmered like a vision under that grey twilight sky, with the domed and fretted magnificence of the palace ahead, and the fantastic silhouette of the distant impassable peaks on the right. And ever the small birds and the fountains sang, while the perfume of rare blossoms spread like a veil over that incredible garden. No other human presence was there, and Carter was glad it was so. Then they turned and descended again the onyx alley of steps, for the palace itself no visitor may enter; and it is not well to look too long and steadily at the great central dome, since it is said to house the archaic father of all the rumoured shantak-birds, and to send out queer dreams to the curious."
+      },
+      {
+        "id": 1403,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch05.xhtml",
+        "local_line": 72,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 0.52,
+        "specificity": 2.07,
+        "matched_terms": [
+          "columns",
+          "five-pointed",
+          "terraces"
+        ],
+        "text": "Even the pictures illustrate only one or two phases of its infinite bizarrerie, endless variety, preternatural massiveness, and utterly alien exoticism. There were geometrical forms for which an Euclid could scarcely find a name\u2014cones of all degrees of irregularity and truncation; terraces of every sort of provocative disproportion; shafts with odd bulbous enlargements; broken columns in curious groups; and five-pointed or five-ridged arrangements of mad grotesqueness. As we drew nearer we could see beneath certain transparent parts of the ice-sheet, and detect some of the tubular stone bridges that connected the crazily sprinkled structures at various heights. Of orderly streets there seemed to be none, the only broad open swath being a mile to the left, where the ancient river had doubtless flowed through the town into the mountains."
+      },
+      {
+        "id": 2313,
+        "story": "Dream Quest Text",
+        "file": "dream_quest_text.xhtml",
+        "local_line": 167,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 1.0,
+        "specificity": 2.01,
+        "matched_terms": [
+          "porphyry",
+          "terraces"
+        ],
+        "text": "The next day they spoke with a ship with violet sails bound for Zar, in the land of forgotten dreams, with bulbs of strange coloured lilies for cargo. And on the evening of the eleventh day they came in sight of the isle of Oriab, with Ngranek rising jagged and snow-crowned in the distance. Oriab is a very great isle, and its port of Baharna a mighty city. The wharves of Baharna are of porphyry, and the city rises in great stone terraces behind them, having streets of steps that are frequently arched over by buildings and the bridges between buildings. There is a great canal which goes under the whole city in a tunnel with granite gates and leads to the inland lake of Yath, on whose farther shore are the vast clay-brick ruins of a primal city whose name is not remembered. As the ship drew into the harbour at evening the twin beacons Thon and Thal gleamed a welcome, and in all the million windows of Baharna\u2019s terraces mellow lights peeped out quietly and gradually as the stars peep out overhead in the dusk, till that steep and climbing seaport became a glittering constellation hung between the stars of heaven and the reflections of those stars in the still harbour."
+      },
+      {
+        "id": 2366,
+        "story": "Dream Quest Text",
+        "file": "dream_quest_text.xhtml",
+        "local_line": 326,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 0.87,
+        "specificity": 2.01,
+        "matched_terms": [
+          "cryptical",
+          "terraces"
+        ],
+        "text": "By noon Carter reached the jasper terraces of Kiran which slope down to the river\u2019s edge and bear that temple of loveliness wherein the King of Ilek-Vad comes from his far realm on the twilight sea once a year in a golden palanquin to pray to the god of Oukranos, who sang to him in youth when he dwelt in a cottage by its banks. All of jasper is that temple, and covering an acre of ground with its walls and courts, its seven pinnacled towers, and its inner shrine where the river enters through hidden channels and the god sings softly in the night. Many times the moon hears strange music as it shines on those courts and terraces and pinnacles, but whether that music be the song of the god or the chant of the cryptical priests, none but the King of Ilek-Vad may say; for only he has entered the temple or seen the priests. Now, in the drowsiness of day, that carven and delicate fane was silent, and Carter heard only the murmur of the great stream and the hum of the birds and bees as he walked onward under an enchanted sun."
+      },
+      {
+        "id": 2368,
+        "story": "Dream Quest Text",
+        "file": "dream_quest_text.xhtml",
+        "local_line": 332,
+        "motif": "cyclopean_bridges_terrace",
+        "confidence": 0.45,
+        "specificity": 2.01,
+        "matched_terms": [
+          "spires",
+          "turrets"
+        ],
+        "text": "Toward evening he mounted a low grassy rise and saw before him flaming in the sunset the thousand gilded spires of Thran. Lofty beyond belief are the alabaster walls of that incredible city, sloping inward toward the top and wrought in one solid piece by what means no man knows, for they are more ancient than memory. Yet lofty as they are with their hundred gates and two hundred turrets, the clustered towers within, all white beneath their golden spires, are loftier still; so that men on the plain around see them soaring into the sky, sometimes shining clear, sometimes caught at the top in tangles of cloud and mist, and sometimes clouded lower down with their utmost pinnacles blazing free above the vapours. And where Thran\u2019s gates open on the river are great wharves of marble, with ornate galleons of fragrant cedar and calamander riding gently at anchor, and strange bearded sailors sitting on casks and bales with the hieroglyphs of far places. Landward beyond the walls lies the farm country, where small white cottages dream between little hills, and narrow roads with many stone bridges wind gracefully among streams and gardens."
+      }
+    ],
+    "non_euclidean_rlyeh": [
+      {
+        "id": 740,
+        "story": "Haunter Dark Text",
+        "file": "haunter_dark_text.xhtml",
+        "local_line": 98,
+        "motif": "non_euclidean_rlyeh",
+        "confidence": 0.3,
+        "specificity": 2.41,
+        "matched_terms": [
+          "cryptic",
+          "megaliths",
+          "pillar"
+        ],
+        "text": "The room, about fifteen feet square, was faintly lighted by four lancet windows, one on each side, which were glazed within their screening of decayed louver-boards. These had been further fitted with tight, opaque screens, but the latter were now largely rotted away. In the centre of the dust-laden floor rose a curiously angled stone pillar some four feet in height and two in average diameter, covered on each side with bizarre, crudely incised, and wholly unrecognisable hieroglyphs. On this pillar rested a metal box of peculiarly asymmetrical form; its hinged lid thrown back, and its interior holding what looked beneath the decade-deep dust to be an egg-shaped or irregularly spherical object some four inches through. Around the pillar in a rough circle were seven high-backed Gothic chairs still largely intact, while behind them, ranging along the dark-panelled walls, were seven colossal images of crumbling, black-painted plaster, resembling more than anything else the cryptic carven megaliths of mysterious Easter Island. In one corner of the cobwebbed chamber a ladder was built into the wall, leading up to the closed trap-door of the windowless steeple above."
+      },
+      {
+        "id": 225,
+        "story": "The Call of Cthulhu",
+        "file": "tcoc_ch03.xhtml",
+        "local_line": 96,
+        "motif": "non_euclidean_rlyeh",
+        "confidence": 0.81,
+        "specificity": 1.76,
+        "matched_terms": [
+          "bas-relief",
+          "lintel",
+          "monolith"
+        ],
+        "text": "It was Rodriguez the Portuguese who climbed up the foot of the monolith and shouted of what he had found. The rest followed him, and looked curiously at the immense carved door with the now familiar squid-dragon bas-relief. It was, Johansen said, like a great barn-door; and they all felt that it was a door because of the ornate lintel, threshold, and jambs around it, though they could not decide whether it lay flat like a trap-door or slantwise like an outside cellar-door. As Wilcox would have said, the geometry of the place was all wrong. One could not be sure that the sea and the ground were horizontal, hence the relative position of everything else seemed phantasmally variable."
+      },
+      {
+        "id": 1386,
+        "story": "At the Mountains of Madness",
+        "file": "mountain_mad_ch05.xhtml",
+        "local_line": 21,
+        "motif": "non_euclidean_rlyeh",
+        "confidence": 0.78,
+        "specificity": 1.5,
+        "matched_terms": [
+          "cyclopean"
+        ],
+        "text": "Yet now the sway of reason seemed irrefutably shaken, for this Cyclopean maze of squared, curved, and angled blocks had features which cut off all comfortable refuge. It was, very clearly, the blasphemous city of the mirage in stark, objective, and ineluctable reality. That damnable portent had had a material basis after all\u2014there had been some horizontal stratum of ice-dust in the upper air, and this shocking stone survival had projected its image across the mountains according to the simple laws of reflection. Of course the phantom had been twisted and exaggerated, and had contained things which the real source did not contain; yet now, as we saw that real source, we thought it even more hideous and menacing than its distant image."
+      }
+    ]
+  },
+  "all_architectural_passages": [
+    {
+      "id": 1417,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch06.xhtml",
+      "local_line": 27,
+      "motif": "carved_relief_sanctum",
+      "confidence": 1.0,
+      "specificity": 2.8,
+      "matched_terms": [
+        "cartouches"
+      ],
+      "text": "The arabesque tracery consisted altogether of depressed lines whose depth on unweathered walls varied from one to two inches. When cartouches with dot-groups appeared\u2014evidently as inscriptions in some unknown and primordial language and alphabet\u2014the depression of the smooth surface was perhaps an inch and a half, and of the dots perhaps a half-inch more. The pictorial bands were in counter-sunk low relief, their background being depressed about two inches from the original wall surface. In some specimens marks of a former colouration could be detected, though for the most part the untold aeons had disintegrated and banished any pigments which may have been applied. The more one studied the marvellous technique the more one admired the things. Beneath their strict conventionalisation one could grasp the minute and accurate observation and graphic skill of the artists; and indeed, the very conventions themselves served to symbolise and accentuate the real essence or vital differentiation of every object delineated. We felt, too, that besides these recognisable excellences there were others lurking beyond the reach of our perceptions. Certain touches here and there gave vague hints of latent symbols and stimuli which another mental and emotional background, and a fuller or different sensory equipment, might have made of profound and poignant significance to us."
+    },
+    {
+      "id": 1414,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch06.xhtml",
+      "local_line": 18,
+      "motif": "five_fold_star_citadel",
+      "confidence": 0.75,
+      "specificity": 2.67,
+      "matched_terms": [
+        "cyclopean",
+        "five-pointed",
+        "ramps"
+      ],
+      "text": "The building which we had entered was one of great size and elaborateness, and gave us an impressive notion of the architecture of that nameless geologic past. The inner partitions were less massive than the outer walls, but on the lower levels were excellently preserved. Labyrinthine complexity, involving curiously irregular differences in floor levels, characterised the entire arrangement; and we should certainly have been lost at the very outset but for the trail of torn paper left behind us. We decided to explore the more decrepit upper parts first of all, hence climbed aloft in the maze for a distance of some 100 feet, to where the topmost tier of chambers yawned snowily and ruinously open to the polar sky. Ascent was effected over the steep, transversely ribbed stone ramps or inclined planes which everywhere served in lieu of stairs. The rooms we encountered were of all imaginable shapes and proportions, ranging from five-pointed stars to triangles and perfect cubes. It might be safe to say that their general average was about 30 \u00d7 30 feet in floor area, and 20 feet in height; though many larger apartments existed. After thoroughly examining the upper regions and the glacial level we descended story by story into the submerged part, where indeed we soon saw we were in a continuous maze of connected chambers and passages probably leading over unlimited areas outside this particular building. The Cyclopean massiveness and giganticism of everything about us became curiously oppressive; and there was something vaguely but deeply unhuman in all the contours, dimensions, proportions, decorations, and constructional nuances of the blasphemously archaic stonework. We soon realised from what the carvings revealed that this monstrous city was many million years old."
+    },
+    {
+      "id": 1400,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 63,
+      "motif": "five_fold_star_citadel",
+      "confidence": 1.0,
+      "specificity": 2.61,
+      "matched_terms": [
+        "bas-reliefs",
+        "masonry",
+        "rampart"
+      ],
+      "text": "This rampart, shaped like a star and perhaps 300 feet from point to point, was built of Jurassic sandstone blocks of irregular size, averaging 6 \u00d7 8 feet in surface. There was a row of arched loopholes or windows about four feet wide and five feet high; spaced quite symmetrically along the points of the star and at its inner angles, and with the bottoms about four feet from the glaciated surface. Looking through these, we could see that the masonry was fully five feet thick, that there were no partitions remaining within, and that there were traces of banded carvings or bas-reliefs on the interior walls; facts we had indeed guessed before, when flying low over this rampart and others like it. Though lower parts must have originally existed, all traces of such things were now wholly obscured by the deep layer of ice and snow at this point."
+    },
+    {
+      "id": 1351,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch03.xhtml",
+      "local_line": 42,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.87,
+      "specificity": 2.55,
+      "matched_terms": [
+        "cyclopean",
+        "cylindrical",
+        "five-pointed",
+        "masonry",
+        "pyramids",
+        "spires",
+        "terraced",
+        "truncated"
+      ],
+      "text": "The effect was that of a Cyclopean city of no architecture known to man or to human imagination, with vast aggregations of night-black masonry embodying monstrous perversions of geometrical laws and attaining the most grotesque extremes of sinister bizarrerie. There were truncated cones, sometimes terraced or fluted, surmounted by tall cylindrical shafts here and there bulbously enlarged and often capped with tiers of thinnish scalloped discs; and strange, beetling, table-like constructions suggesting piles of multitudinous rectangular slabs or circular plates or five-pointed stars with each one overlapping the one beneath. There were composite cones and pyramids either alone or surmounting cylinders or cubes or flatter truncated cones and pyramids, and occasional needle-like spires in curious clusters of five. All of these febrile structures seemed knit together by tubular bridges crossing from one to the other at various dizzy heights, and the implied scale of the whole was terrifying and oppressive in its sheer giganticism. The general type of mirage was not unlike some of the wilder forms observed and drawn by the Arctic whaler Scoresby in 1820; but at this time and place, with those dark, unknown mountain peaks soaring stupendously ahead, that anomalous elder-world discovery in our minds, and the pall of probable disaster enveloping the greater part of our expedition, we all seemed to find in it a taint of latent malignity and infinitely evil portent."
+    },
+    {
+      "id": 1415,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch06.xhtml",
+      "local_line": 21,
+      "motif": "carved_relief_sanctum",
+      "confidence": 1.0,
+      "specificity": 2.53,
+      "matched_terms": [
+        "cartouches"
+      ],
+      "text": "We cannot yet explain the engineering principles used in the anomalous balancing and adjustment of the vast rock masses, though the function of the arch was clearly much relied on. The rooms we visited were wholly bare of all portable contents, a circumstance which sustained our belief in the city\u2019s deliberate desertion. The prime decorative feature was the almost universal system of mural sculpture; which tended to run in continuous horizontal bands three feet wide and arranged from floor to ceiling in alternation with bands of equal width given over to geometrical arabesques. There were exceptions to this rule of arrangement, but its preponderance was overwhelming. Often, however, a series of smooth cartouches containing oddly patterned groups of dots would be sunk along one of the arabesque bands."
+    },
+    {
+      "id": 1487,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch09.xhtml",
+      "local_line": 75,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 1.0,
+      "specificity": 2.48,
+      "matched_terms": [
+        "archways",
+        "masonry",
+        "ramp",
+        "spires"
+      ],
+      "text": "As we stepped out into the awesome half-daylight of this monstrous cylinder-bottom\u2014fifty million years old, and without doubt the most primally ancient structure ever to meet our eyes\u2014we saw that the ramp-traversed sides stretched dizzily up to a height of fully sixty feet. This, we recalled from our a\u00ebrial survey, meant an outside glaciation of some forty feet; since the yawning gulf we had seen from the plane had been at the top of an approximately twenty-foot mound of crumbled masonry, somewhat sheltered for three-fourths of its circumference by the massive curving walls of a line of higher ruins. According to the sculptures the original tower had stood in the centre of an immense circular plaza; and had been perhaps 500 or 600 feet high, with tiers of horizontal discs near the top, and a row of needle-like spires along the upper rim. Most of the masonry had obviously toppled outward rather than inward\u2014a fortunate happening, since otherwise the ramp might have been shattered and the whole interior choked. As it was, the ramp shewed sad battering; whilst the choking was such that all the archways at the bottom seemed to have been recently half-cleared."
+    },
+    {
+      "id": 1409,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 90,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.99,
+      "specificity": 2.46,
+      "matched_terms": [
+        "archway",
+        "archways",
+        "terraces"
+      ],
+      "text": "Finally, though, we did encounter exactly the opening we wished; an archway about six feet wide and ten feet high, marking the former end of an a\u00ebrial bridge which had spanned an alley about five feet above the present level of glaciation. These archways, of course, were flush with upper-story floors; and in this case one of the floors still existed. The building thus accessible was a series of rectangular terraces on our left facing westward. That across the alley, where the other archway yawned, was a decrepit cylinder with no windows and with a curious bulge about ten feet above the aperture. It was totally dark inside, and the archway seemed to open on a well of illimitable emptiness."
+    },
+    {
+      "id": 1497,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch10.xhtml",
+      "local_line": 36,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.96,
+      "specificity": 2.46,
+      "matched_terms": [
+        "archways",
+        "corridor",
+        "vault"
+      ],
+      "text": "Not long afterward a steep descent in a long, low, doorless, and peculiarly sculptureless corridor led us to believe that we were approaching the tunnel-mouth at last. We had passed two more penguins, and heard others immediately ahead. Then the corridor ended in a prodigious open space which made us gasp involuntarily\u2014a perfect inverted hemisphere, obviously deep underground; fully an hundred feet in diameter and fifty feet high, with low archways opening around all parts of the circumference but one, and that one yawning cavernously with a black arched aperture which broke the symmetry of the vault to a height of nearly fifteen feet. It was the entrance to the great abyss."
+    },
+    {
+      "id": 1389,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 30,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.5,
+      "specificity": 2.41,
+      "matched_terms": [
+        "conical",
+        "five-pointed",
+        "pyramidal",
+        "schist",
+        "terraced"
+      ],
+      "text": "The nameless stone labyrinth consisted, for the most part, of walls from 10 to 150 feet in ice-clear height, and of a thickness varying from five to ten feet. It was composed mostly of prodigious blocks of dark primordial slate, schist, and sandstone\u2014blocks in many cases as large as 4 \u00d7 6 \u00d7 8 feet\u2014though in several places it seemed to be carved out of a solid, uneven bed-rock of pre-Cambrian slate. The buildings were far from equal in size; there being innumerable honeycomb-arrangements of enormous extent as well as smaller separate structures. The general shape of these things tended to be conical, pyramidal, or terraced; though there were many perfect cylinders, perfect cubes, clusters of cubes, and other rectangular forms, and a peculiar sprinkling of angled edifices whose five-pointed ground plan roughly suggested modern fortifications. The builders had made constant and expert use of the principle of the arch, and domes had probably existed in the city\u2019s heyday."
+    },
+    {
+      "id": 740,
+      "story": "Haunter Dark Text",
+      "file": "haunter_dark_text.xhtml",
+      "local_line": 98,
+      "motif": "non_euclidean_rlyeh",
+      "confidence": 0.3,
+      "specificity": 2.41,
+      "matched_terms": [
+        "cryptic",
+        "megaliths",
+        "pillar"
+      ],
+      "text": "The room, about fifteen feet square, was faintly lighted by four lancet windows, one on each side, which were glazed within their screening of decayed louver-boards. These had been further fitted with tight, opaque screens, but the latter were now largely rotted away. In the centre of the dust-laden floor rose a curiously angled stone pillar some four feet in height and two in average diameter, covered on each side with bizarre, crudely incised, and wholly unrecognisable hieroglyphs. On this pillar rested a metal box of peculiarly asymmetrical form; its hinged lid thrown back, and its interior holding what looked beneath the decade-deep dust to be an egg-shaped or irregularly spherical object some four inches through. Around the pillar in a rough circle were seven high-backed Gothic chairs still largely intact, while behind them, ranging along the dark-panelled walls, were seven colossal images of crumbling, black-painted plaster, resembling more than anything else the cryptic carven megaliths of mysterious Easter Island. In one corner of the cobwebbed chamber a ladder was built into the wall, leading up to the closed trap-door of the windowless steeple above."
+    },
+    {
+      "id": 1485,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch09.xhtml",
+      "local_line": 69,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.8,
+      "specificity": 2.35,
+      "matched_terms": [
+        "archways",
+        "corridor",
+        "megalithic",
+        "vaulted"
+      ],
+      "text": "About 9:30 P.M., while traversing a vaulted corridor whose increasingly glaciated floor seemed somewhat below the ground level and whose roof grew lower as we advanced, we began to see strong daylight ahead and were able to turn off our torch. It appeared that we were coming to the vast circular place, and that our distance from the upper air could not be very great. The corridor ended in an arch surprisingly low for these megalithic ruins, but we could see much through it even before we emerged. Beyond there stretched a prodigious round space\u2014fully 200 feet in diameter\u2014strown with debris and containing many choked archways corresponding to the one we were about to cross. The walls were\u2014in available spaces\u2014boldly sculptured into a spiral band of heroic proportions; and displayed, despite the destructive weathering caused by the openness of the spot, an artistic splendour far beyond anything we had encountered before. The littered floor was quite heavily glaciated, and we fancied that the true bottom lay at a considerably lower depth."
+    },
+    {
+      "id": 1430,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch07.xhtml",
+      "local_line": 21,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.94,
+      "specificity": 2.34,
+      "matched_terms": [
+        "bas-reliefs",
+        "corridors",
+        "cylindrical",
+        "pyramid",
+        "spires"
+      ],
+      "text": "With the aid of the shoggoths, whose expansions could be made to lift prodigious weights, the small, low cities under the sea grew to vast and imposing labyrinths of stone not unlike those which later rose on land. Indeed, the highly adaptable Old Ones had lived much on land in other parts of the universe, and probably retained many traditions of land construction. As we studied the architecture of all these sculptured palaeogean cities, including that whose aeon-dead corridors we were even then traversing, we were impressed by a curious coincidence which we have not yet tried to explain, even to ourselves. The tops of the buildings, which in the actual city around us had of course been weathered into shapeless ruins ages ago, were clearly displayed in the bas-reliefs; and shewed vast clusters of needle-like spires, delicate finials on certain cone and pyramid apexes, and tiers of thin, horizontal scalloped discs capping cylindrical shafts. This was exactly what we had seen in that monstrous and portentous mirage, cast by a dead city whence such skyline features had been absent for thousands and tens of thousands of years, which loomed on our ignorant eyes across the unfathomed mountains of madness as we first approached poor Lake\u2019s ill-fated camp."
+    },
+    {
+      "id": 1499,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch10.xhtml",
+      "local_line": 42,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.41,
+      "specificity": 2.28,
+      "matched_terms": [
+        "cartouches",
+        "galleries",
+        "masonry",
+        "megalithic"
+      ],
+      "text": "Entering the tunnel, we saw that its outline was\u2014at least at the start\u2014about fifteen feet each way; sides, floor, and arched roof composed of the usual megalithic masonry. The sides were sparsely decorated with cartouches of conventional designs in a late, decadent style; and all the construction and carving were marvellously well preserved. The floor was quite clear, except for a slight detritus bearing outgoing penguin tracks and the inward tracks of those others. The farther one advanced, the warmer it became; so that we were soon unbuttoning our heavy garments. We wondered whether there were any actually igneous manifestations below, and whether the waters of that sunless sea were hot. After a short distance the masonry gave place to solid rock, though the tunnel kept the same proportions and presented the same aspect of carved regularity. Occasionally its varying grade became so steep that grooves were cut in the floor. Several times we noted the mouths of small lateral galleries not recorded in our diagrams; none of them such as to complicate the problem of our return, and all of them welcome as possible refuges in case we met unwelcome entities on their way back from the abyss. The nameless scent of such things was very distinct. Doubtless it was suicidally foolish to venture into that tunnel under the known conditions, but the lure of the unplumbed is stronger in certain persons than most suspect\u2014indeed, it was just such a lure which had brought us to this unearthly polar waste in the first place. We saw several penguins as we passed along, and speculated on the distance we would have to traverse. The carvings had led us to expect a steep downhill walk of about a mile to the abyss, but our previous wanderings had shewn us that matters of scale were not wholly to be depended on."
+    },
+    {
+      "id": 1116,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch02.xhtml",
+      "local_line": 51,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.77,
+      "specificity": 2.26,
+      "matched_terms": [
+        "masonry",
+        "megalithic",
+        "octagonal",
+        "pedestals",
+        "vaulted"
+      ],
+      "text": "The glimpses themselves were at first merely strange rather than horrible. I would seem to be in an enormous vaulted chamber whose lofty stone groinings were well-nigh lost in the shadows overhead. In whatever time or place the scene might be, the principle of the arch was known as fully and used as extensively as by the Romans. There were colossal round windows and high arched doors, and pedestals or tables each as tall as the height of an ordinary room. Vast shelves of dark wood lined the walls, holding what seemed to be volumes of immense size with strange hieroglyphs on their backs. The exposed stonework held curious carvings, always in curvilinear mathematical designs, and there were chiselled inscriptions in the same characters that the huge books bore. The dark granite masonry was of a monstrous megalithic type, with lines of convex-topped blocks fitting the concave-bottomed courses which rested upon them. There were no chairs, but the tops of the vast pedestals were littered with books, papers, and what seemed to be writing materials\u2014oddly figured jars of a purplish metal, and rods with stained tips. Tall as the pedestals were, I seemed at times able to view them from above. On some of them were great globes of luminous crystal serving as lamps, and inexplicable machines formed of vitreous tubes and metal rods. The windows were glazed, and latticed with stout-looking bars. Though I dared not approach and peer out them, I could see from where I was the waving tops of singular fern-like growths. The floor was of massive octagonal flagstones, while rugs and hangings were entirely lacking."
+    },
+    {
+      "id": 2391,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 401,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.6,
+      "specificity": 2.26,
+      "matched_terms": [
+        "basalt",
+        "minarets",
+        "pyramids",
+        "spires",
+        "terraced"
+      ],
+      "text": "Two mornings after that there loomed far ahead and to the east a line of great grey peaks whose tops were lost in the changeless clouds of that twilight world. And at the sight of them the sailors sang glad songs, and some knelt down on the deck to pray; so that Carter knew they were come to the land of Inganok and would soon be moored to the basalt quays of the great town bearing that land\u2019s name. Toward noon a dark coast-line appeared, and before three o\u2019clock there stood out against the north the bulbous domes and fantastic spires of the onyx city. Rare and curious did that archaic city rise above its walls and quays, all of delicate black with scrolls, flutings, and arabesques of inlaid gold. Tall and many-windowed were the houses, and carved on every side with flowers and patterns whose dark symmetries dazzled the eye with a beauty more poignant than light. Some ended in swelling domes that tapered to a point, others in terraced pyramids whereon rose clustered minarets displaying every phase of strangeness and imagination. The walls were low, and pierced by frequent gates, each under a great arch rising high above the general level and capped by the head of a god chiselled with that same skill displayed in the monstrous face on distant Ngranek. On a hill in the centre rose a sixteen-angled tower greater than all the rest and bearing a high pinnacled belfry resting on a flattened dome. This, the seamen said, was the Temple of the Elder Ones, and was ruled by an old high-priest sad with inner secrets."
+    },
+    {
+      "id": 1118,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch02.xhtml",
+      "local_line": 57,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.71,
+      "specificity": 2.2,
+      "matched_terms": [
+        "masonry",
+        "parapet",
+        "parapets",
+        "terraces"
+      ],
+      "text": "Still later my dreams included vistas from the great round windows, and from the titanic flat roof, with its curious gardens, wide barren area, and high, scalloped parapet of stone, to which the topmost of the inclined planes led. There were almost endless leagues of giant buildings, each in its garden, and ranged along paved roads fully two hundred feet wide. They differed greatly in aspect, but few were less than five hundred feet square or a thousand feet high. Many seemed so limitless that they must have had a frontage of several thousand feet, while some shot up to mountainous altitudes in the grey, steamy heavens. They seemed to be mainly of stone or concrete, and most of them embodied the oddly curvilinear type of masonry noticeable in the building that held me. Roofs were flat and garden-covered, and tended to have scalloped parapets. Sometimes there were terraces and higher levels, and wide cleared spaces amidst the gardens. The great roads held hints of motion, but in the earlier visions I could not resolve this impression into details."
+    },
+    {
+      "id": 1211,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch06.xhtml",
+      "local_line": 54,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.94,
+      "specificity": 2.14,
+      "matched_terms": [
+        "corridor",
+        "cyclopean",
+        "masonry",
+        "octagonal",
+        "vaulted"
+      ],
+      "text": "Mounting at a low place, I clambered laboriously over the heap; here and there clearing away the sand with my fingers, and constantly striving to interpret varieties of size, shape, and style, and relationships of design. After a while I could vaguely guess at the nature of the bygone structure, and at the designs which had once stretched over the vast surfaces of the primal masonry. The perfect identity of the whole with some of my dream-glimpses appalled and unnerved me. This was once a Cyclopean corridor thirty feet tall, paved with octagonal blocks and solidly vaulted overhead. There would have been rooms opening off on the right, and at the farther end one of those strange inclined planes would have wound down to still lower depths."
+    },
+    {
+      "id": 2432,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 524,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.8,
+      "specificity": 2.14,
+      "matched_terms": [
+        "bas-reliefs",
+        "crypts",
+        "cyclopean",
+        "pedestals"
+      ],
+      "text": "So Carter began another silent crawl through the ruins, edging slowly toward the great central plaza and the winged lions. It was ticklish work, but the moon-beasts were pleasantly busy and did not hear the slight noises which he twice made by accident among the scattered stones. At last he reached the open space and picked his way among the stunted trees and briers that had grown up therein. The gigantic lions loomed terrible above him in the sickly glow of the phosphorescent night clouds, but he manfully persisted toward them and presently crept round to their faces, knowing it was on that side he would find the mighty darkness which they guard. Ten feet apart crouched the mocking-faced beasts of diorite, brooding on Cyclopean pedestals whose sides were chiselled into fearsome bas-reliefs. Betwixt them was a tiled court with a central space which had once been railed with balusters of onyx. Midway in this space a black well opened, and Carter soon saw that he had indeed reached the yawning gulf whose crusted and mouldy stone steps lead down to the crypts of nightmare."
+    },
+    {
+      "id": 1500,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch10.xhtml",
+      "local_line": 45,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.76,
+      "specificity": 2.13,
+      "matched_terms": [
+        "cryptical",
+        "galleries"
+      ],
+      "text": "After about a quarter of a mile that nameless scent became greatly accentuated, and we kept very careful track of the various lateral openings we passed. There was no visible vapour as at the mouth, but this was doubtless due to the lack of contrasting cooler air. The temperature was rapidly ascending, and we were not surprised to come upon a careless heap of material shudderingly familiar to us. It was composed of furs and tent-cloth taken from Lake\u2019s camp, and we did not pause to study the bizarre forms into which the fabrics had been slashed. Slightly beyond this point we noticed a decided increase in the size and number of the side-galleries, and concluded that the densely honeycombed region beneath the higher foothills must now have been reached. The nameless scent was now curiously mixed with another and scarcely less offensive odour\u2014of what nature we could not guess, though we thought of decaying organisms and perhaps unknown subterrene fungi. Then came a startling expansion of the tunnel for which the carvings had not prepared us\u2014a broadening and rising into a lofty, natural-looking elliptical cavern with a level floor; some 75 feet long and 50 broad, and with many immense side-passages leading away into cryptical darkness."
+    },
+    {
+      "id": 1768,
+      "story": "Dexter Ward B5Ch02",
+      "file": "dexter_ward_b5ch02.xhtml",
+      "local_line": 74,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.57,
+      "specificity": 2.13,
+      "matched_terms": [
+        "masonry",
+        "monoliths",
+        "pillars"
+      ],
+      "text": "After a time he reached a circle of pillars grouped like the monoliths of Stonehenge, with a large carved altar on a base of three steps in the centre; and so curious were the carvings on that altar that he approached to study them with his electric light. But when he saw what they were he shrank away shuddering, and did not stop to investigate the dark stains which discoloured the upper surface and had spread down the sides in occasional thin lines. Instead, he found the distant wall and traced it as it swept round in a gigantic circle perforated by occasional black doorways and indented by a myriad of shallow cells with iron gratings and wrist and ankle bonds on chains fastened to the stone of the concave rear masonry. These cells were empty, but still the horrible odour and the dismal moaning continued, more insistent now than ever, and seemingly varied at times by a sort of slippery thumping."
+    },
+    {
+      "id": 2398,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 422,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.96,
+      "specificity": 2.11,
+      "matched_terms": [
+        "bas-reliefs",
+        "basalt",
+        "buttresses",
+        "colonnaded",
+        "columns",
+        "pedestalled",
+        "terraces"
+      ],
+      "text": "The ways to the onyx palace are steep and narrow, all but that broad curving one where the king and his companions ride on yaks or in yak-drawn chariots. Carter and his guide climbed up an alley that was all steps, between inlaid walls bearing strange signs in gold, and under balconies and oriels whence sometimes floated soft strains of music or breaths of exotic fragrance. Always ahead loomed those titan walls, mighty buttresses, and clustered and bulbous domes for which the Veiled King\u2019s palace is famous; and at length they passed under a great black arch and emerged in the gardens of the monarch\u2019s pleasure. There Carter paused in faintness at so much of beauty; for the onyx terraces and colonnaded walks, the gay parterres and delicate flowering trees espaliered to golden lattices, the brazen urns and tripods with cunning bas-reliefs, the pedestalled and almost breathing statues of veined black marble, the basalt-bottomed lagoons and tiled fountains with luminous fish, the tiny temples of iridescent singing birds atop carven columns, the marvellous scrollwork of the great bronze gates, and the blossoming vines trained along every inch of the polished walls all joined to form a sight whose loveliness was beyond reality, and half-fabulous even in the land of dream. There it shimmered like a vision under that grey twilight sky, with the domed and fretted magnificence of the palace ahead, and the fantastic silhouette of the distant impassable peaks on the right. And ever the small birds and the fountains sang, while the perfume of rare blossoms spread like a veil over that incredible garden. No other human presence was there, and Carter was glad it was so. Then they turned and descended again the onyx alley of steps, for the palace itself no visitor may enter; and it is not well to look too long and steadily at the great central dome, since it is said to house the archaic father of all the rumoured shantak-birds, and to send out queer dreams to the curious."
+    },
+    {
+      "id": 1759,
+      "story": "V. A Nightmare and a Cataclysm",
+      "file": "dexter_ward_b5ch01.xhtml",
+      "local_line": 35,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.87,
+      "specificity": 2.1,
+      "matched_terms": [
+        "crypt",
+        "cylindrical"
+      ],
+      "text": "In a moment Dr. Willett had his fainting companion on the floor above and was reviving him with cold water. Mr. Ward responded feebly, but it could be seen that the mephitic blast from the crypt had in some way gravely sickened him. Wishing to take no chances, Willett hastened out to Broad Street for a taxicab and had soon dispatched the sufferer home despite his weak-voiced protests; after which he produced an electric torch, covered his nostrils with a band of sterile gauze, and descended once more to peer into the new-found depths. The foul air had now slightly abated, and Willett was able to send a beam of light down the Stygian hole. For about ten feet, he saw, it was a sheer cylindrical drop with concrete walls and an iron ladder; after which the hole appeared to strike a flight of old stone steps which must originally have emerged to earth somewhat southwest of the present building."
+    },
+    {
+      "id": 1486,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch09.xhtml",
+      "local_line": 72,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.98,
+      "specificity": 2.09,
+      "matched_terms": [
+        "archways",
+        "cylindrical",
+        "pillars",
+        "ramp",
+        "ziggurats"
+      ],
+      "text": "But the salient object of the place was the titanic stone ramp which, eluding the archways by a sharp turn outward into the open floor, wound spirally up the stupendous cylindrical wall like an inside counterpart of those once climbing outside the monstrous towers or ziggurats of antique Babylon. Only the rapidity of our flight, and the perspective which confounded the descent with the tower\u2019s inner wall, had prevented our noticing this feature from the air, and thus caused us to seek another avenue to the sub-glacial level. Pabodie might have been able to tell what sort of engineering held it in place, but Danforth and I could merely admire and marvel. We could see mighty stone corbels and pillars here and there, but what we saw seemed inadequate to the function performed. The thing was excellently preserved up to the present top of the tower\u2014a highly remarkable circumstance in view of its exposure\u2014and its shelter had done much to protect the bizarre and disturbing cosmic sculptures on the walls."
+    },
+    {
+      "id": 3071,
+      "story": "Temple Text",
+      "file": "temple_text.xhtml",
+      "local_line": 80,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.96,
+      "specificity": 2.09,
+      "matched_terms": [
+        "columns",
+        "facade",
+        "frieze"
+      ],
+      "text": "In about two hours the boat rested in a paved plaza close to the rocky wall of the valley. On one side I could view the entire city as it sloped from the plaza down to the old river-bank; on the other side, in startling proximity, I was confronted by the richly ornate and perfectly preserved facade of a great building, evidently a temple, hollowed from the solid rock. Of the original workmanship of this titanic thing I can only make conjectures. The facade, of immense magnitude, apparently covers a continuous hollow recess; for its windows are many and widely distributed. In the centre yawns a great open door, reached by an impressive flight of steps, and surrounded by exquisite carvings like the figures of Bacchanals in relief. Foremost of all are the great columns and frieze, both decorated with sculptures of inexpressible beauty; obviously portraying idealised pastoral scenes and processions of priests and priestesses bearing strange ceremonial devices in adoration of a radiant god. The art is of the most phenomenal perfection, largely Hellenic in idea, yet strangely individual. It imparts an impression of terrible antiquity, as though it were the remotest rather than the immediate ancestor of Greek art. Nor can I doubt that every detail of this massive product was fashioned from the virgin hillside rock of our planet. It is palpably a part of the valley wall, though how the vast interior was ever excavated I cannot imagine. Perhaps a cavern or series of caverns furnished the nucleus. Neither age nor submersion has corroded the pristine grandeur of this awful fane\u2014for fane indeed it must be\u2014and today after thousands of years it rests untarnished and inviolate in the endless night and silence of an ocean chasm."
+    },
+    {
+      "id": 1117,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch02.xhtml",
+      "local_line": 54,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.75,
+      "specificity": 2.09,
+      "matched_terms": [
+        "corridors",
+        "cyclopean",
+        "masonry",
+        "vaults"
+      ],
+      "text": "Later I had visions of sweeping through Cyclopean corridors of stone, and up and down gigantic inclined planes of the same monstrous masonry. There were no stairs anywhere, nor was any passageway less than thirty feet wide. Some of the structures through which I floated must have towered into the sky for thousands of feet. There were multiple levels of black vaults below, and never-opened trap-doors, sealed down with metal bands and holding dim suggestions of some special peril. I seemed to be a prisoner, and horror hung broodingly over everything I saw. I felt that the mocking curvilinear hieroglyphs on the walls would blast my soul with their message were I not guarded by a merciful ignorance."
+    },
+    {
+      "id": 1216,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch06.xhtml",
+      "local_line": 69,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.89,
+      "specificity": 2.08,
+      "matched_terms": [
+        "masonry",
+        "vaulting"
+      ],
+      "text": "I drew out my torch and cast a brilliant beam into the opening. Below me was a chaos of tumbled masonry, sloping roughly down toward the north at an angle of about forty-five degrees, and evidently the result of some bygone collapse from above. Between its surface and the ground level was a gulf of impenetrable blackness at whose upper edge were signs of gigantic, stress-heaved vaulting. At this point, it appeared, the desert\u2019s sands lay directly upon a floor of some titan structure of earth\u2019s youth\u2014how preserved through aeons of geologic convulsion I could not then and cannot now even attempt to guess."
+    },
+    {
+      "id": 2422,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 494,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.98,
+      "specificity": 2.07,
+      "matched_terms": [
+        "bas-reliefs",
+        "crypt"
+      ],
+      "text": "The slant-eyed merchant had now prodded Carter into a great domed space whose walls were carved in shocking bas-reliefs, and whose centre held a gaping circular pit surrounded by six malignly stained stone altars in a ring. There was no light in this vast and evil-smelling crypt, and the small lamp of the sinister merchant shone so feebly that one could grasp details only little by little. At the farther end was a high stone dais reached by five steps; and there on a golden throne sat a lumpish figure robed in yellow silk figured with red and having a yellow silken mask over its face. To this being the slant-eyed man made certain signs with his hands, and the lurker in the dark replied by raising a disgustingly carven flute of ivory in silk-covered paws and blowing certain loathsome sounds from beneath its flowing yellow mask. This colloquy went on for some time, and to Carter there was something sickeningly familiar in the sound of that flute and the stench of the malodorous place. It made him think of a frightful red-litten city and of the revolting procession that once filed through it; of that, and of an awful climb through lunar countryside beyond, before the rescuing rush of earth\u2019s friendly cats. He knew that the creature on the dais was without doubt the high-priest not to be described, of which legend whispers such fiendish and abnormal possibilities, but he feared to think just what that abhorred high-priest might be."
+    },
+    {
+      "id": 1403,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 72,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.52,
+      "specificity": 2.07,
+      "matched_terms": [
+        "columns",
+        "five-pointed",
+        "terraces"
+      ],
+      "text": "Even the pictures illustrate only one or two phases of its infinite bizarrerie, endless variety, preternatural massiveness, and utterly alien exoticism. There were geometrical forms for which an Euclid could scarcely find a name\u2014cones of all degrees of irregularity and truncation; terraces of every sort of provocative disproportion; shafts with odd bulbous enlargements; broken columns in curious groups; and five-pointed or five-ridged arrangements of mad grotesqueness. As we drew nearer we could see beneath certain transparent parts of the ice-sheet, and detect some of the tubular stone bridges that connected the crazily sprinkled structures at various heights. Of orderly streets there seemed to be none, the only broad open swath being a mile to the left, where the ancient river had doubtless flowed through the town into the mountains."
+    },
+    {
+      "id": 1503,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch10.xhtml",
+      "local_line": 54,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.99,
+      "specificity": 2.04,
+      "matched_terms": [
+        "cartouches"
+      ],
+      "text": "This new and degenerate work was coarse, bold, and wholly lacking in delicacy of detail. It was counter-sunk with exaggerated depth in bands following the same general line as the sparse cartouches of the earlier sections, but the height of the reliefs did not reach the level of the general surface. Danforth had the idea that it was a second carving\u2014a sort of palimpsest formed after the obliteration of a previous design. In nature it was wholly decorative and conventional; and consisted of crude spirals and angles roughly following the quintile mathematical tradition of the Old Ones, yet seeming more like a parody than a perpetuation of that tradition. We could not get it out of our minds that some subtly but profoundly alien element had been added to the aesthetic feeling behind the technique\u2014an alien element, Danforth guessed, that was responsible for the manifestly laborious substitution. It was like, yet disturbingly unlike, what we had come to recognise as the Old Ones\u2019 art; and I was persistently reminded of such hybrid things as the ungainly Palmyrene sculptures fashioned in the Roman manner. That others had recently noticed this belt of carving was hinted by the presence of a used torch battery on the floor in front of one of the most characteristic designs."
+    },
+    {
+      "id": 1232,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch07.xhtml",
+      "local_line": 30,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.84,
+      "specificity": 2.04,
+      "matched_terms": [
+        "basalt",
+        "crypt",
+        "masonry",
+        "vault"
+      ],
+      "text": "I shook violently, and felt a curious surge of retarding weakness, as I steered a hurried and reluctant course through the crypt of one of those great windowless ruined towers whose alien basalt masonry bespoke a whispered and horrible origin. This primal vault was round and fully two hundred feet across, with nothing carved upon the dark-hued stonework. The floor was here free from anything save dust and sand, and I could see the apertures leading upward and downward. There were no stairs or inclines\u2014indeed, my dreams had pictured those elder towers as wholly untouched by the fabulous Great Race. Those who had built them had not needed stairs or inclines. In the dreams, the downward aperture had been tightly sealed and nervously guarded. Now it lay open\u2014black and yawning, and giving forth a current of cool, damp air. Of what limitless caverns of eternal night might brood below, I would not permit myself to think."
+    },
+    {
+      "id": 1119,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch02.xhtml",
+      "local_line": 60,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 1.0,
+      "specificity": 2.03,
+      "matched_terms": [
+        "basalt",
+        "cylindrical",
+        "masonry"
+      ],
+      "text": "In certain places I beheld enormous dark cylindrical towers which climbed far above any of the other structures. These appeared to be of a totally unique nature, and shewed signs of prodigious age and dilapidation. They were built of a bizarre type of square-cut basalt masonry, and tapered slightly toward their rounded tops. Nowhere in any of them could the least traces of windows or other apertures save huge doors be found. I noticed also some lower buildings\u2014all crumbling with the weathering of aeons\u2014which resembled these dark cylindrical towers in basic architecture. Around all these aberrant piles of square-cut masonry there hovered an inexplicable aura of menace and concentrated fear, like that bred by the sealed trap-doors."
+    },
+    {
+      "id": 1390,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 33,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.88,
+      "specificity": 2.02,
+      "matched_terms": [
+        "conical",
+        "pyramidal"
+      ],
+      "text": "The whole tangle was monstrously weathered, and the glacial surface from which the towers projected was strewn with fallen blocks and immemorial debris. Where the glaciation was transparent we could see the lower parts of the gigantic piles, and noticed the ice-preserved stone bridges which connected the different towers at varying distances above the ground. On the exposed walls we could detect the scarred places where other and higher bridges of the same sort had existed. Closer inspection revealed countless largish windows; some of which were closed with shutters of a petrified material originally wood, though most gaped open in a sinister and menacing fashion. Many of the ruins, of course, were roofless, and with uneven though wind-rounded upper edges; whilst others, of a more sharply conical or pyramidal model or else protected by higher surrounding structures, preserved intact outlines despite the omnipresent crumbling and pitting. With the field-glass we could barely make out what seemed to be sculptural decorations in horizontal bands\u2014decorations including those curious groups of dots whose presence on the ancient soapstones now assumed a vastly larger significance."
+    },
+    {
+      "id": 1761,
+      "story": "Dexter Ward B5Ch02",
+      "file": "dexter_ward_b5ch02.xhtml",
+      "local_line": 16,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.74,
+      "specificity": 2.02,
+      "matched_terms": [
+        "archways",
+        "corridor",
+        "cyclopean",
+        "masonry",
+        "vaulting"
+      ],
+      "text": "It was a godless sound; one of those low-keyed, insidious outrages of Nature which are not meant to be. To call it a dull wail, a doom-dragged whine, or a hopeless howl of chorused anguish and stricken flesh without mind would be to miss its most quintessential loathsomeness and soul-sickening overtones. Was it for this that Ward had seemed to listen on that day he was removed? It was the most shocking thing that Willett had ever heard, and it continued from no determinate point as the doctor reached the bottom of the steps and cast his torchlight around on lofty corridor walls surmounted by Cyclopean vaulting and pierced by numberless black archways. The hall in which he stood was perhaps fourteen feet high to the middle of the vaulting and ten or twelve feet broad. Its pavement was of large chipped flagstones, and its walls and roof were of dressed masonry. Its length he could not imagine, for it stretched ahead indefinitely into the blackness. Of the archways, some had doors of the old six-panelled colonial type, whilst others had none."
+    },
+    {
+      "id": 2313,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 167,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 1.0,
+      "specificity": 2.01,
+      "matched_terms": [
+        "porphyry",
+        "terraces"
+      ],
+      "text": "The next day they spoke with a ship with violet sails bound for Zar, in the land of forgotten dreams, with bulbs of strange coloured lilies for cargo. And on the evening of the eleventh day they came in sight of the isle of Oriab, with Ngranek rising jagged and snow-crowned in the distance. Oriab is a very great isle, and its port of Baharna a mighty city. The wharves of Baharna are of porphyry, and the city rises in great stone terraces behind them, having streets of steps that are frequently arched over by buildings and the bridges between buildings. There is a great canal which goes under the whole city in a tunnel with granite gates and leads to the inland lake of Yath, on whose farther shore are the vast clay-brick ruins of a primal city whose name is not remembered. As the ship drew into the harbour at evening the twin beacons Thon and Thal gleamed a welcome, and in all the million windows of Baharna\u2019s terraces mellow lights peeped out quietly and gradually as the stars peep out overhead in the dusk, till that steep and climbing seaport became a glittering constellation hung between the stars of heaven and the reflections of those stars in the still harbour."
+    },
+    {
+      "id": 2366,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 326,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.87,
+      "specificity": 2.01,
+      "matched_terms": [
+        "cryptical",
+        "terraces"
+      ],
+      "text": "By noon Carter reached the jasper terraces of Kiran which slope down to the river\u2019s edge and bear that temple of loveliness wherein the King of Ilek-Vad comes from his far realm on the twilight sea once a year in a golden palanquin to pray to the god of Oukranos, who sang to him in youth when he dwelt in a cottage by its banks. All of jasper is that temple, and covering an acre of ground with its walls and courts, its seven pinnacled towers, and its inner shrine where the river enters through hidden channels and the god sings softly in the night. Many times the moon hears strange music as it shines on those courts and terraces and pinnacles, but whether that music be the song of the god or the chant of the cryptical priests, none but the King of Ilek-Vad may say; for only he has entered the temple or seen the priests. Now, in the drowsiness of day, that carven and delicate fane was silent, and Carter heard only the murmur of the great stream and the hum of the birds and bees as he walked onward under an enchanted sun."
+    },
+    {
+      "id": 2368,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 332,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.45,
+      "specificity": 2.01,
+      "matched_terms": [
+        "spires",
+        "turrets"
+      ],
+      "text": "Toward evening he mounted a low grassy rise and saw before him flaming in the sunset the thousand gilded spires of Thran. Lofty beyond belief are the alabaster walls of that incredible city, sloping inward toward the top and wrought in one solid piece by what means no man knows, for they are more ancient than memory. Yet lofty as they are with their hundred gates and two hundred turrets, the clustered towers within, all white beneath their golden spires, are loftier still; so that men on the plain around see them soaring into the sky, sometimes shining clear, sometimes caught at the top in tangles of cloud and mist, and sometimes clouded lower down with their utmost pinnacles blazing free above the vapours. And where Thran\u2019s gates open on the river are great wharves of marble, with ornate galleons of fragrant cedar and calamander riding gently at anchor, and strange bearded sailors sitting on casks and bales with the hieroglyphs of far places. Landward beyond the walls lies the farm country, where small white cottages dream between little hills, and narrow roads with many stone bridges wind gracefully among streams and gardens."
+    },
+    {
+      "id": 1399,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 60,
+      "motif": "five_fold_star_citadel",
+      "confidence": 0.99,
+      "specificity": 2.0,
+      "matched_terms": [
+        "cyclopean",
+        "five-pointed",
+        "rampart"
+      ],
+      "text": "Walking cautiously downhill over the crusted snow toward the stupendous stone labyrinth that loomed against the opalescent west, we felt almost as keen a sense of imminent marvels as we had felt on approaching the unfathomed mountain pass four hours previously. True, we had become visually familiar with the incredible secret concealed by the barrier peaks; yet the prospect of actually entering primordial walls reared by conscious beings perhaps millions of years ago\u2014before any known race of men could have existed\u2014was none the less awesome and potentially terrible in its implications of cosmic abnormality. Though the thinness of the air at this prodigious altitude made exertion somewhat more difficult than usual; both Danforth and I found ourselves bearing up very well, and felt equal to almost any task which might fall to our lot. It took only a few steps to bring us to a shapeless ruin worn level with the snow, while ten or fifteen rods farther on there was a huge roofless rampart still complete in its gigantic five-pointed outline and rising to an irregular height of ten or eleven feet. For this latter we headed; and when at last we were able actually to touch its weathered Cyclopean blocks, we felt that we had established an unprecedented and almost blasphemous link with forgotten aeons normally closed to our species."
+    },
+    {
+      "id": 1218,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch06.xhtml",
+      "local_line": 75,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.93,
+      "specificity": 1.95,
+      "matched_terms": [
+        "gargoyle",
+        "vaulting"
+      ],
+      "text": "I kept no track of time during my downward scramble. So seething with baffling hints and images was my mind, that all objective matters seemed withdrawn into incalculable distances. Physical sensation was dead, and even fear remained as a wraith-like, inactive gargoyle leering impotently at me. Eventually I reached a level floor strown with fallen blocks, shapeless fragments of stone, and sand and detritus of every kind. On either side\u2014perhaps thirty feet apart\u2014rose massive walls culminating in huge groinings. That they were carved I could just discern, but the nature of the carvings was beyond my perception. What held me the most was the vaulting overhead. The beam from my torch could not reach the roof, but the lower parts of the monstrous arches stood out distinctly. And so perfect was their identity with what I had seen in countless dreams of the elder world, that I trembled actively for the first time."
+    },
+    {
+      "id": 1235,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch07.xhtml",
+      "local_line": 39,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.32,
+      "specificity": 1.94,
+      "matched_terms": [
+        "corridor",
+        "crypt"
+      ],
+      "text": "I was now close to the great underground archival structure which seemed to form my goal. Sliding and clambering down the farther side of the barrier, and picking my way along the remaining stretch of corridor with hand-held, intermittently flashing torch, I came at last to a low, circular crypt with arches\u2014still in a marvellous state of preservation\u2014opening off on every side. The walls, or such parts of them as lay within reach of my torchlight, were densely hieroglyphed and chiselled with typical curvilinear symbols\u2014some added since the period of my dreams."
+    },
+    {
+      "id": 2420,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 488,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.72,
+      "specificity": 1.93,
+      "matched_terms": [
+        "basalt",
+        "columned",
+        "pillared"
+      ],
+      "text": "And in those frescoes was shewn the great seaport and capital of the almost-humans; proud and pillared betwixt the cliffs and the basalt wharves, and wondrous with high fanes and carven places. Great gardens and columned streets led from the cliffs and from each of the six sphinx-crowned gates to a vast central plaza, and in that plaza was a pair of winged colossal lions guarding the top of a subterrene staircase. Again and again were those huge winged lions shewn, their mighty flanks of diorite glistening in the grey twilight of the day and the cloudy phosphorescence of the night. And as Carter stumbled past their frequent and repeated pictures it came to him at last what indeed they were, and what city it was that the almost-humans had ruled so anciently before the coming of the black galleys. There could be no mistake, for the legends of dreamland are generous and profuse. Indubitably that primal city was no less a place than storied Sarkomand, whose ruins had bleached for a million years before the first true human saw the light, and whose twin titan lions guard eternally the steps that lead down from dreamland to the Great Abyss."
+    },
+    {
+      "id": 2261,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 11,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.81,
+      "specificity": 1.92,
+      "matched_terms": [
+        "colonnades",
+        "gables",
+        "parapet",
+        "terrace"
+      ],
+      "text": "Three times Randolph Carter dreamed of the marvellous city, and three times was he snatched away while still he paused on the high terrace above it. All golden and lovely it blazed in the sunset, with walls, temples, colonnades, and arched bridges of veined marble, silver-basined fountains of prismatic spray in broad squares and perfumed gardens, and wide streets marching between delicate trees and blossom-laden urns and ivory statues in gleaming rows; while on steep northward slopes climbed tiers of red roofs and old peaked gables harbouring little lanes of grassy cobbles. It was a fever of the gods; a fanfare of supernal trumpets and a clash of immortal cymbals. Mystery hung about it as clouds about a fabulous unvisited mountain; and as Carter stood breathless and expectant on that balustraded parapet there swept up to him the poignancy and suspense of almost-vanished memory, the pain of lost things, and the maddening need to place again what once had an awesome and momentous place."
+    },
+    {
+      "id": 1770,
+      "story": "Dexter Ward B5Ch03",
+      "file": "dexter_ward_b5ch03.xhtml",
+      "local_line": 16,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.93,
+      "specificity": 1.88,
+      "matched_terms": [
+        "cylindrical",
+        "vaulted"
+      ],
+      "text": "If he had expected a flight of steps to some wide gulf of ultimate abomination, Willett was destined to be disappointed; for amidst that foetor and cracked whining he discerned only the brick-faced top of a cylindrical well perhaps a yard and a half in diameter and devoid of any ladder or other means of descent. As the light shone down, the wailing changed suddenly to a series of horrible yelps; in conjunction with which there came again that sound of blind, futile scrambling and slippery thumping. The explorer trembled, unwilling even to imagine what noxious thing might be lurking in that abyss, but in a moment mustered up the courage to peer over the rough-hewn brink; lying at full length and holding the torch downward at arm\u2019s length to see what might lie below. For a second he could distinguish nothing but the slimy, moss-grown brick walls sinking illimitably into that half-tangible miasma of murk and foulness and anguished frenzy; and then he saw that something dark was leaping clumsily and frantically up and down at the bottom of the narrow shaft, which must have been from twenty to twenty-five feet below the stone floor where he lay. The torch shook in his hand, but he looked again to see what manner of living creature might be immured there in the darkness of that unnatural well; left starving by young Ward through all the long month since the doctors had taken him away, and clearly only one of a vast number prisoned in the kindred wells whose pierced stone covers so thickly studded in the floor of the great vaulted cavern. Whatever the things were, they could not lie down in their cramped spaces; but must have crouched and whined and waited and feebly leaped all those hideous weeks since their master had abandoned them unheeded."
+    },
+    {
+      "id": 2449,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 575,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.7,
+      "specificity": 1.88,
+      "matched_terms": [
+        "vaultings",
+        "vaults"
+      ],
+      "text": "The upper parts of the rock held more temples than private homes, and in numerous hewn chambers were found terrible carven altars and doubtfully stained fonts and shrines for the worship of things more monstrous than the mild gods atop Kadath. From the rear of one great temple stretched a low black passage which Carter followed far into the rock with a torch till he came to a lightless domed hall of vast proportions, whose vaultings were covered with daemoniac carvings and in whose centre yawned a foul and bottomless well like that in the hideous monastery of Leng where broods alone the high-priest not to be described. On the distant shadowy side, beyond the noisome well, he thought he discerned a small door of strangely wrought bronze; but for some reason he felt an unaccountable dread of opening it or even approaching it, and hastened back through the cavern to his unlovely allies as they shambled about with an ease and abandon he could scarcely feel. The ghouls had observed the unfinished pastimes of the moon-beasts, and had profited in their fashion. They had also found a hogshead of potent moon-wine, and were rolling it down to the wharves for removal and later use in diplomatic dealings, though the rescued trio, remembering its effect on them in Dylath-Leen, had warned their company to taste none of it. Of rubies from lunar mines there was a great store, both rough and polished, in one of the vaults near the water; but when the ghouls found they were not good to eat they lost all interest in them. Carter did not try to carry any away, since he knew too much about those which had mined them."
+    },
+    {
+      "id": 733,
+      "story": "Haunter Dark Text",
+      "file": "haunter_dark_text.xhtml",
+      "local_line": 77,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.72,
+      "specificity": 1.87,
+      "matched_terms": [
+        "archway",
+        "corridor",
+        "vaulted"
+      ],
+      "text": "Acting almost without conscious initiative, Blake crawled through the window and let himself down to the dust-carpeted and debris-strown concrete floor. The vaulted cellar was a vast one, without partitions; and in a corner far to the right, amid dense shadows, he saw a black archway evidently leading upstairs. He felt a peculiar sense of oppression at being actually within the great spectral building, but kept it in check as he cautiously scouted about\u2014finding a still-intact barrel amid the dust, and rolling it over to the open window to provide for his exit. Then, bracing himself, he crossed the wide, cobweb-festooned space toward the arch. Half choked with the omnipresent dust, and covered with ghostly gossamer fibres, he reached and began to climb the worn stone steps which rose into the darkness. He had no light, but groped carefully with his hands. After a sharp turn he felt a closed door ahead, and a little fumbling revealed its ancient latch. It opened inward, and beyond it he saw a dimly illumined corridor lined with worm-eaten panelling."
+    },
+    {
+      "id": 37,
+      "story": "Tnc Text",
+      "file": "tnc_text.xhtml",
+      "local_line": 112,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.76,
+      "specificity": 1.85,
+      "matched_terms": [
+        "bas-reliefs",
+        "vaults"
+      ],
+      "text": "Reaching down from the passage into the abyss was the head of a steep flight of steps\u2014small numerous steps like those of black passages I had traversed\u2014but after a few feet the glowing vapours concealed everything. Swung back open against the left-hand wall of the passage was a massive door of brass, incredibly thick and decorated with fantastic bas-reliefs, which could if closed shut the whole inner world of light away from the vaults and passages of rock. I looked at the steps, and for the nonce dared not try them. I touched the open brass door, and could not move it. Then I sank prone to the stone floor, my mind aflame with prodigious reflections which not even a death-like exhaustion could banish."
+    },
+    {
+      "id": 642,
+      "story": "Witch House Text",
+      "file": "witch_house_text.xhtml",
+      "local_line": 128,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.92,
+      "specificity": 1.84,
+      "matched_terms": [
+        "minarets",
+        "terrace",
+        "terraces"
+      ],
+      "text": "He was half lying on a high, fantastically balustraded terrace above a boundless jungle of outlandish, incredible peaks, balanced planes, domes, minarets, horizontal discs poised on pinnacles, and numberless forms of still greater wildness\u2014some of stone and some of metal\u2014which glittered gorgeously in the mixed, almost blistering glare from a polychromatic sky. Looking upward he saw three stupendous discs of flame, each of a different hue, and at a different height above an infinitely distant curving horizon of low mountains. Behind him tiers of higher terraces towered aloft as far as he could see. The city below stretched away to the limits of vision, and he hoped that no sound would well up from it."
+    },
+    {
+      "id": 1469,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch09.xhtml",
+      "local_line": 21,
+      "motif": "five_fold_star_citadel",
+      "confidence": 1.0,
+      "specificity": 1.82,
+      "matched_terms": [
+        "five-pointed"
+      ],
+      "text": "According to the carvings from which we had made our map, the desired tunnel-mouth could not be much more than a quarter-mile from where we stood; the intervening space shewing solid-looking buildings quite likely to be penetrable still at a sub-glacial level. The opening itself would be in the basement\u2014on the angle nearest the foothills\u2014of a vast five-pointed structure of evidently public and perhaps ceremonial nature, which we tried to identify from our a\u00ebrial survey of the ruins. No such structure came to our minds as we recalled our flight, hence we concluded that its upper parts had been greatly damaged, or that it had been totally shattered in an ice-rift we had noticed. In the latter case the tunnel would probably turn out to be choked, so that we would have to try the next nearest one\u2014the one less than a mile to the north. The intervening river-course prevented our trying any of the more southerly tunnels on this trip; and indeed, if both of the neighbouring ones were choked it was doubtful whether our batteries would warrant an attempt on the next northerly one\u2014about a mile beyond our second choice."
+    },
+    {
+      "id": 1501,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch10.xhtml",
+      "local_line": 48,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.98,
+      "specificity": 1.81,
+      "matched_terms": [
+        "galleries",
+        "vaulted"
+      ],
+      "text": "Though this cavern was natural in appearance, an inspection with both torches suggested that it had been formed by the artificial destruction of several walls between adjacent honeycombings. The walls were rough, and the high vaulted roof was thick with stalactites; but the solid rock floor had been smoothed off, and was free from all debris, detritus, or even dust to a positively abnormal extent. Except for the avenue through which we had come, this was true of the floors of all the great galleries opening off from it; and the singularity of the condition was such as to set us vainly puzzling. The curious new foetor which had supplemented the nameless scent was excessively pungent here; so much so that it destroyed all trace of the other. Something about this whole place, with its polished and almost glistening floor, struck us as more vaguely baffling and horrible than any of the monstrous things we had previously encountered."
+    },
+    {
+      "id": 726,
+      "story": "Haunter Dark Text",
+      "file": "haunter_dark_text.xhtml",
+      "local_line": 56,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.59,
+      "specificity": 1.81,
+      "matched_terms": [
+        "buttresses"
+      ],
+      "text": "The vacant church was in a state of great decrepitude. Some of the high stone buttresses had fallen, and several delicate finials lay half lost among the brown, neglected weeds and grasses. The sooty Gothic windows were largely unbroken, though many of the stone mullions were missing. Blake wondered how the obscurely painted panes could have survived so well, in view of the known habits of small boys the world over. The massive doors were intact and tightly closed. Around the top of the bank wall, fully enclosing the grounds, was a rusty iron fence whose gate\u2014at the head of a flight of steps from the square\u2014was visibly padlocked. The path from the gate to the building was completely overgrown. Desolation and decay hung like a pall above the place, and in the birdless eaves and black, ivyless walls Blake felt a touch of the dimly sinister beyond his power to define."
+    },
+    {
+      "id": 535,
+      "story": "The Whisperer in Darkness",
+      "file": "twid_ch07.xhtml",
+      "local_line": 36,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.99,
+      "specificity": 1.8,
+      "matched_terms": [
+        "black stone",
+        "cyclopean",
+        "terraced"
+      ],
+      "text": "\u201cThere are mighty cities on Yuggoth\u2014great tiers of terraced towers built of black stone like the specimen I tried to send you. That came from Yuggoth. The sun shines there no brighter than a star, but the beings need no light. They have other, subtler senses, and put no windows in their great houses and temples. Light even hurts and hampers and confuses them, for it does not exist at all in the black cosmos outside time and space where they came from originally. To visit Yuggoth would drive any weak man mad\u2014yet I am going there. The black rivers of pitch that flow under those mysterious Cyclopean bridges\u2014things built by some elder race extinct and forgotten before the things came to Yuggoth from the ultimate voids\u2014ought to be enough to make any man a Dante or Poe if he can keep sane long enough to tell what he has seen."
+    },
+    {
+      "id": 2846,
+      "story": "Rats Walls Text",
+      "file": "rats_walls_text.xhtml",
+      "local_line": 92,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.52,
+      "specificity": 1.8,
+      "matched_terms": [
+        "pillar",
+        "vault"
+      ],
+      "text": "I slept some in the forenoon, leaning back in the one comfortable library chair which my mediaeval plan of furnishing could not banish. Later I telephoned to Capt. Norrys, who came over and helped me explore the sub-cellar. Absolutely nothing untoward was found, although we could not repress a thrill at the knowledge that this vault was built by Roman hands. Every low arch and massive pillar was Roman\u2014not the debased Romanesque of the bungling Saxons, but the severe and harmonious classicism of the age of the Caesars; indeed, the walls abounded with inscriptions familiar to the antiquarians who had repeatedly explored the place\u2014things like \u201cP.GETAE. PROP\u2026 TEMP\u2026 DONA\u2026\u201d and \u201cL. PRAEC\u2026 VS\u2026 PONTIFI\u2026 ATYS\u2026\u201d"
+    },
+    {
+      "id": 2346,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 266,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.88,
+      "specificity": 1.76,
+      "matched_terms": [
+        "cyclopean",
+        "monoliths"
+      ],
+      "text": "So at length Carter crawled through endless burrows with three helpful ghouls bearing the slate gravestone of Col. Nehemiah Derby, obiit 1719, from the Charter Street Burying Ground in Salem. When they came again into open twilight they were in a forest of vast lichened monoliths reaching nearly as high as the eye could see and forming the modest gravestones of the gugs. On the right of the hole out of which they wriggled, and seen through aisles of monoliths, was a stupendous vista of Cyclopean round towers mounting up illimitable into the grey air of inner earth. This was the great city of the gugs, whose doorways are thirty feet high. Ghouls come here often, for a buried gug will feed a community for almost a year, and even with the added peril it is better to burrow for gugs than to bother with the graves of men. Carter now understood the occasional titan bones he had felt beneath him in the vale of Pnath."
+    },
+    {
+      "id": 225,
+      "story": "The Call of Cthulhu",
+      "file": "tcoc_ch03.xhtml",
+      "local_line": 96,
+      "motif": "non_euclidean_rlyeh",
+      "confidence": 0.81,
+      "specificity": 1.76,
+      "matched_terms": [
+        "bas-relief",
+        "lintel",
+        "monolith"
+      ],
+      "text": "It was Rodriguez the Portuguese who climbed up the foot of the monolith and shouted of what he had found. The rest followed him, and looked curiously at the immense carved door with the now familiar squid-dragon bas-relief. It was, Johansen said, like a great barn-door; and they all felt that it was a door because of the ornate lintel, threshold, and jambs around it, though they could not decide whether it lay flat like a trap-door or slantwise like an outside cellar-door. As Wilcox would have said, the geometry of the place was all wrong. One could not be sure that the sea and the ground were horizontal, hence the relative position of everything else seemed phantasmally variable."
+    },
+    {
+      "id": 2351,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 281,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.27,
+      "specificity": 1.75,
+      "matched_terms": [
+        "bas-relief",
+        "cyclopean",
+        "monoliths"
+      ],
+      "text": "Then the most alert of the ghouls gave the signal for all to advance, and Carter followed the loping three out of the forest of monoliths and into the dark noisome streets of that awful city whose rounded towers of Cyclopean stone soared up beyond the sight. Silently they shambled over that rough rock pavement, hearing with disgust the abominable muffled snortings from great black doorways which marked the slumber of the gugs. Apprehensive of the ending of the rest hour, the ghouls set a somewhat rapid pace; but even so the journey was no brief one, for distances in that town of giants are on a great scale. At last, however, they came to a somewhat open space before a tower even vaster than the rest, above whose colossal doorway was fixed a monstrous symbol in bas-relief which made one shudder without knowing its meaning. This was the central tower with the sign of Koth, and those huge stone steps just visible through the dusk within were the beginning of the great flight leading to upper dreamland and the enchanted wood."
+    },
+    {
+      "id": 2418,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 482,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.81,
+      "specificity": 1.72,
+      "matched_terms": [
+        "bas-reliefs",
+        "corridors"
+      ],
+      "text": "The slant-eyed man was small, but the great hippocephalic bird was there to see he was obeyed; so Carter followed where he led, and passed within the circle of standing rocks and into the low arched doorway of that windowless stone monastery. There were no lights inside, but the evil merchant lit a small clay lamp bearing morbid bas-reliefs and prodded his prisoner on through mazes of narrow winding corridors. On the walls of the corridors were painted frightful scenes older than history, and in a style unknown to the archaeologists of earth. After countless aeons their pigments were brilliant still, for the cold and dryness of hideous Leng keep alive many primal things. Carter saw them fleetingly in the rays of that dim and moving lamp, and shuddered at the tale they told."
+    },
+    {
+      "id": 1995,
+      "story": "He Text",
+      "file": "he_text.xhtml",
+      "local_line": 38,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.52,
+      "specificity": 1.72,
+      "matched_terms": [
+        "conical",
+        "cupola"
+      ],
+      "text": "We met no person, and as time passed the lighted windows became fewer and fewer. The street-lights we first encountered had been of oil, and of the ancient lozenge pattern. Later I noticed some with candles; and at last, after traversing a horrible unlighted court where my guide had to lead with his gloved hand through total blackness to a narrow wooden gate in a high wall, we came upon a fragment of alley lit only by lanterns in front of every seventh house\u2014unbelievably colonial tin lanterns with conical tops and holes punched in the sides. This alley led steeply uphill\u2014more steeply than I thought possible in this part of New York\u2014and the upper end was blocked squarely by the ivy-clad wall of a private estate, beyond which I could see a pale cupola, and the tops of trees waving against a vague lightness in the sky. In this wall was a small, low-arched gate of nail-studded black oak, which the man proceeded to unlock with a ponderous key. Leading me within, he steered a course in utter blackness over what seemed to be a gravel path, and finally up a flight of stone steps to the door of the house, which he unlocked and opened for me."
+    },
+    {
+      "id": 1470,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch09.xhtml",
+      "local_line": 24,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.22,
+      "specificity": 1.72,
+      "matched_terms": [
+        "bas-reliefs",
+        "corridors",
+        "ramps"
+      ],
+      "text": "As we threaded our dim way through the labyrinth with the aid of map and compass\u2014traversing rooms and corridors in every stage of ruin or preservation, clambering up ramps, crossing upper floors and bridges and clambering down again, encountering choked doorways and piles of debris, hastening now and then along finely preserved and uncannily immaculate stretches, taking false leads and retracing our way (in such cases removing the blind paper trail we had left), and once in a while striking the bottom of an open shaft through which daylight poured or trickled down\u2014we were repeatedly tantalised by the sculptured walls along our route. Many must have told tales of immense historical importance, and only the prospect of later visits reconciled us to the need of passing them by. As it was, we slowed down once in a while and turned on our second torch. If we had had more films we would certainly have paused briefly to photograph certain bas-reliefs, but time-consuming hand copying was clearly out of the question."
+    },
+    {
+      "id": 1122,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch02.xhtml",
+      "local_line": 69,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.77,
+      "specificity": 1.71,
+      "matched_terms": [
+        "causeways",
+        "colossal stone"
+      ],
+      "text": "By the autumn of 1914 I began to have infrequent dreams of strange floatings over the city and through the regions around it. I saw interminable roads through forests of fearsome growths with mottled, fluted, and banded trunks, and past other cities as strange as the one which persistently haunted me. I saw monstrous constructions of black or iridescent stone in glades and clearings where perpetual twilight reigned, and traversed long causeways over swamps so dark that I could tell but little of their moist, towering vegetation. Once I saw an area of countless miles strown with age-blasted basaltic ruins whose architecture had been like that of the few windowless, round-topped towers in the haunting city. And once I saw the sea\u2014a boundless steamy expanse beyond the colossal stone piers of an enormous town of domes and arches. Great shapeless suggestions of shadow moved over it, and here and there its surface was vexed with anomalous spoutings."
+    },
+    {
+      "id": 1230,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch07.xhtml",
+      "local_line": 24,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.71,
+      "specificity": 1.71,
+      "matched_terms": [
+        "archway",
+        "corridor",
+        "vault",
+        "vaulting"
+      ],
+      "text": "It cost me a terrible effort to vault that yawning chasm, since the littered floor prevented a running start\u2014but madness drove me on. I chose a place close to the left-hand wall\u2014where the rift was least wide and the landing-spot reasonably clear of dangerous debris\u2014and after one frantic moment reached the other side in safety. At last gaining the lower level, I stumbled on past the archway of the room of machines, within which were fantastic ruins of metal half-buried beneath fallen vaulting. Everything was where I knew it would be, and I climbed confidently over the heaps which barred the entrance of a vast transverse corridor. This, I realised, would take me under the city to the central archives."
+    },
+    {
+      "id": 1191,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch05.xhtml",
+      "local_line": 95,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.88,
+      "specificity": 1.7,
+      "matched_terms": [
+        "megaliths",
+        "vaulting"
+      ],
+      "text": "A month of digging brought a total of some 1250 blocks in varying stages of wear and disintegration. Most of these were carven megaliths with curved tops and bottoms. A minority were smaller, flatter, plain-surfaced, and square or octagonally cut\u2014like those of the floors and pavements in my dreams\u2014while a few were singularly massive and curved or slanted in such a manner as to suggest use in vaulting or groining, or as parts of arches or round window casings. The deeper\u2014and the farther north and east\u2014we dug, the more blocks we found; though we still failed to discover any trace of arrangement among them. Professor Dyer was appalled at the measureless age of the fragments, and Freeborn found traces of symbols which fitted darkly into certain Papuan and Polynesian legends of infinite antiquity. The condition and scattering of the blocks told mutely of vertiginous cycles of time and geologic upheavals of cosmic savagery."
+    },
+    {
+      "id": 2485,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 683,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.88,
+      "specificity": 1.7,
+      "matched_terms": [
+        "colonnades",
+        "gables",
+        "porphyry",
+        "terraces"
+      ],
+      "text": "\u201cThey are gone from their castle on unknown Kadath to dwell in your marvellous city. All through its palaces of veined marble they revel by day, and when the sun sets they go out in the perfumed gardens and watch the golden glory on temples and colonnades, arched bridges and silver-basined fountains, and wide streets with blossom-laden urns and ivory statues in gleaming rows. And when night comes they climb tall terraces in the dew, and sit on carved benches of porphyry scanning the stars, or lean over pale balustrades to gaze at the town\u2019s steep northward slopes, where one by one the little windows in old peaked gables shine softly out with the calm yellow light of homely candles."
+    },
+    {
+      "id": 1498,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch10.xhtml",
+      "local_line": 39,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.57,
+      "specificity": 1.69,
+      "matched_terms": [
+        "cryptical",
+        "lintel",
+        "rampart"
+      ],
+      "text": "In this vast hemisphere, whose concave roof was impressively though decadently carved to a likeness of the primordial celestial dome, a few albino penguins waddled\u2014aliens there, but indifferent and unseeing. The black tunnel yawned indefinitely off at a steep descending grade, its aperture adorned with grotesquely chiselled jambs and lintel. From that cryptical mouth we fancied a current of slightly warmer air and perhaps even a suspicion of vapour proceeded; and we wondered what living entities other than penguins the limitless void below, and the contiguous honeycombings of the land and the titan mountains, might conceal. We wondered, too, whether the trace of mountain-top smoke at first suspected by poor Lake, as well as the odd haze we had ourselves perceived around the rampart-crowned peak, might not be caused by the tortuous-channelled rising of some such vapour from the unfathomed regions of earth\u2019s core."
+    },
+    {
+      "id": 1309,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch02.xhtml",
+      "local_line": 47,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.54,
+      "specificity": 1.69,
+      "matched_terms": [
+        "rampart",
+        "ramparts"
+      ],
+      "text": "\u201cUp with Carroll over highest foothills. Don\u2019t dare try really tall peaks in present weather, but shall later. Frightful work climbing, and hard going at this altitude, but worth it. Great range fairly solid, hence can\u2019t get any glimpses beyond. Main summits exceed Himalayas, and very queer. Range looks like pre-Cambrian slate, with plain signs of many other upheaved strata. Was wrong about volcanism. Goes farther in either direction than we can see. Swept clear of snow above about 21,000 feet. Odd formations on slopes of highest mountains. Great low square blocks with exactly vertical sides, and rectangular lines of low vertical ramparts, like the old Asian castles clinging to steep mountains in Roerich\u2019s paintings. Impressive from distance. Flew close to some, and Carroll thought they were formed of smaller separate pieces, but that is probably weathering. Most edges crumbled and rounded off as if exposed to storms and climate changes for millions of years. Parts, especially upper parts, seem to be of lighter-coloured rock than any visible strata on slopes proper, hence an evidently crystalline origin. Close flying shews many cave-mouths, some unusually regular in outline, square or semicircular. You must come and investigate. Think I saw rampart squarely on top of one peak. Height seems about 30,000 to 35,000 feet. Am up 21,500 myself, in devilish gnawing cold. Wind whistles and pipes through passes and in and out of caves, but no flying danger so far.\u201d"
+    },
+    {
+      "id": 1255,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch08.xhtml",
+      "local_line": 45,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.38,
+      "specificity": 1.67,
+      "matched_terms": [
+        "archways",
+        "masonry"
+      ],
+      "text": "I knew from a carven wall symbol the right floor to enter, and came at last\u2014after passing that other book I had examined\u2014to the great circular space with the branching archways. On my right, and at once recognisable, was the arch through which I had arrived. This I now entered, conscious that the rest of my course would be harder because of the tumbled state of the masonry outside the archive building. My new metal-cased burden weighed upon me, and I found it harder and harder to be quiet as I stumbled among debris and fragments of every sort."
+    },
+    {
+      "id": 1480,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch09.xhtml",
+      "local_line": 54,
+      "motif": "five_fold_star_citadel",
+      "confidence": 0.64,
+      "specificity": 1.62,
+      "matched_terms": [
+        "cylindrical",
+        "five-pointed"
+      ],
+      "text": "A mad Gedney might have made the groups of dots in imitation of those found on the greenish soapstones, just as the dots on those insane five-pointed grave-mounds might have been made; and he might conceivably have prepared rough, hasty sketches\u2014varying in their accuracy or lack of it\u2014which outlined the neighbouring parts of the city and traced the way from a circularly represented place outside our previous route\u2014a place we identified as a great cylindrical tower in the carvings and as a vast circular gulf glimpsed in our a\u00ebrial survey\u2014to the present five-pointed structure and the tunnel-mouth therein. He might, I repeat, have prepared such sketches; for those before us were quite obviously compiled as our own had been from late sculptures somewhere in the glacial labyrinth, though not from the ones which we had seen and used. But what this art-blind bungler could never have done was to execute those sketches in a strange and assured technique perhaps superior, despite haste and carelessness, to any of the decadent carvings from which they were taken\u2014the characteristic and unmistakable technique of the Old Ones themselves in the dead city\u2019s heyday."
+    },
+    {
+      "id": 2392,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 404,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.47,
+      "specificity": 1.62,
+      "matched_terms": [
+        "basalt",
+        "gallery"
+      ],
+      "text": "At intervals the clang of a strange bell shivered over the onyx city, answered each time by a peal of mystic music made up of horns, viols, and chanting voices. And from a row of tripods on a gallery round the high dome of the temple there burst flares of flame at certain moments; for the priests and people of that city were wise in the primal mysteries, and faithful in keeping the rhythms of the Great Ones as set forth in scrolls older than the Pnakotic Manuscripts. As the ship rode past the great basalt breakwater into the harbour the lesser noises of the city grew manifest, and Carter saw the slaves, sailors, and merchants on the docks. The sailors and merchants were of the strange-faced race of the gods, but the slaves were squat, slant-eyed folk said by rumour to have drifted somehow across or around the impassable peaks from valleys beyond Leng. The wharves reached wide outside the city wall and bore upon them all manner of merchandise from the galleys anchored there, while at one end were great piles of onyx both carved and uncarved awaiting shipment to the far markets of Rinar, Ogrothan, and Celepha\u00efs."
+    },
+    {
+      "id": 1394,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 45,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.32,
+      "specificity": 1.61,
+      "matched_terms": [
+        "cyclopean",
+        "masonry",
+        "pylons"
+      ],
+      "text": "The plane\u2019s fuel-tank, in the interest of greater lightness, had been only partly filled; hence we now had to exert caution in our explorations. Even so, however, we covered an enormous extent of ground\u2014or rather, air\u2014after swooping down to a level where the wind became virtually negligible. There seemed to be no limit to the mountain-range, or to the length of the frightful stone city which bordered its inner foothills. Fifty miles of flight in each direction shewed no major change in the labyrinth of rock and masonry that clawed up corpse-like through the eternal ice. There were, though, some highly absorbing diversifications; such as the carvings on the canyon where that broad river had once pierced the foothills and approached its sinking-place in the great range. The headlands at the stream\u2019s entrance had been boldly carved into Cyclopean pylons; and something about the ridgy, barrel-shaped designs stirred up oddly vague, hateful, and confusing semi-remembrances in both Danforth and me."
+    },
+    {
+      "id": 1404,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 75,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.99,
+      "specificity": 1.58,
+      "matched_terms": [
+        "masonry",
+        "terrace"
+      ],
+      "text": "Our field-glasses shewed the external horizontal bands of nearly effaced sculptures and dot-groups to be very prevalent, and we could half imagine what the city must once have looked like\u2014even though most of the roofs and tower-tops had necessarily perished. As a whole, it had been a complex tangle of twisted lanes and alleys; all of them deep canyons, and some little better than tunnels because of the overhanging masonry or overarching bridges. Now, outspread below us, it loomed like a dream-phantasy against a westward mist through whose northern end the low, reddish antarctic sun of early afternoon was struggling to shine; and when for a moment that sun encountered a denser obstruction and plunged the scene into temporary shadow, the effect was subtly menacing in a way I can never hope to depict. Even the faint howling and piping of the unfelt wind in the great mountain passes behind us took on a wilder note of purposeful malignity. The last stage of our descent to the town was unusually steep and abrupt, and a rock outcropping at the edge where the grade changed led us to think that an artificial terrace had once existed there. Under the glaciation, we believed, there must be a flight of steps or its equivalent."
+    },
+    {
+      "id": 2476,
+      "story": "Dream Quest Text",
+      "file": "dream_quest_text.xhtml",
+      "local_line": 656,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.52,
+      "specificity": 1.58,
+      "matched_terms": [
+        "column",
+        "corridors",
+        "cyclopean",
+        "portal"
+      ],
+      "text": "The solid rock now gave place to the giant foundations of the monstrous castle, and it seemed that the speed of the party was somewhat abated. Vast walls shot up, and there was a glimpse of a great gate through which the voyagers were swept. All was night in the titan courtyard, and then came the deeper blackness of inmost things as a huge arched portal engulfed the column. Vortices of cold wind surged dankly through sightless labyrinths of onyx, and Carter could never tell what Cyclopean stairs and corridors lay silent along the route of his endless a\u00ebrial twisting. Always upward led the terrible plunge in darkness, and never a sound, touch, or glimpse broke the dense pall of mystery. Large as the army of ghouls and night-gaunts was, it was lost in the prodigious voids of that more than earthly castle. And when at last there suddenly dawned around him the lurid light of that single tower room whose lofty window had served as a beacon, it took Carter long to discern the far walls and high, distant ceiling, and to realise that he was indeed not again in the boundless air outside."
+    },
+    {
+      "id": 2251,
+      "story": "Doom Sarnath Text",
+      "file": "doom_sarnath_text.xhtml",
+      "local_line": 41,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.95,
+      "specificity": 1.56,
+      "matched_terms": [
+        "porphyry",
+        "terraces"
+      ],
+      "text": "Wonderful likewise were the gardens made by Zokkar the olden king. In the centre of Sarnath they lay, covering a great space and encircled by a high wall. And they were surmounted by a mighty dome of glass, through which shone the sun and moon and stars and planets when it was clear, and from which were hung fulgent images of the sun and moon and stars and planets when it was not clear. In summer the gardens were cooled with fresh odorous breezes skilfully wafted by fans, and in winter they were heated with concealed fires, so that in those gardens it was always spring. There ran little streams over bright pebbles, dividing meads of green and gardens of many hues, and spanned by a multitude of bridges. Many were the waterfalls in their courses, and many were the lilied lakelets into which they expanded. Over the streams and lakelets rode white swans, whilst the music of rare birds chimed in with the melody of the waters. In ordered terraces rose the green banks, adorned here and there with bowers of vines and sweet blossoms, and seats and benches of marble and porphyry. And there were many small shrines and temples where one might rest or pray to small gods."
+    },
+    {
+      "id": 1227,
+      "story": "The Shadow Out of Time",
+      "file": "shadow_time_ch07.xhtml",
+      "local_line": 15,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.87,
+      "specificity": 1.56,
+      "matched_terms": [
+        "masonry",
+        "vaulting"
+      ],
+      "text": "From that point forward my impressions are scarcely to be relied on\u2014indeed, I still possess a final, desperate hope that they all form parts of some daemoniac dream\u2014or illusion born of delirium. A fever raged in my brain, and everything came to me through a kind of haze\u2014sometimes only intermittently. The rays of my torch shot feebly into the engulfing blackness, bringing phantasmal flashes of hideously familiar walls and carvings, all blighted with the decay of ages. In one place a tremendous mass of vaulting had fallen, so that I had to clamber over a mighty mound of stones reaching almost to the ragged, grotesquely stalactited roof. It was all the ultimate apex of nightmare, made worse by the blasphemous tug of pseudo-memory. One thing only was unfamiliar, and that was my own size in relation to the monstrous masonry. I felt oppressed by a sense of unwonted smallness, as if the sight of these towering walls from a mere human body was something wholly new and abnormal. Again and again I looked nervously down at myself, vaguely disturbed by the human form I possessed."
+    },
+    {
+      "id": 1401,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 66,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.75,
+      "specificity": 1.54,
+      "matched_terms": [
+        "cyclopean",
+        "masonry",
+        "rampart"
+      ],
+      "text": "We crawled through one of the windows and vainly tried to decipher the nearly effaced mural designs, but did not attempt to disturb the glaciated floor. Our orientation flights had indicated that many buildings in the city proper were less ice-choked, and that we might perhaps find wholly clear interiors leading down to the true ground level if we entered those structures still roofed at the top. Before we left the rampart we photographed it carefully, and studied its mortarless Cyclopean masonry with complete bewilderment. We wished that Pabodie were present, for his engineering knowledge might have helped us guess how such titanic blocks could have been handled in that unbelievably remote age when the city and its outskirts were built up."
+    },
+    {
+      "id": 1452,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch08.xhtml",
+      "local_line": 30,
+      "motif": "conical_curved_pnakotus",
+      "confidence": 0.7,
+      "specificity": 1.54,
+      "matched_terms": [
+        "galleries",
+        "ramparts"
+      ],
+      "text": "But the terrain close at hand was hardly less strange, even if less namelessly accursed. Soon after the founding of the city the great mountain-range became the seat of the principal temples, and many carvings shewed what grotesque and fantastic towers had pierced the sky where now we saw only the curiously clinging cubes and ramparts. In the course of ages the caves had appeared, and had been shaped into adjuncts of the temples. With the advance of still later epochs all the limestone veins of the region were hollowed out by ground waters, so that the mountains, the foothills, and the plains below them were a veritable network of connected caverns and galleries. Many graphic sculptures told of explorations deep underground, and of the final discovery of the Stygian sunless sea that lurked at earth\u2019s bowels."
+    },
+    {
+      "id": 2011,
+      "story": "He Text",
+      "file": "he_text.xhtml",
+      "local_line": 86,
+      "motif": "cyclopean_bridges_terrace",
+      "confidence": 0.98,
+      "specificity": 1.52,
+      "matched_terms": [
+        "galleries",
+        "pyramids",
+        "terraces"
+      ],
+      "text": "And as he snarled the phrase under his breath he gestured anew; bringing to the sky a flash more blinding than either which had come before. For full three seconds I could glimpse that pandaemoniac sight, and in those seconds I saw a vista which will ever afterward torment me in dreams. I saw the heavens verminous with strange flying things, and beneath them a hellish black city of giant stone terraces with impious pyramids flung savagely to the moon, and devil-lights burning from unnumbered windows. And swarming loathsomely on a\u00ebrial galleries I saw the yellow, squint-eyed people of that city, robed horribly in orange and red, and dancing insanely to the pounding of fevered kettle-drums, the clatter of obscene crotala, and the maniacal moaning of muted horns whose ceaseless dirges rose and fell undulantly like the waves of an unhallowed ocean of bitumen."
+    },
+    {
+      "id": 221,
+      "story": "The Call of Cthulhu",
+      "file": "tcoc_ch03.xhtml",
+      "local_line": 84,
+      "motif": "carved_relief_sanctum",
+      "confidence": 0.36,
+      "specificity": 1.51,
+      "matched_terms": [
+        "bas-reliefs",
+        "citadel",
+        "monolith"
+      ],
+      "text": "I suppose that only a single mountain-top, the hideous monolith-crowned citadel whereon great Cthulhu was buried, actually emerged from the waters. When I think of the extent of all that may be brooding down there I almost wish to kill myself forthwith. Johansen and his men were awed by the cosmic majesty of this dripping Babylon of elder daemons, and must have guessed without guidance that it was nothing of this or of any sane planet. Awe at the unbelievable size of the greenish stone blocks, at the dizzying height of the great carven monolith, and at the stupefying identity of the colossal statues and bas-reliefs with the queer image found in the shrine on the Alert, is poignantly visible in every line of the mate\u2019s frightened description."
+    },
+    {
+      "id": 1386,
+      "story": "At the Mountains of Madness",
+      "file": "mountain_mad_ch05.xhtml",
+      "local_line": 21,
+      "motif": "non_euclidean_rlyeh",
+      "confidence": 0.78,
+      "specificity": 1.5,
+      "matched_terms": [
+        "cyclopean"
+      ],
+      "text": "Yet now the sway of reason seemed irrefutably shaken, for this Cyclopean maze of squared, curved, and angled blocks had features which cut off all comfortable refuge. It was, very clearly, the blasphemous city of the mirage in stark, objective, and ineluctable reality. That damnable portent had had a material basis after all\u2014there had been some horizontal stratum of ice-dust in the upper air, and this shocking stone survival had projected its image across the mountains according to the simple laws of reflection. Of course the phantom had been twisted and exaggerated, and had contained things which the real source did not contain; yet now, as we saw that real source, we thought it even more hideous and menacing than its distant image."
+    }
+  ]
+}

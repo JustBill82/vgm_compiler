@@ -1,0 +1,44 @@
+[
+  {
+    "in_glb": "chavin_v2_above_ground.glb",
+    "out_glb": "chavin_v3_above_ground_textured.glb",
+    "in_nodes": 450,
+    "verts_welded": "66240->11853",
+    "tris": 22080,
+    "materials": 10,
+    "ao_range": [
+      0.37,
+      1.0
+    ],
+    "collision_boxes": 450,
+    "elapsed_s": 1.59
+  },
+  {
+    "in_glb": "chavin_v2_subterranean_galleries.glb",
+    "out_glb": "chavin_v3_subterranean_textured.glb",
+    "in_nodes": 433,
+    "verts_welded": "21864->3948",
+    "tris": 7288,
+    "materials": 7,
+    "ao_range": [
+      0.368,
+      1.0
+    ],
+    "collision_boxes": 428,
+    "elapsed_s": 0.73
+  },
+  {
+    "in_glb": "chavin_v2_master_cutaway.glb",
+    "out_glb": "chavin_v3_cutaway_textured.glb",
+    "in_nodes": 790,
+    "verts_welded": "83244->14993",
+    "tris": 27748,
+    "materials": 16,
+    "ao_range": [
+      0.367,
+      1.0
+    ],
+    "collision_boxes": 0,
+    "elapsed_s": 2.05
+  }
+]

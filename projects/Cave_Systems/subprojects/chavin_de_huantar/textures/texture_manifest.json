@@ -1,0 +1,152 @@
+{
+  "chavin_ashlar_warm": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_ashlar_warm_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_ashlar_warm_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_ashlar_warm_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.32,
+    "rough_mean": 0.854,
+    "rough_min": 0.826,
+    "rough_max": 0.922
+  },
+  "chavin_ashlar_dark": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_ashlar_dark_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_ashlar_dark_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_ashlar_dark_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.34,
+    "rough_mean": 0.87,
+    "rough_min": 0.844,
+    "rough_max": 0.932
+  },
+  "chavin_white_granite": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_white_granite_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_white_granite_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_white_granite_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.35,
+    "rough_mean": 0.722,
+    "rough_min": 0.654,
+    "rough_max": 0.88
+  },
+  "chavin_black_limestone": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_black_limestone_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_black_limestone_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_black_limestone_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.35,
+    "rough_mean": 0.42,
+    "rough_min": 0.355,
+    "rough_max": 0.79
+  },
+  "chavin_plaza_sandstone": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_plaza_sandstone_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_plaza_sandstone_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_plaza_sandstone_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.26,
+    "rough_mean": 0.814,
+    "rough_min": 0.782,
+    "rough_max": 0.883
+  },
+  "chavin_circular_orthostat": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_circular_orthostat_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_circular_orthostat_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_circular_orthostat_rough.png",
+    "cardinality": "scroll_slice",
+    "uv_scale_tiles_per_m": 0.31,
+    "rough_mean": 0.789,
+    "rough_min": 0.689,
+    "rough_max": 0.92
+  },
+  "chavin_gallery_stone": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_gallery_stone_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_gallery_stone_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_gallery_stone_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.52,
+    "rough_mean": 0.851,
+    "rough_min": 0.784,
+    "rough_max": 0.929
+  },
+  "chavin_gallery_floor": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_gallery_floor_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_gallery_floor_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_gallery_floor_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.45,
+    "rough_mean": 0.792,
+    "rough_min": 0.74,
+    "rough_max": 0.871
+  },
+  "chavin_lanzon_granite": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_lanzon_granite_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_lanzon_granite_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_lanzon_granite_rough.png",
+    "cardinality": "singleton_axial",
+    "uv_scale_tiles_per_m": 0.28,
+    "rough_mean": 0.728,
+    "rough_min": 0.575,
+    "rough_max": 0.9
+  },
+  "chavin_duct_stone": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_duct_stone_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_duct_stone_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_duct_stone_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.6,
+    "rough_mean": 0.827,
+    "rough_min": 0.778,
+    "rough_max": 0.895
+  },
+  "chavin_canal_water": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_canal_water_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_canal_water_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_canal_water_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.25,
+    "rough_mean": 0.05,
+    "rough_min": 0.044,
+    "rough_max": 0.057
+  },
+  "chavin_valley_earth": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_valley_earth_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_valley_earth_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_valley_earth_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.12,
+    "rough_mean": 0.935,
+    "rough_min": 0.901,
+    "rough_max": 0.968
+  },
+  "chavin_plaza_mayor_turf": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_plaza_mayor_turf_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_plaza_mayor_turf_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_plaza_mayor_turf_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.09,
+    "rough_mean": 0.93,
+    "rough_min": 0.891,
+    "rough_max": 0.969
+  },
+  "chavin_circular_plaza_turf": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_circular_plaza_turf_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_circular_plaza_turf_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_circular_plaza_turf_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.14,
+    "rough_mean": 0.929,
+    "rough_min": 0.884,
+    "rough_max": 0.969
+  },
+  "chavin_terrace_compacted_fill": {
+    "albedo": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_terrace_compacted_fill_albedo.png",
+    "normal": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_terrace_compacted_fill_normal.png",
+    "rough": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/textures/chavin_terrace_compacted_fill_rough.png",
+    "cardinality": "periodic_module",
+    "uv_scale_tiles_per_m": 0.14,
+    "rough_mean": 0.912,
+    "rough_min": 0.853,
+    "rough_max": 0.956
+  }
+}

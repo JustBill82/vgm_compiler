@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --upgrade pip numpy
+
+      - name: Build C++20 VGM binaries and Godot GDExtension
+        run: make all
+
+      - name: Run VGM invariant and ABI test suite
+        run: python3 tools/test_vgm_engine.py

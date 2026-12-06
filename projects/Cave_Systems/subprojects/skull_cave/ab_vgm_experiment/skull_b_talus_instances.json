@@ -1,0 +1,2865 @@
+{
+  "archetypes": [
+    {
+      "name": "basalt_boulder_slab",
+      "glb": "arch_basalt_boulder_slab.glb",
+      "faces": 96,
+      "bytes": 11624,
+      "source_atom_id": 300
+    },
+    {
+      "name": "basalt_boulder_columnar",
+      "glb": "arch_basalt_boulder_columnar.glb",
+      "faces": 80,
+      "bytes": 9904,
+      "source_atom_id": 301
+    },
+    {
+      "name": "basalt_boulder_wedge",
+      "glb": "arch_basalt_boulder_wedge.glb",
+      "faces": 80,
+      "bytes": 9868,
+      "source_atom_id": 302
+    }
+  ],
+  "instances": [
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        74.575,
+        15.86,
+        -20.37
+      ],
+      "pos_godot": [
+        74.575,
+        -20.37,
+        -15.86
+      ],
+      "rot_deg_forma": [
+        -1.0,
+        -10.1,
+        70.0
+      ],
+      "scale": 0.907
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        33.625,
+        14.558,
+        -18.383
+      ],
+      "pos_godot": [
+        33.625,
+        -18.383,
+        -14.558
+      ],
+      "rot_deg_forma": [
+        3.1,
+        2.6,
+        181.5
+      ],
+      "scale": 0.672
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        62.125,
+        25.325,
+        -16.924
+      ],
+      "pos_godot": [
+        62.125,
+        -16.924,
+        -25.325
+      ],
+      "rot_deg_forma": [
+        -7.5,
+        -4.0,
+        31.3
+      ],
+      "scale": 0.673
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        63.925,
+        26.825,
+        -16.023
+      ],
+      "pos_godot": [
+        63.925,
+        -16.023,
+        -26.825
+      ],
+      "rot_deg_forma": [
+        -7.5,
+        5.9,
+        9.1
+      ],
+      "scale": 1.306
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        105.625,
+        11.975,
+        -17.323
+      ],
+      "pos_godot": [
+        105.625,
+        -17.323,
+        -11.975
+      ],
+      "rot_deg_forma": [
+        -9.5,
+        -4.9,
+        163.6
+      ],
+      "scale": 1.0
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        36.625,
+        20.24,
+        -19.928
+      ],
+      "pos_godot": [
+        36.625,
+        -19.928,
+        -20.24
+      ],
+      "rot_deg_forma": [
+        1.3,
+        -8.8,
+        344.8
+      ],
+      "scale": 0.956
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        63.175,
+        7.025,
+        -14.564
+      ],
+      "pos_godot": [
+        63.175,
+        -14.564,
+        -7.025
+      ],
+      "rot_deg_forma": [
+        -11.1,
+        0.5,
+        334.4
+      ],
+      "scale": 1.324
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        42.925,
+        11.84,
+        -17.837
+      ],
+      "pos_godot": [
+        42.925,
+        -17.837,
+        -11.84
+      ],
+      "rot_deg_forma": [
+        -9.4,
+        -8.4,
+        223.8
+      ],
+      "scale": 1.014
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        116.275,
+        14.015,
+        -18.609
+      ],
+      "pos_godot": [
+        116.275,
+        -18.609,
+        -14.015
+      ],
+      "rot_deg_forma": [
+        4.8,
+        5.3,
+        175.4
+      ],
+      "scale": 1.148
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        106.919,
+        2.975,
+        -14.147
+      ],
+      "pos_godot": [
+        106.919,
+        -14.147,
+        -2.975
+      ],
+      "rot_deg_forma": [
+        10.7,
+        2.4,
+        270.2
+      ],
+      "scale": 1.39
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        69.025,
+        8.137,
+        -17.59
+      ],
+      "pos_godot": [
+        69.025,
+        -17.59,
+        -8.137
+      ],
+      "rot_deg_forma": [
+        -0.6,
+        -9.2,
+        329.1
+      ],
+      "scale": 1.344
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        92.575,
+        21.875,
+        -14.332
+      ],
+      "pos_godot": [
+        92.575,
+        -14.332,
+        -21.875
+      ],
+      "rot_deg_forma": [
+        -4.0,
+        6.8,
+        42.6
+      ],
+      "scale": 1.405
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        103.225,
+        12.125,
+        -17.921
+      ],
+      "pos_godot": [
+        103.225,
+        -17.921,
+        -12.125
+      ],
+      "rot_deg_forma": [
+        7.9,
+        -3.8,
+        76.8
+      ],
+      "scale": 0.839
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        53.425,
+        26.225,
+        -17.814
+      ],
+      "pos_godot": [
+        53.425,
+        -17.814,
+        -26.225
+      ],
+      "rot_deg_forma": [
+        -3.2,
+        6.8,
+        94.3
+      ],
+      "scale": 1.109
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        109.825,
+        8.975,
+        -17.419
+      ],
+      "pos_godot": [
+        109.825,
+        -17.419,
+        -8.975
+      ],
+      "rot_deg_forma": [
+        0.0,
+        4.4,
+        169.0
+      ],
+      "scale": 1.425
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        49.525,
+        9.442,
+        -16.47
+      ],
+      "pos_godot": [
+        49.525,
+        -16.47,
+        -9.442
+      ],
+      "rot_deg_forma": [
+        10.7,
+        -7.9,
+        272.4
+      ],
+      "scale": 0.905
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        82.375,
+        8.675,
+        -17.071
+      ],
+      "pos_godot": [
+        82.375,
+        -17.071,
+        -8.675
+      ],
+      "rot_deg_forma": [
+        -9.4,
+        2.1,
+        47.7
+      ],
+      "scale": 0.98
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        25.975,
+        14.225,
+        -17.455
+      ],
+      "pos_godot": [
+        25.975,
+        -17.455,
+        -14.225
+      ],
+      "rot_deg_forma": [
+        -2.5,
+        4.6,
+        94.0
+      ],
+      "scale": 0.902
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        22.969,
+        15.125,
+        -16.171
+      ],
+      "pos_godot": [
+        22.969,
+        -16.171,
+        -15.125
+      ],
+      "rot_deg_forma": [
+        7.4,
+        -10.3,
+        191.1
+      ],
+      "scale": 0.915
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        82.825,
+        11.825,
+        -18.71
+      ],
+      "pos_godot": [
+        82.825,
+        -18.71,
+        -11.825
+      ],
+      "rot_deg_forma": [
+        -5.4,
+        10.6,
+        190.1
+      ],
+      "scale": 0.814
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        31.825,
+        11.975,
+        -16.877
+      ],
+      "pos_godot": [
+        31.825,
+        -16.877,
+        -11.975
+      ],
+      "rot_deg_forma": [
+        -11.9,
+        -11.9,
+        118.4
+      ],
+      "scale": 0.714
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        14.725,
+        13.039,
+        -15.239
+      ],
+      "pos_godot": [
+        14.725,
+        -15.239,
+        -13.039
+      ],
+      "rot_deg_forma": [
+        -4.0,
+        -1.8,
+        147.3
+      ],
+      "scale": 0.711
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        51.919,
+        14.225,
+        -19.332
+      ],
+      "pos_godot": [
+        51.919,
+        -19.332,
+        -14.225
+      ],
+      "rot_deg_forma": [
+        2.5,
+        -4.1,
+        27.0
+      ],
+      "scale": 0.979
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        89.194,
+        8.975,
+        -17.706
+      ],
+      "pos_godot": [
+        89.194,
+        -17.706,
+        -8.975
+      ],
+      "rot_deg_forma": [
+        9.9,
+        9.0,
+        288.4
+      ],
+      "scale": 1.132
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        106.975,
+        14.375,
+        -15.317
+      ],
+      "pos_godot": [
+        106.975,
+        -15.317,
+        -14.375
+      ],
+      "rot_deg_forma": [
+        1.4,
+        8.9,
+        63.5
+      ],
+      "scale": 0.98
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        95.425,
+        8.225,
+        -17.891
+      ],
+      "pos_godot": [
+        95.425,
+        -17.891,
+        -8.225
+      ],
+      "rot_deg_forma": [
+        6.6,
+        -7.5,
+        164.4
+      ],
+      "scale": 1.375
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        53.125,
+        8.525,
+        -16.43
+      ],
+      "pos_godot": [
+        53.125,
+        -16.43,
+        -8.525
+      ],
+      "rot_deg_forma": [
+        10.8,
+        5.4,
+        328.8
+      ],
+      "scale": 0.673
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        88.428,
+        22.025,
+        -14.828
+      ],
+      "pos_godot": [
+        88.428,
+        -14.828,
+        -22.025
+      ],
+      "rot_deg_forma": [
+        -11.2,
+        -11.4,
+        30.2
+      ],
+      "scale": 0.954
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        48.325,
+        21.125,
+        -20.747
+      ],
+      "pos_godot": [
+        48.325,
+        -20.747,
+        -21.125
+      ],
+      "rot_deg_forma": [
+        -5.8,
+        9.3,
+        97.0
+      ],
+      "scale": 0.914
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        27.325,
+        20.225,
+        -17.53
+      ],
+      "pos_godot": [
+        27.325,
+        -17.53,
+        -20.225
+      ],
+      "rot_deg_forma": [
+        -2.3,
+        6.7,
+        42.5
+      ],
+      "scale": 0.806
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        46.525,
+        18.275,
+        -21.789
+      ],
+      "pos_godot": [
+        46.525,
+        -21.789,
+        -18.275
+      ],
+      "rot_deg_forma": [
+        3.7,
+        -8.3,
+        239.7
+      ],
+      "scale": 1.075
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        18.025,
+        7.002,
+        -14.436
+      ],
+      "pos_godot": [
+        18.025,
+        -14.436,
+        -7.002
+      ],
+      "rot_deg_forma": [
+        5.1,
+        10.2,
+        43.4
+      ],
+      "scale": 1.317
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        71.725,
+        18.875,
+        -19.31
+      ],
+      "pos_godot": [
+        71.725,
+        -19.31,
+        -18.875
+      ],
+      "rot_deg_forma": [
+        11.7,
+        11.3,
+        45.5
+      ],
+      "scale": 0.754
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        44.875,
+        22.775,
+        -20.186
+      ],
+      "pos_godot": [
+        44.875,
+        -20.186,
+        -22.775
+      ],
+      "rot_deg_forma": [
+        3.3,
+        0.6,
+        54.1
+      ],
+      "scale": 1.088
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        27.625,
+        25.291,
+        -16.335
+      ],
+      "pos_godot": [
+        27.625,
+        -16.335,
+        -25.291
+      ],
+      "rot_deg_forma": [
+        -6.3,
+        6.7,
+        263.2
+      ],
+      "scale": 1.0
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        23.425,
+        22.865,
+        -14.423
+      ],
+      "pos_godot": [
+        23.425,
+        -14.423,
+        -22.865
+      ],
+      "rot_deg_forma": [
+        -1.7,
+        0.4,
+        41.9
+      ],
+      "scale": 1.235
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        67.975,
+        24.725,
+        -17.072
+      ],
+      "pos_godot": [
+        67.975,
+        -17.072,
+        -24.725
+      ],
+      "rot_deg_forma": [
+        7.0,
+        1.0,
+        168.6
+      ],
+      "scale": 1.08
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        58.975,
+        11.975,
+        -18.656
+      ],
+      "pos_godot": [
+        58.975,
+        -18.656,
+        -11.975
+      ],
+      "rot_deg_forma": [
+        -5.0,
+        -7.3,
+        211.0
+      ],
+      "scale": 0.852
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        100.525,
+        12.125,
+        -18.038
+      ],
+      "pos_godot": [
+        100.525,
+        -18.038,
+        -12.125
+      ],
+      "rot_deg_forma": [
+        -4.1,
+        -5.5,
+        227.9
+      ],
+      "scale": 1.545
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        52.675,
+        23.833,
+        -19.789
+      ],
+      "pos_godot": [
+        52.675,
+        -19.789,
+        -23.833
+      ],
+      "rot_deg_forma": [
+        6.3,
+        1.5,
+        278.4
+      ],
+      "scale": 1.023
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        28.825,
+        14.975,
+        -18.258
+      ],
+      "pos_godot": [
+        28.825,
+        -18.258,
+        -14.975
+      ],
+      "rot_deg_forma": [
+        7.1,
+        7.2,
+        190.2
+      ],
+      "scale": 1.389
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        22.075,
+        7.948,
+        -13.81
+      ],
+      "pos_godot": [
+        22.075,
+        -13.81,
+        -7.948
+      ],
+      "rot_deg_forma": [
+        5.6,
+        8.0,
+        65.9
+      ],
+      "scale": 1.156
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        32.275,
+        26.825,
+        -16.728
+      ],
+      "pos_godot": [
+        32.275,
+        -16.728,
+        -26.825
+      ],
+      "rot_deg_forma": [
+        -0.3,
+        -11.8,
+        254.9
+      ],
+      "scale": 1.128
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        27.775,
+        9.563,
+        -14.741
+      ],
+      "pos_godot": [
+        27.775,
+        -14.741,
+        -9.563
+      ],
+      "rot_deg_forma": [
+        11.1,
+        -11.3,
+        162.6
+      ],
+      "scale": 1.353
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        105.925,
+        5.65,
+        -15.954
+      ],
+      "pos_godot": [
+        105.925,
+        -15.954,
+        -5.65
+      ],
+      "rot_deg_forma": [
+        -10.1,
+        -2.3,
+        49.2
+      ],
+      "scale": 1.432
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        49.675,
+        25.475,
+        -19.48
+      ],
+      "pos_godot": [
+        49.675,
+        -19.48,
+        -25.475
+      ],
+      "rot_deg_forma": [
+        2.6,
+        8.1,
+        236.0
+      ],
+      "scale": 0.813
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        77.725,
+        22.225,
+        -16.851
+      ],
+      "pos_godot": [
+        77.725,
+        -16.851,
+        -22.225
+      ],
+      "rot_deg_forma": [
+        6.5,
+        10.6,
+        105.3
+      ],
+      "scale": 1.415
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        46.975,
+        25.775,
+        -19.229
+      ],
+      "pos_godot": [
+        46.975,
+        -19.229,
+        -25.775
+      ],
+      "rot_deg_forma": [
+        -8.3,
+        11.9,
+        128.9
+      ],
+      "scale": 0.939
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        52.075,
+        10.775,
+        -17.908
+      ],
+      "pos_godot": [
+        52.075,
+        -17.908,
+        -10.775
+      ],
+      "rot_deg_forma": [
+        -11.4,
+        0.3,
+        255.2
+      ],
+      "scale": 1.508
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        77.125,
+        25.325,
+        -16.155
+      ],
+      "pos_godot": [
+        77.125,
+        -16.155,
+        -25.325
+      ],
+      "rot_deg_forma": [
+        -1.9,
+        -9.8,
+        32.0
+      ],
+      "scale": 1.435
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        51.625,
+        21.125,
+        -21.061
+      ],
+      "pos_godot": [
+        51.625,
+        -21.061,
+        -21.125
+      ],
+      "rot_deg_forma": [
+        2.9,
+        -4.4,
+        228.5
+      ],
+      "scale": 1.456
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        36.025,
+        23.525,
+        -18.814
+      ],
+      "pos_godot": [
+        36.025,
+        -18.814,
+        -23.525
+      ],
+      "rot_deg_forma": [
+        -9.9,
+        4.7,
+        272.5
+      ],
+      "scale": 1.017
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        78.775,
+        14.375,
+        -20.352
+      ],
+      "pos_godot": [
+        78.775,
+        -20.352,
+        -14.375
+      ],
+      "rot_deg_forma": [
+        3.2,
+        -11.6,
+        150.1
+      ],
+      "scale": 1.097
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        59.875,
+        7.28,
+        -18.456
+      ],
+      "pos_godot": [
+        59.875,
+        -18.456,
+        -7.28
+      ],
+      "rot_deg_forma": [
+        -9.3,
+        -9.2,
+        204.3
+      ],
+      "scale": 1.128
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        51.775,
+        16.475,
+        -20.588
+      ],
+      "pos_godot": [
+        51.775,
+        -20.588,
+        -16.475
+      ],
+      "rot_deg_forma": [
+        2.6,
+        1.4,
+        332.0
+      ],
+      "scale": 0.996
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        30.99,
+        18.725,
+        -19.569
+      ],
+      "pos_godot": [
+        30.99,
+        -19.569,
+        -18.725
+      ],
+      "rot_deg_forma": [
+        -11.4,
+        8.1,
+        194.0
+      ],
+      "scale": 1.527
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        77.725,
+        8.958,
+        -17.167
+      ],
+      "pos_godot": [
+        77.725,
+        -17.167,
+        -8.958
+      ],
+      "rot_deg_forma": [
+        -6.9,
+        1.0,
+        349.4
+      ],
+      "scale": 1.511
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        33.025,
+        23.075,
+        -17.919
+      ],
+      "pos_godot": [
+        33.025,
+        -17.919,
+        -23.075
+      ],
+      "rot_deg_forma": [
+        -4.3,
+        -11.3,
+        158.8
+      ],
+      "scale": 1.016
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        40.675,
+        8.825,
+        -13.9
+      ],
+      "pos_godot": [
+        40.675,
+        -13.9,
+        -8.825
+      ],
+      "rot_deg_forma": [
+        -0.3,
+        -7.6,
+        31.7
+      ],
+      "scale": 0.831
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        43.665,
+        16.625,
+        -20.701
+      ],
+      "pos_godot": [
+        43.665,
+        -20.701,
+        -16.625
+      ],
+      "rot_deg_forma": [
+        4.4,
+        10.1,
+        72.1
+      ],
+      "scale": 1.101
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        56.125,
+        16.175,
+        -21.077
+      ],
+      "pos_godot": [
+        56.125,
+        -21.077,
+        -16.175
+      ],
+      "rot_deg_forma": [
+        -8.2,
+        7.6,
+        37.4
+      ],
+      "scale": 1.175
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        61.525,
+        11.525,
+        -19.351
+      ],
+      "pos_godot": [
+        61.525,
+        -19.351,
+        -11.525
+      ],
+      "rot_deg_forma": [
+        4.2,
+        -6.9,
+        245.3
+      ],
+      "scale": 1.024
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        84.625,
+        18.591,
+        -17.671
+      ],
+      "pos_godot": [
+        84.625,
+        -17.671,
+        -18.591
+      ],
+      "rot_deg_forma": [
+        -11.7,
+        -0.2,
+        259.1
+      ],
+      "scale": 0.913
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        92.575,
+        7.775,
+        -17.961
+      ],
+      "pos_godot": [
+        92.575,
+        -17.961,
+        -7.775
+      ],
+      "rot_deg_forma": [
+        -0.3,
+        1.3,
+        184.0
+      ],
+      "scale": 0.771
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        86.125,
+        10.475,
+        -17.504
+      ],
+      "pos_godot": [
+        86.125,
+        -17.504,
+        -10.475
+      ],
+      "rot_deg_forma": [
+        -0.7,
+        -0.8,
+        82.5
+      ],
+      "scale": 0.968
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        97.525,
+        20.38,
+        -13.796
+      ],
+      "pos_godot": [
+        97.525,
+        -13.796,
+        -20.38
+      ],
+      "rot_deg_forma": [
+        -0.4,
+        -3.8,
+        192.1
+      ],
+      "scale": 1.07
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        16.075,
+        10.775,
+        -16.214
+      ],
+      "pos_godot": [
+        16.075,
+        -16.214,
+        -10.775
+      ],
+      "rot_deg_forma": [
+        1.0,
+        -9.4,
+        264.3
+      ],
+      "scale": 0.908
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        81.325,
+        15.125,
+        -19.969
+      ],
+      "pos_godot": [
+        81.325,
+        -19.969,
+        -15.125
+      ],
+      "rot_deg_forma": [
+        -11.2,
+        -9.0,
+        168.1
+      ],
+      "scale": 0.836
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        66.025,
+        25.925,
+        -16.254
+      ],
+      "pos_godot": [
+        66.025,
+        -16.254,
+        -25.925
+      ],
+      "rot_deg_forma": [
+        -2.8,
+        8.7,
+        312.6
+      ],
+      "scale": 0.772
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        76.525,
+        13.062,
+        -19.332
+      ],
+      "pos_godot": [
+        76.525,
+        -19.332,
+        -13.062
+      ],
+      "rot_deg_forma": [
+        0.5,
+        -6.5,
+        254.5
+      ],
+      "scale": 0.979
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        25.525,
+        10.025,
+        -15.253
+      ],
+      "pos_godot": [
+        25.525,
+        -15.253,
+        -10.025
+      ],
+      "rot_deg_forma": [
+        6.0,
+        3.9,
+        315.3
+      ],
+      "scale": 1.462
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        50.575,
+        18.725,
+        -21.123
+      ],
+      "pos_godot": [
+        50.575,
+        -21.123,
+        -18.725
+      ],
+      "rot_deg_forma": [
+        -1.9,
+        5.4,
+        47.9
+      ],
+      "scale": 1.049
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        43.075,
+        20.129,
+        -20.098
+      ],
+      "pos_godot": [
+        43.075,
+        -20.098,
+        -20.129
+      ],
+      "rot_deg_forma": [
+        3.1,
+        -8.1,
+        353.8
+      ],
+      "scale": 1.082
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        29.725,
+        21.032,
+        -18.39
+      ],
+      "pos_godot": [
+        29.725,
+        -18.39,
+        -21.032
+      ],
+      "rot_deg_forma": [
+        1.0,
+        11.2,
+        77.4
+      ],
+      "scale": 0.72
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        67.525,
+        14.618,
+        -20.771
+      ],
+      "pos_godot": [
+        67.525,
+        -20.771,
+        -14.618
+      ],
+      "rot_deg_forma": [
+        -6.2,
+        11.8,
+        274.9
+      ],
+      "scale": 1.539
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        34.225,
+        25.325,
+        -17.26
+      ],
+      "pos_godot": [
+        34.225,
+        -17.26,
+        -25.325
+      ],
+      "rot_deg_forma": [
+        -11.6,
+        -6.0,
+        234.6
+      ],
+      "scale": 1.495
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        41.425,
+        16.925,
+        -20.501
+      ],
+      "pos_godot": [
+        41.425,
+        -20.501,
+        -16.925
+      ],
+      "rot_deg_forma": [
+        2.7,
+        1.7,
+        107.2
+      ],
+      "scale": 1.087
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        53.125,
+        19.175,
+        -21.526
+      ],
+      "pos_godot": [
+        53.125,
+        -21.526,
+        -19.175
+      ],
+      "rot_deg_forma": [
+        -11.3,
+        -10.8,
+        157.4
+      ],
+      "scale": 1.534
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        45.775,
+        15.275,
+        -19.853
+      ],
+      "pos_godot": [
+        45.775,
+        -19.853,
+        -15.275
+      ],
+      "rot_deg_forma": [
+        4.1,
+        4.3,
+        90.4
+      ],
+      "scale": 0.792
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        39.025,
+        26.675,
+        -17.87
+      ],
+      "pos_godot": [
+        39.025,
+        -17.87,
+        -26.675
+      ],
+      "rot_deg_forma": [
+        4.3,
+        1.5,
+        1.7
+      ],
+      "scale": 1.409
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        69.775,
+        20.135,
+        -19.166
+      ],
+      "pos_godot": [
+        69.775,
+        -19.166,
+        -20.135
+      ],
+      "rot_deg_forma": [
+        -8.5,
+        -11.5,
+        215.6
+      ],
+      "scale": 0.881
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        36.325,
+        12.404,
+        -17.397
+      ],
+      "pos_godot": [
+        36.325,
+        -17.397,
+        -12.404
+      ],
+      "rot_deg_forma": [
+        1.2,
+        7.0,
+        229.5
+      ],
+      "scale": 1.076
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        89.425,
+        17.675,
+        -17.59
+      ],
+      "pos_godot": [
+        89.425,
+        -17.59,
+        -17.675
+      ],
+      "rot_deg_forma": [
+        2.1,
+        -2.7,
+        123.2
+      ],
+      "scale": 0.862
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        93.775,
+        14.375,
+        -19.034
+      ],
+      "pos_godot": [
+        93.775,
+        -19.034,
+        -14.375
+      ],
+      "rot_deg_forma": [
+        6.5,
+        7.5,
+        4.5
+      ],
+      "scale": 1.349
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        60.025,
+        26.975,
+        -15.77
+      ],
+      "pos_godot": [
+        60.025,
+        -15.77,
+        -26.975
+      ],
+      "rot_deg_forma": [
+        -6.1,
+        -8.5,
+        197.9
+      ],
+      "scale": 1.281
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        54.175,
+        13.925,
+        -19.936
+      ],
+      "pos_godot": [
+        54.175,
+        -19.936,
+        -13.925
+      ],
+      "rot_deg_forma": [
+        -8.0,
+        -2.8,
+        359.9
+      ],
+      "scale": 1.453
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        20.725,
+        13.475,
+        -16.838
+      ],
+      "pos_godot": [
+        20.725,
+        -16.838,
+        -13.475
+      ],
+      "rot_deg_forma": [
+        4.9,
+        10.5,
+        73.8
+      ],
+      "scale": 0.856
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        89.725,
+        24.725,
+        -13.687
+      ],
+      "pos_godot": [
+        89.725,
+        -13.687,
+        -24.725
+      ],
+      "rot_deg_forma": [
+        9.0,
+        4.5,
+        302.7
+      ],
+      "scale": 1.009
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        74.875,
+        23.525,
+        -17.186
+      ],
+      "pos_godot": [
+        74.875,
+        -17.186,
+        -23.525
+      ],
+      "rot_deg_forma": [
+        7.0,
+        -8.4,
+        32.3
+      ],
+      "scale": 1.351
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        80.875,
+        17.375,
+        -18.698
+      ],
+      "pos_godot": [
+        80.875,
+        -18.698,
+        -17.375
+      ],
+      "rot_deg_forma": [
+        -5.2,
+        -0.5,
+        344.1
+      ],
+      "scale": 1.302
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        108.422,
+        10.925,
+        -17.697
+      ],
+      "pos_godot": [
+        108.422,
+        -17.697,
+        -10.925
+      ],
+      "rot_deg_forma": [
+        -11.5,
+        6.3,
+        68.3
+      ],
+      "scale": 1.074
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        91.825,
+        15.875,
+        -18.755
+      ],
+      "pos_godot": [
+        91.825,
+        -18.755,
+        -15.875
+      ],
+      "rot_deg_forma": [
+        4.1,
+        2.7,
+        96.6
+      ],
+      "scale": 1.452
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        39.025,
+        20.825,
+        -19.765
+      ],
+      "pos_godot": [
+        39.025,
+        -19.765,
+        -20.825
+      ],
+      "rot_deg_forma": [
+        8.9,
+        -2.5,
+        98.3
+      ],
+      "scale": 0.942
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        94.375,
+        10.625,
+        -19.35
+      ],
+      "pos_godot": [
+        94.375,
+        -19.35,
+        -10.625
+      ],
+      "rot_deg_forma": [
+        8.0,
+        -6.8,
+        299.5
+      ],
+      "scale": 1.547
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        69.925,
+        15.425,
+        -19.621
+      ],
+      "pos_godot": [
+        69.925,
+        -19.621,
+        -15.425
+      ],
+      "rot_deg_forma": [
+        -3.0,
+        12.0,
+        43.9
+      ],
+      "scale": 1.023
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        41.575,
+        24.575,
+        -18.73
+      ],
+      "pos_godot": [
+        41.575,
+        -18.73,
+        -24.575
+      ],
+      "rot_deg_forma": [
+        -5.0,
+        -6.9,
+        120.8
+      ],
+      "scale": 1.219
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        101.875,
+        4.175,
+        -15.94
+      ],
+      "pos_godot": [
+        101.875,
+        -15.94,
+        -4.175
+      ],
+      "rot_deg_forma": [
+        -3.2,
+        -1.7,
+        61.0
+      ],
+      "scale": 0.749
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        111.925,
+        12.725,
+        -17.078
+      ],
+      "pos_godot": [
+        111.925,
+        -17.078,
+        -12.725
+      ],
+      "rot_deg_forma": [
+        -5.3,
+        -1.3,
+        54.9
+      ],
+      "scale": 0.994
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        40.375,
+        14.375,
+        -19.04
+      ],
+      "pos_godot": [
+        40.375,
+        -19.04,
+        -14.375
+      ],
+      "rot_deg_forma": [
+        7.1,
+        -7.2,
+        18.1
+      ],
+      "scale": 0.726
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        96.925,
+        5.075,
+        -17.505
+      ],
+      "pos_godot": [
+        96.925,
+        -17.505,
+        -5.075
+      ],
+      "rot_deg_forma": [
+        -7.6,
+        8.1,
+        36.1
+      ],
+      "scale": 0.923
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        35.275,
+        16.175,
+        -19.812
+      ],
+      "pos_godot": [
+        35.275,
+        -19.812,
+        -16.175
+      ],
+      "rot_deg_forma": [
+        -6.9,
+        4.7,
+        148.4
+      ],
+      "scale": 1.482
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        72.025,
+        25.775,
+        -14.731
+      ],
+      "pos_godot": [
+        72.025,
+        -14.731,
+        -25.775
+      ],
+      "rot_deg_forma": [
+        4.5,
+        7.2,
+        245.2
+      ],
+      "scale": 0.834
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        30.175,
+        8.075,
+        -14.186
+      ],
+      "pos_godot": [
+        30.175,
+        -14.186,
+        -8.075
+      ],
+      "rot_deg_forma": [
+        -6.0,
+        3.3,
+        115.4
+      ],
+      "scale": 0.879
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        48.925,
+        14.375,
+        -19.117
+      ],
+      "pos_godot": [
+        48.925,
+        -19.117,
+        -14.375
+      ],
+      "rot_deg_forma": [
+        -3.9,
+        1.9,
+        151.2
+      ],
+      "scale": 1.528
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        24.325,
+        8.075,
+        -14.127
+      ],
+      "pos_godot": [
+        24.325,
+        -14.127,
+        -8.075
+      ],
+      "rot_deg_forma": [
+        -0.1,
+        2.1,
+        40.3
+      ],
+      "scale": 0.968
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        74.865,
+        10.025,
+        -17.841
+      ],
+      "pos_godot": [
+        74.865,
+        -17.841,
+        -10.025
+      ],
+      "rot_deg_forma": [
+        4.3,
+        -1.0,
+        275.3
+      ],
+      "scale": 1.039
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        25.525,
+        21.666,
+        -17.016
+      ],
+      "pos_godot": [
+        25.525,
+        -17.016,
+        -21.666
+      ],
+      "rot_deg_forma": [
+        -3.4,
+        -3.0,
+        211.3
+      ],
+      "scale": 1.504
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        20.875,
+        21.275,
+        -14.814
+      ],
+      "pos_godot": [
+        20.875,
+        -14.814,
+        -21.275
+      ],
+      "rot_deg_forma": [
+        5.9,
+        -6.6,
+        241.8
+      ],
+      "scale": 0.67
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        80.125,
+        24.425,
+        -14.862
+      ],
+      "pos_godot": [
+        80.125,
+        -14.862,
+        -24.425
+      ],
+      "rot_deg_forma": [
+        -10.7,
+        -5.6,
+        243.9
+      ],
+      "scale": 1.342
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        85.525,
+        23.075,
+        -14.998
+      ],
+      "pos_godot": [
+        85.525,
+        -14.998,
+        -23.075
+      ],
+      "rot_deg_forma": [
+        10.1,
+        7.6,
+        2.9
+      ],
+      "scale": 1.55
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        63.625,
+        9.875,
+        -18.399
+      ],
+      "pos_godot": [
+        63.625,
+        -18.399,
+        -9.875
+      ],
+      "rot_deg_forma": [
+        -5.9,
+        -8.1,
+        200.4
+      ],
+      "scale": 1.305
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        34.825,
+        10.325,
+        -16.406
+      ],
+      "pos_godot": [
+        34.825,
+        -16.406,
+        -10.325
+      ],
+      "rot_deg_forma": [
+        9.1,
+        -8.3,
+        202.1
+      ],
+      "scale": 0.701
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        39.175,
+        10.775,
+        -16.978
+      ],
+      "pos_godot": [
+        39.175,
+        -16.978,
+        -10.775
+      ],
+      "rot_deg_forma": [
+        2.9,
+        6.3,
+        53.6
+      ],
+      "scale": 0.866
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        109.975,
+        5.225,
+        -16.183
+      ],
+      "pos_godot": [
+        109.975,
+        -16.183,
+        -5.225
+      ],
+      "rot_deg_forma": [
+        4.8,
+        -1.2,
+        85.2
+      ],
+      "scale": 1.407
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        20.425,
+        16.025,
+        -16.859
+      ],
+      "pos_godot": [
+        20.425,
+        -16.859,
+        -16.025
+      ],
+      "rot_deg_forma": [
+        -9.5,
+        -4.7,
+        253.0
+      ],
+      "scale": 1.541
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        43.675,
+        26.825,
+        -18.533
+      ],
+      "pos_godot": [
+        43.675,
+        -18.533,
+        -26.825
+      ],
+      "rot_deg_forma": [
+        -2.6,
+        -4.9,
+        251.4
+      ],
+      "scale": 1.26
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        103.825,
+        7.175,
+        -16.265
+      ],
+      "pos_godot": [
+        103.825,
+        -16.265,
+        -7.175
+      ],
+      "rot_deg_forma": [
+        -9.9,
+        -3.2,
+        116.4
+      ],
+      "scale": 0.88
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        16.075,
+        17.525,
+        -13.892
+      ],
+      "pos_godot": [
+        16.075,
+        -13.892,
+        -17.525
+      ],
+      "rot_deg_forma": [
+        -6.5,
+        -7.9,
+        79.3
+      ],
+      "scale": 0.797
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        21.625,
+        17.975,
+        -16.683
+      ],
+      "pos_godot": [
+        21.625,
+        -16.683,
+        -17.975
+      ],
+      "rot_deg_forma": [
+        8.9,
+        0.6,
+        238.7
+      ],
+      "scale": 1.102
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        82.075,
+        22.775,
+        -15.756
+      ],
+      "pos_godot": [
+        82.075,
+        -15.756,
+        -22.775
+      ],
+      "rot_deg_forma": [
+        0.7,
+        5.2,
+        118.4
+      ],
+      "scale": 0.697
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        90.325,
+        12.875,
+        -19.439
+      ],
+      "pos_godot": [
+        90.325,
+        -19.439,
+        -12.875
+      ],
+      "rot_deg_forma": [
+        5.6,
+        6.0,
+        272.1
+      ],
+      "scale": 0.855
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        14.332,
+        7.475,
+        -16.225
+      ],
+      "pos_godot": [
+        14.332,
+        -16.225,
+        -7.475
+      ],
+      "rot_deg_forma": [
+        2.1,
+        -5.4,
+        83.6
+      ],
+      "scale": 1.249
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        17.725,
+        14.064,
+        -16.711
+      ],
+      "pos_godot": [
+        17.725,
+        -16.711,
+        -14.064
+      ],
+      "rot_deg_forma": [
+        4.2,
+        8.9,
+        18.8
+      ],
+      "scale": 1.475
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        38.725,
+        16.175,
+        -19.865
+      ],
+      "pos_godot": [
+        38.725,
+        -19.865,
+        -16.175
+      ],
+      "rot_deg_forma": [
+        -9.3,
+        0.4,
+        91.3
+      ],
+      "scale": 0.951
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        66.325,
+        22.625,
+        -17.738
+      ],
+      "pos_godot": [
+        66.325,
+        -17.738,
+        -22.625
+      ],
+      "rot_deg_forma": [
+        1.7,
+        -8.9,
+        212.1
+      ],
+      "scale": 0.82
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        24.625,
+        19.025,
+        -17.585
+      ],
+      "pos_godot": [
+        24.625,
+        -17.585,
+        -19.025
+      ],
+      "rot_deg_forma": [
+        10.3,
+        -8.4,
+        330.2
+      ],
+      "scale": 1.273
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        56.125,
+        20.825,
+        -19.949
+      ],
+      "pos_godot": [
+        56.125,
+        -19.949,
+        -20.825
+      ],
+      "rot_deg_forma": [
+        11.1,
+        -6.1,
+        269.2
+      ],
+      "scale": 1.391
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        101.425,
+        7.925,
+        -17.352
+      ],
+      "pos_godot": [
+        101.425,
+        -17.352,
+        -7.925
+      ],
+      "rot_deg_forma": [
+        7.9,
+        -10.2,
+        192.9
+      ],
+      "scale": 1.169
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        66.025,
+        11.675,
+        -19.621
+      ],
+      "pos_godot": [
+        66.025,
+        -19.621,
+        -11.675
+      ],
+      "rot_deg_forma": [
+        11.6,
+        7.7,
+        162.1
+      ],
+      "scale": 1.12
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        56.725,
+        10.325,
+        -17.71
+      ],
+      "pos_godot": [
+        56.725,
+        -17.71,
+        -10.325
+      ],
+      "rot_deg_forma": [
+        -6.3,
+        3.9,
+        250.3
+      ],
+      "scale": 1.51
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        93.775,
+        17.375,
+        -16.647
+      ],
+      "pos_godot": [
+        93.775,
+        -16.647,
+        -17.375
+      ],
+      "rot_deg_forma": [
+        2.0,
+        -9.6,
+        106.2
+      ],
+      "scale": 1.401
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        85.675,
+        8.225,
+        -16.774
+      ],
+      "pos_godot": [
+        85.675,
+        -16.774,
+        -8.225
+      ],
+      "rot_deg_forma": [
+        0.5,
+        -1.7,
+        143.4
+      ],
+      "scale": 0.782
+    },
+    {
+      "archetype": "basalt_boulder_slab",
+      "archetype_idx": 0,
+      "source_atom_id": 300,
+      "pos_forma": [
+        74.275,
+        13.625,
+        -19.904
+      ],
+      "pos_godot": [
+        74.275,
+        -19.904,
+        -13.625
+      ],
+      "rot_deg_forma": [
+        -4.9,
+        9.9,
+        290.4
+      ],
+      "scale": 0.683
+    },
+    {
+      "archetype": "basalt_boulder_columnar",
+      "archetype_idx": 1,
+      "source_atom_id": 301,
+      "pos_forma": [
+        74.725,
+        20.825,
+        -17.71
+      ],
+      "pos_godot": [
+        74.725,
+        -17.71,
+        -20.825
+      ],
+      "rot_deg_forma": [
+        -1.0,
+        -11.5,
+        239.2
+      ],
+      "scale": 0.864
+    },
+    {
+      "archetype": "basalt_boulder_wedge",
+      "archetype_idx": 2,
+      "source_atom_id": 302,
+      "pos_forma": [
+        18.925,
+        19.325,
+        -15.132
+      ],
+      "pos_godot": [
+        18.925,
+        -15.132,
+        -19.325
+      ],
+      "rot_deg_forma": [
+        -10.7,
+        3.9,
+        11.4
+      ],
+      "scale": 1.198
+    }
+  ],
+  "kolmogorov_reuse_ratio": 29.46,
+  "total_unique_bytes": 31396,
+  "virtual_instanced_tris": 11520
+}

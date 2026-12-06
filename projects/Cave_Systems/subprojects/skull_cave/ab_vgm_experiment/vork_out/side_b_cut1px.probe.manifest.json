@@ -1,0 +1,14 @@
+{
+  "slug": "side_b_cut1px",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_cut1px.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/probes",
+  "tiles": [
+    {
+      "label": "Side B \u2014 II. Macro-DAG Cut tau=1.0px (879k tris, 57us CPU cut)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/probes/Side B \u2014 II. Macro-DAG Cut tau=1.0px (879k tris, 57us CPU cut).png",
+      "time": "0/1",
+      "camera": "vista_02_upper_vault_tls",
+      "seconds": 6.836
+    }
+  ]
+}

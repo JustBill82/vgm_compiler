@@ -1,0 +1,1010 @@
+{
+  "title": "lovecraft_ultra_cyclopean_512ft",
+  "bbox_min_forma": [
+    -63.6974,
+    -195.0,
+    -1.8327
+  ],
+  "bbox_max_forma": [
+    63.6974,
+    65.4766,
+    156.2567
+  ],
+  "size_forma": [
+    127.3948,
+    260.4766,
+    158.0893
+  ],
+  "height_m": 158.0893,
+  "radius_xy_m": 144.9806,
+  "modules": {
+    "cyclopean_causeway": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/cyclopean_causeway.glb",
+      "parts": 59,
+      "faces": 1294,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -30.5,
+        -195.0,
+        -1.8327
+      ],
+      "bbox_max_forma": [
+        30.5,
+        -40.75,
+        41.7409
+      ]
+    },
+    "star_rampart_citadel": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/star_rampart_citadel.glb",
+      "parts": 32,
+      "faces": 1632,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -55.3198,
+        -46.7842,
+        0.0
+      ],
+      "bbox_max_forma": [
+        55.3198,
+        60.0,
+        36.0
+      ]
+    },
+    "elder_conical_spires": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/elder_conical_spires.glb",
+      "parts": 35,
+      "faces": 3745,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -63.6974,
+        -55.5455,
+        0.0
+      ],
+      "bbox_max_forma": [
+        63.6974,
+        65.4766,
+        105.9
+      ]
+    },
+    "escher_godel_bridges": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/escher_godel_bridges.glb",
+      "parts": 70,
+      "faces": 2100,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -50.4949,
+        -44.6689,
+        24.8411
+      ],
+      "bbox_max_forma": [
+        50.9884,
+        54.0347,
+        89.4895
+      ]
+    },
+    "rlyeh_cylinder_sanctum": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/rlyeh_cylinder_sanctum.glb",
+      "parts": 14,
+      "faces": 3544,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -25.5335,
+        -33.3462,
+        0.0
+      ],
+      "bbox_max_forma": [
+        27.4772,
+        27.1201,
+        156.2567
+      ]
+    },
+    "godelian_strange_loop_core": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/godelian_strange_loop_core.glb",
+      "parts": 10,
+      "faces": 12150,
+      "offset_forma": [
+        0.0,
+        0.0,
+        46.0
+      ],
+      "offset_godot": [
+        0.0,
+        46.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -14.4379,
+        -11.7201,
+        28.0
+      ],
+      "bbox_max_forma": [
+        14.4922,
+        12.5,
+        64.0
+      ]
+    }
+  },
+  "anchors": {
+    "rlyeh_portal": {
+      "pos_forma": [
+        0.0,
+        -28.0,
+        26.0
+      ],
+      "pos_godot": [
+        0.0,
+        26.0,
+        28.0
+      ],
+      "normal_forma": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "normal_godot": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "abyss_glow": {
+      "pos_forma": [
+        0.0,
+        0.0,
+        26.0
+      ],
+      "pos_godot": [
+        0.0,
+        26.0,
+        -0.0
+      ]
+    },
+    "godel_core": {
+      "pos_forma": [
+        0.0,
+        0.0,
+        46.0
+      ],
+      "pos_godot": [
+        0.0,
+        46.0,
+        -0.0
+      ]
+    },
+    "crown_summit": {
+      "pos_forma": [
+        0.0,
+        0.0,
+        156.0
+      ],
+      "pos_godot": [
+        0.0,
+        156.0,
+        -0.0
+      ]
+    }
+  },
+  "obstacles": [
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.inner_buttress_0",
+      "bmin": [
+        -21.43264218374409,
+        20.250226074173433,
+        8.0
+      ],
+      "bmax": [
+        -13.834557816255913,
+        28.290773925826564,
+        36.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.inner_buttress_1",
+      "bmin": [
+        -32.43276886325341,
+        -12.529529341333202,
+        8.0
+      ],
+      "bmax": [
+        -24.630631136746594,
+        -6.0114706586667985,
+        36.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.inner_buttress_3",
+      "bmin": [
+        24.630631136746594,
+        -12.529529341333202,
+        8.0
+      ],
+      "bmax": [
+        32.43276886325341,
+        -6.011470658666798,
+        36.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.inner_buttress_4",
+      "bmin": [
+        13.834557816255913,
+        20.250226074173433,
+        8.0
+      ],
+      "bmax": [
+        21.43264218374409,
+        28.290773925826564,
+        36.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_0",
+      "bmin": [
+        -21.08566154191825,
+        27.598841923719313,
+        8.2
+      ],
+      "bmax": [
+        0.8070615419182481,
+        55.51215807628069,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_1",
+      "bmin": [
+        -52.25098053471914,
+        15.796830652782578,
+        8.2
+      ],
+      "bmax": [
+        -20.52601946528086,
+        29.171969347217424,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_2",
+      "bmin": [
+        -53.33956068358111,
+        -10.935347601110612,
+        8.2
+      ],
+      "bmax": [
+        -31.970239316418883,
+        17.331947601110613,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_3",
+      "bmin": [
+        -34.40275126977546,
+        -43.87497287801865,
+        8.2
+      ],
+      "bmax": [
+        -30.854448730224536,
+        -11.443827121981347,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_6",
+      "bmin": [
+        30.854448730224536,
+        -43.87497287801865,
+        8.2
+      ],
+      "bmax": [
+        34.40275126977546,
+        -11.443827121981347,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_7",
+      "bmin": [
+        31.970239316418883,
+        -10.935347601110612,
+        8.2
+      ],
+      "bmax": [
+        53.33956068358111,
+        17.331947601110613,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_8",
+      "bmin": [
+        20.52601946528086,
+        15.796830652782578,
+        8.2
+      ],
+      "bmax": [
+        52.25098053471914,
+        29.171969347217424,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "star_rampart_citadel.star_rampart_wall_9",
+      "bmin": [
+        -0.8070615419182481,
+        27.598841923719313,
+        8.2
+      ],
+      "bmax": [
+        21.08566154191825,
+        55.51215807628069,
+        19.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_bulb_shaft_0",
+      "bmin": [
+        -7.220000000000002,
+        44.4,
+        43.0
+      ],
+      "bmax": [
+        7.2200000000000015,
+        59.6,
+        88.5
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_bulb_shaft_1",
+      "bmin": [
+        -57.0549,
+        8.505423414102399,
+        43.0
+      ],
+      "bmax": [
+        -41.8549,
+        23.632376585897596,
+        88.5
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_bulb_shaft_2",
+      "bmin": [
+        -38.1648,
+        -49.6689,
+        43.0
+      ],
+      "bmax": [
+        -22.9648,
+        -34.4689,
+        88.5
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_bulb_shaft_3",
+      "bmin": [
+        22.9648,
+        -49.6689,
+        43.0
+      ],
+      "bmax": [
+        38.1648,
+        -34.4689,
+        88.5
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_bulb_shaft_4",
+      "bmin": [
+        41.8549,
+        8.505423414102399,
+        43.0
+      ],
+      "bmax": [
+        57.0549,
+        23.632376585897596,
+        88.5
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_cone_0",
+      "bmin": [
+        -14.242499999999996,
+        38.52344923471729,
+        0.0
+      ],
+      "bmax": [
+        14.2425,
+        65.47655076528271,
+        44.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_cone_1",
+      "bmin": [
+        -63.6974,
+        2.5923492347172896,
+        0.0
+      ],
+      "bmax": [
+        -35.2124,
+        29.54545076528271,
+        44.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_cone_2",
+      "bmin": [
+        -44.8073,
+        -55.54545076528271,
+        0.0
+      ],
+      "bmax": [
+        -16.322300000000002,
+        -28.59234923471729,
+        44.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_cone_3",
+      "bmin": [
+        16.322300000000006,
+        -55.54545076528271,
+        0.0
+      ],
+      "bmax": [
+        44.8073,
+        -28.59234923471729,
+        44.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_cone_4",
+      "bmin": [
+        35.2124,
+        2.5923492347172896,
+        0.0
+      ],
+      "bmax": [
+        63.6974,
+        29.54545076528271,
+        44.0
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_0_0",
+      "bmin": [
+        -9.689818817106582,
+        41.51200000000001,
+        86.5
+      ],
+      "bmax": [
+        9.689818817106586,
+        62.488,
+        88.4
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_0_1",
+      "bmin": [
+        -8.292668130794906,
+        43.7600463428188,
+        91.5
+      ],
+      "bmax": [
+        8.292668130794912,
+        60.23995365718121,
+        93.2
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_0_2",
+      "bmin": [
+        -5.9288854347953,
+        45.954829314031976,
+        96.2
+      ],
+      "bmax": [
+        5.928885434795296,
+        58.04517068596802,
+        97.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_0_3",
+      "bmin": [
+        -4.064848098172119,
+        48.01330151145815,
+        100.5
+      ],
+      "bmax": [
+        4.064848098172118,
+        55.98669848854185,
+        101.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_1_0",
+      "bmin": [
+        -59.42958074290357,
+        6.030434566512849,
+        86.5
+      ],
+      "bmax": [
+        -39.48021925709644,
+        26.107365433487153,
+        88.4
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_1_1",
+      "bmin": [
+        -58.118900000000004,
+        8.06423834022456,
+        91.5
+      ],
+      "bmax": [
+        -40.79090000000001,
+        24.073561659775443,
+        93.2
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_1_2",
+      "bmin": [
+        -55.74328568574356,
+        9.74031270367367,
+        96.2
+      ],
+      "bmax": [
+        -43.166514314256446,
+        22.397487296326325,
+        97.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_1_3",
+      "bmin": [
+        -53.51974809817212,
+        12.082201511458154,
+        100.5
+      ],
+      "bmax": [
+        -45.39005190182788,
+        20.055598488541843,
+        101.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_2_0",
+      "bmin": [
+        -39.96927711113664,
+        -51.65787704142782,
+        86.5
+      ],
+      "bmax": [
+        -21.16032288886337,
+        -32.479922958572175,
+        88.4
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_2_1",
+      "bmin": [
+        -38.8574681307949,
+        -50.30885365718121,
+        91.5
+      ],
+      "bmax": [
+        -22.2721318692051,
+        -33.828946342818796,
+        93.2
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_2_2",
+      "bmin": [
+        -36.67360293943247,
+        -48.6809,
+        96.2
+      ],
+      "bmax": [
+        -24.455997060567533,
+        -35.456900000000005,
+        97.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_2_3",
+      "bmin": [
+        -34.820252409513294,
+        -46.29729727144825,
+        100.5
+      ],
+      "bmax": [
+        -26.309347590486713,
+        -37.84050272855175,
+        101.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_3_0",
+      "bmin": [
+        21.160322888863373,
+        -51.65787704142781,
+        86.5
+      ],
+      "bmax": [
+        39.969277111136634,
+        -32.47992295857219,
+        88.4
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_3_1",
+      "bmin": [
+        22.64354159441514,
+        -49.83783046675585,
+        91.5
+      ],
+      "bmax": [
+        38.48605840558486,
+        -34.29996953324415,
+        93.2
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_3_2",
+      "bmin": [
+        24.27641431425645,
+        -48.39748729632633,
+        96.2
+      ],
+      "bmax": [
+        36.853185685743554,
+        -35.74031270367367,
+        97.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_3_3",
+      "bmin": [
+        26.1188,
+        -46.17655299916121,
+        100.5
+      ],
+      "bmax": [
+        35.0108,
+        -37.96124700083879,
+        101.8
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_4_0",
+      "bmin": [
+        39.48021925709644,
+        6.030434566512852,
+        86.5
+      ],
+      "bmax": [
+        59.429580742903575,
+        26.107365433487146,
+        88.4
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_4_1",
+      "bmin": [
+        41.53364159441513,
+        8.299969533244138,
+        91.5
+      ],
+      "bmax": [
+        57.37615840558487,
+        23.837830466755854,
+        93.2
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_4_2",
+      "bmin": [
+        43.526014565204704,
+        10.023729314031977,
+        96.2
+      ],
+      "bmax": [
+        55.38378543479531,
+        22.114070685968024,
+        97.7
+      ]
+    },
+    {
+      "kind": "box",
+      "name": "elder_conical_spires.spire_disc_4_3",
+      "bmin": [
+        45.19944759048671,
+        11.840502728551748,
+        100.5
+      ],
+      "bmax": [
+        53.71035240951329,
+        20.29729727144825,
+        101.8
+      ]
+    }
+  ],
+  "vistas": [
+    {
+      "slug": "01_desolate_horizon",
+      "name": "I. THE DESOLATE HORIZON (240m Approach \u2014 True 512ft Scale)",
+      "cite": "The Shadow Out of Time (ch02:57) \u2014 \"paved roads fully two hundred feet wide... few were less than five hundred feet high\"",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          24.0,
+          -245.0,
+          0.5
+        ],
+        "target": [
+          0.0,
+          0.0,
+          50.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          24.0,
+          0.5,
+          245.0
+        ],
+        "yaw": 5.595,
+        "pitch": 10.977,
+        "fly": false
+      }
+    },
+    {
+      "slug": "02_obelisk_causeway",
+      "name": "II. NON-EUCLIDEAN OBELISK CAUSEWAY (118m Approach)",
+      "cite": "The Call of Cthulhu (ch03:108) \u2014 \"an angle of masonry which shouldn't have been there; acute, yet behaved as if it were obtuse\"",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -8.5,
+          -118.0,
+          4.4
+        ],
+        "target": [
+          0.0,
+          0.0,
+          47.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          -8.5,
+          4.4,
+          118.0
+        ],
+        "yaw": -4.12,
+        "pitch": 19.049,
+        "fly": false
+      }
+    },
+    {
+      "slug": "03_star_rampart_portal",
+      "name": "III. THE 300-FOOT FIVE-POINTED STAR RAMPART & 24m R'LYEH PORTAL",
+      "cite": "At the Mountains of Madness (ch05:63) \u2014 \"rampart shaped like a star, 300 feet from point to point... arched loopholes\"",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          0.0,
+          -58.0,
+          9.2
+        ],
+        "target": [
+          0.0,
+          -24.0,
+          25.5
+        ]
+      },
+      "godot": {
+        "pos": [
+          0.0,
+          9.2,
+          58.0
+        ],
+        "yaw": -0.0,
+        "pitch": 23.168,
+        "fly": false
+      }
+    },
+    {
+      "slug": "04_abyssal_godel_loop",
+      "name": "IV. THE ABYSSAL CYLINDER & G\u00d6DELIAN STRANGE-LOOP CITADEL",
+      "cite": "At the Mountains of Madness (ch09:75) + G\u00f6del/Escher \u2014 \"monstrous cylinder-bottom... ramp-traversed sides\" housing its own inverted star-citadel",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -11.0,
+          -11.0,
+          15.85
+        ],
+        "target": [
+          0.0,
+          0.0,
+          44.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          -11.0,
+          15.85,
+          11.0
+        ],
+        "yaw": -45.0,
+        "pitch": 59.491,
+        "fly": false
+      }
+    },
+    {
+      "slug": "05_escher_sky_bridges",
+      "name": "V. ESCHER RELATIVITY SKY-BRIDGES & INVERTED STAIRS (Fly View)",
+      "cite": "At the Mountains of Madness (ch05:90) + Escher Relativity \u2014 \"a\u00ebrial bridges spanning chasms\" carrying inverted & 90\u00b0-gravity stair flights",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          73.296,
+          -26.678,
+          44.0
+        ],
+        "target": [
+          0.0,
+          0.0,
+          48.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          73.296,
+          44.0,
+          26.678
+        ],
+        "yaw": 70.0,
+        "pitch": 1.652,
+        "fly": true
+      }
+    },
+    {
+      "slug": "06_aerial_512ft",
+      "name": "VI. AERIAL OVERLOOK \u2014 156m (512ft) ULTRA-CYCLOPEAN CONSTRUCT",
+      "cite": "At the Mountains of Madness (ch03:42) \u2014 \"truncated cones, terraced or fluted, bulbous shafts capped with tiers of scalloped discs\"",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          81.664,
+          -202.126,
+          120.0
+        ],
+        "target": [
+          0.0,
+          -8.0,
+          42.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          81.664,
+          120.0,
+          202.126
+        ],
+        "yaw": 22.815,
+        "pitch": -20.74,
+        "fly": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "vista_ii_cuts": {
+    "lod0_sec": 5.565,
+    "cut1px": {
+      "psnr_db": 48.19,
+      "ssim": 0.9954,
+      "mae_u8": 0.31,
+      "sky_crack_pixels": 0,
+      "sec": 5.362
+    },
+    "cut4px": {
+      "psnr_db": 40.88,
+      "ssim": 0.9778,
+      "mae_u8": 1.128,
+      "sky_crack_pixels": 0,
+      "sec": 4.967
+    },
+    "cut1px_culled": {
+      "psnr_db": 44.23,
+      "ssim": 0.9617,
+      "mae_u8": 1.026,
+      "sky_crack_pixels": 0,
+      "sec": 5.049
+    }
+  },
+  "vista_iii_trial_c_sec": 4.78,
+  "outputs": {
+    "cuts_matrix": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/trial_c_zero_cracks_tau4_culled.png",
+    "vista_iii_abc": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/trial_c_vista_iii_abc.png",
+    "strat_proof": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/trial_c_strat_vcol_vs_uv.png",
+    "monograph_25d": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/trial_c_monograph_25d_plinth.png"
+  },
+  "total_sec": 50.43
+}

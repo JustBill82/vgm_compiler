@@ -1,0 +1,35 @@
+{
+  "slug": "cemetery_monolith_probe",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage2_vork/cemetery_monolith_probe.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage2_vork/probes",
+  "tiles": [
+    {
+      "label": "I. Hero Gate Vista (Fully Risen, t=42/12)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage2_vork/probes/I. Hero Gate Vista (Fully Risen, t=42/12).png",
+      "time": "42/12",
+      "camera": "cam_hero_gate",
+      "seconds": 2.731
+    },
+    {
+      "label": "II. Mid-Eruption Heave (t=14/12)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage2_vork/probes/II. Mid-Eruption Heave (t=14/12).png",
+      "time": "14/12",
+      "camera": "cam_hero_gate",
+      "seconds": 2.19
+    },
+    {
+      "label": "III. Close-Up: R'lyeh Portal & Cartouche",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage2_vork/probes/III. Close-Up: R'lyeh Portal & Cartouche.png",
+      "time": "42/12",
+      "camera": "cam_portal_closeup",
+      "seconds": 3.199
+    },
+    {
+      "label": "IV. Elevated Cemetery & Hyde Vault Overview",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/cemetery_monolith/stage2_vork/probes/IV. Elevated Cemetery & Hyde Vault Overview.png",
+      "time": "42/12",
+      "camera": "cam_overview",
+      "seconds": 3.028
+    }
+  ]
+}

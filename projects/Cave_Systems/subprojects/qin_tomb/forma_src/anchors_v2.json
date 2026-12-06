@@ -1,0 +1,383 @@
+{
+  "title": "Qin Digong Underground Palace V5 (Forensic QA Hero)",
+  "bbox_min_forma": [
+    -156.0,
+    -93.0,
+    -2.2
+  ],
+  "bbox_max_forma": [
+    156.0,
+    80.0,
+    34.0
+  ],
+  "size_forma": [
+    312.0,
+    173.0,
+    36.2
+  ],
+  "height_m": 36.2,
+  "radius_xy_m": 178.3767,
+  "modules": {
+    "digong_palace_v2": {
+      "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/qin_tomb/forma_src/digong_palace_v2.glb",
+      "parts": 521,
+      "faces": 24914,
+      "offset_forma": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "offset_godot": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "bbox_min_forma": [
+        -156.0,
+        -93.0,
+        -2.2
+      ],
+      "bbox_max_forma": [
+        156.0,
+        80.0,
+        34.0
+      ]
+    }
+  },
+  "anchors": {
+    "imperial_sarcophagus": {
+      "pos_forma": [
+        -4.0,
+        0.0,
+        3.6
+      ],
+      "pos_godot": [
+        -4.0,
+        3.6,
+        -0.0
+      ]
+    },
+    "east_crossbow_gate": {
+      "pos_forma": [
+        40.0,
+        0.0,
+        1.75
+      ],
+      "pos_godot": [
+        40.0,
+        1.75,
+        -0.0
+      ]
+    },
+    "astronomical_zenith": {
+      "pos_forma": [
+        -4.0,
+        8.0,
+        15.6
+      ],
+      "pos_godot": [
+        -4.0,
+        15.6,
+        -8.0
+      ]
+    }
+  },
+  "obstacles": [
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_0_0",
+      "cx": -30.0,
+      "cy": -17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_0_1",
+      "cx": -30.0,
+      "cy": 17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_1_0",
+      "cx": -16.0,
+      "cy": -17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_1_1",
+      "cx": -16.0,
+      "cy": 17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_2_0",
+      "cx": 8.0,
+      "cy": -17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_2_1",
+      "cx": 8.0,
+      "cy": 17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_3_0",
+      "cx": 20.0,
+      "cy": -17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    },
+    {
+      "kind": "cylinder",
+      "name": "vault_pier_3_1",
+      "cx": 20.0,
+      "cy": 17.5,
+      "radius": 1.55,
+      "z_min": 0.0,
+      "z_max": 15.0
+    }
+  ],
+  "vistas": [
+    {
+      "slug": "vista_eye_sarcophagus",
+      "name": "1.75m Observer \u2014 Sarcophagus, Mercury Rivers, K0007 Cranes & Xianyang Murals",
+      "cite": "Shiji Ch. 6; Zhao et al. 2020; Pit K0007",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          12.154,
+          -12.621,
+          0.0
+        ],
+        "target": [
+          -4.0,
+          2.0,
+          3.8
+        ]
+      },
+      "godot": {
+        "pos": [
+          12.154,
+          0.0,
+          12.621
+        ],
+        "yaw": 47.852,
+        "pitch": 5.375,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_crossbow_mural_corridor",
+      "name": "East Gate \u2014 Dry Kongxinzhuan Bridge, Mercury Flanks, Crossbow Casemates & Murals",
+      "cite": "Shiji Ch. 6; Qin Bronze Chariots & Pit K9801; Xianyang Palace No. 3",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          20.5,
+          -1.6,
+          0.46
+        ],
+        "target": [
+          40.0,
+          0.8,
+          2.3
+        ]
+      },
+      "godot": {
+        "pos": [
+          20.5,
+          0.46,
+          1.6
+        ],
+        "yaw": -82.983,
+        "pitch": 0.262,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_astronomical_ceiling",
+      "name": "Singleton Astronomical Vault \u2014 Ziwei Pole over Sarcophagus & 28 Mansions",
+      "cite": "Shiji Ch. 6; Xi'an Jiaotong Univ. Star-Map Tomb Ceiling",
+      "fly": false,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -4.0,
+          -16.5,
+          0.0
+        ],
+        "target": [
+          -4.0,
+          2.5,
+          14.8
+        ]
+      },
+      "godot": {
+        "pos": [
+          -4.0,
+          0.0,
+          16.5
+        ],
+        "yaw": -0.0,
+        "pitch": 34.483,
+        "fly": false
+      }
+    },
+    {
+      "slug": "vista_cutaway_overview",
+      "name": "Full 140x110m Digong Palace & 80x50x15m Vault Cutaway",
+      "cite": "Liu et al. 2006; Zhao et al. 2020",
+      "fly": true,
+      "eye_height": 1.75,
+      "sightline_clear": true,
+      "blockers": [],
+      "forma_bl": {
+        "pos": [
+          -30.47,
+          -68.466,
+          34.0
+        ],
+        "target": [
+          -2.0,
+          2.0,
+          4.0
+        ]
+      },
+      "godot": {
+        "pos": [
+          -30.47,
+          34.0,
+          68.466
+        ],
+        "yaw": -22.0,
+        "pitch": -22.673,
+        "fly": true
+      }
+    }
+  ],
+  "renyu_lamp_lights_forma": [
+    [
+      -30.0,
+      -15.1,
+      2.58
+    ],
+    [
+      -30.0,
+      15.1,
+      2.58
+    ],
+    [
+      -16.0,
+      -15.1,
+      2.58
+    ],
+    [
+      -16.0,
+      15.1,
+      2.58
+    ],
+    [
+      8.0,
+      -15.1,
+      2.58
+    ],
+    [
+      8.0,
+      15.1,
+      2.58
+    ],
+    [
+      20.0,
+      -15.1,
+      2.58
+    ],
+    [
+      20.0,
+      15.1,
+      2.58
+    ],
+    [
+      -14.5,
+      -5.8,
+      2.26
+    ],
+    [
+      -14.5,
+      5.8,
+      2.26
+    ],
+    [
+      6.5,
+      -5.8,
+      2.26
+    ],
+    [
+      6.5,
+      5.8,
+      2.26
+    ],
+    [
+      34.5,
+      -4.4,
+      2.26
+    ],
+    [
+      34.5,
+      4.4,
+      2.26
+    ]
+  ],
+  "vork_contracts": {
+    "opengl3_metallic_cap": 0.62,
+    "min_roughness_separation_delta_r": 0.55,
+    "walking_masonry_min_roughness": 0.8,
+    "mercury_roughness_vork": 0.04,
+    "bronze_roughness_band": [
+      0.28,
+      0.38
+    ],
+    "hangtu_roughness": 0.9,
+    "kongxinzhuan_roughness": 0.88,
+    "kongxinzhuan_tile_m": [
+      1.18,
+      0.39
+    ],
+    "bvh_cavity_ao_ray_dist_m": 2.5,
+    "renyu_lamp_reach_m": 8.5,
+    "renyu_lamp_color_hex": "#FF9838",
+    "dual_emitter_flame_luminance": 2.6,
+    "dual_emitter_pearl_luminance": 1.15,
+    "stratified_floor_mist_scale_height_m": 1.65,
+    "mercury_mist_band_m": [
+      0.0,
+      2.0
+    ]
+  }
+}

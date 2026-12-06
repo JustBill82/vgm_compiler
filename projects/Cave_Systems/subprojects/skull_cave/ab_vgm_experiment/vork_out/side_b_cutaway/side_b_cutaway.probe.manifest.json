@@ -1,0 +1,14 @@
+{
+  "slug": "side_b_cutaway",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_cutaway/side_b_cutaway.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_cutaway/probes",
+  "tiles": [
+    {
+      "label": "Side B \u2014 IV. 1-Bit Non-Destructive Cutaway (69us toggle)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vork_out/side_b_cutaway/probes/Side B \u2014 IV. 1-Bit Non-Destructive Cutaway (69us toggle).png",
+      "time": "0/1",
+      "camera": "vista_04_cutaway_stacked",
+      "seconds": 2.241
+    }
+  ]
+}

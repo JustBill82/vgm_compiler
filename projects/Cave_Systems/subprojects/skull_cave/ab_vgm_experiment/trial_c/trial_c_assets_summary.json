@@ -1,0 +1,48 @@
+{
+  "tls_exports": {
+    "lod0": {
+      "mb": 44.04,
+      "cached": true
+    },
+    "cut1px": {
+      "mb": 34.09,
+      "cached": true
+    },
+    "cut4px": {
+      "mb": 23.56,
+      "cached": true
+    },
+    "cut1px_culled": {
+      "mb": 11.67,
+      "cached": true
+    },
+    "cutaway": {
+      "mb": 26.26,
+      "cached": true
+    },
+    "phys_bubble": {
+      "mb": 8.75,
+      "cached": true
+    }
+  },
+  "stratigraphic_proof": {
+    "source_tris": 16002,
+    "decimated_tris": 658,
+    "reduction_pct": 95.9
+  },
+  "monograph_generalization": {
+    "site_center": [
+      33.0,
+      -36.0
+    ],
+    "site_z_min": 1.145,
+    "site_z_max": 1.892,
+    "court_floor_z": 0.262,
+    "exact_wall_thickness_m": 0.4,
+    "min_plinth_burial_m": 1.799,
+    "forma_parts": 15,
+    "forma_faces": 130,
+    "log": "[vgm_forge_c] Loaded /home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/skull_surface_1m.vmh1: 201600 verts, 401284 tris (mode=broken_p1, clusterTris=2048, G=4, dyadic_d=5)\n[Weld] 201600 -> 201600 unique vertices (1.0x reduction, zero Blender!)\n[Dyadic Lattice] depth=5 step=31.2500 mm | bbox=(-219.50..339.50, -179.50..179.50, -14.45..11.11)\n  LOD 0: 500 macro-clusters, 401284 tris\n  LOD 1: 312 macro-clusters, 200872 tris (125 child groups)\n  LOD 2: 152 macro-clusters, 100745 tris (78 child groups)\n  LOD 3: 131 macro-clusters, 50462 tris (38 child groups)\n  LOD 4: 71 macro-clusters, 25506 tris (33 child groups)\n  LOD 5: 51 macro-clusters, 12907 tris (18 child groups)\n  LOD 6: 13 macro-clusters, 6789 tris (13 child groups)\n[DAG Built] 7 levels, 1230 total macro-clusters, 306 groups in 3.48s\n[Topology Audit] LOD0 open_edges=1864 | Root open_edges=89 (delta=-1775)\n[CPU DAG Cut] tau=1.0px: 21.6 us -> 354 cls (247854 / 401284 tris = 61.8%) | open_edges=934 (delta=-930)\n[CPU DAG Cut] tau=4.0px: 10.1 us -> 262 cls (172843 / 401284 tris = 43.1%) | open_edges=775 (delta=-1089)\n[CPU Frustum+Zone Culled Cut] tau=1.0px: 70.4 us -> 135 cls (106181 / 401284 tris = 26.5%, -57.2% overdraw cut!)\n[Non-Destructive 1-Bit Cutaway] tau=1.0px: 22.8 us -> 165 cls (125369 tris)\n[Monograph 1-Bit Interior Cutout] tau=1.0px: 16.3 us -> 356 cls (247714 / 401284 tris)\n[vgm_forge DONE] Total 3.82s\n"
+  },
+  "elapsed_sec": 8.08
+}

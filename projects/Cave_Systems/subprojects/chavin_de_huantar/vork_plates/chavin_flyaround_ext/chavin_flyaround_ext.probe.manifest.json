@@ -1,0 +1,49 @@
+{
+  "slug": "chavin_flyaround_ext",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/chavin_flyaround_ext.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/probes",
+  "tiles": [
+    {
+      "label": "1. SW Corner: Mitered Cornice & Cabezas Clavas",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/probes/1. SW Corner: Mitered Cornice & Cabezas Clavas.png",
+      "time": "0/1",
+      "camera": "fly_sw_southwall",
+      "seconds": 1.465
+    },
+    {
+      "label": "2. West Rear: Grounded A-B Bridge & Tenons",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/probes/2. West Rear: Grounded A-B Bridge & Tenons.png",
+      "time": "0/1",
+      "camera": "fly_west_rear",
+      "seconds": 1.218
+    },
+    {
+      "label": "3. NW Corner: Compacted Roof Fill & Circular Plaza Turf",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/probes/3. NW Corner: Compacted Roof Fill & Circular Plaza Turf.png",
+      "time": "0/1",
+      "camera": "fly_nw_bldgC",
+      "seconds": 1.163
+    },
+    {
+      "label": "4. Bldg A Summit: Compacted Fill & Twin B&W Structures",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/probes/4. Bldg A Summit: Compacted Fill & Twin B&W Structures.png",
+      "time": "0/1",
+      "camera": "fly_summit_close",
+      "seconds": 1.046
+    },
+    {
+      "label": "5. NE Corner: Plaza Mayor #61703d Turf & Terraces",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/probes/5. NE Corner: Plaza Mayor #61703d Turf & Terraces.png",
+      "time": "0/1",
+      "camera": "fly_ne_hinge",
+      "seconds": 1.181
+    },
+    {
+      "label": "6. Portal Oblique: Falconidas Cornice & Socketed Hood Lintel",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_flyaround_ext/probes/6. Portal Oblique: Falconidas Cornice & Socketed Hood Lintel.png",
+      "time": "0/1",
+      "camera": "fly_portal_seam",
+      "seconds": 1.299
+    }
+  ]
+}

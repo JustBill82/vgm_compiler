@@ -1,0 +1,56 @@
+{
+  "cyclopean_causeway": {
+    "parts": 59,
+    "verts": 1596,
+    "faces": 1294,
+    "forma_ms": 1.73,
+    "preview_ms": 13.0,
+    "non_watertight": [],
+    "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/cyclopean_causeway.glb"
+  },
+  "star_rampart_citadel": {
+    "parts": 32,
+    "verts": 1080,
+    "faces": 1632,
+    "forma_ms": 11.65,
+    "preview_ms": 11.7,
+    "non_watertight": [],
+    "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/star_rampart_citadel.glb"
+  },
+  "elder_conical_spires": {
+    "parts": 35,
+    "verts": 3140,
+    "faces": 3745,
+    "forma_ms": 8.85,
+    "preview_ms": 16.8,
+    "non_watertight": [],
+    "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/elder_conical_spires.glb"
+  },
+  "escher_godel_bridges": {
+    "parts": 70,
+    "verts": 2140,
+    "faces": 2100,
+    "forma_ms": 2.24,
+    "preview_ms": 13.4,
+    "non_watertight": [],
+    "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/escher_godel_bridges.glb"
+  },
+  "rlyeh_cylinder_sanctum": {
+    "parts": 14,
+    "verts": 2538,
+    "faces": 3544,
+    "forma_ms": 47.66,
+    "preview_ms": 17.0,
+    "non_watertight": [],
+    "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/rlyeh_cylinder_sanctum.glb"
+  },
+  "godelian_strange_loop_core": {
+    "parts": 10,
+    "verts": 6482,
+    "faces": 12150,
+    "forma_ms": 7.33,
+    "preview_ms": 26.2,
+    "non_watertight": [],
+    "glb": "/home/bill/Documents/Projects/stopmo_studio/projects/lovecraft_cyclopean/stage1_forma/godelian_strange_loop_core.glb"
+  }
+}

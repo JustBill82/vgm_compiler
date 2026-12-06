@@ -1,0 +1,197 @@
+{
+  "subproject": "qin_tomb",
+  "title": "Mausoleum of the First Qin Emperor (Digong Underground Palace)",
+  "license": "CC-BY-4.0 + Public-Domain (100% Commercial-Clean)",
+  "sources": [
+    "10.1038/s41598-020-67305-x (PMC7319949)",
+    "10.2113/JEEG11.2.73",
+    "Sima Qian Shiji Ch. 6"
+  ],
+  "geometry_contract": {
+    "mound_outer_m": {
+      "length_ns": 380.0,
+      "width_ew": 330.0,
+      "height": 50.0,
+      "type": "truncated_stepped_pyramid"
+    },
+    "digong_palace_m": {
+      "length_ew": 140.0,
+      "width_ns": 110.0,
+      "wall_depth": 30.0,
+      "wall_thickness": 4.0
+    },
+    "coffin_chamber_m": {
+      "length_ew": 80.0,
+      "width_ns": 50.0,
+      "height": 15.0,
+      "ceiling_depth_below_grade": -30.0
+    },
+    "access_ramps": {
+      "east_ramp_length_m": 64.0,
+      "west_ramp_length_m": 64.0,
+      "width_m": 12.0
+    },
+    "mercury_network": {
+      "channels": [
+        "yangtze_main",
+        "yellow_river_north",
+        "eastern_sea_basin"
+      ],
+      "metallic_cap": 0.62,
+      "roughness": 0.06
+    },
+    "eye_heights_m": {
+      "modern_observer": 1.75
+    }
+  },
+  "jev_evidence_count": 2,
+  "jev_top_passages": [
+    {
+      "doc_id": "shiji_ch6_qin_mausoleum",
+      "doi": "SimaQian_Shiji_Ch6",
+      "license": "Public-Domain",
+      "section": "Geophysical Survey Envelope (Liu et al. 2006 / Zhao et al. 2020 CC-BY-4.0)",
+      "local_idx": 4,
+      "domain": "chamber_geometry",
+      "confidence": 1.0,
+      "specificity": 2.82,
+      "metrics": [
+        "110 m",
+        "140 m",
+        "15 m",
+        "27 ng/m3",
+        "30 m",
+        "330 m",
+        "380 m",
+        "50 m",
+        "80 m"
+      ],
+      "terms": [
+        "ceiling",
+        "chamber",
+        "coffin",
+        "digong",
+        "height",
+        "lidar",
+        "mercury",
+        "mound",
+        "palace",
+        "pyramid",
+        "tumulus"
+      ],
+      "text": "Modern gravity, electrical resistivity, magnetic, and Differential Absorption LiDAR (DIAL) mercury-vapor surveys constrain the earthen tumulus to a truncated stepped pyramid approximately 380 m north-south by 330 m east-west and 50 m in current height above the Wei River plain. Beneath the mound sits a four-walled rammed-earth underground palace (Digong) measuring approximately 140 m east-west by 110 m north-south and 30 m deep, approached via stepped earthen and stone access ramps from the east"
+    },
+    {
+      "doc_id": "PMC7319949_qin_digong_mercury",
+      "doi": "10.1038/s41598-020-67305-x",
+      "license": "CC-BY-4.0",
+      "section": "Introduction",
+      "local_idx": 3,
+      "domain": "chamber_geometry",
+      "confidence": 0.96,
+      "specificity": 2.36,
+      "metrics": [
+        "30 km",
+        "380 \u00d7 330 m2"
+      ],
+      "terms": [
+        "ceiling",
+        "chamber",
+        "cinnabar",
+        "coffin",
+        "height",
+        "mercury",
+        "mound",
+        "palace",
+        "pyramid"
+      ],
+      "text": "Emperor Qin, who unified China and ruled over the vast territory in 221\u2013210 BC, has kept the fascination and interest of people, in particular after the 1974 discovery of the Terracotta Army protecting his mausoleum. The tomb is located in Lintong, 30 km north-east of present-day Xi\u2019an and was constructed during 38 years from 246 BC, when he, at an age of 13, became king of a smaller region, up till 208 BC, two years after his death, which probably was caused by mercury poisoning. According to h"
+    }
+  ],
+  "lighting_references": [
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.3. Fireplace",
+      "local_idx": 61,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.61,
+      "metrics": [
+        "19.2 lux",
+        "40 cm",
+        "40\u201345 cm",
+        "586.67\u00b0"
+      ],
+      "terms": [
+        "ceiling",
+        "height",
+        "illumination",
+        "lux"
+      ],
+      "text": "The illumination, light intensity, and radius of action values increased compared to those in the previous experiment. The radius of action is highly variable, although it reaches high values (sometimes up to 4.5 meters); from two meters, illuminance values are close to zero (S4 Appendix, experiment 8). In particular, the average illuminance was 19.2 lux (measurements at 40 cm from the flame) (Fig 8), the light intensity was 3.07 cd, the average radius of action the light reached was 3.30 meters"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.1. Torches",
+      "local_idx": 54,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.6,
+      "metrics": [
+        "21.94 lux",
+        "40 cm",
+        "633\u00b0"
+      ],
+      "terms": [
+        "lux",
+        "torch"
+      ],
+      "text": "Torch 5 (S4 Appendix, experiment 5) provided the most advantageous light characteristics for anthropic use of the cave, that is, the most minutes of light and greatest illuminance. In particular, the torch produced light (a flame) for 61 minutes, the average illuminance was 21.94 lux (measured 40 cm from the flame), the light intensity was 14.04 cd, the average radius of action light reached 2.47 meters, the average luminance was 2.79 cd/m, and the maximum temperature in the combustion was 633\u00b0C"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.2. Lamps",
+      "local_idx": 60,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.6,
+      "metrics": [
+        "176.33\u00b0",
+        "3.71 lux",
+        "40 cm"
+      ],
+      "terms": [
+        "lamp",
+        "lux"
+      ],
+      "text": "Experiment 7 (S4 Appendix, experiment 7) presented a slightly higher illuminance, light intensity, luminance, and radius of action than experiment 6 (S4 Appendix, experiment 6). The average illuminance was 3.71 lux (measurements at 40 cm from the flame). The light intensity was 0.59 cd, the average radius of action the light reached was 1.57 meters, the average luminance was 0.47 cd/m, and the maximum temperature in the combustion was 176.33\u00b0C. This could be related to the addition of resin, whi"
+    },
+    {
+      "doc_id": "PMC8208548_medina_lighting",
+      "doi": "10.1371/journal.pone.0250497",
+      "license": "CC-BY-4.0",
+      "section": "4.1. Torches",
+      "local_idx": 51,
+      "domain": "lighting_atmosphere",
+      "confidence": 1.0,
+      "specificity": 2.55,
+      "metrics": [
+        "20 cm",
+        "28 lux",
+        "4.3 lux",
+        "40 cm"
+      ],
+      "terms": [
+        "lux",
+        "torch"
+      ],
+      "text": "The torches produced variable light intensity and functioned irregularly. This meant that the holder of the torch had to oxygenate it periodically and supervise it continuously. Fast transit favored combustion and oxygenated the torch. Oxygenation was also easily carried out by repeated semicircular movements with a certain intensity from left to right. After this action, the illuminance increased from 5 to 28 lux (measured at 20 cm) and 1.5 to 4.3 lux (measured at 40 cm) (S4 Appendix, detailed "
+    }
+  ]
+}

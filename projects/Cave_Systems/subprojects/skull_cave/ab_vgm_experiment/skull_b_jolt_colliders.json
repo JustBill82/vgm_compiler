@@ -1,0 +1,552 @@
+{
+  "colliders": [
+    {
+      "name": "portal_threshold_apron",
+      "shape": "BoxShape3D",
+      "source_atom_id": 201,
+      "size_godot": [
+        16.0,
+        2.2,
+        20.0
+      ],
+      "pos_godot": [
+        4.0,
+        -15.0,
+        -10.5
+      ],
+      "pos_forma": [
+        4.0,
+        10.5,
+        -15.0
+      ]
+    },
+    {
+      "name": "east_ice_mirror_sheet",
+      "shape": "BoxShape3D",
+      "source_atom_id": 202,
+      "size_godot": [
+        26.0,
+        0.3,
+        6.8
+      ],
+      "pos_godot": [
+        149.0,
+        -31.1,
+        -6.4
+      ],
+      "pos_forma": [
+        149.0,
+        6.4,
+        -31.1
+      ]
+    },
+    {
+      "name": "west_boneless_ice_sheet",
+      "shape": "BoxShape3D",
+      "source_atom_id": 203,
+      "size_godot": [
+        28.0,
+        0.3,
+        6.4
+      ],
+      "pos_godot": [
+        71.0,
+        -36.3,
+        -11.2
+      ],
+      "pos_forma": [
+        71.0,
+        11.2,
+        -36.3
+      ]
+    },
+    {
+      "name": "ice_viewing_deck",
+      "shape": "BoxShape3D",
+      "source_atom_id": 210,
+      "size_godot": [
+        4.6,
+        0.26,
+        3.4
+      ],
+      "pos_godot": [
+        137.0,
+        -30.45,
+        -6.2
+      ],
+      "pos_forma": [
+        137.0,
+        6.2,
+        -30.45
+      ]
+    },
+    {
+      "name": "deck_post_0",
+      "shape": "CylinderShape3D",
+      "source_atom_id": 210,
+      "radius": 0.055,
+      "height": 1.75,
+      "pos_godot": [
+        134.9,
+        -30.15,
+        -4.7
+      ]
+    },
+    {
+      "name": "deck_post_1",
+      "shape": "CylinderShape3D",
+      "source_atom_id": 210,
+      "radius": 0.055,
+      "height": 1.75,
+      "pos_godot": [
+        139.1,
+        -30.15,
+        -4.7
+      ]
+    },
+    {
+      "name": "deck_post_2",
+      "shape": "CylinderShape3D",
+      "source_atom_id": 210,
+      "radius": 0.055,
+      "height": 1.75,
+      "pos_godot": [
+        134.9,
+        -30.15,
+        -7.7
+      ]
+    },
+    {
+      "name": "deck_post_3",
+      "shape": "CylinderShape3D",
+      "source_atom_id": 210,
+      "radius": 0.055,
+      "height": 1.75,
+      "pos_godot": [
+        139.1,
+        -30.15,
+        -7.7
+      ]
+    },
+    {
+      "name": "deck_rail_e",
+      "shape": "BoxShape3D",
+      "source_atom_id": 210,
+      "size_godot": [
+        0.08,
+        0.08,
+        3.1
+      ],
+      "pos_godot": [
+        139.1,
+        -29.32,
+        -6.2
+      ],
+      "pos_forma": [
+        139.1,
+        6.2,
+        -29.32
+      ]
+    },
+    {
+      "name": "deck_rail_n",
+      "shape": "BoxShape3D",
+      "source_atom_id": 210,
+      "size_godot": [
+        4.3,
+        0.08,
+        0.08
+      ],
+      "pos_godot": [
+        137.0,
+        -29.32,
+        -7.7
+      ],
+      "pos_forma": [
+        137.0,
+        7.7,
+        -29.32
+      ]
+    },
+    {
+      "name": "deck_rail_s",
+      "shape": "BoxShape3D",
+      "source_atom_id": 210,
+      "size_godot": [
+        4.3,
+        0.08,
+        0.08
+      ],
+      "pos_godot": [
+        137.0,
+        -29.32,
+        -4.7
+      ],
+      "pos_forma": [
+        137.0,
+        4.7,
+        -29.32
+      ]
+    },
+    {
+      "name": "pit_stair_tread_0",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        134.5,
+        -30.25,
+        -6.5
+      ],
+      "pos_forma": [
+        134.5,
+        6.5,
+        -30.25
+      ]
+    },
+    {
+      "name": "pit_stair_tread_1",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        133.2941,
+        -29.5088,
+        -6.7235
+      ],
+      "pos_forma": [
+        133.2941,
+        6.7235,
+        -29.5088
+      ]
+    },
+    {
+      "name": "pit_stair_tread_2",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        132.0882,
+        -28.7676,
+        -6.9471
+      ],
+      "pos_forma": [
+        132.0882,
+        6.9471,
+        -28.7676
+      ]
+    },
+    {
+      "name": "pit_stair_tread_3",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        130.8824,
+        -28.0265,
+        -7.1706
+      ],
+      "pos_forma": [
+        130.8824,
+        7.1706,
+        -28.0265
+      ]
+    },
+    {
+      "name": "pit_stair_tread_4",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        129.6765,
+        -27.2853,
+        -7.3941
+      ],
+      "pos_forma": [
+        129.6765,
+        7.3941,
+        -27.2853
+      ]
+    },
+    {
+      "name": "pit_stair_tread_5",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        128.4706,
+        -26.5441,
+        -7.6176
+      ],
+      "pos_forma": [
+        128.4706,
+        7.6176,
+        -26.5441
+      ]
+    },
+    {
+      "name": "pit_stair_tread_6",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        127.2647,
+        -25.8029,
+        -7.8412
+      ],
+      "pos_forma": [
+        127.2647,
+        7.8412,
+        -25.8029
+      ]
+    },
+    {
+      "name": "pit_stair_tread_7",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        126.0588,
+        -25.0618,
+        -8.0647
+      ],
+      "pos_forma": [
+        126.0588,
+        8.0647,
+        -25.0618
+      ]
+    },
+    {
+      "name": "pit_stair_tread_8",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        124.8529,
+        -24.3206,
+        -8.2882
+      ],
+      "pos_forma": [
+        124.8529,
+        8.2882,
+        -24.3206
+      ]
+    },
+    {
+      "name": "pit_stair_tread_9",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        123.6471,
+        -23.5794,
+        -8.5118
+      ],
+      "pos_forma": [
+        123.6471,
+        8.5118,
+        -23.5794
+      ]
+    },
+    {
+      "name": "pit_stair_tread_10",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        122.4412,
+        -22.8382,
+        -8.7353
+      ],
+      "pos_forma": [
+        122.4412,
+        8.7353,
+        -22.8382
+      ]
+    },
+    {
+      "name": "pit_stair_tread_11",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        121.2353,
+        -22.0971,
+        -8.9588
+      ],
+      "pos_forma": [
+        121.2353,
+        8.9588,
+        -22.0971
+      ]
+    },
+    {
+      "name": "pit_stair_tread_12",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        120.0294,
+        -21.3559,
+        -9.1824
+      ],
+      "pos_forma": [
+        120.0294,
+        9.1824,
+        -21.3559
+      ]
+    },
+    {
+      "name": "pit_stair_tread_13",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        118.8235,
+        -20.6147,
+        -9.4059
+      ],
+      "pos_forma": [
+        118.8235,
+        9.4059,
+        -20.6147
+      ]
+    },
+    {
+      "name": "pit_stair_tread_14",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        117.6176,
+        -19.8735,
+        -9.6294
+      ],
+      "pos_forma": [
+        117.6176,
+        9.6294,
+        -19.8735
+      ]
+    },
+    {
+      "name": "pit_stair_tread_15",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        116.4118,
+        -19.1324,
+        -9.8529
+      ],
+      "pos_forma": [
+        116.4118,
+        9.8529,
+        -19.1324
+      ]
+    },
+    {
+      "name": "pit_stair_tread_16",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        115.2059,
+        -18.3912,
+        -10.0765
+      ],
+      "pos_forma": [
+        115.2059,
+        10.0765,
+        -18.3912
+      ]
+    },
+    {
+      "name": "pit_stair_tread_17",
+      "shape": "BoxShape3D",
+      "source_atom_id": 211,
+      "size_godot": [
+        1.1,
+        0.15,
+        2.0
+      ],
+      "pos_godot": [
+        114.0,
+        -17.65,
+        -10.3
+      ],
+      "pos_forma": [
+        114.0,
+        10.3,
+        -17.65
+      ]
+    }
+  ]
+}

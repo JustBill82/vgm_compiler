@@ -1,0 +1,35 @@
+{
+  "slug": "chavin_v2_opt",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v2_optimized/vork_v2/chavin_v2_opt.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v2_optimized/vork_v2/probes",
+  "tiles": [
+    {
+      "label": "Circular Plaza (v2: Multi-Scan Ghost Vaporizer + De-Lit)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v2_optimized/vork_v2/probes/Circular Plaza (v2: Multi-Scan Ghost Vaporizer + De-Lit).png",
+      "time": "0/1",
+      "camera": "v2_circ_plaza",
+      "seconds": 6.058
+    },
+    {
+      "label": "Black & White Portal (v2: 3.5cm Child Insert + Zero Vert Splat)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v2_optimized/vork_v2/probes/Black & White Portal (v2: 3.5cm Child Insert + Zero Vert Splat).png",
+      "time": "0/1",
+      "camera": "v3_bw_portal",
+      "seconds": 5.507
+    },
+    {
+      "label": "Bldg B Slope (v2: Foreground Pompeii Ghosts Vaporized!)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v2_optimized/vork_v2/probes/Bldg B Slope (v2: Foreground Pompeii Ghosts Vaporized!).png",
+      "time": "0/1",
+      "camera": "v5_bldgB_exit",
+      "seconds": 4.532
+    },
+    {
+      "label": "Lanzon Exit Doorway (v2: Sky-Bleed Cyan Fringe Removed!)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v2_optimized/vork_v2/probes/Lanzon Exit Doorway (v2: Sky-Bleed Cyan Fringe Removed!).png",
+      "time": "0/1",
+      "camera": "v6_stair_out",
+      "seconds": 4.771
+    }
+  ]
+}

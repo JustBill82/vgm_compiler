@@ -1,0 +1,2 @@
+# Crisp-Arris Falsifier — Stepped Tectonic Masonry Plinth & Corbelled Parapet
+tectonic_plinth = box(4.8, 3.2, 1.1) | move(0, 0, 0.55) | add(box(3.6, 2.2, 1.2) | move(-0.3, 0.1, 1.70)) | add(box(4.0, 2.6, 0.28) | move(-0.3, 0.1, 2.44)) | add(box(1.2, 2.0, 0.35) | move(2.1, -0.3, 0.175)) | add(box(0.8, 2.0, 0.35) | move(1.9, -0.3, 0.525)) | add(box(0.4, 2.0, 0.35) | move(1.7, -0.3, 0.875)) | cut(box(1.4, 0.9, 0.85) | move(-0.3, -0.85, 1.65)) | mat("masonry_test", color=(0.5412,0.5098,0.4706), metallic=0.0500, roughness=0.4200)

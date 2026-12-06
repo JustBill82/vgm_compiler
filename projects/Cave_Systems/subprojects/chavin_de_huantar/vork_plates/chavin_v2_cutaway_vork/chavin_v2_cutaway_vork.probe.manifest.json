@@ -1,0 +1,14 @@
+{
+  "slug": "chavin_v2_cutaway_vork",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_cutaway_vork/chavin_v2_cutaway_vork.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_cutaway_vork/probes",
+  "tiles": [
+    {
+      "label": "VI. V2 Cutaway \u2014 Escalinata Seam, Shafts A12/A14 & Ofrendas Bores",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_v2_cutaway_vork/probes/VI. V2 Cutaway \u2014 Escalinata Seam, Shafts A12/A14 & Ofrendas Bores.png",
+      "time": "0/1",
+      "camera": "vista_cutaway_labyrinth",
+      "seconds": 1.86
+    }
+  ]
+}

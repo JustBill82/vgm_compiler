@@ -1,0 +1,136 @@
+{
+  "backend": "C++20 GDExtension (libvgm2_native.so, Residency-Aware Delta + Indexed Decode + LRU)",
+  "cold_jump_frame0": [
+    {
+      "frame0_desired_tris": 34638,
+      "frame0_drawn_tris": 5158,
+      "frame0_missing_holes": 0,
+      "waypoint": "1: V01 Causeway Approach & Zigzag Fissure"
+    },
+    {
+      "frame0_desired_tris": 36879,
+      "frame0_drawn_tris": 6784,
+      "frame0_missing_holes": 0,
+      "waypoint": "2: V02 Tarn Brink Inverted Mirror"
+    },
+    {
+      "frame0_desired_tris": 37407,
+      "frame0_drawn_tris": 8426,
+      "frame0_missing_holes": 0,
+      "waypoint": "3: V03 State 1 Blood-Moon 2.1m Collapse"
+    },
+    {
+      "frame0_desired_tris": 37743,
+      "frame0_drawn_tris": 8943,
+      "frame0_missing_holes": 0,
+      "waypoint": "4: Roderick Studio (Vaulted Black Oak)"
+    },
+    {
+      "frame0_desired_tris": 37291,
+      "frame0_drawn_tris": 10937,
+      "frame0_missing_holes": 0,
+      "waypoint": "5: Narrator Chamber (Over Copper Vault)"
+    },
+    {
+      "frame0_desired_tris": 37780,
+      "frame0_drawn_tris": 12746,
+      "frame0_missing_holes": 0,
+      "waypoint": "6: Subterranean Copper Vault (z=-3.68m)"
+    }
+  ],
+  "evicted_rids_total": 0,
+  "glb_terrain_and_manor_files_loaded": 0,
+  "indexed_vertex_reduction_ratio": 2.61,
+  "jolt_analytical_colliders": 13,
+  "layer3_archetypes": 10,
+  "layer3_instances": 199,
+  "max_stream_clusters_per_frame": 4,
+  "rid_recreations": 0,
+  "startup_header_ms": 1.16,
+  "startup_l3_ms": 9.48,
+  "total_dag_clusters": 4601,
+  "total_lod0_tris": 529988,
+  "total_missing_hole_clusters": 0,
+  "total_tour_stream_mb": 2.0,
+  "vgm2_archives_loaded": 3,
+  "waypoints": [
+    {
+      "active_clusters": 31,
+      "cached_rids_total": 79,
+      "dag_nodes_visited": 74,
+      "desired_cut_tris": 34638,
+      "drawn_resident_tris": 6589,
+      "missing_hole_clusters": 0,
+      "native_cut_us": 20.7,
+      "state1_collapse": false,
+      "steady_stream_kb": 35.6,
+      "total_step_ms": 0.23,
+      "waypoint": "1: V01 Causeway Approach & Zigzag Fissure"
+    },
+    {
+      "active_clusters": 40,
+      "cached_rids_total": 127,
+      "dag_nodes_visited": 120,
+      "desired_cut_tris": 36879,
+      "drawn_resident_tris": 8433,
+      "missing_hole_clusters": 0,
+      "native_cut_us": 36.1,
+      "state1_collapse": false,
+      "steady_stream_kb": 35.1,
+      "total_step_ms": 0.29,
+      "waypoint": "2: V02 Tarn Brink Inverted Mirror"
+    },
+    {
+      "active_clusters": 39,
+      "cached_rids_total": 175,
+      "dag_nodes_visited": 171,
+      "desired_cut_tris": 37407,
+      "drawn_resident_tris": 8404,
+      "missing_hole_clusters": 0,
+      "native_cut_us": 44.6,
+      "state1_collapse": true,
+      "steady_stream_kb": 29.3,
+      "total_step_ms": 0.31,
+      "waypoint": "3: V03 State 1 Blood-Moon 2.1m Collapse"
+    },
+    {
+      "active_clusters": 52,
+      "cached_rids_total": 223,
+      "dag_nodes_visited": 219,
+      "desired_cut_tris": 37743,
+      "drawn_resident_tris": 10890,
+      "missing_hole_clusters": 0,
+      "native_cut_us": 37.4,
+      "state1_collapse": false,
+      "steady_stream_kb": 39.2,
+      "total_step_ms": 0.24,
+      "waypoint": "4: Roderick Studio (Vaulted Black Oak)"
+    },
+    {
+      "active_clusters": 52,
+      "cached_rids_total": 271,
+      "dag_nodes_visited": 264,
+      "desired_cut_tris": 37291,
+      "drawn_resident_tris": 11532,
+      "missing_hole_clusters": 0,
+      "native_cut_us": 33.1,
+      "state1_collapse": false,
+      "steady_stream_kb": 39.4,
+      "total_step_ms": 0.25,
+      "waypoint": "5: Narrator Chamber (Over Copper Vault)"
+    },
+    {
+      "active_clusters": 72,
+      "cached_rids_total": 319,
+      "dag_nodes_visited": 315,
+      "desired_cut_tris": 37780,
+      "drawn_resident_tris": 16321,
+      "missing_hole_clusters": 0,
+      "native_cut_us": 34.4,
+      "state1_collapse": false,
+      "steady_stream_kb": 30.2,
+      "total_step_ms": 0.32,
+      "waypoint": "6: Subterranean Copper Vault (z=-3.68m)"
+    }
+  ]
+}

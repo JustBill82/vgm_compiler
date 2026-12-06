@@ -1,0 +1,416 @@
+{
+  "schema_version": "chavin_locked_master_manifest_v1",
+  "locked_utc": "2026-12-03T23:42:59.603347+00:00",
+  "status": "LOCKED_FOR_STAGE4_OPEN_FOR_LIDAR_TEXT_ITERATION",
+  "assets": {
+    "above_ground_glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/conditioned_glb/chavin_v3_above_ground_textured.glb",
+    "above_ground_col_json": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/conditioned_glb/chavin_v3_above_ground_textured_col.json",
+    "subterranean_glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/conditioned_glb/chavin_v3_subterranean_textured.glb",
+    "subterranean_col_json": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/conditioned_glb/chavin_v3_subterranean_textured_col.json",
+    "cutaway_glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/conditioned_glb/chavin_v3_cutaway_textured.glb",
+    "conchucos_horizon_ring_glb": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/forma_src/chavin_conchucos_horizon_ring.glb",
+    "anchors_v2_json": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/forma_src/anchors_v2.json",
+    "lidar_research_notes_json": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/annotations/lidar_research_notes.json"
+  },
+  "conditioning_qa": [
+    {
+      "in_glb": "chavin_v2_above_ground.glb",
+      "out_glb": "chavin_v3_above_ground_textured.glb",
+      "in_nodes": 450,
+      "verts_welded": "66240->11853",
+      "tris": 22080,
+      "materials": 10,
+      "ao_range": [
+        0.37,
+        1.0
+      ],
+      "collision_boxes": 450,
+      "elapsed_s": 1.59
+    },
+    {
+      "in_glb": "chavin_v2_subterranean_galleries.glb",
+      "out_glb": "chavin_v3_subterranean_textured.glb",
+      "in_nodes": 433,
+      "verts_welded": "21864->3948",
+      "tris": 7288,
+      "materials": 7,
+      "ao_range": [
+        0.368,
+        1.0
+      ],
+      "collision_boxes": 428,
+      "elapsed_s": 0.73
+    },
+    {
+      "in_glb": "chavin_v2_master_cutaway.glb",
+      "out_glb": "chavin_v3_cutaway_textured.glb",
+      "in_nodes": 790,
+      "verts_welded": "83244->14993",
+      "tris": 27748,
+      "materials": 16,
+      "ao_range": [
+        0.367,
+        1.0
+      ],
+      "collision_boxes": 0,
+      "elapsed_s": 2.05
+    }
+  ],
+  "geodetic_true_north_lock": {
+    "method": "2x-upsampled (0.589 m/px) sub-pixel FFT 2D Sobel-edge NCC (0.05 deg sweep + parabolic peak fit) between CyArk E57 LiDAR DSM and Esri World Imagery Z17 WGS84 orthophoto",
+    "ncc_score": 62.0866,
+    "az_uncertainty_deg": 0.42,
+    "arch_east_az_true_deg": 100.69,
+    "arch_north_az_true_deg": 10.69,
+    "stage_azimuths_true_deg": {
+      "stage2_lanzon_circular_plaza_east": 100.69,
+      "stage2_lanzon_gallery_wall_east": 99.39,
+      "stage3_4_building_a_bw_portal_east": 102.4,
+      "stage4_east_area_plaza_mayor_east": 105.19
+    },
+    "canonical_true_north_unit_xy": [
+      -0.18545,
+      0.98265
+    ],
+    "canonical_true_east_unit_xy": [
+      0.98265,
+      0.18545
+    ],
+    "raw_e57_datum_verdict": {
+      "is_true_north": false,
+      "is_utm18s_grid_north": false,
+      "datum_type": "Arbitrary FARO SCENE local survey datum (<coordinateMetadata> = 'Not in use.')",
+      "raw_e57_plus_y_az_true_deg": 144.7,
+      "raw_e57_true_north_unit_xy": [
+        -0.57783,
+        -0.81615
+      ],
+      "utm18s_grid_convergence_deg": 0.3632
+    },
+    "landmarks_wgs84_utm18s": {
+      "lanzon_monolith": {
+        "canonical_xy_m": [
+          0.32,
+          0.0
+        ],
+        "ortho_px": [
+          309.65,
+          357.26
+        ],
+        "lat_deg": -9.593697,
+        "lon_deg": -77.178379,
+        "utm18s_easting_m": 260914.01,
+        "utm18s_northing_m": 8938751.54,
+        "utm18s_grid_convergence_deg": 0.3632
+      },
+      "circular_plaza_center": {
+        "canonical_xy_m": [
+          44.12,
+          0.0
+        ],
+        "ortho_px": [
+          346.2,
+          364.16
+        ],
+        "lat_deg": -9.59377,
+        "lon_deg": -77.177987,
+        "utm18s_easting_m": 260957.12,
+        "utm18s_northing_m": 8938743.74,
+        "utm18s_grid_convergence_deg": 0.3632
+      },
+      "black_and_white_portal": {
+        "canonical_xy_m": [
+          60.6,
+          -60.4
+        ],
+        "ortho_px": [
+          350.44,
+          417.16
+        ],
+        "lat_deg": -9.59433,
+        "lon_deg": -77.177942,
+        "utm18s_easting_m": 260962.51,
+        "utm18s_northing_m": 8938681.75,
+        "utm18s_grid_convergence_deg": 0.3632
+      },
+      "plaza_mayor_sunken_center": {
+        "canonical_xy_m": [
+          158.0,
+          -60.0
+        ],
+        "ortho_px": [
+          431.78,
+          432.16
+        ],
+        "lat_deg": -9.594489,
+        "lon_deg": -77.177069,
+        "utm18s_easting_m": 261058.44,
+        "utm18s_northing_m": 8938664.79,
+        "utm18s_grid_convergence_deg": 0.363
+      }
+    }
+  },
+  "lanzon_horizon_and_mirror_optics": {
+    "az_true_deg": 100.69,
+    "conchucos_crest_alt_deg": 19.93,
+    "crest_dist_km": 3.48,
+    "crest_elev_asl_m": 4427.8,
+    "duct_half_acceptance_deg": 3.08,
+    "direct_horizontal_sun_moon_blocked": true,
+    "blockage_margin_deg": 16.85,
+    "mirror_relay_regimes": {
+      "morning_forward_grazing_e_to_w": {
+        "description": "Nearly horizontal mirror skimming eastern Conchucos dawn forward-west into duct",
+        "surface_tilt_from_horizontal_deg": 9.97,
+        "normal_canonical_xz": [
+          -0.1731,
+          0.9849
+        ],
+        "incidence_angle_deg": 80.03,
+        "projected_aperture_frac": 0.173
+      },
+      "afternoon_retro_reflect_w_to_w": {
+        "description": "Nearly vertical west-facing mirror retro-reflecting afternoon western sun back west into duct",
+        "western_horizon_ridge_alt_deg": 18.86,
+        "min_west_sun_alt_clearing_bldgB_deg": 22.0,
+        "surface_tilt_from_vertical_facing_west_deg": 11.0,
+        "normal_canonical_xz": [
+          -0.9816,
+          0.1908
+        ],
+        "incidence_angle_deg": 11.0,
+        "projected_aperture_frac": 0.982
+      }
+    }
+  },
+  "summit_canopy_vs_ancient_crown": {
+    "cluster_id": "B_BldgA_Summit_Upper",
+    "overhead_stations": [
+      "CHV_LID_258",
+      "CHV_LID_259",
+      "CHV_LID_260",
+      "CHV_LID_265",
+      "CHV_LID_266"
+    ],
+    "modern_protective_shed_roof_z_m": [
+      24.4,
+      28.8
+    ],
+    "ancient_north_east_consolidation_deck_z_m": [
+      20.5,
+      22.4
+    ],
+    "ancient_center_south_high_ma_stone_crown_z_m": [
+      24.5,
+      25.2
+    ],
+    "kembel_2008_p26_summit_structures": "Twin freestanding Black & White Stage rectangular stone structures symmetric astride Y=-60.40 m",
+    "action_taken": "Stripped modern 26.8-28.8 m red tin shed roof from Forma V2.2; modeled true under-canopy ancient stone summit (22.4 m deck + 25.2 m High MA crown)."
+  },
+  "empirical_ground_and_falsification": {
+    "falsification_verdict": "All 6 Pass-1/Pass-2 Plaza Mayor & East Area grassy LRM wall/canal candidates were falsified as Hesse LRM terrace-scarp edge dipoles or graded ramps (0.00% of true sunken Plaza Mayor interior <= -20 cm).",
+    "plaza_mayor_sunken_floor": {
+      "engineered_drainage_slope_deg": 1.06,
+      "dz_dx_cm_per_m": -1.84,
+      "dz_dy_cm_per_m": 0.2,
+      "bare_earth_sigma_z_cm": 1.66,
+      "turf_height_cm": 1.88,
+      "esri_turf_hex": "#61703d",
+      "resid_p01_p95_cm": [
+        -10.97,
+        11.73
+      ]
+    },
+    "circular_plaza_floor": {
+      "plane_slope_deg": 0.36,
+      "bare_earth_sigma_z_cm": 1.59,
+      "turf_height_cm": 2.08,
+      "psd_fractal_beta": 1.39,
+      "esri_turf_hex": "#696246",
+      "post_chavin_huaraz_enclosure_pct_ge_15cm": 12.43,
+      "huaraz_wall_height_p95_cm": 41.4
+    },
+    "zone_ground_stats": {
+      "circular_plaza_turf_floor": {
+        "area_m2": 123.5,
+        "valid_cells": 772,
+        "mean_pts_per_m2": 361.0,
+        "bare_earth_sigma_z_median_cm": 1.59,
+        "bare_earth_sigma_z_p90_cm": 12.7,
+        "turf_height_median_cm": 2.08,
+        "lrm_abs_p90_cm": 4.87,
+        "mean_slope_deg": 1.65,
+        "psd_fractal_beta": 1.39,
+        "mean_exg": 0.083,
+        "esri_mean_hex": "#696246"
+      },
+      "plaza_mayor_sunken_court": {
+        "area_m2": 1602.9,
+        "valid_cells": 10018,
+        "mean_pts_per_m2": 70.7,
+        "bare_earth_sigma_z_median_cm": 1.66,
+        "bare_earth_sigma_z_p90_cm": 3.54,
+        "turf_height_median_cm": 1.88,
+        "lrm_abs_p90_cm": 4.43,
+        "mean_slope_deg": 1.41,
+        "psd_fractal_beta": 2.39,
+        "mean_exg": 0.262,
+        "esri_mean_hex": "#61703d"
+      },
+      "plaza_mayor_outer_terraces": {
+        "area_m2": 1135.8,
+        "valid_cells": 7099,
+        "mean_pts_per_m2": 63.4,
+        "bare_earth_sigma_z_median_cm": 1.88,
+        "bare_earth_sigma_z_p90_cm": 4.61,
+        "turf_height_median_cm": 2.12,
+        "lrm_abs_p90_cm": 5.38,
+        "mean_slope_deg": 1.83,
+        "psd_fractal_beta": 2.29,
+        "mean_exg": 0.285,
+        "esri_mean_hex": "#5b6f3a"
+      },
+      "east_area_inter_building_lawns": {
+        "area_m2": 697.3,
+        "valid_cells": 4358,
+        "mean_pts_per_m2": 90.6,
+        "bare_earth_sigma_z_median_cm": 2.59,
+        "bare_earth_sigma_z_p90_cm": 5.49,
+        "turf_height_median_cm": 3.05,
+        "lrm_abs_p90_cm": 9.22,
+        "mean_slope_deg": 3.02,
+        "psd_fractal_beta": 2.65,
+        "mean_exg": 0.251,
+        "esri_mean_hex": "#61703e"
+      }
+    },
+    "filter2_profiles": [
+      {
+        "id": "P1_GM11",
+        "label": "Pass-1 Plaza Mayor W Toe (X=134.5, Y=-66)",
+        "center_xy_m": [
+          134.5,
+          -66.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 8908,
+        "z_left_m": -0.147,
+        "z_right_m": -1.794,
+        "shoulder_asymmetry_m": 1.647,
+        "max_profile_slope_deg": 33.7,
+        "core_min_rel_cm": 33.7,
+        "core_max_rel_cm": 74.1,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": 0.874,
+        "d2z_ds2_center": -0.015,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=1.65m, max_slope=33.7 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      },
+      {
+        "id": "P1_GM07",
+        "label": "Pass-1 Plaza Mayor E Toe (X=179.5, Y=-71)",
+        "center_xy_m": [
+          179.5,
+          -71.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 1331,
+        "z_left_m": -2.518,
+        "z_right_m": -2.639,
+        "shoulder_asymmetry_m": 0.121,
+        "max_profile_slope_deg": 7.6,
+        "core_min_rel_cm": -2.4,
+        "core_max_rel_cm": 0.8,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": -0.316,
+        "d2z_ds2_center": -0.004,
+        "verdict": "FLAT_NATURAL_TURF_TEXTURE",
+        "reason": "Sub-5 cm flat ground variation (rel [-2.4, +0.8]cm, |Z_L-Z_R|=0.12m) -> natural turf/flagstone micro-texture."
+      },
+      {
+        "id": "P1_GM22",
+        "label": "Pass-1 East Area Lawn (X=91.5, Y=-30)",
+        "center_xy_m": [
+          91.5,
+          -30.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 401,
+        "z_left_m": 8.449,
+        "z_right_m": 6.354,
+        "shoulder_asymmetry_m": 2.095,
+        "max_profile_slope_deg": 76.9,
+        "core_min_rel_cm": 52.2,
+        "core_max_rel_cm": 79.7,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": 0.807,
+        "d2z_ds2_center": -0.001,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=2.10m, max_slope=76.9 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      },
+      {
+        "id": "P2_GM17",
+        "label": "Pass-2 Plaza Mayor W Apron (X=108.5, Y=-60)",
+        "center_xy_m": [
+          108.5,
+          -60.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 2299,
+        "z_left_m": 0.299,
+        "z_right_m": 0.067,
+        "shoulder_asymmetry_m": 0.232,
+        "max_profile_slope_deg": 11.4,
+        "core_min_rel_cm": -5.5,
+        "core_max_rel_cm": -0.7,
+        "trough_fwhm_m": 3.2,
+        "mirror_symmetry_r": 0.106,
+        "d2z_ds2_center": 0.006,
+        "verdict": "SLOPED_TERRACE_SHOULDER_REBOUND",
+        "reason": "Asymmetric sloped shoulder (|Z_L-Z_R|=0.23m, r_sym=+0.11) -> terrace grading/ramp transition, not symmetric conduit."
+      },
+      {
+        "id": "P2_GM05",
+        "label": "Pass-2 Plaza Mayor W Interior (X=141.0, Y=-58)",
+        "center_xy_m": [
+          141.0,
+          -58.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 1529,
+        "z_left_m": -1.29,
+        "z_right_m": -2.021,
+        "shoulder_asymmetry_m": 0.732,
+        "max_profile_slope_deg": 52.7,
+        "core_min_rel_cm": -30.1,
+        "core_max_rel_cm": -7.4,
+        "trough_fwhm_m": 2.7,
+        "mirror_symmetry_r": -0.912,
+        "d2z_ds2_center": -0.057,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=0.73m, max_slope=52.7 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      },
+      {
+        "id": "P2_GM01",
+        "label": "Pass-2 East Area Trough (X=89.5, Y=-34)",
+        "center_xy_m": [
+          89.5,
+          -34.0
+        ],
+        "perp_dir_deg": 0.0,
+        "raw_points_in_slice": 388,
+        "z_left_m": 8.232,
+        "z_right_m": 7.389,
+        "shoulder_asymmetry_m": 0.843,
+        "max_profile_slope_deg": 35.9,
+        "core_min_rel_cm": 18.9,
+        "core_max_rel_cm": 47.3,
+        "trough_fwhm_m": 0.0,
+        "mirror_symmetry_r": -0.47,
+        "d2z_ds2_center": -0.058,
+        "verdict": "ARTIFACT_TERRACE_SCARP_STEP_TOE",
+        "reason": "Asymmetric step drop (|Z_L-Z_R|=0.84m, max_slope=35.9 deg) -> classic Hesse LRM kernel-ringing edge dipole!"
+      }
+    ]
+  }
+}

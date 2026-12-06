@@ -1,0 +1,240 @@
+{
+  "schema_version": "usher_vgm2_anchors_v1",
+  "site_name": "House of Usher (Edgar Allan Poe, PG #932)",
+  "coordinate_frame": {
+    "handedness": "right_handed_z_up",
+    "axes": {
+      "+X": "East (narrator chamber & subterranean vault wing)",
+      "-X": "West (Roderick studio wing)",
+      "+Y": "North (front facade y=0.0 into rear manor y=19.0)",
+      "-Y": "South (causeway approach & black mirror tarn)",
+      "+Z": "Up (tarn water surface datum at z=0.000 m)"
+    },
+    "godot_y_up_mapping": "x_godot = x, y_godot = z, z_godot = -y"
+  },
+  "vgm2_dyadic_frame": {
+    "L0_m": 512.0,
+    "domain_bounds_m": [
+      [
+        -256.0,
+        -256.0,
+        -256.0
+      ],
+      [
+        256.0,
+        256.0,
+        256.0
+      ]
+    ],
+    "origin_world_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tarn_water_datum_z_m": 0.0,
+    "step_formula": "step_m = 2^(-d) = L0_m / 2^(d + 9)",
+    "tiers": {
+      "basin_terrain_macro": {
+        "vgm_forge_dyadic_depth_d": 3,
+        "L0_subdivision_k": 12,
+        "step_m": 0.125,
+        "step_mm": 125.0,
+        "target_layer": "layer_1_field"
+      },
+      "basin_shoreline_causeway": {
+        "vgm_forge_dyadic_depth_d": 4,
+        "L0_subdivision_k": 13,
+        "step_m": 0.0625,
+        "step_mm": 62.5,
+        "target_layer": "layer_1_field"
+      },
+      "manor_masonry": {
+        "vgm_forge_dyadic_depth_d": 7,
+        "L0_subdivision_k": 16,
+        "step_m": 0.0078125,
+        "step_mm": 7.8125,
+        "target_layer": "layer_2_tectonics"
+      },
+      "fine_gothic_details": {
+        "vgm_forge_dyadic_depth_d": 10,
+        "L0_subdivision_k": 19,
+        "step_m": 0.0009765625,
+        "step_mm": 0.9766,
+        "target_layer": "layer_3_archetypes"
+      }
+    }
+  },
+  "named_anchors": {
+    "tarn_datum_origin": {
+      "pos": [
+        0.0,
+        -14.0,
+        0.0
+      ],
+      "note": "Black mirror tarn water datum z=0.000 m"
+    },
+    "causeway_start": {
+      "pos": [
+        0.0,
+        -26.0,
+        2.8
+      ],
+      "note": "Outer brink start of short causeway"
+    },
+    "causeway_midpoint_sightline": {
+      "pos": [
+        0.0,
+        -14.0,
+        4.449999999999999
+      ],
+      "note": "Escape glance-back eye point along causeway"
+    },
+    "tarn_brink_reflection_view": {
+      "pos": [
+        -7.5,
+        -16.0,
+        4.449999999999999
+      ],
+      "note": "Precipitous tarn brink vantage gazing into inverted mirror image"
+    },
+    "gothic_entrance_archway": {
+      "pos": [
+        0.0,
+        0.0,
+        2.8
+      ],
+      "note": "Front Gothic archway threshold into entrance hall"
+    },
+    "front_roof_ridge_fissure_top": {
+      "pos": [
+        0.0,
+        0.0,
+        23.90625
+      ],
+      "note": "Upper terminus of zigzag fissure on front roof ridge"
+    },
+    "tarn_shore_fissure_base": {
+      "pos": [
+        1.453125,
+        -0.3515625,
+        -0.25
+      ],
+      "note": "Lower submerged terminus of zigzag fissure in tarn"
+    },
+    "roderick_studio_center": {
+      "pos": [
+        -5.25,
+        7.5,
+        8.2
+      ],
+      "note": "Center of lofty vaulted black-oak studio"
+    },
+    "narrator_chamber_center": {
+      "pos": [
+        6.5,
+        4.45,
+        8.2
+      ],
+      "note": "Center of upper sleeping apartment directly over subterranean vault"
+    },
+    "subterranean_copper_vault_center": {
+      "pos": [
+        6.5,
+        4.65,
+        -3.68
+      ],
+      "note": "Center of deep lightless copper-sheathed donjon vault"
+    },
+    "massive_iron_vault_door": {
+      "pos": [
+        5.3,
+        7.5,
+        -3.68
+      ],
+      "note": "Copper-protected massive iron vault door on grating hinges"
+    },
+    "west_front_turret_crown": {
+      "pos": [
+        -11.0,
+        0.0,
+        21.8
+      ],
+      "note": "Front-west Gothic corner turret parapet"
+    },
+    "east_front_turret_crown": {
+      "pos": [
+        11.0,
+        0.0,
+        21.8
+      ],
+      "note": "Front-east Gothic corner turret parapet"
+    }
+  },
+  "vistas": [
+    {
+      "vista_id": "V01_CAUSEWAY_APPROACH_AND_FISSURE",
+      "eye": [
+        0.0,
+        -14.0,
+        4.449999999999999
+      ],
+      "target": [
+        0.4,
+        0.0,
+        12.0
+      ],
+      "horizontal_half_fov_deg": 30.0,
+      "source_atom_ids": [
+        5,
+        40,
+        6
+      ]
+    },
+    {
+      "vista_id": "V02_TARN_INVERTED_MIRROR",
+      "eye": [
+        -7.5,
+        -16.0,
+        4.449999999999999
+      ],
+      "target": [
+        -5.25,
+        -4.0,
+        0.0
+      ],
+      "reflected_target": [
+        -5.25,
+        0.0,
+        12.6
+      ],
+      "horizontal_half_fov_deg": 32.0,
+      "source_atom_ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "vista_id": "V03_STATE1_BLOOD_MOON_COLLAPSE",
+      "eye": [
+        0.0,
+        -20.0,
+        4.449999999999999
+      ],
+      "target": [
+        0.4,
+        0.0,
+        13.0
+      ],
+      "moon_source": [
+        0.4,
+        60.0,
+        16.0
+      ],
+      "horizontal_half_fov_deg": 32.0,
+      "source_atom_ids": [
+        41,
+        42
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": "qin_digong_v3_material_craft_spec",
+  "provenance_guardrail": "100% copyright-clean Reference-to-Procedural synthesis: zero scraped museum photos used as albedo. Pigment hex palettes, 4096x1024 Xianyang scroll, 2048x2048 singleton star-map, and 118x39cm Qin hollow-brick reliefs synthesized procedurally.",
+  "mineral_palette_hex": {
+    "cinnabar_red": "#A62C2B",
+    "qin_purple_bacusi2o6": "#6C4F7D",
+    "malachite_green": "#2E6F5E",
+    "azurite_blue": "#2B4C7E",
+    "ash_gray_qin_clay": "#5A5D5E",
+    "hangtu_loess": "#7A664D",
+    "lime_plaster_ground": "#DDD3BE",
+    "qi_dark_lacquer": "#1D1413",
+    "bronze_olive_umber": "#5B5335",
+    "liquid_mercury": "#CFD9E2",
+    "celestial_indigo": "#101624",
+    "renyu_flame_1950k": "#FF8C2B"
+  },
+  "vork_and_blender_contracts": {
+    "opengl3_metallic_cap": 0.62,
+    "min_roughness_separation_delta_r": 0.55,
+    "walking_masonry_min_roughness": 0.8,
+    "mercury_roughness_vork": 0.04,
+    "bronze_roughness_band": [
+      0.28,
+      0.38
+    ],
+    "hangtu_roughness": 0.9,
+    "kongxinzhuan_roughness": 0.88,
+    "kongxinzhuan_tile_m": [
+      1.18,
+      0.39
+    ],
+    "bvh_cavity_ao_ray_dist_m": 2.5,
+    "renyu_lamp_reach_m": 8.5,
+    "renyu_lamp_color_hex": "#FF9838",
+    "dual_emitter_flame_luminance": 2.6,
+    "dual_emitter_pearl_luminance": 1.15,
+    "stratified_floor_mist_scale_height_m": 1.65,
+    "mercury_mist_band_m": [
+      0.0,
+      2.0
+    ]
+  },
+  "jev_passes": {
+    "pass1_wall_s": 0.0,
+    "pass2_wall_s": 0.0,
+    "zones_formalized": 6
+  },
+  "zones": {
+    "access_ramps_hangtu": {
+      "clause_id": "shiji_01_hangtu_ramps",
+      "source": "Shiji Ch. 6 + Xianyang Palace No. 3 & Lintong Hangtu Excavations",
+      "zone_confidence": 1.0,
+      "build_precision": 2.1,
+      "surface_regime": "matte_mineral_earth_mural",
+      "surface_confidence": 1.0,
+      "geometry_vs_texture_split": "macro_forma_plus_tiled_normal",
+      "cardinality_contract": {
+        "hangtu_walls": "periodic_module",
+        "xianyang_murals": "scroll_slice",
+        "scroll_span_m": 80.0
+      },
+      "excerpt": "More than seven hundred thousand laborers constructed the 140 x 110 x 30 m four-walled rammed-earth Digong palace with stepped east and west access ramps. Contemporary Xianyang Palace No. 3 walls exhibit dense horizontal 8-12 cm hangtu clay compaction lifts topped by fine white ground plaster painted in cinnabar red (#A62C2B), Qin barium-copper-silicate purple (#6C4F7D), malachite green (#2E6F5E), and azurite chariot and swirling-cloud registers framed by glossy dark qi lacquer bands."
+    },
+    "coffin_vault_kongxinzhuan": {
+      "clause_id": "shiji_02_kongxinzhuan_vault",
+      "source": "Shiji Ch. 6 + Xianyang Municipal Museum Qin Hollow Pottery Bricks",
+      "zone_confidence": 1.0,
+      "build_precision": 2.08,
+      "surface_regime": "carved_stamped_ceramic_stone",
+      "surface_confidence": 1.0,
+      "geometry_vs_texture_split": "macro_forma_plus_tiled_normal",
+      "cardinality_contract": {
+        "cardinality": "periodic_module",
+        "tile_m": [
+          1.18,
+          0.39
+        ]
+      },
+      "excerpt": "Inside the rammed-earth enclosure stood the 80 x 50 x 15 m stone-lined central coffin chamber with monumental structural piers and paved floors. Contemporary Xianyang Palace hollow pottery bricks (kongxinzhuan, 118 x 39 cm to 100 x 88 cm) and Lintong paving bricks feature ash-gray fired clay (#5A5D5E) stamped with raised square studs, geometric lozenge meander grids, cloud-scroll wadang tile-ends, and fine-line incised coiled dragons encircling circular bi jade discs with four-petaled rosette centers."
+    },
+    "bronze_foundation_crossbow": {
+      "clause_id": "shiji_03_bronze_springs_crossbows",
+      "source": "Shiji Ch. 6 + Qin Bronze Chariots Pit, Crossbow Triggers & Pit K9801",
+      "zone_confidence": 1.0,
+      "build_precision": 1.69,
+      "surface_regime": "patinated_structural_bronze",
+      "surface_confidence": 1.0,
+      "geometry_vs_texture_split": "hero_forma_sculpt_plus_patina",
+      "cardinality_contract": {
+        "cardinality": "periodic_module",
+        "roughness_band": [
+          0.28,
+          0.38
+        ]
+      },
+      "excerpt": "Workers dug down through three subterranean water springs (sanchuan) and poured cast bronze to seal the foundation sub-floor and outer sarcophagus plinths. Artisans built triggered bronze crossbows recessed into dark inner-gate casemates to fire automatically on intruders. Contemporary Lintong bronze chariots, standardized Qin bronze crossbow trigger mechanisms, and Pit K9801 limestone lamellar armor plates define dark olive-umber tin-bronze thresholds and carved stone armory textures capped at metallic <= 0.62 for OpenGL3 parity."
+    },
+    "mercury_rivers_topography": {
+      "clause_id": "shiji_04_mercury_rivers_k0007",
+      "source": "Shiji Ch. 6 + Pit K0007 Bronze Waterfowl Conduit + Zhao et al. 2020 DIAL",
+      "zone_confidence": 1.0,
+      "build_precision": 1.97,
+      "surface_regime": "specular_liquid_mercury",
+      "surface_confidence": 0.98,
+      "geometry_vs_texture_split": "recessed_forma_channel_plus_ripple",
+      "cardinality_contract": {
+        "cardinality": "singleton_axial",
+        "axial_center_bl": [
+          -4.0,
+          0.0
+        ]
+      },
+      "excerpt": "Mercury (shuiyin) was mechanically circulated to form the Hundred Rivers, the Yangtze (Jiang), the Yellow River (He), and the Great Eastern Sea across a miniature carved stone and bronze topographical map of Unified China, confirmed by Zhao et al. (2020) DIAL vapor plumes up to 27 ng/m3. Recessed 0.4-1.2 m troughs mirror Pit K0007's artificial royal watercourse lined with 46 life-sized cast-bronze cranes, swans, and wild geese, requiring metallic = 0.62 and low roughness = 0.04 with subtle ripple normals."
+    },
+    "astronomical_vault_ceiling": {
+      "clause_id": "shiji_05_astronomical_vault",
+      "source": "Shiji Ch. 6 + Xi'an Jiaotong University Western Han Star-Map Tomb Ceiling",
+      "zone_confidence": 1.0,
+      "build_precision": 1.93,
+      "surface_regime": "emissive_celestial_vault",
+      "surface_confidence": 1.0,
+      "geometry_vs_texture_split": "coffered_forma_ribs_plus_star_inlay",
+      "cardinality_contract": {
+        "cardinality": "singleton_axial",
+        "axial_center_bl": [
+          -4.0,
+          0.0
+        ],
+        "world_span_m": [
+          76.0,
+          48.0
+        ],
+        "underside_only": true
+      },
+      "excerpt": "Above the coffin chamber were arrayed all the astronomical constellations of heaven while geography lay mapped below. Contemporary Qin-tradition star-map tomb ceilings such as the Xi'an Jiaotong University vault display soot-blackened indigo stone slabs at 15 m height inlaid with concentric rings, more than eighty clustered emissive pearl/shell stars of the Twenty-Eight Lunar Mansions (Ershiba Xiu), the Purple Forbidden Enclosure (Ziwei Yuan), the Four Auspicious Beasts, and the luminous Silver River (Milky Way) band."
+    },
+    "renyu_perpetual_lamps": {
+      "clause_id": "shiji_06_renyu_oil_lamps",
+      "source": "Shiji Ch. 6 + Warring States / Qin Bronze Dou & Figural Oil Lamps",
+      "zone_confidence": 1.0,
+      "build_precision": 1.76,
+      "surface_regime": "warm_flame_emitter_bronze",
+      "surface_confidence": 0.95,
+      "geometry_vs_texture_split": "hero_forma_sculpt_plus_patina",
+      "cardinality_contract": {
+        "cardinality": "periodic_module",
+        "dual_emitter_max_luminance": 2.8
+      },
+      "excerpt": "Perpetual lamps were fashioned from the fat of the renyu (marine mammal / whale-oil blubber), calculated not to extinguish for an immense duration. Contemporary Warring States and Qin tiered bronze dou-shaped tripod and figural oil lamps from Sanmenxia, Zhongshan, and Lintong place multi-tier bronze basins on fluted stems at pier bases, emitting warm 1950 K flame light (reach_m = 8.5 m in VORK) over a low-lying 0.0-1.8 m subterranean mercury-vapor mist layer."
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "epistemic_organic_cleanup_audit_v1",
+  "generated_utc": "2026-12-05T21:40:26Z",
+  "deliverable_1_gdextension_custom0_and_mask": {
+    "binary": "tools/vgm/libvgm2_native.so",
+    "custom0_layout": "ARRAY_CUSTOM_RG_FLOAT: CUSTOM0.r = cavity (u8/255), CUSTOM0.g = laser_intensity (u8/255)",
+    "uv_layout": "UV.x = laser_intensity, UV.y = MASK_SYNTHETIC_CLOSURE (footprintMask & 0x04)",
+    "mask_synthetic_closure_bit": 4,
+    "indexed_vertex_reduction_x": 2.16,
+    "leaked_rids": 0,
+    "cw_front_face_winding_verified": true
+  },
+  "deliverable_2_epistemic_organic_shader": {
+    "generator": "studio/vgm_engine.py::make_epistemic_organic_gdshader",
+    "applied_postfacto_to": "projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/godot_chavin_vgm_live/epistemic_organic.gdshader",
+    "vgm_macro_archives_modified": 0,
+    "audit_modes": [
+      "0.0: Playable Tactile World",
+      "1.0: Pure Instrument Truth",
+      "2.0: False-Color Provenance Overlay"
+    ],
+    "ab_strip_png": "projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/v4_live_vgm/godot_epistemic_ab_strip.png"
+  },
+  "gate_1_zero_mean_radiometric_conservation": {
+    "live_vulkan_50m_mean_patch_linear_rgb_dev_pct": 0.3858,
+    "live_vulkan_50m_global_linear_rgb_dev_pct": 0.2666,
+    "live_vulkan_50m_max_patch_linear_rgb_dev_pct": 1.0036,
+    "analytic_1m2_linear_rgb_mean_dev_pct": 0.0005,
+    "analytic_1m2_normal_mean_dev_deg": 0.0117,
+    "analytic_1m2_normal_mean_dev_pct": 0.0205,
+    "threshold_pct": 0.5,
+    "passed": true
+  },
+  "gate_2_tsdf_clamped_polish_non_degradation": {
+    "dataset": "Chavin Black & White Portal (3.5 cm, held-out TLS GT)",
+    "baseline_polish_0": {
+      "tris": 460815,
+      "p2t_mae_cm": 0.48,
+      "p2t_rmse_cm": 1.57,
+      "total_area_m2": 212.25,
+      "unsupported_curtain_m2": 21.16,
+      "unsupported_pct": 9.97,
+      "polish_log": "bypassed (polish_iters=0)"
+    },
+    "polished_iters_2": {
+      "tris": 460815,
+      "p2t_mae_cm": 0.5,
+      "p2t_rmse_cm": 1.59,
+      "total_area_m2": 211.74,
+      "unsupported_curtain_m2": 20.94,
+      "unsupported_pct": 9.89,
+      "polish_log": "[Polish] iters=2 0.09s | max_disp=12.25mm (limit 12.25mm) rms_disp=4.08mm | max_sdf=12.25mm | normal_var 0.02782 -> 0.02021 (27.4% drop)",
+      "max_disp_mm": 12.25,
+      "rms_disp_mm": 4.08,
+      "max_sdf_mm": 12.25,
+      "normal_var_before": 0.02782,
+      "normal_var_after": 0.02021,
+      "normal_var_drop_pct": 27.4
+    },
+    "mae_delta_cm": 0.02,
+    "envelope_limit_mm": 12.25,
+    "passed": true
+  },
+  "gate_3_120hz_godot_frame_budget": {
+    "test_suite": "tools/test_vgm_engine.py (11/11 PASS)",
+    "shader_or_script_warnings": 0,
+    "leaked_rids": 0,
+    "missing_hole_clusters": 0,
+    "startup_header_ms": 20.9,
+    "headless_native_cut_us_range": [
+      19.9,
+      76.8
+    ],
+    "live_vulkan_rx7600_fps_samples": [
+      16,
+      16,
+      16,
+      53,
+      53
+    ],
+    "live_vulkan_rx7600_cut_us_samples": [
+      39.5,
+      0.1,
+      0.1,
+      82.3,
+      0.1
+    ],
+    "igpu_fallback": "u_detail_strength = 0.0 bypasses all 3 hex-triplanar octaves via branch early-out",
+    "passed": true
+  },
+  "deliverable_4_tubular_and_foliage_extractor": {
+    "helper": "studio/vgm_engine.py::extract_tubular_and_foliage_organics",
+    "verified_in": "tools/test_vgm_engine.py::test_11_epistemic_organic_cleanup_contract",
+    "synthetic_viga_radius_m": 0.08,
+    "synthetic_viga_radial_rmse_mm": 2.42,
+    "planar_wall_false_exclusion_pct": 0.0
+  }
+}

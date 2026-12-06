@@ -1,0 +1,14 @@
+{
+  "slug": "tc_v2_lod0",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v2_lod0/tc_v2_lod0.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v2_lod0/probes",
+  "tiles": [
+    {
+      "label": "LOD0 (1.71M)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vork_out/tc_v2_lod0/probes/LOD0 (1.71M).png",
+      "time": "0/1",
+      "camera": "vista_02_upper_vault_tls",
+      "seconds": 5.565
+    }
+  ]
+}

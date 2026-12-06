@@ -1,0 +1,42 @@
+{
+  "slug": "chavin_explorable_vork",
+  "strip_path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/chavin_explorable_vork.probe.strip.png",
+  "probes_dir": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/probes",
+  "tiles": [
+    {
+      "label": "I. Chavin Monumental Center \u2014 Full Above-Ground Aerial",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/probes/I. Chavin Monumental Center \u2014 Full Above-Ground Aerial.png",
+      "time": "0/1",
+      "camera": "vista_site_aerial_east",
+      "seconds": 1.998
+    },
+    {
+      "label": "II. Circular Plaza (21 m) -> Principal Stair & Oracle Duct",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/probes/II. Circular Plaza (21 m) -> Principal Stair & Oracle Duct.png",
+      "time": "0/1",
+      "camera": "vista_circular_plaza_west",
+      "seconds": 1.529
+    },
+    {
+      "label": "III. Building A \u2014 Black & White Portal (Limestone / Granite)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/probes/III. Building A \u2014 Black & White Portal (Limestone / Granite).png",
+      "time": "0/1",
+      "camera": "vista_black_white_portal",
+      "seconds": 1.687
+    },
+    {
+      "label": "IV. Subterranean Lanzon Corridor (1.58m Priest Eye Height)",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/probes/IV. Subterranean Lanzon Corridor (1.58m Priest Eye Height).png",
+      "time": "0/1",
+      "camera": "vista_lanzon_corridor_interior",
+      "seconds": 2.497
+    },
+    {
+      "label": "V. Inner Cruciform Sanctum \u2014 4.53m Granite Lanzon Monolith",
+      "path": "/home/bill/Documents/Projects/stopmo_studio/projects/Cave_Systems/subprojects/chavin_de_huantar/vork_plates/probes/V. Inner Cruciform Sanctum \u2014 4.53m Granite Lanzon Monolith.png",
+      "time": "0/1",
+      "camera": "vista_lanzon_sanctum_closeup",
+      "seconds": 3.146
+    }
+  ]
+}

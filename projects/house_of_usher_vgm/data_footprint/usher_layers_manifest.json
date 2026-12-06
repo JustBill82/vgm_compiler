@@ -1,0 +1,2879 @@
+{
+  "schema_version": "usher_three_layer_footprint_v1",
+  "compilation_boundary": "DATA_LAYER_ONLY_ZERO_MESHING",
+  "anchors_ref": "anchors.json",
+  "priors_ref": "gothic_priors.json",
+  "constraints_ref": "usher_textual_constraints.json",
+  "layer_1_field": {
+    "dyadic_tier": "basin_terrain_macro",
+    "basin_heightfield_bounds_m": [
+      [
+        -128.0,
+        -128.0,
+        -16.0
+      ],
+      [
+        128.0,
+        128.0,
+        48.0
+      ]
+    ],
+    "tarn_water_plane": {
+      "z_datum_m": 0.0,
+      "max_depth_m": 10.0,
+      "basin_radius_m": 44.0,
+      "roughness": 0.03,
+      "mirror_reflection_enabled": true,
+      "source_atom_ids": [
+        2,
+        3,
+        7
+      ]
+    },
+    "reflection_frustum_corridor": {
+      "observer_vantage": [
+        -7.5,
+        -16.0,
+        4.449999999999999
+      ],
+      "causeway_vantage": [
+        0.0,
+        -14.0,
+        4.449999999999999
+      ],
+      "water_mirror_region_xy": [
+        [
+          -16.0,
+          -24.0
+        ],
+        [
+          16.0,
+          -0.5
+        ]
+      ],
+      "reflected_facade_targets": [
+        "roderick_studio.front_lancets",
+        "narrator_chamber.front_casements",
+        "shoreline.decayed_white_trees",
+        "shoreline.rank_grey_sedges"
+      ],
+      "source_atom_ids": [
+        3,
+        2
+      ]
+    },
+    "causeway_embankment_spline": {
+      "control_points": [
+        [
+          0.0,
+          -26.0,
+          2.8
+        ],
+        [
+          0.0,
+          -18.0,
+          2.8
+        ],
+        [
+          0.0,
+          -9.0,
+          2.8
+        ],
+        [
+          0.0,
+          0.0,
+          2.8
+        ]
+      ],
+      "deck_width_m": 4.0,
+      "embankment_batter_deg": 65.0,
+      "source_atom_ids": [
+        5,
+        6
+      ]
+    },
+    "foundation_plinth_cutout": {
+      "exterior_plinth_aabb": {
+        "min": [
+          -11.0,
+          0.0,
+          -10.0
+        ],
+        "max": [
+          11.0,
+          19.0,
+          2.8
+        ],
+        "size": [
+          22.0,
+          19.0,
+          12.8
+        ],
+        "center": [
+          0.0,
+          9.5,
+          -3.6
+        ]
+      },
+      "subgrade_excavation_cutouts": [
+        {
+          "min": [
+            4.3,
+            2.05,
+            -3.68
+          ],
+          "max": [
+            8.7,
+            7.25,
+            -0.68
+          ],
+          "size": [
+            4.4,
+            5.2,
+            3.0
+          ],
+          "center": [
+            6.5,
+            4.65,
+            -2.18
+          ]
+        },
+        {
+          "min": [
+            4.4,
+            7.75,
+            -3.68
+          ],
+          "max": [
+            6.2,
+            14.25,
+            -1.18
+          ],
+          "size": [
+            1.8,
+            6.5,
+            2.5
+          ],
+          "center": [
+            5.3,
+            11.0,
+            -2.43
+          ]
+        },
+        {
+          "min": [
+            2.36,
+            14.75,
+            -3.68
+          ],
+          "max": [
+            9.8,
+            17.75,
+            2.8
+          ],
+          "size": [
+            7.44,
+            3.0,
+            6.48
+          ],
+          "center": [
+            6.08,
+            16.25,
+            -0.44
+          ]
+        }
+      ],
+      "precipitous_front_brink_y_range": [
+        -1.5,
+        0.0
+      ],
+      "source_atom_ids": [
+        2,
+        26
+      ]
+    }
+  },
+  "layer_2_tectonics": {
+    "dyadic_tier": "manor_masonry",
+    "manor_exterior_envelope": {
+      "footprint_aabb": {
+        "min": [
+          -11.0,
+          0.0,
+          -10.0
+        ],
+        "max": [
+          11.0,
+          19.0,
+          23.90625
+        ],
+        "size": [
+          22.0,
+          19.0,
+          33.90625
+        ],
+        "center": [
+          0.0,
+          9.5,
+          6.95312
+        ]
+      },
+      "ground_floor_z": 2.8,
+      "upper_floor_z": 8.2,
+      "eaves_z": 17.8,
+      "roof_ridge_z": 23.90625,
+      "turret_parapet_z": 21.8
+    },
+    "rooms": {
+      "entrance_hall": {
+        "story": "ground",
+        "floor_z": 2.8,
+        "ceiling_z": 7.75,
+        "interior_aabb": {
+          "min": [
+            -3.2,
+            0.9,
+            2.8
+          ],
+          "max": [
+            3.2,
+            8.5,
+            7.75
+          ],
+          "size": [
+            6.4,
+            7.6,
+            4.95
+          ],
+          "center": [
+            0.0,
+            4.7,
+            5.275
+          ]
+        },
+        "materials": {
+          "floor": "ebony_black_stone_oak",
+          "walls": "weathered_ashlar_with_sombre_tapestries",
+          "ceiling": "carved_dark_oak_beams"
+        },
+        "source_atom_ids": [
+          19,
+          15
+        ]
+      },
+      "lower_intricate_passage_spine": {
+        "story": "ground",
+        "floor_z": 2.8,
+        "ceiling_z": 6.0,
+        "interior_aabb": {
+          "min": [
+            -1.65,
+            9.0,
+            2.8
+          ],
+          "max": [
+            0.35,
+            14.25,
+            6.0
+          ],
+          "size": [
+            2.0,
+            5.25,
+            3.2
+          ],
+          "center": [
+            -0.65,
+            11.625,
+            4.4
+          ]
+        },
+        "materials": {
+          "floor": "ebony_black_oak",
+          "walls": "sombre_tapestries_over_ashlar",
+          "ceiling": "carved_timber_soffit"
+        },
+        "source_atom_ids": [
+          20,
+          15
+        ]
+      },
+      "lower_intricate_passage_east": {
+        "story": "ground",
+        "floor_z": 2.8,
+        "ceiling_z": 6.0,
+        "interior_aabb": {
+          "min": [
+            0.85,
+            12.25,
+            2.8
+          ],
+          "max": [
+            6.65,
+            14.25,
+            6.0
+          ],
+          "size": [
+            5.8,
+            2.0,
+            3.2
+          ],
+          "center": [
+            3.75,
+            13.25,
+            4.4
+          ]
+        },
+        "materials": {
+          "floor": "ebony_black_oak",
+          "walls": "sombre_tapestries_over_ashlar",
+          "ceiling": "carved_timber_soffit"
+        },
+        "source_atom_ids": [
+          20,
+          29
+        ]
+      },
+      "main_staircase": {
+        "story": "ground_to_upper",
+        "floor_z": 2.8,
+        "ceiling_z": 11.4,
+        "interior_aabb": {
+          "min": [
+            -7.25,
+            14.75,
+            2.8
+          ],
+          "max": [
+            -0.25,
+            17.75,
+            11.4
+          ],
+          "size": [
+            7.0,
+            3.0,
+            8.6
+          ],
+          "center": [
+            -3.75,
+            16.25,
+            7.1
+          ]
+        },
+        "stair_spec": {
+          "configuration": "two_flight_dogleg_enclosed",
+          "total_risers": 30,
+          "riser_m": 0.18,
+          "tread_m": 0.28,
+          "clear_width_m": 1.4,
+          "flight_1": {
+            "start": [
+              -1.65,
+              15.45,
+              2.8
+            ],
+            "end": [
+              -5.85,
+              15.45,
+              5.5
+            ],
+            "risers": 15
+          },
+          "mid_landing": {
+            "min": [
+              -7.25,
+              14.75,
+              5.5
+            ],
+            "max": [
+              -5.85,
+              17.75,
+              8.7
+            ],
+            "size": [
+              1.4,
+              3.0,
+              3.2
+            ],
+            "center": [
+              -6.55,
+              16.25,
+              7.1
+            ]
+          },
+          "flight_2": {
+            "start": [
+              -5.85,
+              17.05,
+              5.5
+            ],
+            "end": [
+              -1.65,
+              17.05,
+              8.2
+            ],
+            "risers": 15
+          }
+        },
+        "materials": {
+          "treads": "worn_stone_and_black_oak",
+          "walls": "damp_dressed_ashlar"
+        },
+        "source_atom_ids": [
+          21
+        ]
+      },
+      "upper_gallery_passage": {
+        "story": "upper",
+        "floor_z": 8.2,
+        "ceiling_z": 11.4,
+        "interior_aabb": {
+          "min": [
+            0.25,
+            4.5,
+            8.2
+          ],
+          "max": [
+            2.25,
+            17.75,
+            11.4
+          ],
+          "size": [
+            2.0,
+            13.25,
+            3.2
+          ],
+          "center": [
+            1.25,
+            11.125,
+            9.8
+          ]
+        },
+        "materials": {
+          "floor": "ebony_black_oak",
+          "walls": "sombre_tapestries_over_ashlar",
+          "ceiling": "carved_gothic_ribs"
+        },
+        "source_atom_ids": [
+          20,
+          22,
+          34
+        ]
+      },
+      "roderick_studio": {
+        "story": "upper_double_height",
+        "floor_z": 8.2,
+        "ceiling_z": 17.4,
+        "interior_aabb": {
+          "min": [
+            -10.25,
+            0.75,
+            8.2
+          ],
+          "max": [
+            -0.25,
+            14.25,
+            17.4
+          ],
+          "size": [
+            10.0,
+            13.5,
+            9.2
+          ],
+          "center": [
+            -5.25,
+            7.5,
+            12.8
+          ]
+        },
+        "vault_profile": {
+          "type": "pointed_fretted_rib_vault",
+          "span_m": 10.0,
+          "spring_z_m": 14.65,
+          "apex_z_m": 17.4,
+          "rise_to_span": 0.55
+        },
+        "windows": [
+          {
+            "window_id": "studio_front_lancet_1",
+            "wall": "front_south_y0",
+            "center_x": -8.25,
+            "y_range": [
+              0.0,
+              0.75
+            ],
+            "sill_z": 11.1,
+            "head_z": 14.67,
+            "width_m": 0.85,
+            "height_m": 3.57,
+            "operable": false,
+            "glazing": "trellised_encrimsoned_panes",
+            "source_atom_ids": [
+              31,
+              32
+            ]
+          },
+          {
+            "window_id": "studio_front_lancet_2",
+            "wall": "front_south_y0",
+            "center_x": -5.25,
+            "y_range": [
+              0.0,
+              0.75
+            ],
+            "sill_z": 11.1,
+            "head_z": 14.67,
+            "width_m": 0.85,
+            "height_m": 3.57,
+            "operable": false,
+            "glazing": "trellised_encrimsoned_panes",
+            "source_atom_ids": [
+              31,
+              32
+            ]
+          },
+          {
+            "window_id": "studio_front_lancet_3",
+            "wall": "front_south_y0",
+            "center_x": -2.25,
+            "y_range": [
+              0.0,
+              0.75
+            ],
+            "sill_z": 11.1,
+            "head_z": 14.67,
+            "width_m": 0.85,
+            "height_m": 3.57,
+            "operable": false,
+            "glazing": "trellised_encrimsoned_panes",
+            "source_atom_ids": [
+              31,
+              32
+            ]
+          },
+          {
+            "window_id": "studio_west_lancet_1",
+            "wall": "west_x_neg11",
+            "center_y": 4.0,
+            "x_range": [
+              -11.0,
+              -10.25
+            ],
+            "sill_z": 11.1,
+            "head_z": 14.67,
+            "width_m": 0.85,
+            "height_m": 3.57,
+            "operable": false,
+            "glazing": "trellised_encrimsoned_panes",
+            "source_atom_ids": [
+              31,
+              32
+            ]
+          },
+          {
+            "window_id": "studio_west_lancet_2",
+            "wall": "west_x_neg11",
+            "center_y": 7.5,
+            "x_range": [
+              -11.0,
+              -10.25
+            ],
+            "sill_z": 11.1,
+            "head_z": 14.67,
+            "width_m": 0.85,
+            "height_m": 3.57,
+            "operable": false,
+            "glazing": "trellised_encrimsoned_panes",
+            "source_atom_ids": [
+              31,
+              32
+            ]
+          },
+          {
+            "window_id": "studio_west_lancet_3",
+            "wall": "west_x_neg11",
+            "center_y": 11.0,
+            "x_range": [
+              -11.0,
+              -10.25
+            ],
+            "sill_z": 11.1,
+            "head_z": 14.67,
+            "width_m": 0.85,
+            "height_m": 3.57,
+            "operable": false,
+            "glazing": "trellised_encrimsoned_panes",
+            "source_atom_ids": [
+              31,
+              32
+            ]
+          }
+        ],
+        "materials": {
+          "floor": "black_oak_narrow_boards",
+          "walls": "dark_draperies_over_ashlar",
+          "ceiling": "vaulted_fretted_dark_stone_timber"
+        },
+        "source_atom_ids": [
+          23,
+          24,
+          31,
+          32,
+          16
+        ]
+      },
+      "narrator_chamber": {
+        "story": "upper",
+        "floor_z": 8.2,
+        "ceiling_z": 12.6,
+        "interior_aabb": {
+          "min": [
+            2.75,
+            0.75,
+            8.2
+          ],
+          "max": [
+            10.25,
+            8.15,
+            12.6
+          ],
+          "size": [
+            7.5,
+            7.4,
+            4.4
+          ],
+          "center": [
+            6.5,
+            4.45,
+            10.4
+          ]
+        },
+        "windows": [
+          {
+            "window_id": "narrator_front_casement_1",
+            "wall": "front_south_y0",
+            "center_x": 4.75,
+            "y_range": [
+              0.0,
+              0.75
+            ],
+            "sill_z": 9.15,
+            "head_z": 11.55,
+            "width_m": 1.25,
+            "height_m": 2.4,
+            "operable": true,
+            "glazing": "leaded_storm_casement",
+            "source_atom_ids": [
+              35
+            ]
+          },
+          {
+            "window_id": "narrator_front_casement_2",
+            "wall": "front_south_y0",
+            "center_x": 8.25,
+            "y_range": [
+              0.0,
+              0.75
+            ],
+            "sill_z": 9.15,
+            "head_z": 11.55,
+            "width_m": 1.25,
+            "height_m": 2.4,
+            "operable": true,
+            "glazing": "leaded_storm_casement",
+            "source_atom_ids": [
+              35
+            ]
+          }
+        ],
+        "materials": {
+          "floor": "dark_oak_planks",
+          "walls": "dark_tattered_draperies_over_ashlar",
+          "ceiling": "beamed_gothic_oak"
+        },
+        "source_atom_ids": [
+          27,
+          30,
+          17,
+          35,
+          36
+        ]
+      },
+      "subterranean_stair_descent": {
+        "story": "ground_to_subterranean",
+        "floor_z": -3.68,
+        "ceiling_z": 6.0,
+        "interior_aabb": {
+          "min": [
+            2.36,
+            14.75,
+            -3.68
+          ],
+          "max": [
+            9.8,
+            17.75,
+            6.0
+          ],
+          "size": [
+            7.44,
+            3.0,
+            9.68
+          ],
+          "center": [
+            6.08,
+            16.25,
+            1.16
+          ]
+        },
+        "stair_spec": {
+          "configuration": "two_flight_deep_descent",
+          "total_risers": 36,
+          "riser_m": 0.18,
+          "tread_m": 0.28,
+          "clear_width_m": 1.4,
+          "flight_1": {
+            "start": [
+              3.56,
+              15.45,
+              2.8
+            ],
+            "end": [
+              8.6,
+              15.45,
+              -0.44
+            ],
+            "risers": 18
+          },
+          "mid_landing": {
+            "min": [
+              8.6,
+              14.75,
+              -0.44
+            ],
+            "max": [
+              9.8,
+              17.75,
+              2.36
+            ],
+            "size": [
+              1.2,
+              3.0,
+              2.8
+            ],
+            "center": [
+              9.2,
+              16.25,
+              0.96
+            ]
+          },
+          "flight_2": {
+            "start": [
+              8.6,
+              17.05,
+              -0.44
+            ],
+            "end": [
+              3.56,
+              17.05,
+              -3.68
+            ],
+            "risers": 18
+          }
+        },
+        "materials": {
+          "treads": "damp_hewn_stone",
+          "walls": "feudal_rubble_core_ashlar"
+        },
+        "source_atom_ids": [
+          27,
+          29
+        ]
+      },
+      "copper_vault_archway": {
+        "story": "subterranean",
+        "floor_z": -3.68,
+        "ceiling_z": -1.18,
+        "interior_aabb": {
+          "min": [
+            4.4,
+            7.75,
+            -3.68
+          ],
+          "max": [
+            6.2,
+            14.25,
+            -1.18
+          ],
+          "size": [
+            1.8,
+            6.5,
+            2.5
+          ],
+          "center": [
+            5.3,
+            11.0,
+            -2.43
+          ]
+        },
+        "materials": {
+          "floor": "sheet_copper_over_flagstone",
+          "walls": "full_copper_sheathing",
+          "ceiling": "full_copper_sheathed_pointed_arch"
+        },
+        "source_atom_ids": [
+          18,
+          28,
+          39
+        ]
+      },
+      "subterranean_copper_vault": {
+        "story": "subterranean",
+        "floor_z": -3.68,
+        "ceiling_z": -0.68,
+        "interior_aabb": {
+          "min": [
+            4.3,
+            2.05,
+            -3.68
+          ],
+          "max": [
+            8.7,
+            7.25,
+            -0.68
+          ],
+          "size": [
+            4.4,
+            5.2,
+            3.0
+          ],
+          "center": [
+            6.5,
+            4.65,
+            -2.18
+          ]
+        },
+        "windows": [],
+        "materials": {
+          "floor": "partial_copper_sheathing_over_damp_flagstone",
+          "walls": "damp_feudal_donjon_ashlar",
+          "ceiling": "low_pointed_stone_vault"
+        },
+        "source_atom_ids": [
+          26,
+          27,
+          28,
+          18,
+          33,
+          38
+        ]
+      }
+    },
+    "nav_graph": {
+      "player_capsule": {
+        "diameter_m": 0.8,
+        "height_m": 1.9
+      },
+      "nodes": {
+        "causeway_start": {
+          "pos": [
+            0.0,
+            -26.0,
+            2.8
+          ],
+          "room_id": null,
+          "clear_width_m": 4.0,
+          "clear_height_m": 20.0
+        },
+        "entrance_hall": {
+          "pos": [
+            0.0,
+            4.7,
+            2.8
+          ],
+          "room_id": "entrance_hall",
+          "clear_width_m": 6.4,
+          "clear_height_m": 4.95
+        },
+        "lower_intricate_passage_spine": {
+          "pos": [
+            -0.65,
+            11.6,
+            2.8
+          ],
+          "room_id": "lower_intricate_passage_spine",
+          "clear_width_m": 2.0,
+          "clear_height_m": 3.2
+        },
+        "lower_intricate_passage_east": {
+          "pos": [
+            3.5,
+            13.25,
+            2.8
+          ],
+          "room_id": "lower_intricate_passage_east",
+          "clear_width_m": 2.0,
+          "clear_height_m": 3.2
+        },
+        "main_staircase": {
+          "pos": [
+            -3.75,
+            16.25,
+            5.5
+          ],
+          "room_id": "main_staircase",
+          "clear_width_m": 1.4,
+          "clear_height_m": 2.9,
+          "z_entry": 2.8,
+          "z_exit": 8.2
+        },
+        "upper_gallery_passage": {
+          "pos": [
+            1.25,
+            10.5,
+            8.2
+          ],
+          "room_id": "upper_gallery_passage",
+          "clear_width_m": 2.0,
+          "clear_height_m": 3.2
+        },
+        "roderick_studio": {
+          "pos": [
+            -5.25,
+            7.5,
+            8.2
+          ],
+          "room_id": "roderick_studio",
+          "clear_width_m": 10.0,
+          "clear_height_m": 9.2
+        },
+        "narrator_chamber": {
+          "pos": [
+            6.5,
+            4.45,
+            8.2
+          ],
+          "room_id": "narrator_chamber",
+          "clear_width_m": 7.5,
+          "clear_height_m": 4.4
+        },
+        "subterranean_stair_descent": {
+          "pos": [
+            6.08,
+            16.25,
+            -0.44
+          ],
+          "room_id": "subterranean_stair_descent",
+          "clear_width_m": 1.4,
+          "clear_height_m": 2.5,
+          "z_entry": 2.8,
+          "z_exit": -3.68
+        },
+        "copper_vault_archway": {
+          "pos": [
+            5.3,
+            11.0,
+            -3.68
+          ],
+          "room_id": "copper_vault_archway",
+          "clear_width_m": 1.8,
+          "clear_height_m": 2.5
+        },
+        "subterranean_copper_vault": {
+          "pos": [
+            6.5,
+            4.65,
+            -3.68
+          ],
+          "room_id": "subterranean_copper_vault",
+          "clear_width_m": 4.4,
+          "clear_height_m": 3.0
+        }
+      },
+      "edges": [
+        {
+          "edge_id": "E_CAUSEWAY_TO_HALL",
+          "from": "causeway_start",
+          "to": "entrance_hall",
+          "portal_type": "GOTHIC_ARCHWAY",
+          "portal_center": [
+            0.0,
+            0.45,
+            2.8
+          ],
+          "clear_width_m": 2.4,
+          "clear_height_m": 3.8,
+          "from_z": 2.8,
+          "to_z": 2.8,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            5,
+            19
+          ]
+        },
+        {
+          "edge_id": "E_HALL_TO_LOWER_SPINE",
+          "from": "entrance_hall",
+          "to": "lower_intricate_passage_spine",
+          "portal_type": "INTERIOR_ARCH",
+          "portal_center": [
+            -0.65,
+            8.75,
+            2.8
+          ],
+          "clear_width_m": 2.0,
+          "clear_height_m": 3.2,
+          "from_z": 2.8,
+          "to_z": 2.8,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            20
+          ]
+        },
+        {
+          "edge_id": "E_LOWER_SPINE_TO_MAIN_STAIR",
+          "from": "lower_intricate_passage_spine",
+          "to": "main_staircase",
+          "portal_type": "STAIR_FOOT_PORTAL",
+          "portal_center": [
+            -0.95,
+            14.5,
+            2.8
+          ],
+          "clear_width_m": 1.4,
+          "clear_height_m": 2.6,
+          "from_z": 2.8,
+          "to_z": 2.8,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            21
+          ]
+        },
+        {
+          "edge_id": "E_MAIN_STAIR_TO_UPPER_GALLERY",
+          "from": "main_staircase",
+          "to": "upper_gallery_passage",
+          "portal_type": "STAIR_HEAD_PORTAL",
+          "portal_center": [
+            0.0,
+            17.05,
+            8.2
+          ],
+          "clear_width_m": 1.4,
+          "clear_height_m": 2.8,
+          "from_z": 2.8,
+          "to_z": 8.2,
+          "bridged_by_stairs": true,
+          "stair_risers": 30,
+          "stair_riser_m": 0.18,
+          "stair_tread_m": 0.28,
+          "source_atom_ids": [
+            21,
+            20
+          ]
+        },
+        {
+          "edge_id": "E_UPPER_GALLERY_TO_STUDIO",
+          "from": "upper_gallery_passage",
+          "to": "roderick_studio",
+          "portal_type": "STUDIO_CHAMBER_DOOR",
+          "portal_center": [
+            0.0,
+            10.7,
+            8.2
+          ],
+          "clear_width_m": 1.4,
+          "clear_height_m": 2.8,
+          "from_z": 8.2,
+          "to_z": 8.2,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            22
+          ]
+        },
+        {
+          "edge_id": "E_UPPER_GALLERY_TO_NARRATOR",
+          "from": "upper_gallery_passage",
+          "to": "narrator_chamber",
+          "portal_type": "EBONY_DOUBLE_DOOR",
+          "portal_center": [
+            2.5,
+            6.3,
+            8.2
+          ],
+          "clear_width_m": 1.8,
+          "clear_height_m": 2.9,
+          "from_z": 8.2,
+          "to_z": 8.2,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            34,
+            36
+          ]
+        },
+        {
+          "edge_id": "E_LOWER_SPINE_TO_EAST_PASSAGE",
+          "from": "lower_intricate_passage_spine",
+          "to": "lower_intricate_passage_east",
+          "portal_type": "INTERIOR_ARCH",
+          "portal_center": [
+            0.6,
+            13.25,
+            2.8
+          ],
+          "clear_width_m": 2.0,
+          "clear_height_m": 3.2,
+          "from_z": 2.8,
+          "to_z": 2.8,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            20
+          ]
+        },
+        {
+          "edge_id": "E_EAST_PASSAGE_TO_SUB_STAIR",
+          "from": "lower_intricate_passage_east",
+          "to": "subterranean_stair_descent",
+          "portal_type": "CELLAR_STAIR_HEAD",
+          "portal_center": [
+            2.96,
+            14.5,
+            2.8
+          ],
+          "clear_width_m": 1.2,
+          "clear_height_m": 2.4,
+          "from_z": 2.8,
+          "to_z": 2.8,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            29
+          ]
+        },
+        {
+          "edge_id": "E_SUB_STAIR_TO_COPPER_ARCHWAY",
+          "from": "subterranean_stair_descent",
+          "to": "copper_vault_archway",
+          "portal_type": "COPPERED_ARCHWAY_ENTRY",
+          "portal_center": [
+            5.3,
+            14.5,
+            -3.68
+          ],
+          "clear_width_m": 1.8,
+          "clear_height_m": 2.5,
+          "from_z": 2.8,
+          "to_z": -3.68,
+          "bridged_by_stairs": true,
+          "stair_risers": 36,
+          "stair_riser_m": 0.18,
+          "stair_tread_m": 0.28,
+          "source_atom_ids": [
+            29,
+            18
+          ]
+        },
+        {
+          "edge_id": "E_COPPER_ARCHWAY_TO_VAULT",
+          "from": "copper_vault_archway",
+          "to": "subterranean_copper_vault",
+          "portal_type": "MASSIVE_IRON_DOOR",
+          "portal_center": [
+            5.3,
+            7.5,
+            -3.68
+          ],
+          "clear_width_m": 1.2,
+          "clear_height_m": 2.2,
+          "from_z": -3.68,
+          "to_z": -3.68,
+          "bridged_by_stairs": false,
+          "source_atom_ids": [
+            33
+          ]
+        }
+      ]
+    },
+    "forma_csg_specs": [
+      {
+        "solid_id": "FORMA_MANOR_SHELL_EXTERIOR",
+        "op": "box_shell_with_gable_and_turrets",
+        "footprint_xy": [
+          [
+            -11.0,
+            0.0
+          ],
+          [
+            11.0,
+            19.0
+          ]
+        ],
+        "plinth_z": 2.8,
+        "eaves_z": 17.8,
+        "roof_ridge_z": 23.90625,
+        "roof_pitch_deg": 48.0,
+        "wall_thickness_ground_m": 0.9,
+        "wall_thickness_upper_m": 0.75,
+        "wall_thickness_subterranean_m": 1.2,
+        "turrets": [
+          {
+            "center_xy": [
+              -11.0,
+              0.0
+            ],
+            "radius_m": 2.0,
+            "parapet_z": 21.8
+          },
+          {
+            "center_xy": [
+              11.0,
+              0.0
+            ],
+            "radius_m": 2.0,
+            "parapet_z": 21.8
+          }
+        ],
+        "source_atom_ids": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "solid_id": "FORMA_STUDIO_POINTED_VAULT",
+        "op": "extruded_pointed_arch_rib_vault",
+        "room_id": "roderick_studio",
+        "bounds": {
+          "min": [
+            -10.25,
+            0.75,
+            8.2
+          ],
+          "max": [
+            -0.25,
+            14.25,
+            17.4
+          ],
+          "size": [
+            10.0,
+            13.5,
+            9.2
+          ],
+          "center": [
+            -5.25,
+            7.5,
+            12.8
+          ]
+        },
+        "rise_to_span": 0.55,
+        "rib_bays": 5,
+        "source_atom_ids": [
+          23,
+          24
+        ]
+      },
+      {
+        "solid_id": "FORMA_STUDIO_LANCET_REVEALS",
+        "op": "splayed_pointed_lancet_cutouts",
+        "room_id": "roderick_studio",
+        "window_count": 6,
+        "sill_z": 11.1,
+        "width_m": 0.85,
+        "height_m": 3.57,
+        "source_atom_ids": [
+          31,
+          32
+        ]
+      },
+      {
+        "solid_id": "FORMA_NARRATOR_CASEMENT_REVEALS",
+        "op": "splayed_gothic_casement_cutouts",
+        "room_id": "narrator_chamber",
+        "window_count": 2,
+        "sill_z": 9.15,
+        "width_m": 1.25,
+        "height_m": 2.4,
+        "source_atom_ids": [
+          35
+        ]
+      },
+      {
+        "solid_id": "FORMA_MAIN_STAIRCASE_FLIGHTS",
+        "op": "enclosed_dogleg_stone_stair",
+        "room_id": "main_staircase",
+        "stair_spec": {
+          "configuration": "two_flight_dogleg_enclosed",
+          "total_risers": 30,
+          "riser_m": 0.18,
+          "tread_m": 0.28,
+          "clear_width_m": 1.4,
+          "flight_1": {
+            "start": [
+              -1.65,
+              15.45,
+              2.8
+            ],
+            "end": [
+              -5.85,
+              15.45,
+              5.5
+            ],
+            "risers": 15
+          },
+          "mid_landing": {
+            "min": [
+              -7.25,
+              14.75,
+              5.5
+            ],
+            "max": [
+              -5.85,
+              17.75,
+              8.7
+            ],
+            "size": [
+              1.4,
+              3.0,
+              3.2
+            ],
+            "center": [
+              -6.55,
+              16.25,
+              7.1
+            ]
+          },
+          "flight_2": {
+            "start": [
+              -5.85,
+              17.05,
+              5.5
+            ],
+            "end": [
+              -1.65,
+              17.05,
+              8.2
+            ],
+            "risers": 15
+          }
+        },
+        "source_atom_ids": [
+          21
+        ]
+      },
+      {
+        "solid_id": "FORMA_SUBTERRANEAN_STAIR_FLIGHTS",
+        "op": "enclosed_deep_descent_stone_stair",
+        "room_id": "subterranean_stair_descent",
+        "stair_spec": {
+          "configuration": "two_flight_deep_descent",
+          "total_risers": 36,
+          "riser_m": 0.18,
+          "tread_m": 0.28,
+          "clear_width_m": 1.4,
+          "flight_1": {
+            "start": [
+              3.56,
+              15.45,
+              2.8
+            ],
+            "end": [
+              8.6,
+              15.45,
+              -0.44
+            ],
+            "risers": 18
+          },
+          "mid_landing": {
+            "min": [
+              8.6,
+              14.75,
+              -0.44
+            ],
+            "max": [
+              9.8,
+              17.75,
+              2.36
+            ],
+            "size": [
+              1.2,
+              3.0,
+              2.8
+            ],
+            "center": [
+              9.2,
+              16.25,
+              0.96
+            ]
+          },
+          "flight_2": {
+            "start": [
+              8.6,
+              17.05,
+              -0.44
+            ],
+            "end": [
+              3.56,
+              17.05,
+              -3.68
+            ],
+            "risers": 18
+          }
+        },
+        "source_atom_ids": [
+          29,
+          27
+        ]
+      },
+      {
+        "solid_id": "FORMA_COPPER_ARCHWAY_AND_VAULT",
+        "op": "subterranean_pointed_vault_with_copper_lining",
+        "archway_bounds": {
+          "min": [
+            4.4,
+            7.75,
+            -3.68
+          ],
+          "max": [
+            6.2,
+            14.25,
+            -1.18
+          ],
+          "size": [
+            1.8,
+            6.5,
+            2.5
+          ],
+          "center": [
+            5.3,
+            11.0,
+            -2.43
+          ]
+        },
+        "vault_bounds": {
+          "min": [
+            4.3,
+            2.05,
+            -3.68
+          ],
+          "max": [
+            8.7,
+            7.25,
+            -0.68
+          ],
+          "size": [
+            4.4,
+            5.2,
+            3.0
+          ],
+          "center": [
+            6.5,
+            4.65,
+            -2.18
+          ]
+        },
+        "wall_thickness_m": 1.2,
+        "copper_sheathing_thickness_m": 0.008,
+        "source_atom_ids": [
+          26,
+          27,
+          18,
+          28
+        ]
+      }
+    ],
+    "jolt_colliders": [
+      {
+        "collider_id": "COL_CAUSEWAY_DECK",
+        "shape": "Box",
+        "center": [
+          0.0,
+          -13.0,
+          1.4
+        ],
+        "half_extents": [
+          2.0,
+          13.0,
+          1.4
+        ],
+        "material": "weathered_causeway_stone",
+        "source_atom_ids": [
+          5
+        ]
+      },
+      {
+        "collider_id": "COL_GROUND_FLOOR_SLAB",
+        "shape": "Box",
+        "center": [
+          0.0,
+          9.5,
+          2.575
+        ],
+        "half_extents": [
+          11.0,
+          9.5,
+          0.225
+        ],
+        "material": "ebony_oak_over_stone_vaulting",
+        "source_atom_ids": [
+          15
+        ]
+      },
+      {
+        "collider_id": "COL_UPPER_FLOOR_SLAB_WEST",
+        "shape": "Box",
+        "center": [
+          -5.625,
+          7.375,
+          7.975
+        ],
+        "half_extents": [
+          5.375,
+          7.375,
+          0.225
+        ],
+        "material": "black_oak_narrow_boards",
+        "source_atom_ids": [
+          31
+        ]
+      },
+      {
+        "collider_id": "COL_UPPER_FLOOR_SLAB_EAST",
+        "shape": "Box",
+        "center": [
+          5.625,
+          9.125,
+          7.975
+        ],
+        "half_extents": [
+          5.375,
+          9.125,
+          0.225
+        ],
+        "material": "dark_oak_planks",
+        "source_atom_ids": [
+          30
+        ]
+      },
+      {
+        "collider_id": "COL_SUBTERRANEAN_VAULT_FLOOR",
+        "shape": "Box",
+        "center": [
+          6.5,
+          9.9,
+          -3.98
+        ],
+        "half_extents": [
+          3.4,
+          9.05,
+          0.3
+        ],
+        "material": "copper_sheathed_flagstone",
+        "source_atom_ids": [
+          18,
+          27
+        ]
+      },
+      {
+        "collider_id": "COL_EXT_WALL_FRONT_WEST",
+        "shape": "Box",
+        "center": [
+          -6.1,
+          0.45,
+          3.9
+        ],
+        "half_extents": [
+          4.9,
+          0.45,
+          13.9
+        ],
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          9,
+          11
+        ]
+      },
+      {
+        "collider_id": "COL_EXT_WALL_FRONT_EAST",
+        "shape": "Box",
+        "center": [
+          6.1,
+          0.45,
+          3.9
+        ],
+        "half_extents": [
+          4.9,
+          0.45,
+          13.9
+        ],
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          9,
+          11
+        ]
+      },
+      {
+        "collider_id": "COL_EXT_WALL_FRONT_PORTAL_HEADER",
+        "shape": "Box",
+        "center": [
+          0.0,
+          0.45,
+          12.2
+        ],
+        "half_extents": [
+          1.2,
+          0.45,
+          5.6
+        ],
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          19,
+          40
+        ]
+      },
+      {
+        "collider_id": "COL_EXT_WALL_WEST",
+        "shape": "Box",
+        "center": [
+          -10.55,
+          9.5,
+          3.9
+        ],
+        "half_extents": [
+          0.45,
+          9.5,
+          13.9
+        ],
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          9
+        ]
+      },
+      {
+        "collider_id": "COL_EXT_WALL_EAST",
+        "shape": "Box",
+        "center": [
+          10.55,
+          9.5,
+          3.9
+        ],
+        "half_extents": [
+          0.45,
+          9.5,
+          13.9
+        ],
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          9
+        ]
+      },
+      {
+        "collider_id": "COL_EXT_WALL_NORTH_REAR",
+        "shape": "Box",
+        "center": [
+          0.0,
+          18.4,
+          3.9
+        ],
+        "half_extents": [
+          11.0,
+          0.6,
+          13.9
+        ],
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          9
+        ]
+      },
+      {
+        "collider_id": "COL_TURRET_FRONT_WEST",
+        "shape": "Cylinder",
+        "center": [
+          -11.0,
+          0.0,
+          5.9
+        ],
+        "radius_m": 2.0,
+        "height_m": 31.8,
+        "axis": "Z",
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          9,
+          10
+        ]
+      },
+      {
+        "collider_id": "COL_TURRET_FRONT_EAST",
+        "shape": "Cylinder",
+        "center": [
+          11.0,
+          0.0,
+          5.9
+        ],
+        "radius_m": 2.0,
+        "height_m": 31.8,
+        "axis": "Z",
+        "material": "crumbling_ashlar_masonry",
+        "source_atom_ids": [
+          9,
+          10
+        ]
+      }
+    ],
+    "weathering_sdf_weights": {
+      "voronoi_ashlar_bevel_m": 0.02,
+      "eave_fungi_density": 0.78,
+      "mortar_starvation_factor": 0.85,
+      "exterior_masonry_roughness": 0.88,
+      "tarn_water_roughness": 0.03,
+      "roughness_contrast_delta_r": 0.85,
+      "copper_sheathing_roughness": 0.4,
+      "source_atom_ids": [
+        12,
+        13,
+        11,
+        14
+      ]
+    },
+    "fissure_system": {
+      "fissure_polyline": [
+        [
+          0.0,
+          0.0,
+          23.90625
+        ],
+        [
+          -0.8515625,
+          0.0,
+          19.6015625
+        ],
+        [
+          1.1484375,
+          0.0,
+          15.1015625
+        ],
+        [
+          -0.453125,
+          0.0,
+          10.3984375
+        ],
+        [
+          1.75,
+          0.0,
+          6.203125
+        ],
+        [
+          0.953125,
+          -0.1484375,
+          2.3984375
+        ],
+        [
+          1.453125,
+          -0.3515625,
+          -0.25
+        ]
+      ],
+      "starts_on": "front_roof_ridge",
+      "traverses": "front_causeway_facing_wall",
+      "terminates_on": "tarn_shoreline",
+      "causeway_sightline_eye": [
+        0.0,
+        -14.0,
+        4.449999999999999
+      ],
+      "causeway_sightline_dir": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "state_toggle_1bit": {
+        "state_0_intact_fissured": {
+          "bit": 0,
+          "aperture_width_m": 0.025,
+          "wedge_depth_m": 0.18,
+          "through_wall": false,
+          "wall_separation_m": 0.0,
+          "source_atom_ids": [
+            40,
+            11
+          ]
+        },
+        "state_1_split_collapsing": {
+          "bit": 1,
+          "aperture_width_m": 2.1,
+          "wedge_depth_m": 1.4,
+          "through_wall": true,
+          "wall_separation_m": 2.1,
+          "blood_red_moon_ray_origin": [
+            0.4,
+            60.0,
+            16.0
+          ],
+          "blood_red_moon_ray_target": [
+            0.0,
+            -14.0,
+            4.449999999999999
+          ],
+          "source_atom_ids": [
+            41,
+            42
+          ]
+        }
+      },
+      "source_atom_ids": [
+        40,
+        41,
+        42
+      ]
+    }
+  },
+  "layer_3_archetypes": {
+    "dyadic_tier": "fine_gothic_details",
+    "archetypes": [
+      {
+        "archetype_id": "ARCH_LANCET_MULLION_CRIMSON_PANE",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 32,
+        "supporting_atom_ids": [
+          31,
+          32
+        ],
+        "instance_count": 6,
+        "dimensions_m": {
+          "width": 0.85,
+          "height": 3.57,
+          "depth": 0.22
+        },
+        "material_profile": {
+          "mullion": "weathered_grey_ashlar",
+          "glazing": "trellised_crimson_low_transmission"
+        },
+        "budget_kb": 64
+      },
+      {
+        "archetype_id": "ARCH_OPERABLE_CASEMENT_SASH",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 35,
+        "supporting_atom_ids": [
+          35
+        ],
+        "instance_count": 4,
+        "dimensions_m": {
+          "width": 1.25,
+          "height": 2.4,
+          "depth": 0.16
+        },
+        "material_profile": {
+          "frame": "aged_oak_iron_fittings",
+          "glazing": "leaded_clear_rain_streaked"
+        },
+        "budget_kb": 48
+      },
+      {
+        "archetype_id": "ARCH_VAULT_FRETTED_BOSS",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 24,
+        "supporting_atom_ids": [
+          24,
+          15
+        ],
+        "instance_count": 18,
+        "dimensions_m": {
+          "diameter": 0.65,
+          "depth": 0.3
+        },
+        "material_profile": {
+          "body": "carved_dark_limestone_oak"
+        },
+        "budget_kb": 42
+      },
+      {
+        "archetype_id": "ARCH_COPPER_SHEATHING_PLATE",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 18,
+        "supporting_atom_ids": [
+          18,
+          39
+        ],
+        "instance_count": 48,
+        "dimensions_m": {
+          "width": 0.9,
+          "length": 1.2,
+          "thickness": 0.008
+        },
+        "material_profile": {
+          "surface": "oxidized_damp_copper",
+          "roughness": 0.4,
+          "metallic": 0.62
+        },
+        "budget_kb": 18
+      },
+      {
+        "archetype_id": "ARCH_IRON_HINGED_VAULT_DOOR",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 33,
+        "supporting_atom_ids": [
+          33,
+          39
+        ],
+        "instance_count": 1,
+        "dimensions_m": {
+          "width": 1.2,
+          "height": 2.2,
+          "thickness": 0.14
+        },
+        "material_profile": {
+          "slab": "riveted_iron_copper_sheathed",
+          "hinges": "heavy_forged_iron_grating"
+        },
+        "budget_kb": 78
+      },
+      {
+        "archetype_id": "ARCH_EBONY_ANTIQUE_DOUBLE_DOOR",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 36,
+        "supporting_atom_ids": [
+          36,
+          34
+        ],
+        "instance_count": 2,
+        "dimensions_m": {
+          "width": 0.9,
+          "height": 2.9,
+          "thickness": 0.09
+        },
+        "material_profile": {
+          "panels": "carved_ebony_oak",
+          "roughness": 0.62
+        },
+        "budget_kb": 62
+      },
+      {
+        "archetype_id": "ARCH_EAVE_FUNGAL_WEB",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 13,
+        "supporting_atom_ids": [
+          13
+        ],
+        "instance_count": 36,
+        "dimensions_m": {
+          "span": 1.8,
+          "drop": 0.95,
+          "thickness": 0.08
+        },
+        "material_profile": {
+          "surface": "pale_grey_green_minute_fungi_web",
+          "roughness": 0.92
+        },
+        "budget_kb": 34
+      },
+      {
+        "archetype_id": "ARCH_DECAYED_WHITE_TREE_TRUNK",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 1,
+        "supporting_atom_ids": [
+          1,
+          3
+        ],
+        "instance_count": 14,
+        "dimensions_m": {
+          "trunk_radius": 0.28,
+          "height": 7.5
+        },
+        "material_profile": {
+          "bark": "bleached_ghastly_white_decayed_wood",
+          "roughness": 0.89
+        },
+        "budget_kb": 86
+      },
+      {
+        "archetype_id": "ARCH_RANK_GREY_SEDGE_CLUMP",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 3,
+        "supporting_atom_ids": [
+          1,
+          3
+        ],
+        "instance_count": 64,
+        "dimensions_m": {
+          "radius": 0.55,
+          "height": 1.15
+        },
+        "material_profile": {
+          "blades": "rank_grey_marsh_sedge",
+          "roughness": 0.82
+        },
+        "budget_kb": 24
+      },
+      {
+        "archetype_id": "ARCH_ARMORIAL_TROPHY_BRACKET",
+        "multimesh_kind": "MultiMeshInstance3D",
+        "source_atom_id": 15,
+        "supporting_atom_ids": [
+          15
+        ],
+        "instance_count": 10,
+        "dimensions_m": {
+          "width": 0.75,
+          "height": 1.4,
+          "depth": 0.25
+        },
+        "material_profile": {
+          "metal": "tarnished_antique_iron",
+          "roughness": 0.58
+        },
+        "budget_kb": 52
+      }
+    ]
+  },
+  "epistemic_parameter_ledger": [
+    {
+      "param_id": "site.tarn_water_datum_z_m",
+      "value": 0.0,
+      "unit": "m",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        2,
+        7
+      ],
+      "prior_id": null,
+      "note": "Vertical datum z = 0.000 m anchored at the mirror-like black tarn surface."
+    },
+    {
+      "param_id": "site.foundation_plinth_elev_m",
+      "value": 2.8,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        2,
+        5
+      ],
+      "prior_id": "PRIOR_FOUNDATION_PLINTH_ELEV_M",
+      "note": "Manor ground-floor plinth elevation above tarn water surface (z = 0.0 m), establishing the precipitous brink."
+    },
+    {
+      "param_id": "site.causeway_length_m",
+      "value": 26.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        5,
+        6
+      ],
+      "prior_id": "PRIOR_CAUSEWAY_LENGTH_M",
+      "note": "Length of the 'short causeway' spanning from the outer tarn brink to the front entrance threshold."
+    },
+    {
+      "param_id": "site.causeway_deck_width_m",
+      "value": 4.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        5
+      ],
+      "prior_id": "PRIOR_CAUSEWAY_DECK_WIDTH_M",
+      "note": "Stone embankment causeway width accommodating a mounted horseman arriving at the Gothic archway portal."
+    },
+    {
+      "param_id": "site.tarn_max_depth_m",
+      "value": 10.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        7
+      ],
+      "prior_id": "PRIOR_TARN_MAX_DEPTH_M",
+      "note": "Basin depth of a 'deep and dank tarn' sufficient to submerge collapsed masonry fragments."
+    },
+    {
+      "param_id": "site.tarn_basin_radius_m",
+      "value": 44.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        2,
+        3
+      ],
+      "prior_id": "PRIOR_TARN_BASIN_RADIUS_M",
+      "note": "Horizontal mirror expanse of the tarn flanking and fronting the manor so front windows, sedges, and trees reflect cleanly."
+    },
+    {
+      "param_id": "structure.wall_ext_subterranean_m",
+      "value": 1.2,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        26
+      ],
+      "prior_id": "PRIOR_WALL_EXT_SUBTERRANEAN_M",
+      "note": "Feudal donjon-keep / subterranean powder-magazine load-bearing rubble-core ashlar perimeter wall thickness."
+    },
+    {
+      "param_id": "structure.wall_ext_ground_m",
+      "value": 0.9,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        9,
+        11
+      ],
+      "prior_id": "PRIOR_WALL_EXT_GROUND_M",
+      "note": "Ground-story load-bearing dressed ashlar facade with rubble core in two-to-three story Gothic/Jacobean stone manors."
+    },
+    {
+      "param_id": "structure.wall_ext_upper_m",
+      "value": 0.75,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        9
+      ],
+      "prior_id": "PRIOR_WALL_EXT_UPPER_M",
+      "note": "Upper-story stepped-back load-bearing exterior ashlar wall thickness supporting high gable roof and vaulted studio."
+    },
+    {
+      "param_id": "structure.wall_int_partition_m",
+      "value": 0.5,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        20
+      ],
+      "prior_id": "PRIOR_WALL_INT_PARTITION_M",
+      "note": "Load-bearing interior stone masonry dividing wall separating corridors, staircases, and principal chambers."
+    },
+    {
+      "param_id": "structure.floor_slab_thickness_m",
+      "value": 0.45,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        31
+      ],
+      "prior_id": "PRIOR_FLOOR_SLAB_THICKNESS_M",
+      "note": "Heavy oak-joisted and stone-flagged structural floor assembly between ground and upper manor stories."
+    },
+    {
+      "param_id": "structure.pointed_vault_rise_to_span",
+      "value": 0.55,
+      "unit": "ratio",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        24,
+        19
+      ],
+      "prior_id": "PRIOR_VAULT_RISE_TO_SPAN",
+      "note": "Pointed two-centered Gothic rib-vault / pointed-arch rise-to-span ratio (equilateral to steep lancet profile)."
+    },
+    {
+      "param_id": "circulation.stair_riser_m",
+      "value": 0.18,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        21,
+        29
+      ],
+      "prior_id": "PRIOR_STAIR_RISER_M",
+      "note": "Historic stone/oak manor staircase riser height satisfying comfortable bipedal ascent and Blondel rule (2R + T in [0.60, 0.65] m)."
+    },
+    {
+      "param_id": "circulation.stair_tread_m",
+      "value": 0.28,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        21,
+        29
+      ],
+      "prior_id": "PRIOR_STAIR_TREAD_M",
+      "note": "Historic stone/oak manor staircase tread going paired with 0.18 m riser (2*0.18 + 0.28 = 0.64 m)."
+    },
+    {
+      "param_id": "circulation.stair_clear_width_m",
+      "value": 1.4,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        21
+      ],
+      "prior_id": "PRIOR_STAIR_CLEAR_WIDTH_M",
+      "note": "Enclosed secondary and principal stone manor staircase clear passage width allowing two figures (narrator and physician) to pass."
+    },
+    {
+      "param_id": "rooms.entrance_hall.width_m",
+      "value": 6.4,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        19
+      ],
+      "prior_id": "PRIOR_HALL_SPAN_W_M",
+      "note": "Manor Gothic entrance hall clear interior width."
+    },
+    {
+      "param_id": "rooms.entrance_hall.length_m",
+      "value": 7.6,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        19
+      ],
+      "prior_id": "PRIOR_HALL_SPAN_L_M",
+      "note": "Manor Gothic entrance hall clear interior depth."
+    },
+    {
+      "param_id": "rooms.entrance_hall.height_m",
+      "value": 4.95,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        15
+      ],
+      "prior_id": "PRIOR_HALL_CEILING_H_M",
+      "note": "Carved-ceiling Gothic manor entrance hall clear floor-to-ceiling height."
+    },
+    {
+      "param_id": "rooms.passages.width_m",
+      "value": 2.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        20
+      ],
+      "prior_id": "PRIOR_PASSAGE_WIDTH_M",
+      "note": "Dark, intricate interior manor corridor clear width exceeding 2.5x human shoulder clearance."
+    },
+    {
+      "param_id": "rooms.passages.height_m",
+      "value": 3.2,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        20
+      ],
+      "prior_id": "PRIOR_PASSAGE_HEIGHT_M",
+      "note": "Enclosed manor passage clear floor-to-soffit height."
+    },
+    {
+      "param_id": "rooms.upper_story_floor_z_m",
+      "value": 8.2,
+      "unit": "m",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        21,
+        29
+      ],
+      "prior_id": null,
+      "note": "Upper story floor elevation forced above ground story via 30-step enclosed staircase (delta_z = 5.40 m)."
+    },
+    {
+      "param_id": "rooms.roderick_studio.width_m",
+      "value": 10.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        23
+      ],
+      "prior_id": "PRIOR_STUDIO_WIDTH_M",
+      "note": "Great-chamber / vaulted-library width for Roderick Usher's 'very large and lofty' studio."
+    },
+    {
+      "param_id": "rooms.roderick_studio.length_m",
+      "value": 13.5,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        23,
+        24
+      ],
+      "prior_id": "PRIOR_STUDIO_LENGTH_M",
+      "note": "Great-chamber / vaulted-library length providing 'remoter angles' in shadow."
+    },
+    {
+      "param_id": "rooms.roderick_studio.height_m",
+      "value": 9.2,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        23,
+        24
+      ],
+      "prior_id": "PRIOR_STUDIO_HEIGHT_M",
+      "note": "Lofty pointed-vaulted and fretted ceiling apex height accommodating high inaccessible lancets (sill 2.90 m + lancet 3.57 m + vault spring)."
+    },
+    {
+      "param_id": "rooms.narrator_chamber.width_m",
+      "value": 7.5,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        30
+      ],
+      "prior_id": "PRIOR_GUEST_CHAMBER_WIDTH_M",
+      "note": "Principal upper guest bedchamber clear width allowing pacing to and fro."
+    },
+    {
+      "param_id": "rooms.narrator_chamber.length_m",
+      "value": 7.4,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        30
+      ],
+      "prior_id": "PRIOR_GUEST_CHAMBER_LENGTH_M",
+      "note": "Principal upper guest bedchamber clear length."
+    },
+    {
+      "param_id": "rooms.narrator_chamber.height_m",
+      "value": 4.4,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        30
+      ],
+      "prior_id": "PRIOR_GUEST_CHAMBER_HEIGHT_M",
+      "note": "Upper manor guest apartment clear ceiling height, strictly lower than the lofty vaulted studio."
+    },
+    {
+      "param_id": "rooms.subterranean_copper_vault.width_m",
+      "value": 4.4,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        27
+      ],
+      "prior_id": "PRIOR_VAULT_WIDTH_M",
+      "note": "Small feudal donjon / powder-magazine subterranean vault interior width."
+    },
+    {
+      "param_id": "rooms.subterranean_copper_vault.length_m",
+      "value": 5.2,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        27
+      ],
+      "prior_id": "PRIOR_VAULT_LENGTH_M",
+      "note": "Small subterranean vault interior length accommodating coffin trestles and work clearance."
+    },
+    {
+      "param_id": "rooms.subterranean_copper_vault.height_m",
+      "value": 3.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        27
+      ],
+      "prior_id": "PRIOR_VAULT_HEIGHT_M",
+      "note": "Low-crown subterranean stone barrel/pointed vault height."
+    },
+    {
+      "param_id": "rooms.subterranean_copper_vault.min_overburden_to_narrator_m",
+      "value": 6.45,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        27,
+        29
+      ],
+      "prior_id": "PRIOR_SUBTERRANEAN_OVERBURDEN_M",
+      "note": "Combined vertical overburden (vault crown masonry + subterranean fill + ground-story height + upper floor slab) separating the deep donjon vault beneath grade from the upper sleeping apartment floor."
+    },
+    {
+      "param_id": "rooms.copper_vault_archway.length_m",
+      "value": 6.5,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        18,
+        28
+      ],
+      "prior_id": "PRIOR_COPPER_ARCHWAY_LEN_M",
+      "note": "Length of the 'long archway' sheathed completely in copper leading to the powder-magazine vault."
+    },
+    {
+      "param_id": "rooms.copper_vault_archway.width_m",
+      "value": 1.8,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        18
+      ],
+      "prior_id": "PRIOR_COPPER_ARCHWAY_WIDTH_M",
+      "note": "Clear width of subterranean copper-sheathed approach archway allowing two bearers carrying a coffin."
+    },
+    {
+      "param_id": "rooms.copper_vault_archway.height_m",
+      "value": 2.5,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        18
+      ],
+      "prior_id": "PRIOR_COPPER_ARCHWAY_HEIGHT_M",
+      "note": "Clear crown height of copper-sheathed pointed subterranean archway."
+    },
+    {
+      "param_id": "rooms.subterranean_copper_vault.ceiling_z_m",
+      "value": -0.68,
+      "unit": "m",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        27,
+        29
+      ],
+      "prior_id": null,
+      "note": "Vault crown (-0.68 m) sits strictly below tarn datum (0.0 m) with 8.88 m vertical overburden below narrator chamber (8.2 m)."
+    },
+    {
+      "param_id": "apertures.studio_lancet.width_m",
+      "value": 0.85,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        31
+      ],
+      "prior_id": "PRIOR_LANCET_WIDTH_M",
+      "note": "Clear stone-mullioned reveal width of a single narrow pointed lancet window."
+    },
+    {
+      "param_id": "apertures.studio_lancet.aspect_ratio",
+      "value": 4.2,
+      "unit": "ratio_h_to_w",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        31
+      ],
+      "prior_id": "PRIOR_LANCET_ASPECT_RATIO",
+      "note": "Early English / Gothic Revival long, narrow, pointed lancet window height-to-width proportion."
+    },
+    {
+      "param_id": "apertures.studio_lancet.sill_above_floor_m",
+      "value": 2.9,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        31
+      ],
+      "prior_id": "PRIOR_STUDIO_SILL_HEIGHT_M",
+      "note": "Clerestory-height lancet sill above black oaken studio floor satisfying 'vast distance ... altogether inaccessible from within' (>= 2.60 m)."
+    },
+    {
+      "param_id": "apertures.studio_lancet.inaccessible_margin_m",
+      "value": 0.3,
+      "unit": "m",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        31
+      ],
+      "prior_id": null,
+      "note": "Studio pointed window sill height above black oaken floor (2.90 m) exceeds the 2.60 m inaccessibility bound."
+    },
+    {
+      "param_id": "apertures.narrator_casement.width_m",
+      "value": 1.25,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        35
+      ],
+      "prior_id": "PRIOR_CASEMENT_WIDTH_M",
+      "note": "Double-leaf operable stone-mullioned Gothic bedchamber casement clear width."
+    },
+    {
+      "param_id": "apertures.narrator_casement.aspect_ratio",
+      "value": 1.92,
+      "unit": "ratio_h_to_w",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        35
+      ],
+      "prior_id": "PRIOR_CASEMENT_ASPECT_RATIO",
+      "note": "Operable Gothic Revival bedchamber casement height-to-width aspect ratio."
+    },
+    {
+      "param_id": "apertures.narrator_casement.sill_above_floor_m",
+      "value": 0.95,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        35
+      ],
+      "prior_id": "PRIOR_CASEMENT_SILL_HEIGHT_M",
+      "note": "Reachable Jacobean/Gothic bedchamber casement sill allowing Usher to hurry to the window and throw it open to the storm."
+    },
+    {
+      "param_id": "apertures.entrance_archway.width_m",
+      "value": 2.4,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        19
+      ],
+      "prior_id": "PRIOR_PORTAL_ENTRANCE_W_M",
+      "note": "Front Gothic archway entrance portal clear width."
+    },
+    {
+      "param_id": "apertures.entrance_archway.height_m",
+      "value": 3.8,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        19
+      ],
+      "prior_id": "PRIOR_PORTAL_ENTRANCE_H_M",
+      "note": "Front Gothic archway entrance portal apex height."
+    },
+    {
+      "param_id": "apertures.ebony_double_door.width_m",
+      "value": 1.8,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        36
+      ],
+      "prior_id": "PRIOR_DOOR_EBONY_DOUBLE_W_M",
+      "note": "Double-leaf antique ebony paneled chamber doors ('ponderous and ebony jaws') clear width."
+    },
+    {
+      "param_id": "apertures.ebony_double_door.height_m",
+      "value": 2.9,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        36
+      ],
+      "prior_id": "PRIOR_DOOR_EBONY_DOUBLE_H_M",
+      "note": "Double-leaf antique ebony paneled chamber doors clear height."
+    },
+    {
+      "param_id": "apertures.iron_vault_door.width_m",
+      "value": 1.2,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        33
+      ],
+      "prior_id": "PRIOR_DOOR_IRON_VAULT_W_M",
+      "note": "Massive copper-protected iron powder-magazine vault door clear width (accommodating coffin passage and >= 0.80 m capsule)."
+    },
+    {
+      "param_id": "apertures.iron_vault_door.height_m",
+      "value": 2.2,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        33
+      ],
+      "prior_id": "PRIOR_DOOR_IRON_VAULT_H_M",
+      "note": "Massive iron vault door clear height (>= 1.90 m player capsule with margin)."
+    },
+    {
+      "param_id": "massing.roof_pitch_deg",
+      "value": 48.0,
+      "unit": "deg",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        40
+      ],
+      "prior_id": "PRIOR_ROOF_PITCH_DEG",
+      "note": "Steep northern European / English Gothic pitched slate/lead manor roof angle."
+    },
+    {
+      "param_id": "massing.turret_crown_above_eaves_m",
+      "value": 4.0,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        9,
+        10
+      ],
+      "prior_id": "PRIOR_TURRET_CROWN_DELTA_M",
+      "note": "Height of corner Gothic turrets rising above the main facade cornice line."
+    },
+    {
+      "param_id": "fissure.state_0_aperture_width_m",
+      "value": 0.025,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        40
+      ],
+      "prior_id": "PRIOR_FISSURE_WIDTH_STATE0_M",
+      "note": "Barely perceptible hairline structural crack width visible only to a scrutinizing observer from the causeway."
+    },
+    {
+      "param_id": "fissure.state_1_aperture_width_m",
+      "value": 2.1,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        42,
+        41
+      ],
+      "prior_id": "PRIOR_FISSURE_WIDTH_STATE1_M",
+      "note": "Catastrophic widened cleft in State 1 allowing full setting blood-red lunar disc visibility through the split facade."
+    },
+    {
+      "param_id": "weathering.voronoi_ashlar_bevel_m",
+      "value": 0.02,
+      "unit": "m",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        11,
+        14
+      ],
+      "prior_id": "PRIOR_WEATHERING_ASHLAR_BEVEL_M",
+      "note": "Voronoi/chiseled mortar-starved ashlar edge erosion depth for centuries-old porous crumbling limestone/sandstone."
+    },
+    {
+      "param_id": "weathering.eave_fungi_density",
+      "value": 0.78,
+      "unit": "normalized_0_1",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        13
+      ],
+      "prior_id": "PRIOR_WEATHERING_EAVE_FUNGI_DENSITY",
+      "note": "Normalized coverage density of fine tangled fungal/lichen web-work beneath damp stone eaves."
+    },
+    {
+      "param_id": "materials.exterior_masonry_roughness",
+      "value": 0.88,
+      "unit": "roughness_0_1",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        12,
+        11
+      ],
+      "prior_id": "PRIOR_MATERIAL_PBR_ROUGHNESS_STONE",
+      "note": "Matte porous weathered masonry roughness ensuring strong dielectric roughness contrast against the mirror tarn (delta_r >= 0.80)."
+    },
+    {
+      "param_id": "materials.tarn_water_roughness",
+      "value": 0.03,
+      "unit": "roughness_0_1",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        2,
+        3
+      ],
+      "prior_id": "PRIOR_MATERIAL_PBR_ROUGHNESS_TARN",
+      "note": "Unruffled black mirror tarn water surface roughness matching Poe's inverted reflection invariant."
+    },
+    {
+      "param_id": "materials.copper_sheathing_roughness",
+      "value": 0.4,
+      "unit": "roughness_0_1",
+      "epistemic_origin": "MONOGRAPH_PRIOR",
+      "atom_ids": [
+        18
+      ],
+      "prior_id": "PRIOR_MATERIAL_PBR_ROUGHNESS_COPPER",
+      "note": "Damp, oxidized subterranean copper sheathing plates on vault floor and approach archway."
+    },
+    {
+      "param_id": "materials.studio_floor_material",
+      "value": "black_oak_narrow_boards",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        31
+      ],
+      "prior_id": null,
+      "note": "Roderick's studio has a black oaken floor."
+    },
+    {
+      "param_id": "optical.studio_window_tint",
+      "value": "encrimsoned_crimson_trellised",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        32
+      ],
+      "prior_id": null,
+      "note": "Trellised panes admit feeble gleams of encrimsoned light."
+    },
+    {
+      "param_id": "materials.vault_archway_sheathing",
+      "value": "copper_full_interior",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        18
+      ],
+      "prior_id": null,
+      "note": "Whole interior of the long subterranean archway and part of the vault floor are sheathed with copper."
+    },
+    {
+      "param_id": "materials.vault_door_material",
+      "value": "massive_iron_copper_protected",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        33
+      ],
+      "prior_id": null,
+      "note": "Subterranean vault door is massive iron similarly protected with copper, grating on heavy hinges."
+    },
+    {
+      "param_id": "apertures.subterranean_copper_vault.exterior_window_count",
+      "value": 0,
+      "unit": "count",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        27
+      ],
+      "prior_id": null,
+      "note": "Subterranean vault is entirely without means of admission for light."
+    },
+    {
+      "param_id": "materials.exterior_eaves_overlay",
+      "value": "minute_tangled_fungi_webwork",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        13
+      ],
+      "prior_id": null,
+      "note": "Minute fungi overspread the exterior and hang in fine tangled web-work from the eaves."
+    },
+    {
+      "param_id": "structure.exterior_masonry_intact_state0",
+      "value": true,
+      "unit": "bool",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        11
+      ],
+      "prior_id": null,
+      "note": "No portion of the masonry has fallen prior to final collapse despite crumbling individual stones."
+    },
+    {
+      "param_id": "topography.shoreline_trees",
+      "value": "decayed_white_trunks",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        1,
+        3
+      ],
+      "prior_id": null,
+      "note": "Shoreline features ghastly white trunks of decayed trees and rank grey sedges."
+    },
+    {
+      "param_id": "optical.tarn_surface_mirror_reflection",
+      "value": true,
+      "unit": "bool",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        2,
+        3
+      ],
+      "prior_id": null,
+      "note": "Black tarn lies in unruffled lustre reflecting inverted images of sedge, white tree-stems, and vacant eye-like windows."
+    },
+    {
+      "param_id": "optical.storm_gaseous_exhalation",
+      "value": "faintly_luminous_leaden_vapor",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        4,
+        37
+      ],
+      "prior_id": null,
+      "note": "Dull leaden vapor around tarn/walls glows faintly during the storm."
+    },
+    {
+      "param_id": "materials.hall_passage_finishes",
+      "value": "carved_ceilings_sombre_tapestries_ebony_floors",
+      "unit": "enum",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        15
+      ],
+      "prior_id": null,
+      "note": "Hall and passages have carved ceilings, sombre tapestries, ebony-black floors, and rattling armorial trophies."
+    },
+    {
+      "param_id": "fissure.state_1_backlit_by_blood_red_moon",
+      "value": true,
+      "unit": "bool",
+      "epistemic_origin": "TEXT_EXPLICIT",
+      "atom_ids": [
+        41,
+        42
+      ],
+      "prior_id": null,
+      "note": "Setting full blood-red moon shines vividly through the widening zigzag fissure."
+    },
+    {
+      "param_id": "massing.front_roof_ridge_z_m",
+      "value": 23.90625,
+      "unit": "m",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        40,
+        24
+      ],
+      "prior_id": null,
+      "note": "Front gable roof ridge derived from lofty studio eaves clearance (17.80 m) and 48 deg Gothic pitch, snapped to VGM2 d=7 lattice."
+    },
+    {
+      "param_id": "rooms.subterranean_copper_vault.xy_overlap_with_narrator_chamber",
+      "value": 1.0,
+      "unit": "ratio",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        27
+      ],
+      "prior_id": null,
+      "note": "Fraction of subterranean copper vault horizontal footprint directly beneath the narrator's sleeping apartment (1.00 >= 0.50)."
+    },
+    {
+      "param_id": "rooms.subterranean_copper_vault.vertical_separation_to_narrator_m",
+      "value": 8.88,
+      "unit": "m",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        27,
+        29
+      ],
+      "prior_id": null,
+      "note": "Solid vertical structural depth between subterranean vault crown (-0.68 m) and narrator chamber floor (+8.20 m)."
+    },
+    {
+      "param_id": "rooms.roderick_studio.ceiling_height_ratio_to_narrator",
+      "value": 2.0909,
+      "unit": "ratio",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        23,
+        24
+      ],
+      "prior_id": null,
+      "note": "Lofty vaulted studio ceiling (9.20 m) is > 2x the upper guest chamber ceiling (4.40 m)."
+    },
+    {
+      "param_id": "fissure.inflection_vertex_count",
+      "value": 5,
+      "unit": "count",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        40,
+        41
+      ],
+      "prior_id": null,
+      "note": "Five alternating lateral zig-zag inflection vertices along front facade from roof ridge to tarn waterline."
+    },
+    {
+      "param_id": "fissure.terminal_z_m",
+      "value": -0.25,
+      "unit": "m",
+      "epistemic_origin": "TEXT_RELATIONAL",
+      "atom_ids": [
+        40
+      ],
+      "prior_id": null,
+      "note": "Fissure terminates beneath the tarn surface datum (z = -0.25 m <= 0.0 m)."
+    }
+  ]
+}
