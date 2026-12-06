@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: python3 -m pip install --upgrade pip numpy
+        run: python3 -m pip install --upgrade pip numpy scipy
 
       - name: Build C++20 VGM binaries and Godot GDExtension
         run: make all
