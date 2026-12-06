@@ -16,12 +16,12 @@ Side-by-side comparison of legacy static meshes vs. native `las_to_tsdf` + `vgm_
 
 ![Skull Cave — Side A Static vs. Side B VGM Macro-DAG](docs/images/skull_cave_vgm_ab.jpg)
 
-### Maya Lowlands — Bare-Earth LiDAR Prospection & 44 km² Multi-Scale VGM2 *(Locations Redacted)*
-Deterministic bare-earth morphology detection under virgin forest canopy—**calibrated directly against [Esparza Olguín & Pérez Gutiérrez (2009)](https://www.mesoweb.com/pari/journal/0903) and Esparza Olguín's UNAM pre-LiDAR ground survey of Pol Box** (~154 canopy-mapped structures, *albarrada* houselots, and Sacbeob 1–3)—compiled straight into a 7.20M-triangle, three-layer VGM2 landscape with togglable Forma structures and 24k real-CHM trees. *(Left: 5 m DTM hillshade + LRM; right: co-registered satellite canopy; coordinates and sheet IDs redacted.)*
+### Regional 5 m Bare-Earth LiDAR — DTM/LRM20/CHM Ingest → Multi-Scale VGM2 (44 km²)
+2.5D heightfield ingest (`ingest_25d_heightfield_vmh1`, exact-anchor PCHIP resampling, local relief model LRM20, and DSM−DTM canopy height model) compiled into 5 nested zero-tear VGM2 archives (7.20M LOD0 triangles across 44.0 km²), paired with Layer 2 Forma solids and 24k Layer 3 real-CHM instanced trees. Bare-earth morphological thresholds were calibrated directly against [Esparza Olguín & Pérez Gutiérrez (2009)](https://www.mesoweb.com/pari/journal/0903) and Esparza Olguín's UNAM pre-LiDAR ground survey of Pol Box.
 
-![Maya Lowlands Verified Sites — Locations Redacted](docs/images/maya_lidar_finds_redacted.jpg)
+![5 m Bare-Earth DTM, LRM20, and Canopy Height Model Input Diagnostic](docs/images/lidar_dtm_diagnostic.jpg)
 
-![Maya Lowlands Multi-Scale VGM2 Three-Layer Landscape](docs/images/maya_vgm2_3d_landscape.jpg)
+![5 m Bare-Earth LiDAR to Multi-Scale VGM2 Three-Layer Landscape](docs/images/maya_vgm2_3d_landscape.jpg)
 
 ### Text-to-3D — Poe's *The Fall of the House of Usher* (Jev-Mined Prose → Forma → VGM2)
 The same three-layer compiler driven purely by literature: Gutenberg text mined into a spatial constraint graph, compiled into a watertight 10-room Gothic manor in Forma 0.4+ with a 1-bit animated fissure state, and streamed in Godot/vork.
