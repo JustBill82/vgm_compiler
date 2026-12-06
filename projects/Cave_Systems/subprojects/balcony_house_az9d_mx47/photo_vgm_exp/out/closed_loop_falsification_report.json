@@ -1,0 +1,50 @@
+{
+  "schema_version": "balcony_photo_vgm_closed_loop_v1",
+  "total_sec": 27.54,
+  "closed_loop_passes": [
+    {
+      "psnr_all_db": 12.83,
+      "mae_all": 0.1779,
+      "psnr_rock_db": 13.98,
+      "mae_rock": 0.1439,
+      "pass": 1,
+      "render_sec": 4.14,
+      "albedo_update": {
+        "median_rgb_gain": [
+          0.8571,
+          0.8723,
+          0.7659
+        ],
+        "glb_bytes": 17807836
+      }
+    },
+    {
+      "psnr_all_db": 14.48,
+      "mae_all": 0.1375,
+      "psnr_rock_db": 15.01,
+      "mae_rock": 0.1173,
+      "pass": 2,
+      "render_sec": 4.14,
+      "albedo_update": {
+        "median_rgb_gain": [
+          0.955,
+          0.9672,
+          0.8969
+        ],
+        "glb_bytes": 17807836
+      }
+    },
+    {
+      "psnr_all_db": 15.24,
+      "mae_all": 0.12,
+      "psnr_rock_db": 15.37,
+      "mae_rock": 0.1082,
+      "pass": 3,
+      "render_sec": 5.89
+    }
+  ],
+  "psnr_rock_gain_db": 1.39,
+  "mae_rock_drop_pct": 24.81,
+  "converged_tier0_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_soda_cliff_024m_converged.glb",
+  "showcase_jpg": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/balcony_4tier_photo_lidar_showcase.jpg"
+}

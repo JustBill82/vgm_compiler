@@ -1,0 +1,1067 @@
+{
+  "schema_version": "balcony_vork_verify_report_v1",
+  "site": "Mesa Verde Balcony House (az9d-mx47)",
+  "script": "04_vork_balcony_verify.py",
+  "total_sec": 28.4,
+  "frame": {
+    "coordinate_system": "centered Z-up metres (matches balcony_spatial_anatomy.json)",
+    "origin_offset_zup": [
+      -4.77,
+      -36.96,
+      -0.65
+    ],
+    "wall_strike_deg_from_x": 69.945,
+    "deck_z_m": -1.375,
+    "centered_abs_max_m": 52.6005,
+    "float32_guard_ok": true
+  },
+  "quality": {
+    "name": "std",
+    "profile": "std/final",
+    "samples": 32,
+    "resolution": [
+      1280,
+      720
+    ],
+    "dry_run": false
+  },
+  "shells": [
+    {
+      "part": "balcony_alcove_008m",
+      "glb": "balcony_alcove_008m_masked.glb",
+      "bytes": 29521960,
+      "verts": 633351,
+      "bbox_min_bl": [
+        -25.883,
+        -32.891,
+        -15.887
+      ],
+      "bbox_max_bl": [
+        12.92,
+        38.885,
+        8.924
+      ]
+    },
+    {
+      "part": "balcony_core_0035m",
+      "glb": "balcony_core_0035m_masked.glb",
+      "bytes": 81563776,
+      "verts": 1777252,
+      "bbox_min_bl": [
+        -9.95,
+        -20.449,
+        -10.957
+      ],
+      "bbox_max_bl": [
+        10.458,
+        16.983,
+        6.448
+      ]
+    },
+    {
+      "part": "balcony_hero_002m",
+      "glb": "balcony_hero_002m_lod0.glb",
+      "bytes": 36672744,
+      "verts": 799902,
+      "bbox_min_bl": [
+        -2.971,
+        -9.971,
+        -4.065
+      ],
+      "bbox_max_bl": [
+        5.97,
+        0.97,
+        5.207
+      ]
+    }
+  ],
+  "canyon_normal": {
+    "origin_bl": [
+      2.081,
+      -4.121,
+      0.225
+    ],
+    "v_axis_normal_xy": [
+      -0.939362,
+      0.342927
+    ],
+    "talus_median_proj_plus_v_m": 10.608,
+    "p95_plus_v_m": 14.724,
+    "p95_minus_v_m": 3.07,
+    "n_canyon_xy": [
+      -0.939362,
+      0.342927
+    ],
+    "open_side": "plus_v",
+    "openness_ratio": 8.37,
+    "note": "Derived from descending canyon talus (z < -4.5 m) projection onto local_wall_frame.v_axis_normal: solid cliff rock behind the alcove has zero LiDAR points; talus lies strictly on the open canyon side."
+  },
+  "anchors": {
+    "facade_bl": [
+      2.081,
+      -4.121,
+      1.929
+    ],
+    "plaza_bl": [
+      0.0,
+      -3.5,
+      -1.375
+    ],
+    "south_kiva_bl": [
+      3.6,
+      2.5,
+      -2.2
+    ],
+    "north_kiva_bl": [
+      4.8,
+      9.2,
+      -2.1
+    ],
+    "crawl_bl": [
+      -5.5,
+      -16.8,
+      -0.4
+    ],
+    "overhang_bl": [
+      -2.455,
+      1.576,
+      5.087
+    ],
+    "alcove_focus_bl": [
+      0.5,
+      -2.0,
+      0.8
+    ],
+    "alcove_bbox_bl": [
+      -26.0,
+      13.0,
+      -33.0,
+      39.0,
+      -16.0,
+      9.0
+    ],
+    "u_axis_along_wall": [
+      0.342927,
+      0.939362,
+      0.0
+    ],
+    "n_canyon": [
+      -0.939362,
+      0.342927,
+      0.0
+    ],
+    "deck_z_m": -1.375,
+    "south_end_convention": "+u_axis_along_wall is the SOUTH end of the alcove: it is the viewer's right when standing on the open canyon side looking into the alcove (n_canyon x up = -u)."
+  },
+  "camera_rig": [
+    {
+      "slug": "01_alcove_overview",
+      "title": "1. CANYON RIM ALCOVE OVERVIEW",
+      "subtitle": "Full 3-tier sandstone overhang, cliff dwelling & canyon talus (69.9\u00b0 strike)",
+      "detail": "8 cm + 3.5 cm + 2 cm",
+      "pos_bl": [
+        -27.174,
+        3.845,
+        4.3
+      ],
+      "target_bl": [
+        0.5,
+        -2.0,
+        0.8
+      ],
+      "lens_mm": 26.0,
+      "distance_m": 28.5,
+      "framing_nodes": [
+        "balcony_alcove_008m",
+        "balcony_core_0035m",
+        "balcony_hero_002m"
+      ],
+      "min_inside": 0.5
+    },
+    {
+      "slug": "02_balcony_facade",
+      "title": "2. TWO-STORY BALCONY HERO (2 cm)",
+      "subtitle": "Coursed sandstone walls, balcony ledge & T-doorways (d=12, 0.244 mm)",
+      "detail": "2 cm hero shell",
+      "pos_bl": [
+        -7.597,
+        -2.93,
+        1.429
+      ],
+      "target_bl": [
+        2.081,
+        -3.921,
+        1.729
+      ],
+      "lens_mm": 30.0,
+      "distance_m": 9.733,
+      "framing_nodes": [
+        "balcony_hero_002m"
+      ],
+      "min_inside": 0.5
+    },
+    {
+      "slug": "03_twin_kiva_courtyard",
+      "title": "3. TWIN KIVA COURTYARD (3.5 cm)",
+      "subtitle": "Circular sunken South & North Kivas, pilasters & plaza deck",
+      "detail": "3.5 cm core shell",
+      "pos_bl": [
+        -3.527,
+        7.763,
+        2.0
+      ],
+      "target_bl": [
+        4.14,
+        5.515,
+        -2.155
+      ],
+      "lens_mm": 26.0,
+      "distance_m": 9.006,
+      "framing_nodes": [
+        "balcony_core_0035m"
+      ],
+      "min_inside": 0.5
+    },
+    {
+      "slug": "04_coursed_sandstone_doorway",
+      "title": "4. SANDSTONE MASONRY & T-DOORWAY",
+      "subtitle": "Close-up Broken-P1 sharp arrises & thin walls (0.217 cm GT MAE)",
+      "detail": "2 cm hero shell",
+      "pos_bl": [
+        -2.186,
+        -0.647,
+        1.529
+      ],
+      "target_bl": [
+        2.381,
+        -4.621,
+        1.529
+      ],
+      "lens_mm": 38.0,
+      "distance_m": 6.054,
+      "framing_nodes": [
+        "balcony_hero_002m"
+      ],
+      "min_inside": 0.45
+    },
+    {
+      "slug": "05_iconic_balcony_south",
+      "title": "5. ICONIC BALCONY & SOUTH PLAZA",
+      "subtitle": "Two-story plastered facade, balcony ledge & juniper viga sockets (3.5 cm)",
+      "detail": "3.5 cm core shell",
+      "pos_bl": [
+        -11.986,
+        -11.238,
+        1.1
+      ],
+      "target_bl": [
+        -4.7,
+        -15.8,
+        -0.1
+      ],
+      "lens_mm": 28.0,
+      "distance_m": 8.68,
+      "framing_nodes": [
+        "balcony_core_0035m"
+      ],
+      "min_inside": 0.5
+    },
+    {
+      "slug": "06_swir_scientific_audit",
+      "title": "6. PURE 1500 nm SWIR AUDIT",
+      "subtitle": "Unadulterated Z+F laser reflectance + Broken-P1 cavity (hero 2 cm)",
+      "detail": "1500 nm SWIR instrument truth",
+      "pos_bl": [
+        -7.521,
+        3.11,
+        2.729
+      ],
+      "target_bl": [
+        2.081,
+        -3.621,
+        1.629
+      ],
+      "lens_mm": 28.0,
+      "distance_m": 11.778,
+      "framing_nodes": [
+        "balcony_hero_002m",
+        "balcony_core_0035m"
+      ],
+      "min_inside": 0.5
+    }
+  ],
+  "sun_geometry": {
+    "azimuth_convention": "azimuth_deg_local is measured CCW from the centered +X axis in the project XY plane (no geodetic north is stored in balcony_spatial_anatomy.json, so compass labels are the task-declared SE-facing convention, not a UTM bearing).",
+    "canyon_normal_azimuth_deg_local": 159.945,
+    "key_sun": {
+      "pos_bl": [
+        -45.981,
+        -15.567,
+        37.94
+      ],
+      "target_bl": [
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "azimuth_deg_local": 197.945,
+      "azimuth_offset_from_canyon_normal_deg": 38.0,
+      "altitude_deg": 38.0,
+      "dot_with_canyon_normal": 0.788,
+      "reaches_alcove_interior": true,
+      "color_hex": "#fff2df",
+      "energy": 4.1,
+      "angle": 0.017
+    },
+    "fill_sun": {
+      "pos_bl": [
+        -13.147,
+        56.418,
+        13.475
+      ],
+      "target_bl": [
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "azimuth_deg_local": 101.945,
+      "azimuth_offset_from_canyon_normal_deg": -58.0,
+      "altitude_deg": 12.0,
+      "dot_with_canyon_normal": 0.5299,
+      "reaches_alcove_interior": true,
+      "color_hex": "#ffd9b4",
+      "energy": 0.85,
+      "angle": 0.05
+    },
+    "environment": {
+      "color_hex": "#a9c7e6",
+      "energy": 0.82
+    },
+    "note": "Key sun sits on the canyon side of the cliff face (dot > 0) and is raked 38 deg off the canyon normal at 38 deg altitude, so the two-storey Balcony facade and both kivas are illuminated instead of falling into total cliff shadow. The low opposite-flank fill sun mimics warm canyon talus bounce under the overhang."
+  },
+  "scene": {
+    "materials": [
+      {
+        "part": "balcony_alcove_008m",
+        "glb": "balcony_alcove_008m_masked.glb",
+        "vork_material": "v_alcove_008m",
+        "roughness": 0.92,
+        "specular_weight": 0.1,
+        "coat": 0.0,
+        "use_vcol": true
+      },
+      {
+        "part": "balcony_core_0035m",
+        "glb": "balcony_core_0035m_masked.glb",
+        "vork_material": "v_core_0035m",
+        "roughness": 0.9,
+        "specular_weight": 0.1,
+        "coat": 0.0,
+        "use_vcol": true
+      },
+      {
+        "part": "balcony_hero_002m",
+        "glb": "balcony_hero_002m_lod0.glb",
+        "vork_material": "v_hero_002m",
+        "roughness": 0.9,
+        "specular_weight": 0.1,
+        "coat": 0.0,
+        "use_vcol": true
+      }
+    ],
+    "mounted": [
+      {
+        "node": "balcony_alcove_008m",
+        "glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_alcove_008m_masked.glb",
+        "bytes": 29521960
+      },
+      {
+        "node": "balcony_core_0035m",
+        "glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_core_0035m_masked.glb",
+        "bytes": 81563776
+      },
+      {
+        "node": "balcony_hero_002m",
+        "glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_hero_002m_lod0.glb",
+        "bytes": 36672744
+      }
+    ],
+    "compositor_stages": [
+      "studio_depth_mist"
+    ],
+    "tint": "instrument",
+    "tint_hex": "#ffffff",
+    "tint_linear": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "background_hex": "#93b3d2",
+    "view_transform": "std/agx",
+    "agx_look": "medium_high_contrast"
+  },
+  "gates": {
+    "line_of_sight": {
+      "n_points_tested": 1500000,
+      "camera_min_clearance_m": 0.6,
+      "sightline_min_clearance_m": 0.25,
+      "worst_clearance_m": 0.005,
+      "ok": false,
+      "panels": [
+        {
+          "slug": "01_alcove_overview",
+          "camera_clearance_m": 20.938,
+          "sightline_clearance_m": 0.005,
+          "sightline_clearance_at_bl": [
+            -2.77,
+            -1.309,
+            1.214
+          ],
+          "sightline_length_m": 28.5,
+          "ok": false
+        },
+        {
+          "slug": "02_balcony_facade",
+          "camera_clearance_m": 3.833,
+          "sightline_clearance_m": 0.024,
+          "sightline_clearance_at_bl": [
+            1.3,
+            -3.841,
+            1.705
+          ],
+          "sightline_length_m": 9.733,
+          "ok": false
+        },
+        {
+          "slug": "03_twin_kiva_courtyard",
+          "camera_clearance_m": 3.652,
+          "sightline_clearance_m": 0.028,
+          "sightline_clearance_at_bl": [
+            2.648,
+            5.953,
+            -1.346
+          ],
+          "sightline_length_m": 9.006,
+          "ok": false
+        },
+        {
+          "slug": "04_coursed_sandstone_doorway",
+          "camera_clearance_m": 0.495,
+          "sightline_clearance_m": 0.009,
+          "sightline_clearance_at_bl": [
+            0.074,
+            -2.614,
+            1.529
+          ],
+          "sightline_length_m": 6.054,
+          "ok": false
+        },
+        {
+          "slug": "05_iconic_balcony_south",
+          "camera_clearance_m": 4.382,
+          "sightline_clearance_m": 0.035,
+          "sightline_clearance_at_bl": [
+            -5.413,
+            -15.353,
+            0.017
+          ],
+          "sightline_length_m": 8.68,
+          "ok": false
+        },
+        {
+          "slug": "06_swir_scientific_audit",
+          "camera_clearance_m": 4.593,
+          "sightline_clearance_m": 0.01,
+          "sightline_clearance_at_bl": [
+            -2.991,
+            -0.066,
+            2.21
+          ],
+          "sightline_length_m": 11.778,
+          "ok": false
+        }
+      ]
+    },
+    "vork_check": {
+      "ok": true,
+      "returncode": 0,
+      "stdout": "Scene checked successfully",
+      "stderr": "vork: Update available: 0.7.0 (installed 0.6.3); run `curl -fsSL https://github.com/voyager-so/vork/releases/latest/download/install.sh | sh`"
+    },
+    "framing": {
+      "01_alcove_overview": {
+        "camera": "01_alcove_overview",
+        "times": [
+          0.0
+        ],
+        "nodes": {
+          "balcony_alcove_008m": [
+            {
+              "box": [
+                -663930,
+                -85896,
+                4653,
+                376323
+              ],
+              "depth": [
+                0.05,
+                48.944588
+              ],
+              "inside": 2.98221769526197e-06
+            }
+          ],
+          "balcony_core_0035m": [
+            {
+              "box": [
+                -463,
+                100,
+                1512,
+                1140
+              ],
+              "depth": [
+                13.766148,
+                43.397087
+              ],
+              "inside": 0.38636806231742943
+            }
+          ],
+          "balcony_hero_002m": [
+            {
+              "box": [
+                525,
+                210,
+                941,
+                556
+              ],
+              "depth": [
+                23.979345,
+                36.044357
+              ],
+              "inside": 1.0
+            }
+          ]
+        },
+        "violations": [
+          {
+            "node": "balcony_alcove_008m",
+            "at": 0.0,
+            "inside": 0.0,
+            "min_inside": 0.5
+          },
+          {
+            "node": "balcony_core_0035m",
+            "at": 0.0,
+            "inside": 0.3864,
+            "min_inside": 0.5
+          }
+        ],
+        "ok": false
+      },
+      "02_balcony_facade": {
+        "camera": "02_balcony_facade",
+        "times": [
+          0.0
+        ],
+        "nodes": {
+          "balcony_hero_002m": [
+            {
+              "box": [
+                -511,
+                -541,
+                1994,
+                1847
+              ],
+              "depth": [
+                4.0330806,
+                14.323789
+              ],
+              "inside": 0.15406373183281677
+            }
+          ]
+        },
+        "violations": [
+          {
+            "node": "balcony_hero_002m",
+            "at": 0.0,
+            "inside": 0.1541,
+            "min_inside": 0.5
+          }
+        ],
+        "ok": false
+      },
+      "03_twin_kiva_courtyard": {
+        "camera": "03_twin_kiva_courtyard",
+        "times": [
+          0.0
+        ],
+        "nodes": {
+          "balcony_core_0035m": [
+            {
+              "box": [
+                -189858,
+                -92821,
+                534595,
+                269898
+              ],
+              "depth": [
+                0.05,
+                24.92685
+              ],
+              "inside": 3.5072114105312156e-06
+            }
+          ]
+        },
+        "violations": [
+          {
+            "node": "balcony_core_0035m",
+            "at": 0.0,
+            "inside": 0.0,
+            "min_inside": 0.5
+          }
+        ],
+        "ok": false
+      },
+      "04_coursed_sandstone_doorway": {
+        "camera": "04_coursed_sandstone_doorway",
+        "times": [
+          0.0
+        ],
+        "nodes": {
+          "balcony_hero_002m": [
+            {
+              "box": [
+                -58474,
+                -99016,
+                34516,
+                151534
+              ],
+              "depth": [
+                0.05,
+                12.27365
+              ],
+              "inside": 3.955594927421636e-05
+            }
+          ]
+        },
+        "violations": [
+          {
+            "node": "balcony_hero_002m",
+            "at": 0.0,
+            "inside": 0.0,
+            "min_inside": 0.45
+          }
+        ],
+        "ok": false
+      },
+      "05_iconic_balcony_south": {
+        "camera": "05_iconic_balcony_south",
+        "times": [
+          0.0
+        ],
+        "nodes": {
+          "balcony_core_0035m": [
+            {
+              "box": [
+                -672277,
+                -107301,
+                1793,
+                242618
+              ],
+              "depth": [
+                0.05,
+                25.34839
+              ],
+              "inside": 3.907238688406665e-06
+            }
+          ]
+        },
+        "violations": [
+          {
+            "node": "balcony_core_0035m",
+            "at": 0.0,
+            "inside": 0.0,
+            "min_inside": 0.5
+          }
+        ],
+        "ok": false
+      },
+      "06_swir_scientific_audit": {
+        "camera": "06_swir_scientific_audit",
+        "times": [
+          0.0
+        ],
+        "nodes": {
+          "balcony_hero_002m": [
+            {
+              "box": [
+                142,
+                -261,
+                1377,
+                1488
+              ],
+              "depth": [
+                4.7006726,
+                19.109528
+              ],
+              "inside": 0.37933069909236744
+            }
+          ],
+          "balcony_core_0035m": [
+            {
+              "box": [
+                -342277,
+                -74113,
+                96240,
+                273968
+              ],
+              "depth": [
+                0.05,
+                29.400093
+              ],
+              "inside": 6.037758163248482e-06
+            }
+          ]
+        },
+        "violations": [
+          {
+            "node": "balcony_hero_002m",
+            "at": 0.0,
+            "inside": 0.3793,
+            "min_inside": 0.5
+          },
+          {
+            "node": "balcony_core_0035m",
+            "at": 0.0,
+            "inside": 0.0,
+            "min_inside": 0.5
+          }
+        ],
+        "ok": false
+      }
+    },
+    "framing_warnings": [
+      {
+        "slug": "01_alcove_overview",
+        "audit": {
+          "camera": "01_alcove_overview",
+          "times": [
+            0.0
+          ],
+          "nodes": {
+            "balcony_alcove_008m": [
+              {
+                "box": [
+                  -663930,
+                  -85896,
+                  4653,
+                  376323
+                ],
+                "depth": [
+                  0.05,
+                  48.944588
+                ],
+                "inside": 2.98221769526197e-06
+              }
+            ],
+            "balcony_core_0035m": [
+              {
+                "box": [
+                  -463,
+                  100,
+                  1512,
+                  1140
+                ],
+                "depth": [
+                  13.766148,
+                  43.397087
+                ],
+                "inside": 0.38636806231742943
+              }
+            ],
+            "balcony_hero_002m": [
+              {
+                "box": [
+                  525,
+                  210,
+                  941,
+                  556
+                ],
+                "depth": [
+                  23.979345,
+                  36.044357
+                ],
+                "inside": 1.0
+              }
+            ]
+          },
+          "violations": [
+            {
+              "node": "balcony_alcove_008m",
+              "at": 0.0,
+              "inside": 0.0,
+              "min_inside": 0.5
+            },
+            {
+              "node": "balcony_core_0035m",
+              "at": 0.0,
+              "inside": 0.3864,
+              "min_inside": 0.5
+            }
+          ],
+          "ok": false
+        }
+      },
+      {
+        "slug": "02_balcony_facade",
+        "audit": {
+          "camera": "02_balcony_facade",
+          "times": [
+            0.0
+          ],
+          "nodes": {
+            "balcony_hero_002m": [
+              {
+                "box": [
+                  -511,
+                  -541,
+                  1994,
+                  1847
+                ],
+                "depth": [
+                  4.0330806,
+                  14.323789
+                ],
+                "inside": 0.15406373183281677
+              }
+            ]
+          },
+          "violations": [
+            {
+              "node": "balcony_hero_002m",
+              "at": 0.0,
+              "inside": 0.1541,
+              "min_inside": 0.5
+            }
+          ],
+          "ok": false
+        }
+      },
+      {
+        "slug": "03_twin_kiva_courtyard",
+        "audit": {
+          "camera": "03_twin_kiva_courtyard",
+          "times": [
+            0.0
+          ],
+          "nodes": {
+            "balcony_core_0035m": [
+              {
+                "box": [
+                  -189858,
+                  -92821,
+                  534595,
+                  269898
+                ],
+                "depth": [
+                  0.05,
+                  24.92685
+                ],
+                "inside": 3.5072114105312156e-06
+              }
+            ]
+          },
+          "violations": [
+            {
+              "node": "balcony_core_0035m",
+              "at": 0.0,
+              "inside": 0.0,
+              "min_inside": 0.5
+            }
+          ],
+          "ok": false
+        }
+      },
+      {
+        "slug": "04_coursed_sandstone_doorway",
+        "audit": {
+          "camera": "04_coursed_sandstone_doorway",
+          "times": [
+            0.0
+          ],
+          "nodes": {
+            "balcony_hero_002m": [
+              {
+                "box": [
+                  -58474,
+                  -99016,
+                  34516,
+                  151534
+                ],
+                "depth": [
+                  0.05,
+                  12.27365
+                ],
+                "inside": 3.955594927421636e-05
+              }
+            ]
+          },
+          "violations": [
+            {
+              "node": "balcony_hero_002m",
+              "at": 0.0,
+              "inside": 0.0,
+              "min_inside": 0.45
+            }
+          ],
+          "ok": false
+        }
+      },
+      {
+        "slug": "05_iconic_balcony_south",
+        "audit": {
+          "camera": "05_iconic_balcony_south",
+          "times": [
+            0.0
+          ],
+          "nodes": {
+            "balcony_core_0035m": [
+              {
+                "box": [
+                  -672277,
+                  -107301,
+                  1793,
+                  242618
+                ],
+                "depth": [
+                  0.05,
+                  25.34839
+                ],
+                "inside": 3.907238688406665e-06
+              }
+            ]
+          },
+          "violations": [
+            {
+              "node": "balcony_core_0035m",
+              "at": 0.0,
+              "inside": 0.0,
+              "min_inside": 0.5
+            }
+          ],
+          "ok": false
+        }
+      },
+      {
+        "slug": "06_swir_scientific_audit",
+        "audit": {
+          "camera": "06_swir_scientific_audit",
+          "times": [
+            0.0
+          ],
+          "nodes": {
+            "balcony_hero_002m": [
+              {
+                "box": [
+                  142,
+                  -261,
+                  1377,
+                  1488
+                ],
+                "depth": [
+                  4.7006726,
+                  19.109528
+                ],
+                "inside": 0.37933069909236744
+              }
+            ],
+            "balcony_core_0035m": [
+              {
+                "box": [
+                  -342277,
+                  -74113,
+                  96240,
+                  273968
+                ],
+                "depth": [
+                  0.05,
+                  29.400093
+                ],
+                "inside": 6.037758163248482e-06
+              }
+            ]
+          },
+          "violations": [
+            {
+              "node": "balcony_hero_002m",
+              "at": 0.0,
+              "inside": 0.3793,
+              "min_inside": 0.5
+            },
+            {
+              "node": "balcony_core_0035m",
+              "at": 0.0,
+              "inside": 0.0,
+              "min_inside": 0.5
+            }
+          ],
+          "ok": false
+        }
+      }
+    ]
+  },
+  "render": {
+    "scene_json": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/balcony_vgm_verify.scene.json",
+    "shared_bin": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/balcony_shared.buffers.bin",
+    "shared_bin_bytes": 0,
+    "profile": "std/final",
+    "samples": 32,
+    "total_seconds": 19.355,
+    "seconds_per_panel": 3.226,
+    "warnings": [],
+    "tiles": [
+      {
+        "slug": "01_alcove_overview",
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/panels/01_alcove_overview.png",
+        "seconds": 2.892,
+        "clipped_fraction": null
+      },
+      {
+        "slug": "02_balcony_facade",
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/panels/02_balcony_facade.png",
+        "seconds": 2.331,
+        "clipped_fraction": null
+      },
+      {
+        "slug": "03_twin_kiva_courtyard",
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/panels/03_twin_kiva_courtyard.png",
+        "seconds": 2.075,
+        "clipped_fraction": null
+      },
+      {
+        "slug": "04_coursed_sandstone_doorway",
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/panels/04_coursed_sandstone_doorway.png",
+        "seconds": 2.176,
+        "clipped_fraction": null
+      },
+      {
+        "slug": "05_iconic_balcony_south",
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/panels/05_iconic_balcony_south.png",
+        "seconds": 2.011,
+        "clipped_fraction": null
+      },
+      {
+        "slug": "06_swir_scientific_audit",
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/panels/06_swir_scientific_audit.png",
+        "seconds": 2.416,
+        "clipped_fraction": null
+      }
+    ]
+  },
+  "outputs": {
+    "contact_sheet": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_vgm_6panel_verify.png",
+    "report": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_vork_verify_report.json",
+    "scene_json": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/vork_verify/balcony_vgm_verify.scene.json",
+    "shared_bin": null,
+    "shared_bin_bytes": 0
+  }
+}

@@ -1,8 +1,8 @@
-"""Standalone VGM / VGM2, Forma 0.4+, and VORK 0.6+ core engine package."""
+"""Standalone VGM / VGM2, Forma 0.4+, VORK 0.6+, and Optical Photo-Sensor core engine package."""
 
 import importlib
 
-__all__ = ["forma_engine", "vgm_engine", "vork_engine"]
+__all__ = ["forma_engine", "photo_sensor", "vgm_engine", "vork_engine"]
 
 
 def __getattr__(name: str):

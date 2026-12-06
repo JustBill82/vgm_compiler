@@ -1,0 +1,82 @@
+{
+  "schema_version": "vgm_multiscale_hierarchy_v1",
+  "site": "Mesa Verde Balcony House (az9d-mx47)",
+  "origin_offset_zup": [
+    -4.77,
+    -36.96,
+    -0.65
+  ],
+  "parent": {
+    "name": "balcony_alcove_008m",
+    "res_m": 0.08,
+    "dyadic_depth": 9,
+    "bbox_zup": [
+      -26.0,
+      13.0,
+      -33.0,
+      39.0,
+      -16.0,
+      9.0
+    ],
+    "vgm_macro": "balcony_alcove_008m.vgm_macro",
+    "vgm_zst": "balcony_alcove_008m.vgm_macro.zst",
+    "glb": "balcony_alcove_008m_masked.glb",
+    "glb_swir": "balcony_alcove_008m_swir.glb"
+  },
+  "children": [
+    {
+      "name": "balcony_core_0035m",
+      "parent": "balcony_alcove_008m",
+      "res_m": 0.035,
+      "dyadic_depth": 10,
+      "stream_dist_m": 32.0,
+      "bbox_zup": [
+        -10.0,
+        10.5,
+        -20.5,
+        17.0,
+        -11.0,
+        6.5
+      ],
+      "cutout_box_zup": [
+        -9.7,
+        10.2,
+        -20.2,
+        16.7,
+        -10.7,
+        6.2
+      ],
+      "vgm_macro": "balcony_core_0035m.vgm_macro",
+      "vgm_zst": "balcony_core_0035m.vgm_macro.zst",
+      "glb": "balcony_core_0035m_masked.glb",
+      "glb_swir": "balcony_core_0035m_swir.glb"
+    },
+    {
+      "name": "balcony_hero_002m",
+      "parent": "balcony_core_0035m",
+      "res_m": 0.02,
+      "dyadic_depth": 12,
+      "stream_dist_m": 16.0,
+      "bbox_zup": [
+        -3.0,
+        6.0,
+        -10.0,
+        1.0,
+        -5.0,
+        6.0
+      ],
+      "cutout_box_zup": [
+        -2.8,
+        5.8,
+        -9.8,
+        0.8,
+        -4.8,
+        5.8
+      ],
+      "vgm_macro": "balcony_hero_002m.vgm_macro",
+      "vgm_zst": "balcony_hero_002m.vgm_macro.zst",
+      "glb": "balcony_hero_002m_lod0.glb",
+      "glb_swir": "balcony_hero_002m_swir.glb"
+    }
+  ]
+}

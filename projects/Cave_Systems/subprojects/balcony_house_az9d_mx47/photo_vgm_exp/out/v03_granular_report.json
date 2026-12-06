@@ -1,0 +1,55 @@
+{
+  "schema_version": "balcony_photo_vgm_v03_granular_report",
+  "total_sec": 36.97,
+  "tight_mask_pct": 47.52,
+  "tier0_stride1_verts": 1399036,
+  "tier0_stride1_tris": 2789946,
+  "rock_synthesis": {
+    "exemplar_counts_per_band": [
+      20,
+      20,
+      20,
+      20,
+      20
+    ],
+    "bare_rock_hf_std": 0.1471,
+    "quilted_hf_std": 0.13,
+    "var_boost": 1.55
+  },
+  "frond_atlases": {
+    "pinyon": {
+      "fill_pct": 24.0
+    },
+    "juniper": {
+      "fill_pct": 22.5
+    }
+  },
+  "n_watershed_trees": 142,
+  "closed_loop_passes": [
+    {
+      "psnr_all_db": 11.73,
+      "mae_all": 0.1992,
+      "psnr_rock_db": 15.49,
+      "mae_rock": 0.1249,
+      "pass": 1,
+      "render_sec": 4.51
+    },
+    {
+      "psnr_all_db": 11.99,
+      "mae_all": 0.1855,
+      "psnr_rock_db": 17.19,
+      "mae_rock": 0.0922,
+      "pass": 2,
+      "render_sec": 4.52
+    },
+    {
+      "psnr_all_db": 12.07,
+      "mae_all": 0.1809,
+      "psnr_rock_db": 17.77,
+      "mae_rock": 0.0815,
+      "pass": 3,
+      "render_sec": 7.47
+    }
+  ],
+  "showcase_jpg": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/balcony_4tier_photo_lidar_showcase_v03.jpg"
+}

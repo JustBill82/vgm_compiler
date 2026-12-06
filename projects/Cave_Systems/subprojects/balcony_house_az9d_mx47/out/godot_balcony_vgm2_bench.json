@@ -1,0 +1,298 @@
+{
+  "audit_modes_exercised": [
+    0.0,
+    1.0
+  ],
+  "colliders": {
+    "box_count": 9,
+    "cylinder_count": 6,
+    "thin_wall_proxies": 8
+  },
+  "evicted_rids_total": 0,
+  "exclude_mask": 1,
+  "frame0_cold_jumps": [
+    {
+      "audit_mode": 0.0,
+      "desired_tris": 1098969,
+      "drawn_tris": 310491,
+      "missing_holes": 0,
+      "native_cut_us": 98.7,
+      "phase": 0,
+      "stream_q": 272,
+      "wp": "Canyon Rim Overview"
+    },
+    {
+      "audit_mode": 1.0,
+      "desired_tris": 1098969,
+      "drawn_tris": 356460,
+      "missing_holes": 0,
+      "native_cut_us": 46.8,
+      "phase": 1,
+      "stream_q": 310,
+      "wp": "Canyon Rim Overview"
+    },
+    {
+      "audit_mode": 0.0,
+      "desired_tris": 954523,
+      "drawn_tris": 194573,
+      "missing_holes": 0,
+      "native_cut_us": 78.6,
+      "phase": 2,
+      "stream_q": 347,
+      "wp": "Hero Balcony Facade"
+    },
+    {
+      "audit_mode": 1.0,
+      "desired_tris": 954523,
+      "drawn_tris": 192634,
+      "missing_holes": 0,
+      "native_cut_us": 62.8,
+      "phase": 3,
+      "stream_q": 352,
+      "wp": "Hero Balcony Facade"
+    },
+    {
+      "audit_mode": 0.0,
+      "desired_tris": 335175,
+      "drawn_tris": 197192,
+      "missing_holes": 0,
+      "native_cut_us": 75.4,
+      "phase": 4,
+      "stream_q": 390,
+      "wp": "South Kiva"
+    },
+    {
+      "audit_mode": 1.0,
+      "desired_tris": 335175,
+      "drawn_tris": 215350,
+      "missing_holes": 0,
+      "native_cut_us": 59.8,
+      "phase": 5,
+      "stream_q": 419,
+      "wp": "South Kiva"
+    },
+    {
+      "audit_mode": 0.0,
+      "desired_tris": 282871,
+      "drawn_tris": 230041,
+      "missing_holes": 0,
+      "native_cut_us": 67.4,
+      "phase": 6,
+      "stream_q": 333,
+      "wp": "North Kiva"
+    },
+    {
+      "audit_mode": 1.0,
+      "desired_tris": 282871,
+      "drawn_tris": 229899,
+      "missing_holes": 0,
+      "native_cut_us": 52.0,
+      "phase": 7,
+      "stream_q": 338,
+      "wp": "North Kiva"
+    },
+    {
+      "audit_mode": 0.0,
+      "desired_tris": 305749,
+      "drawn_tris": 120505,
+      "missing_holes": 0,
+      "native_cut_us": 59.3,
+      "phase": 8,
+      "stream_q": 363,
+      "wp": "Crawl Passage"
+    },
+    {
+      "audit_mode": 1.0,
+      "desired_tris": 305749,
+      "drawn_tris": 115297,
+      "missing_holes": 0,
+      "native_cut_us": 54.8,
+      "phase": 9,
+      "stream_q": 341,
+      "wp": "Crawl Passage"
+    }
+  ],
+  "godot_version": "4.7.1-stable (fedora)",
+  "idle_hits": 0,
+  "indexed_raw_corners": 5689329,
+  "indexed_unique_verts": 2673522,
+  "indexed_vertex_reduction_x": 2.13,
+  "leaked_rids": 0,
+  "max_cached_rids": 1500,
+  "max_stream_clusters_per_frame": 6,
+  "multimesh_viga_instances": 6,
+  "native_cut_us_mean": 64.3,
+  "rids_created_total": 1135,
+  "rids_freed_total": 1135,
+  "root_clusters_prewarmed": 295,
+  "schema_version": "balcony_godot_vgm2_bench_v1",
+  "settled_phases": [
+    {
+      "active_cls": 210,
+      "audit_mode": 0.0,
+      "desired_tris": 1098969,
+      "drawn_tris": 349319,
+      "missing_holes": 0,
+      "native_cut_us": 68.4,
+      "phase": 0,
+      "stream_q": 304,
+      "total_step_ms": 0.086,
+      "wp": "Canyon Rim Overview"
+    },
+    {
+      "active_cls": 247,
+      "audit_mode": 1.0,
+      "desired_tris": 1098969,
+      "drawn_tris": 410821,
+      "missing_holes": 0,
+      "native_cut_us": 62.3,
+      "phase": 1,
+      "stream_q": 335,
+      "total_step_ms": 0.076,
+      "wp": "Canyon Rim Overview"
+    },
+    {
+      "active_cls": 111,
+      "audit_mode": 0.0,
+      "desired_tris": 954523,
+      "drawn_tris": 192634,
+      "missing_holes": 0,
+      "native_cut_us": 92.7,
+      "phase": 2,
+      "stream_q": 358,
+      "total_step_ms": 0.112,
+      "wp": "Hero Balcony Facade"
+    },
+    {
+      "active_cls": 125,
+      "audit_mode": 1.0,
+      "desired_tris": 954523,
+      "drawn_tris": 214936,
+      "missing_holes": 0,
+      "native_cut_us": 110.9,
+      "phase": 3,
+      "stream_q": 381,
+      "total_step_ms": 0.138,
+      "wp": "Hero Balcony Facade"
+    },
+    {
+      "active_cls": 126,
+      "audit_mode": 0.0,
+      "desired_tris": 335175,
+      "drawn_tris": 213556,
+      "missing_holes": 0,
+      "native_cut_us": 63.5,
+      "phase": 4,
+      "stream_q": 417,
+      "total_step_ms": 0.079,
+      "wp": "South Kiva"
+    },
+    {
+      "active_cls": 128,
+      "audit_mode": 1.0,
+      "desired_tris": 335175,
+      "drawn_tris": 216459,
+      "missing_holes": 0,
+      "native_cut_us": 50.4,
+      "phase": 5,
+      "stream_q": 419,
+      "total_step_ms": 0.062,
+      "wp": "South Kiva"
+    },
+    {
+      "active_cls": 137,
+      "audit_mode": 0.0,
+      "desired_tris": 282871,
+      "drawn_tris": 231743,
+      "missing_holes": 0,
+      "native_cut_us": 68.6,
+      "phase": 6,
+      "stream_q": 344,
+      "total_step_ms": 0.086,
+      "wp": "North Kiva"
+    },
+    {
+      "active_cls": 128,
+      "audit_mode": 1.0,
+      "desired_tris": 282871,
+      "drawn_tris": 216705,
+      "missing_holes": 0,
+      "native_cut_us": 51.6,
+      "phase": 7,
+      "stream_q": 319,
+      "total_step_ms": 0.062,
+      "wp": "North Kiva"
+    },
+    {
+      "active_cls": 69,
+      "audit_mode": 0.0,
+      "desired_tris": 305749,
+      "drawn_tris": 115297,
+      "missing_holes": 0,
+      "native_cut_us": 41.8,
+      "phase": 8,
+      "stream_q": 347,
+      "total_step_ms": 0.051,
+      "wp": "Crawl Passage"
+    },
+    {
+      "active_cls": 80,
+      "audit_mode": 1.0,
+      "desired_tris": 305749,
+      "drawn_tris": 134006,
+      "missing_holes": 0,
+      "native_cut_us": 64.5,
+      "phase": 9,
+      "stream_q": 352,
+      "total_step_ms": 0.08,
+      "wp": "Crawl Passage"
+    }
+  ],
+  "site": "Mesa Verde Balcony House (az9d-mx47)",
+  "startup_header_ms": 24.66,
+  "total_missing_holes": 0,
+  "total_step_ms_max": 0.155,
+  "total_step_ms_mean": 0.079,
+  "total_step_ms_samples": 120,
+  "total_stream_mb": 55.794,
+  "viewpoints": [
+    "Canyon Rim Overview",
+    "Hero Balcony Facade",
+    "South Kiva",
+    "North Kiva",
+    "Crawl Passage"
+  ],
+  "preflight": {
+    "cmd": "timeout 25s /usr/bin/godot --headless --path /home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/godot_balcony_vgm_live -- --bench",
+    "returncode": 0,
+    "script_errors": 0,
+    "shader_errors": 0,
+    "parse_errors": 0,
+    "cleanup_line": "[BALCONY_VGM2_GODOT_CLEANUP] freed_rids=0 leaked_rids=0",
+    "project": {
+      "project_dir": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/godot_balcony_vgm_live",
+      "shader_bytes": 11520,
+      "gdscript_bytes": 32852,
+      "gdextension": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/godot_balcony_vgm_live/vgm2_native.gdextension"
+    },
+    "layer23": {
+      "physics_json": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_layer23_physics_and_vigas.json",
+      "physics_box_colliders": 9,
+      "physics_thin_wall_proxies": 8,
+      "anatomy_thin_wall_candidates": 8,
+      "effective_thin_wall_proxies": 8,
+      "clean_juniper_vigas": 6,
+      "viga_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_viga.glb",
+      "viga_glb_bytes": 7632
+    },
+    "asserts": {
+      "script_errors_zero": true,
+      "shader_errors_zero": true,
+      "missing_hole_clusters_zero": true,
+      "leaked_rids_zero": true,
+      "total_step_ms_mean_lt_0p50": true,
+      "total_step_ms_max": 0.155,
+      "total_step_ms_mean": 0.079
+    }
+  }
+}

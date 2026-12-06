@@ -1,0 +1,7 @@
+[configuration]
+entry_symbol = "vgm2_gdext_init"
+compatibility_minimum = "4.5"
+
+[libraries]
+linux.debug.x86_64 = "/home/bill/Documents/Projects/vgm_compiler/tools/vgm/libvgm2_native.so"
+linux.release.x86_64 = "/home/bill/Documents/Projects/vgm_compiler/tools/vgm/libvgm2_native.so"

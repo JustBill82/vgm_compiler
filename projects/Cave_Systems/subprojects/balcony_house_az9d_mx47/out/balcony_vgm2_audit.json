@@ -1,0 +1,216 @@
+{
+  "schema_version": "balcony_vgm2_audit_v1",
+  "total_sec": 309.98,
+  "polish_ab_hero_2cm": {
+    "polish_0": {
+      "n_gt": 120000,
+      "coverage_within_1m_pct": 100.0,
+      "n_unreconstructed_gt1m": 0,
+      "mae_cm": 0.206,
+      "mae_within_1m_cm": 0.206,
+      "rmse_within_1m_cm": 0.492,
+      "rmse_all_cm": 0.492,
+      "p50_cm": 0.156,
+      "p90_cm": 0.42,
+      "p99_cm": 0.817,
+      "lt5_pct": 99.98,
+      "lt10_pct": 99.98,
+      "gt25_pct": 0.005
+    },
+    "polish_2": {
+      "n_gt": 120000,
+      "coverage_within_1m_pct": 100.0,
+      "n_unreconstructed_gt1m": 0,
+      "mae_cm": 0.215,
+      "mae_within_1m_cm": 0.215,
+      "rmse_within_1m_cm": 0.499,
+      "rmse_all_cm": 0.499,
+      "p50_cm": 0.163,
+      "p90_cm": 0.438,
+      "p99_cm": 0.865,
+      "lt5_pct": 99.98,
+      "lt10_pct": 99.98,
+      "gt25_pct": 0.005
+    },
+    "mae_within_1m_delta_cm": 0.009,
+    "polish_2_adopted": true,
+    "ray_tsdf_p0_sec": 47.18,
+    "ray_tsdf_p2_sec": 15.91
+  },
+  "tiers": {
+    "tier1_parent_alcove_008m": {
+      "res_m": 0.08,
+      "dyadic_depth": 9,
+      "quant_step_mm": 1.953,
+      "ray_tsdf_sec": 80.71,
+      "open_edges_lod0": 193951,
+      "open_edges_root": 64468,
+      "delta_open_edges_root": -129483,
+      "zero_tear_pass": true,
+      "vgm_macro_mb": 205.84,
+      "vgm_zst_mb": 57.56,
+      "glb": {
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_alcove_008m_masked.glb",
+        "bytes": 29521960,
+        "parts": {
+          "balcony_alcove_008m": {
+            "corners_in": 2946732,
+            "verts_out": 633351,
+            "tris": 982244
+          }
+        }
+      },
+      "glb_swir": {
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_alcove_008m_swir.glb",
+        "bytes": 29521960,
+        "parts": {
+          "balcony_alcove_008m": {
+            "corners_in": 2946732,
+            "verts_out": 633351,
+            "tris": 982244
+          }
+        }
+      },
+      "p2t_gt_3tier_composite": {
+        "n_gt": 150000,
+        "coverage_within_1m_pct": 99.995,
+        "n_unreconstructed_gt1m": 8,
+        "mae_cm": 0.613,
+        "mae_within_1m_cm": 0.606,
+        "rmse_within_1m_cm": 1.773,
+        "rmse_all_cm": 2.076,
+        "p50_cm": 0.325,
+        "p90_cm": 1.149,
+        "p99_cm": 4.648,
+        "lt5_pct": 99.09,
+        "lt10_pct": 99.65,
+        "gt25_pct": 0.101
+      }
+    },
+    "tier2_child_core_0035m": {
+      "res_m": 0.035,
+      "dyadic_depth": 10,
+      "quant_step_mm": 0.977,
+      "ray_tsdf_sec": 81.06,
+      "open_edges_lod0": 330341,
+      "open_edges_root": 112414,
+      "delta_open_edges_root": -217927,
+      "zero_tear_pass": true,
+      "phys_bubble_tris": 1486538,
+      "vgm_macro_mb": 466.37,
+      "vgm_zst_mb": 126.9,
+      "glb": {
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_core_0035m_masked.glb",
+        "bytes": 81563776,
+        "parts": {
+          "balcony_core_0035m": {
+            "corners_in": 7949877,
+            "verts_out": 1777252,
+            "tris": 2649959
+          }
+        }
+      },
+      "glb_swir": {
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_core_0035m_swir.glb",
+        "bytes": 81563776,
+        "parts": {
+          "balcony_core_0035m": {
+            "corners_in": 7949877,
+            "verts_out": 1777252,
+            "tris": 2649959
+          }
+        }
+      },
+      "p2t_gt_core_plus_hero": {
+        "n_gt": 150000,
+        "coverage_within_1m_pct": 99.999,
+        "n_unreconstructed_gt1m": 2,
+        "mae_cm": 0.415,
+        "mae_within_1m_cm": 0.413,
+        "rmse_within_1m_cm": 1.224,
+        "rmse_all_cm": 1.298,
+        "p50_cm": 0.268,
+        "p90_cm": 0.771,
+        "p99_cm": 2.348,
+        "lt5_pct": 99.67,
+        "lt10_pct": 99.85,
+        "gt25_pct": 0.048
+      }
+    },
+    "tier3_child_hero_002m": {
+      "res_m": 0.02,
+      "dyadic_depth": 12,
+      "quant_step_mm": 0.244,
+      "ray_tsdf_sec": 15.91,
+      "open_edges_lod0": 56863,
+      "open_edges_root": 20838,
+      "delta_open_edges_root": -36025,
+      "zero_tear_pass": true,
+      "vgm_macro_mb": 271.0,
+      "vgm_zst_mb": 67.29,
+      "glb": {
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_hero_002m_lod0.glb",
+        "bytes": 36672744,
+        "parts": {
+          "balcony_hero_002m": {
+            "corners_in": 3568569,
+            "verts_out": 799902,
+            "tris": 1189523
+          }
+        }
+      },
+      "glb_swir": {
+        "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_hero_002m_swir.glb",
+        "bytes": 36672744,
+        "parts": {
+          "balcony_hero_002m": {
+            "corners_in": 3568569,
+            "verts_out": 799902,
+            "tris": 1189523
+          }
+        }
+      },
+      "p2t_gt_hero": {
+        "n_gt": 120000,
+        "coverage_within_1m_pct": 100.0,
+        "n_unreconstructed_gt1m": 0,
+        "mae_cm": 0.217,
+        "mae_within_1m_cm": 0.217,
+        "rmse_within_1m_cm": 0.577,
+        "rmse_all_cm": 0.577,
+        "p50_cm": 0.164,
+        "p90_cm": 0.438,
+        "p99_cm": 0.868,
+        "lt5_pct": 99.97,
+        "lt10_pct": 99.97,
+        "gt25_pct": 0.009
+      }
+    }
+  },
+  "layer23_guards": {
+    "guard_a_interior_shrubs_excluded": 0,
+    "guard_a_exterior_talus_shrubs_kept": 0,
+    "guard_b_boundary_slivers_rejected": [
+      "tube_000",
+      "tube_001",
+      "tube_003",
+      "tube_004",
+      "tube_007",
+      "tube_013",
+      "tube_018",
+      "tube_019",
+      "tube_020",
+      "tube_021",
+      "tube_022",
+      "tube_027",
+      "tube_028",
+      "tube_029",
+      "tube_030",
+      "tube_036",
+      "tube_037",
+      "tube_038"
+    ],
+    "guard_b_clean_interior_vigas": 6
+  },
+  "leftover_vmh1_vmh2_count": 0
+}

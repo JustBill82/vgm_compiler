@@ -1,0 +1,5570 @@
+{
+ "task": {
+  "site": "Mesa Verde Balcony House",
+  "opentopography_id": "az9d-mx47",
+  "script": "02b_balcony_spatial_anatomy_and_organics.py",
+  "generated_local_time": "2026-12-06T09:19:59-0500",
+  "mode": "read-only spatial anatomy + box planning (no compiler / no vgm_forge / no VORK / no Godot; the 52.25 GB E57 is NOT re-read)"
+ },
+ "frame": {
+  "coordinate_system": "centered Z-up metres",
+  "origin_offset_subtracted": [
+   -4.77,
+   -36.96,
+   -0.65
+  ],
+  "centering_rule": "centered = site_frame - recommended_origin_offset",
+  "centered_abs_max_m": 52.6005,
+  "float32_guard_2e4_ok": true,
+  "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+  "up_axis": "Z"
+ },
+ "inputs": {
+  "preflight_json": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_house_preflight.json",
+  "sample_cache_npz": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/sample_cache.npz",
+  "n_points": 1558964,
+  "sampling": 1558964,
+  "has_color": false,
+  "has_intensity": true,
+  "intensity_units": "[0, 1] normalized Z+F active laser reflectance",
+  "e57_read_this_run": false
+ },
+ "station_table": [
+  {
+   "scan_index": 0,
+   "name": "MEV_Balcony_House17.zfs (10561096 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    6.3155,
+    -2.6392,
+    0.9209
+   ],
+   "pos_site": [
+    1.5455,
+    -39.5992,
+    0.2709
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -0.7369,
+     -13.21,
+     -1.2799
+    ],
+    "max": [
+     14.3818,
+     14.6748,
+     4.3952
+    ]
+   }
+  },
+  {
+   "scan_index": 1,
+   "name": "MEV_Balcony_House86.zfs (7651884 points, 2229x5007)",
+   "point_count": 9726658,
+   "pos_centered": [
+    -6.2758,
+    -16.9289,
+    0.5334
+   ],
+   "pos_site": [
+    -11.0458,
+    -53.8889,
+    -0.1166
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -12.4105,
+     -19.0752,
+     0.1479
+    ],
+    "max": [
+     4.7241,
+     -2.4051,
+     4.5762
+    ]
+   }
+  },
+  {
+   "scan_index": 2,
+   "name": "MEV_Balcony_House48.zfs (23183227 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    3.6283,
+    -7.8149,
+    1.6727
+   ],
+   "pos_site": [
+    -1.1417,
+    -44.7749,
+    1.0227
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 4.440892098500626e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -4.9404,
+     -15.2376,
+     -1.2747
+    ],
+    "max": [
+     16.4234,
+     12.2195,
+     3.8615
+    ]
+   }
+  },
+  {
+   "scan_index": 3,
+   "name": "MEV_Balcony_House93.zfs (5811136 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    -8.1819,
+    -20.4795,
+    -1.46
+   ],
+   "pos_site": [
+    -12.9519,
+    -57.4395,
+    -2.11
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -15.195,
+     -28.4361,
+     -3.959
+    ],
+    "max": [
+     -5.1519,
+     -17.6957,
+     0.2658
+    ]
+   }
+  },
+  {
+   "scan_index": 4,
+   "name": "MEV_Balcony_House51.zfs (9238445 points, 2229x5007)",
+   "point_count": 11148362,
+   "pos_centered": [
+    -4.128,
+    -15.7587,
+    0.634
+   ],
+   "pos_site": [
+    -8.898,
+    -52.7187,
+    -0.016
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.6824709701546433e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -10.7164,
+     -17.3979,
+     -1.3146
+    ],
+    "max": [
+     7.6135,
+     0.703,
+     4.588
+    ]
+   }
+  },
+  {
+   "scan_index": 5,
+   "name": "MEV_Balcony_House18.zfs (10592409 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    5.0924,
+    -5.1799,
+    1.0525
+   ],
+   "pos_site": [
+    0.3224,
+    -42.1399,
+    0.4025
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -6.3712,
+     -11.8525,
+     -1.2592
+    ],
+    "max": [
+     19.5504,
+     12.6636,
+     4.2913
+    ]
+   }
+  },
+  {
+   "scan_index": 6,
+   "name": "MEV_Balcony_House91.zfs (8820019 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    -10.0798,
+    -23.0545,
+    -2.0266
+   ],
+   "pos_site": [
+    -14.8498,
+    -60.0145,
+    -2.6766
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -29.6156,
+     -32.8544,
+     -8.5276
+    ],
+    "max": [
+     -4.3459,
+     -12.0405,
+     1.6985
+    ]
+   }
+  },
+  {
+   "scan_index": 7,
+   "name": "MEV_Balcony_House90.zfs (27572960 points, 4271x10013)",
+   "point_count": 42751240,
+   "pos_centered": [
+    -12.7849,
+    -25.0858,
+    -2.3352
+   ],
+   "pos_site": [
+    -17.5549,
+    -62.0458,
+    -2.9852
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.5359559463280214e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -64.6003,
+     -38.1054,
+     -34.3362
+    ],
+    "max": [
+     20.2821,
+     54.4891,
+     7.8572
+    ]
+   }
+  },
+  {
+   "scan_index": 8,
+   "name": "MEV_Balcony_House10.zfs (7969084 points, 1710x5007)",
+   "point_count": 8555254,
+   "pos_centered": [
+    7.3312,
+    19.3229,
+    -0.0965
+   ],
+   "pos_site": [
+    2.5612,
+    -17.6371,
+    -0.7465
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -11.3602,
+     -4.5819,
+     -1.6963
+    ],
+    "max": [
+     19.7395,
+     37.7602,
+     2.8456
+    ]
+   }
+  },
+  {
+   "scan_index": 9,
+   "name": "MEV_Balcony_House.zfs (8517646 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    4.77,
+    36.96,
+    0.65
+   ],
+   "pos_site": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": false,
+   "rotation_orthonormal_error": 0.0,
+   "declared_bounds_centered": {
+    "min": [
+     -55.231,
+     -57.041,
+     -26.351
+    ],
+    "max": [
+     10.771,
+     46.961,
+     15.651
+    ]
+   }
+  },
+  {
+   "scan_index": 10,
+   "name": "MEV_Balcony_House82.zfs (8618653 points, 2229x5007)",
+   "point_count": 9231064,
+   "pos_centered": [
+    -5.5794,
+    -17.4472,
+    -1.088
+   ],
+   "pos_site": [
+    -10.3494,
+    -54.4072,
+    -1.738
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 3.3306690738754696e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -9.0058,
+     -19.0641,
+     -1.4529
+    ],
+    "max": [
+     -3.6271,
+     -13.1636,
+     0.2122
+    ]
+   }
+  },
+  {
+   "scan_index": 11,
+   "name": "MEV_Balcony_House50.zfs (6751791 points, 2229x5007)",
+   "point_count": 10863020,
+   "pos_centered": [
+    2.6611,
+    -9.5733,
+    1.3963
+   ],
+   "pos_site": [
+    -2.1089,
+    -46.5333,
+    0.7463
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.815711639161256e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -17.9766,
+     -19.1934,
+     -1.2265
+    ],
+    "max": [
+     19.2125,
+     12.1441,
+     4.3973
+    ]
+   }
+  },
+  {
+   "scan_index": 12,
+   "name": "MEV_Balcony_House46.zfs (40135335 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    3.0148,
+    -2.9351,
+    1.4274
+   ],
+   "pos_site": [
+    -1.7552,
+    -39.8951,
+    0.7774
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.1654509833774847e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -27.2636,
+     -26.764,
+     -2.0736
+    ],
+    "max": [
+     6.6876,
+     5.2518,
+     4.3046
+    ]
+   }
+  },
+  {
+   "scan_index": 13,
+   "name": "MEV_Balcony_House85.zfs (32258242 points, 4451x10013)",
+   "point_count": 37645120,
+   "pos_centered": [
+    -5.3107,
+    -16.7653,
+    0.5345
+   ],
+   "pos_site": [
+    -10.0807,
+    -53.7253,
+    -0.1155
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.4104018996146004e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -12.3164,
+     -19.2879,
+     0.17
+    ],
+    "max": [
+     -2.1115,
+     -9.0003,
+     5.5463
+    ]
+   }
+  },
+  {
+   "scan_index": 14,
+   "name": "MEV_Balcony_House74.zfs (6309532 points, 1984x5007)",
+   "point_count": 9776718,
+   "pos_centered": [
+    1.48,
+    -8.7112,
+    2.2236
+   ],
+   "pos_site": [
+    -3.29,
+    -45.6712,
+    1.5736
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -11.0462,
+     -19.8059,
+     0.2776
+    ],
+    "max": [
+     4.5494,
+     -0.4099,
+     4.5762
+    ]
+   }
+  },
+  {
+   "scan_index": 15,
+   "name": "MEV_Balcony_House65.zfs (30174417 points, 4048x10013)",
+   "point_count": 40518564,
+   "pos_centered": [
+    -7.2668,
+    -19.0008,
+    -0.0458
+   ],
+   "pos_site": [
+    -12.0368,
+    -55.9608,
+    -0.6958
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.761842564340668e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -20.6071,
+     -23.0957,
+     -3.3258
+    ],
+    "max": [
+     -2.3028,
+     -6.1657,
+     9.7272
+    ]
+   }
+  },
+  {
+   "scan_index": 16,
+   "name": "MEV_Balcony_House47.zfs (41069975 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    2.9915,
+    -3.796,
+    2.0789
+   ],
+   "pos_site": [
+    -1.7785,
+    -40.756,
+    1.4289
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -8.3511,
+     -8.6949,
+     -3.5933
+    ],
+    "max": [
+     5.5156,
+     4.5008,
+     4.419
+    ]
+   }
+  },
+  {
+   "scan_index": 17,
+   "name": "MEV_Balcony_House55.zfs (4698085 points, 1782x5007)",
+   "point_count": 8915686,
+   "pos_centered": [
+    -3.232,
+    -13.8167,
+    -0.3402
+   ],
+   "pos_site": [
+    -8.002,
+    -50.7767,
+    -0.9902
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -11.7892,
+     -17.7199,
+     -1.5454
+    ],
+    "max": [
+     8.7357,
+     19.0252,
+     7.8187
+    ]
+   }
+  },
+  {
+   "scan_index": 18,
+   "name": "MEV_Balcony_House101.zfs (8400971 points, 2229x5007)",
+   "point_count": 9481364,
+   "pos_centered": [
+    -3.014,
+    -12.7602,
+    -1.0121
+   ],
+   "pos_site": [
+    -7.784,
+    -49.7202,
+    -1.6621
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -26.888,
+     -26.3376,
+     -1.4787
+    ],
+    "max": [
+     4.61,
+     2.2145,
+     6.0014
+    ]
+   }
+  },
+  {
+   "scan_index": 19,
+   "name": "MEV_Balcony_House72.zfs (10948860 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    3.097,
+    -5.5626,
+    1.7147
+   ],
+   "pos_site": [
+    -1.673,
+    -42.5226,
+    1.0647
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 9.768464416413905e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -7.0142,
+     -9.7269,
+     -0.9113
+    ],
+    "max": [
+     4.6659,
+     -0.9096,
+     4.2009
+    ]
+   }
+  },
+  {
+   "scan_index": 20,
+   "name": "MEV_Balcony_House14.zfs (6642813 points, 1501x5007)",
+   "point_count": 7509000,
+   "pos_centered": [
+    10.9296,
+    7.7241,
+    0.2354
+   ],
+   "pos_site": [
+    6.1596,
+    -29.2359,
+    -0.4146
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.5574536161443028e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -21.5858,
+     -12.8868,
+     -1.4802
+    ],
+    "max": [
+     25.5353,
+     36.7689,
+     3.036
+    ]
+   }
+  },
+  {
+   "scan_index": 21,
+   "name": "MEV_Balcony_House80.zfs (4943651 points, 1924x4860)",
+   "point_count": 8253516,
+   "pos_centered": [
+    -6.2096,
+    -16.204,
+    -0.5868
+   ],
+   "pos_site": [
+    -10.9796,
+    -53.164,
+    -1.2368
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -24.2279,
+     -20.4605,
+     -1.5878
+    ],
+    "max": [
+     21.2821,
+     36.5393,
+     8.4142
+    ]
+   }
+  },
+  {
+   "scan_index": 22,
+   "name": "MEV_Balcony_House73.zfs (37148226 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    2.8713,
+    -6.6107,
+    2.3806
+   ],
+   "pos_site": [
+    -1.8987,
+    -43.5707,
+    1.7306
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 3.257514345153756e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -8.6097,
+     -15.9802,
+     -0.5186
+    ],
+    "max": [
+     5.0126,
+     0.7652,
+     5.8192
+    ]
+   }
+  },
+  {
+   "scan_index": 23,
+   "name": "MEV_Balcony_House79.zfs (7549051 points, 2229x5007)",
+   "point_count": 11143356,
+   "pos_centered": [
+    0.138,
+    -7.3359,
+    1.6958
+   ],
+   "pos_site": [
+    -4.632,
+    -44.2959,
+    1.0458
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -40.1888,
+     -36.6906,
+     -5.3052
+    ],
+    "max": [
+     16.4951,
+     11.949,
+     6.8337
+    ]
+   }
+  },
+  {
+   "scan_index": 24,
+   "name": "MEV_Balcony_House66.zfs (40725058 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    0.0407,
+    -3.7775,
+    0.8486
+   ],
+   "pos_site": [
+    -4.7293,
+    -40.7375,
+    0.1986
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -48.4904,
+     -46.3317,
+     -7.1524
+    ],
+    "max": [
+     6.5508,
+     5.2018,
+     6.8496
+    ]
+   }
+  },
+  {
+   "scan_index": 25,
+   "name": "MEV_Balcony_House49.zfs (28587766 points, 3722x10013)",
+   "point_count": 37254652,
+   "pos_centered": [
+    0.9371,
+    -9.7355,
+    2.5408
+   ],
+   "pos_site": [
+    -3.8329,
+    -46.6955,
+    1.8907
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 4.440892098500626e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -26.9329,
+     -35.3131,
+     -6.4602
+    ],
+    "max": [
+     7.0061,
+     7.8941,
+     6.5418
+    ]
+   }
+  },
+  {
+   "scan_index": 26,
+   "name": "MEV_Balcony_House52.zfs (6045843 points, 2133x5007)",
+   "point_count": 10627738,
+   "pos_centered": [
+    -3.6985,
+    -14.1453,
+    1.2989
+   ],
+   "pos_site": [
+    -8.4685,
+    -51.1053,
+    0.6489
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -23.3425,
+     -18.6798,
+     -3.2282
+    ],
+    "max": [
+     19.5626,
+     24.509,
+     7.5345
+    ]
+   }
+  },
+  {
+   "scan_index": 27,
+   "name": "MEV_Balcony_House57.zfs (38122321 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -3.3577,
+    -6.932,
+    -0.0305
+   ],
+   "pos_site": [
+    -8.1277,
+    -43.892,
+    -0.6805
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -29.4705,
+     -39.3868,
+     -4.0315
+    ],
+    "max": [
+     6.9853,
+     32.6069,
+     7.9705
+    ]
+   }
+  },
+  {
+   "scan_index": 28,
+   "name": "MEV_Balcony_House13.zfs (6579637 points, 1553x5007)",
+   "point_count": 7769312,
+   "pos_centered": [
+    10.7892,
+    10.5981,
+    0.1834
+   ],
+   "pos_site": [
+    6.0192,
+    -26.3619,
+    -0.4666
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 4.440892098500626e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -19.0967,
+     -9.3187,
+     -1.5844
+    ],
+    "max": [
+     23.655,
+     36.7386,
+     5.3926
+    ]
+   }
+  },
+  {
+   "scan_index": 29,
+   "name": "MEV_Balcony_House1.zfs (7552597 points, 1985x5007)",
+   "point_count": 9931904,
+   "pos_centered": [
+    3.2444,
+    34.9954,
+    0.2705
+   ],
+   "pos_site": [
+    -1.5256,
+    -1.9646,
+    -0.3795
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 7.373459115675656e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -60.3643,
+     -71.628,
+     -31.7305
+    ],
+    "max": [
+     13.0474,
+     59.6069,
+     20.2715
+    ]
+   }
+  },
+  {
+   "scan_index": 30,
+   "name": "MEV_Balcony_House68.zfs (6134305 points, 1965x5007)",
+   "point_count": 9831784,
+   "pos_centered": [
+    0.7461,
+    -5.6391,
+    1.7229
+   ],
+   "pos_site": [
+    -4.0239,
+    -42.5991,
+    1.0729
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -33.5845,
+     -35.8228,
+     -3.4725
+    ],
+    "max": [
+     9.5999,
+     14.8248,
+     7.171
+    ]
+   }
+  },
+  {
+   "scan_index": 31,
+   "name": "MEV_Balcony_House98.zfs (8249389 points, 2229x5007)",
+   "point_count": 9856814,
+   "pos_centered": [
+    -6.6561,
+    -15.873,
+    -1.0394
+   ],
+   "pos_site": [
+    -11.4261,
+    -52.833,
+    -1.6894
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -27.9041,
+     -23.0024,
+     -1.5157
+    ],
+    "max": [
+     15.0843,
+     25.7775,
+     8.2659
+    ]
+   }
+  },
+  {
+   "scan_index": 32,
+   "name": "MEV_Balcony_House76.zfs (37683619 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -1.3824,
+    -10.8731,
+    2.11
+   ],
+   "pos_site": [
+    -6.1524,
+    -47.8331,
+    1.46
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -65.7207,
+     -42.9606,
+     -14.891
+    ],
+    "max": [
+     20.0141,
+     42.6769,
+     7.111
+    ]
+   }
+  },
+  {
+   "scan_index": 33,
+   "name": "MEV_Balcony_House97.zfs (7648477 points, 2229x5007)",
+   "point_count": 9366226,
+   "pos_centered": [
+    -5.0615,
+    -14.5601,
+    -1.065
+   ],
+   "pos_site": [
+    -9.8315,
+    -51.5201,
+    -1.715
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 8.255558188479411e-19,
+   "declared_bounds_centered": {
+    "min": [
+     -28.9046,
+     -28.2349,
+     -1.5144
+    ],
+    "max": [
+     19.8032,
+     25.2463,
+     7.9527
+    ]
+   }
+  },
+  {
+   "scan_index": 34,
+   "name": "MEV_Balcony_House43.zfs (7620106 points, 2229x5007)",
+   "point_count": 9451328,
+   "pos_centered": [
+    0.6287,
+    3.229,
+    -3.7514
+   ],
+   "pos_site": [
+    -4.1413,
+    -33.731,
+    -4.4014
+   ],
+   "is_core": true,
+   "height_band": "below_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.632450697214514e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -9.0147,
+     -6.7825,
+     -4.107
+    ],
+    "max": [
+     12.3162,
+     14.4805,
+     5.7977
+    ]
+   }
+  },
+  {
+   "scan_index": 35,
+   "name": "MEV_Balcony_House42.zfs (42438884 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    3.2941,
+    3.5882,
+    -2.6613
+   ],
+   "pos_site": [
+    -1.4759,
+    -33.3718,
+    -3.3113
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -13.2642,
+     -7.7172,
+     -4.3292
+    ],
+    "max": [
+     8.8848,
+     15.2373,
+     8.3397
+    ]
+   }
+  },
+  {
+   "scan_index": 36,
+   "name": "MEV_Balcony_House11.zfs (7209651 points, 1652x5007)",
+   "point_count": 8264906,
+   "pos_centered": [
+    8.6307,
+    16.9315,
+    -0.1216
+   ],
+   "pos_site": [
+    3.8607,
+    -20.0285,
+    -0.7716
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.289749324199042e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -42.0008,
+     -62.3843,
+     -4.2354
+    ],
+    "max": [
+     22.5333,
+     37.7217,
+     9.8172
+    ]
+   }
+  },
+  {
+   "scan_index": 37,
+   "name": "MEV_Balcony_House15.zfs (6099712 points, 1367x5007)",
+   "point_count": 6838196,
+   "pos_centered": [
+    9.4871,
+    3.312,
+    0.5093
+   ],
+   "pos_site": [
+    4.7171,
+    -33.648,
+    -0.1407
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -9.1452,
+     -13.5418,
+     -2.3121
+    ],
+    "max": [
+     15.734,
+     23.3867,
+     5.6458
+    ]
+   }
+  },
+  {
+   "scan_index": 38,
+   "name": "MEV_Balcony_House56.zfs (38422185 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -2.5989,
+    -3.2311,
+    -0.0658
+   ],
+   "pos_site": [
+    -7.3689,
+    -40.1911,
+    -0.7158
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -47.1994,
+     -58.6536,
+     -10.0668
+    ],
+    "max": [
+     8.6233,
+     41.8672,
+     7.9432
+    ]
+   }
+  },
+  {
+   "scan_index": 39,
+   "name": "MEV_Balcony_House40.zfs (7824648 points, 2229x5007)",
+   "point_count": 9321172,
+   "pos_centered": [
+    1.8072,
+    11.2471,
+    -3.675
+   ],
+   "pos_site": [
+    -2.9628,
+    -25.7129,
+    -4.325
+   ],
+   "is_core": true,
+   "height_band": "below_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -5.4486,
+     0.5541,
+     -4.1362
+    ],
+    "max": [
+     12.7218,
+     20.2133,
+     8.5885
+    ]
+   }
+  },
+  {
+   "scan_index": 40,
+   "name": "MEV_Balcony_House53.zfs (8722620 points, 2229x5007)",
+   "point_count": 9366226,
+   "pos_centered": [
+    -3.3176,
+    -16.3952,
+    -0.8693
+   ],
+   "pos_site": [
+    -8.0876,
+    -53.3552,
+    -1.5193
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.346695083919588e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -12.4413,
+     -17.4581,
+     -1.3639
+    ],
+    "max": [
+     6.3068,
+     17.3723,
+     7.2657
+    ]
+   }
+  },
+  {
+   "scan_index": 41,
+   "name": "MEV_Balcony_House9.zfs (10340493 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    5.2993,
+    21.0398,
+    0.0156
+   ],
+   "pos_site": [
+    0.5293,
+    -15.9202,
+    -0.6344
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -16.3181,
+     -0.1183,
+     -2.4152
+    ],
+    "max": [
+     22.6369,
+     38.3254,
+     5.9954
+    ]
+   }
+  },
+  {
+   "scan_index": 42,
+   "name": "MEV_Balcony_House8.zfs (32498158 points, 4451x10013)",
+   "point_count": 44543388,
+   "pos_centered": [
+    7.19,
+    23.6392,
+    -0.0459
+   ],
+   "pos_site": [
+    2.42,
+    -13.3208,
+    -0.6959
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -13.8302,
+     -2.5531,
+     -1.8581
+    ],
+    "max": [
+     19.0412,
+     37.6994,
+     6.0335
+    ]
+   }
+  },
+  {
+   "scan_index": 43,
+   "name": "MEV_Balcony_House44.zfs (32433478 points, 4451x10013)",
+   "point_count": 37344760,
+   "pos_centered": [
+    8.3147,
+    6.3683,
+    -0.2236
+   ],
+   "pos_site": [
+    3.5447,
+    -30.5917,
+    -0.8736
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.539653124831854e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -6.6306,
+     -0.7268,
+     -0.5996
+    ],
+    "max": [
+     10.226,
+     15.9585,
+     5.3086
+    ]
+   }
+  },
+  {
+   "scan_index": 44,
+   "name": "MEV_Balcony_House100.zfs (8801741 points, 2229x5007)",
+   "point_count": 9251088,
+   "pos_centered": [
+    -7.9975,
+    -17.1107,
+    -1.1055
+   ],
+   "pos_site": [
+    -12.7675,
+    -54.0707,
+    -1.7555
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -25.5396,
+     -23.5639,
+     -1.5071
+    ],
+    "max": [
+     19.0969,
+     24.2113,
+     8.3191
+    ]
+   }
+  },
+  {
+   "scan_index": 45,
+   "name": "MEV_Balcony_House84.zfs (20392080 points, 4451x10013)",
+   "point_count": 43071624,
+   "pos_centered": [
+    -8.9456,
+    -18.406,
+    -0.4487
+   ],
+   "pos_site": [
+    -13.7156,
+    -55.366,
+    -1.0987
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.3508335895491335e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -31.3551,
+     -22.6059,
+     -1.9641
+    ],
+    "max": [
+     22.6273,
+     29.8493,
+     8.4178
+    ]
+   }
+  },
+  {
+   "scan_index": 46,
+   "name": "MEV_Balcony_House77.zfs (29545905 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -0.5584,
+    -12.7571,
+    2.1806
+   ],
+   "pos_site": [
+    -5.3284,
+    -49.7171,
+    1.5306
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -34.7186,
+     -18.1315,
+     -12.0704
+    ],
+    "max": [
+     25.1403,
+     45.9642,
+     5.8366
+    ]
+   }
+  },
+  {
+   "scan_index": 47,
+   "name": "MEV_Balcony_House70.zfs (20178615 points, 4205x10013)",
+   "point_count": 41149320,
+   "pos_centered": [
+    1.5936,
+    -5.5534,
+    2.7509
+   ],
+   "pos_site": [
+    -3.1764,
+    -42.5134,
+    2.1009
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -20.4425,
+     -18.5616,
+     -6.25
+    ],
+    "max": [
+     4.3575,
+     24.5069,
+     6.752
+    ]
+   }
+  },
+  {
+   "scan_index": 48,
+   "name": "MEV_Balcony_House78.zfs (38519190 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -0.5839,
+    -8.4136,
+    2.1083
+   ],
+   "pos_site": [
+    -5.3539,
+    -45.3736,
+    1.4583
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.9838962884847378e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -58.4704,
+     -60.4437,
+     -14.8927
+    ],
+    "max": [
+     24.4452,
+     39.3109,
+     7.1093
+    ]
+   }
+  },
+  {
+   "scan_index": 49,
+   "name": "MEV_Balcony_House34.zfs (9930264 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    4.0225,
+    18.8397,
+    -0.2073
+   ],
+   "pos_site": [
+    -0.7475,
+    -18.1203,
+    -0.8573
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -12.3436,
+     -4.1529,
+     -3.204
+    ],
+    "max": [
+     15.1425,
+     38.6667,
+     8.1343
+    ]
+   }
+  },
+  {
+   "scan_index": 50,
+   "name": "MEV_Balcony_House45.zfs (41461865 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    7.0836,
+    6.8855,
+    0.7964
+   ],
+   "pos_site": [
+    2.3136,
+    -30.0745,
+    0.1464
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 3.984773238746158e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -9.7955,
+     -5.8254,
+     -3.4546
+    ],
+    "max": [
+     11.9801,
+     15.105,
+     2.689
+    ]
+   }
+  },
+  {
+   "scan_index": 51,
+   "name": "MEV_Balcony_House16.zfs (7455646 points, 1749x5007)",
+   "point_count": 8750488,
+   "pos_centered": [
+    7.6321,
+    0.2628,
+    0.6874
+   ],
+   "pos_site": [
+    2.8621,
+    -36.6972,
+    0.0374
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -8.8166,
+     -13.0586,
+     -2.487
+    ],
+    "max": [
+     15.6272,
+     23.4348,
+     5.2683
+    ]
+   }
+  },
+  {
+   "scan_index": 52,
+   "name": "MEV_Balcony_House36.zfs (10531199 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    5.8725,
+    14.7505,
+    -0.2465
+   ],
+   "pos_site": [
+    1.1025,
+    -22.2095,
+    -0.8965
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -34.9976,
+     -52.3407,
+     -3.7874
+    ],
+    "max": [
+     10.2604,
+     24.0399,
+     8.7545
+    ]
+   }
+  },
+  {
+   "scan_index": 53,
+   "name": "MEV_Balcony_House3.zfs (6391806 points, 2050x5007)",
+   "point_count": 10107114,
+   "pos_centered": [
+    1.498,
+    30.4468,
+    0.2861
+   ],
+   "pos_site": [
+    -3.2719,
+    -6.5132,
+    -0.3639
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1353717504514255e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -88.2417,
+     -63.7512,
+     -33.7149
+    ],
+    "max": [
+     45.3338,
+     65.6803,
+     20.2871
+    ]
+   }
+  },
+  {
+   "scan_index": 54,
+   "name": "MEV_Balcony_House83.zfs (21158946 points, 4186x10013)",
+   "point_count": 41900220,
+   "pos_centered": [
+    -5.8872,
+    -15.841,
+    0.983
+   ],
+   "pos_site": [
+    -10.6572,
+    -52.801,
+    0.333
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.680792600234522e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -46.983,
+     -34.669,
+     -21.018
+    ],
+    "max": [
+     14.0826,
+     48.9463,
+     7.8104
+    ]
+   }
+  },
+  {
+   "scan_index": 55,
+   "name": "MEV_Balcony_House87.zfs (128910309 points, 8895x20023)",
+   "point_count": 178075668,
+   "pos_centered": [
+    -19.1246,
+    -23.7675,
+    -10.3204
+   ],
+   "pos_site": [
+    -23.8946,
+    -60.7275,
+    -10.9704
+   ],
+   "is_core": false,
+   "height_band": "below_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -66.9237,
+     -63.5722,
+     -34.3214
+    ],
+    "max": [
+     12.949,
+     52.5952,
+     11.6806
+    ]
+   }
+  },
+  {
+   "scan_index": 56,
+   "name": "MEV_Balcony_House61.zfs (37983926 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -6.3074,
+    -13.9075,
+    0.0316
+   ],
+   "pos_site": [
+    -11.0774,
+    -50.8675,
+    -0.6184
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 3.1695920260240896e-19,
+   "declared_bounds_centered": {
+    "min": [
+     -29.6569,
+     -40.1841,
+     -10.9694
+    ],
+    "max": [
+     11.4514,
+     38.4274,
+     13.4029
+    ]
+   }
+  },
+  {
+   "scan_index": 57,
+   "name": "MEV_Balcony_House63.zfs (38689842 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -8.4152,
+    -17.6924,
+    -0.072
+   ],
+   "pos_site": [
+    -13.1852,
+    -54.6524,
+    -0.722
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -37.704,
+     -23.2999,
+     -11.0008
+    ],
+    "max": [
+     20.7161,
+     46.7438,
+     12.0403
+    ]
+   }
+  },
+  {
+   "scan_index": 58,
+   "name": "MEV_Balcony_House35.zfs (10567364 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    4.5926,
+    16.6102,
+    -0.1445
+   ],
+   "pos_site": [
+    -0.1774,
+    -20.3498,
+    -0.7945
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -52.9862,
+     -61.5242,
+     -8.9958
+    ],
+    "max": [
+     17.9074,
+     26.2586,
+     15.8565
+    ]
+   }
+  },
+  {
+   "scan_index": 59,
+   "name": "MEV_Balcony_House20.zfs (41677665 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    5.4552,
+    1.2124,
+    0.8881
+   ],
+   "pos_site": [
+    0.6852,
+    -35.7476,
+    0.2381
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -31.2031,
+     -16.0063,
+     -4.3143
+    ],
+    "max": [
+     23.7892,
+     38.7821,
+     5.8849
+    ]
+   }
+  },
+  {
+   "scan_index": 60,
+   "name": "MEV_Balcony_House19.zfs (41403169 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    5.9521,
+    3.9007,
+    0.6324
+   ],
+   "pos_site": [
+    1.1821,
+    -33.0593,
+    -0.0176
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.0842701121951473e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -23.1744,
+     -25.3288,
+     -4.1149
+    ],
+    "max": [
+     22.3258,
+     38.8185,
+     6.6334
+    ]
+   }
+  },
+  {
+   "scan_index": 61,
+   "name": "MEV_Balcony_House71.zfs (36681181 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    1.1216,
+    -5.1112,
+    2.745
+   ],
+   "pos_site": [
+    -3.6484,
+    -42.0712,
+    2.095
+   ],
+   "is_core": true,
+   "height_band": "upper_wall",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.153465756449442e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -61.4342,
+     -49.8502,
+     -17.2561
+    ],
+    "max": [
+     14.3746,
+     38.6951,
+     6.746
+    ]
+   }
+  },
+  {
+   "scan_index": 62,
+   "name": "MEV_Balcony_House32.zfs (35791055 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    1.2275,
+    13.0157,
+    0.1384
+   ],
+   "pos_site": [
+    -3.5425,
+    -23.9443,
+    -0.5116
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -57.5146,
+     -67.0421,
+     -31.8626
+    ],
+    "max": [
+     21.6522,
+     47.3555,
+     16.7576
+    ]
+   }
+  },
+  {
+   "scan_index": 63,
+   "name": "MEV_Balcony_House39.zfs (10687727 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    2.3495,
+    9.724,
+    -2.5222
+   ],
+   "pos_site": [
+    -2.4205,
+    -27.236,
+    -3.1722
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -9.7896,
+     -0.2364,
+     -4.1925
+    ],
+    "max": [
+     12.9725,
+     24.9898,
+     8.2829
+    ]
+   }
+  },
+  {
+   "scan_index": 64,
+   "name": "MEV_Balcony_House38.zfs (10688966 points, 2229x5007)",
+   "point_count": 11153368,
+   "pos_centered": [
+    3.0496,
+    12.0209,
+    -2.5782
+   ],
+   "pos_site": [
+    -1.7204,
+    -24.9391,
+    -3.2282
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -20.3465,
+     -11.7531,
+     -4.1931
+    ],
+    "max": [
+     14.9021,
+     22.0934,
+     8.8266
+    ]
+   }
+  },
+  {
+   "scan_index": 65,
+   "name": "MEV_Balcony_House37.zfs (42017134 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    4.1243,
+    10.6909,
+    -2.5726
+   ],
+   "pos_site": [
+    -0.6457,
+    -26.2691,
+    -3.2226
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 3.633944605203074e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -15.7779,
+     -6.4255,
+     -4.1912
+    ],
+    "max": [
+     12.9439,
+     24.759,
+     8.4284
+    ]
+   }
+  },
+  {
+   "scan_index": 66,
+   "name": "MEV_Balcony_House6.zfs (36747970 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    4.9823,
+    25.2537,
+    0.1074
+   ],
+   "pos_site": [
+    0.2123,
+    -11.7063,
+    -0.5426
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.940153408686971e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -50.8451,
+     -63.4078,
+     -14.8936
+    ],
+    "max": [
+     17.5835,
+     42.6375,
+     20.1084
+    ]
+   }
+  },
+  {
+   "scan_index": 67,
+   "name": "MEV_Balcony_House12.zfs (33530769 points, 4100x10013)",
+   "point_count": 41039188,
+   "pos_centered": [
+    9.9033,
+    13.9751,
+    0.0003
+   ],
+   "pos_site": [
+    5.1333,
+    -22.9849,
+    -0.6497
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 8.21485507569446e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -62.4141,
+     -46.1567,
+     -2.3388
+    ],
+    "max": [
+     24.7825,
+     37.997,
+     9.457
+    ]
+   }
+  },
+  {
+   "scan_index": 68,
+   "name": "MEV_Balcony_House23.zfs (42032406 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -1.4513,
+    -1.0175,
+    0.2639
+   ],
+   "pos_site": [
+    -6.2213,
+    -37.9775,
+    -0.3861
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.3054119691315407e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -70.2864,
+     -42.6284,
+     -18.237
+    ],
+    "max": [
+     20.8777,
+     47.941,
+     8.2488
+    ]
+   }
+  },
+  {
+   "scan_index": 69,
+   "name": "MEV_Balcony_House21.zfs (42030494 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    4.4674,
+    -1.23,
+    1.1735
+   ],
+   "pos_site": [
+    -0.3026,
+    -38.19,
+    0.5235
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -30.5589,
+     -8.4944,
+     -11.3275
+    ],
+    "max": [
+     22.4963,
+     46.251,
+     6.0545
+    ]
+   }
+  },
+  {
+   "scan_index": 70,
+   "name": "MEV_Balcony_House24.zfs (38206542 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -0.9355,
+    1.0204,
+    0.1273
+   ],
+   "pos_site": [
+    -5.7055,
+    -35.9396,
+    -0.5227
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 4.440892098500626e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -52.0683,
+     -35.7827,
+     -28.8737
+    ],
+    "max": [
+     22.8677,
+     52.4385,
+     9.1284
+    ]
+   }
+  },
+  {
+   "scan_index": 71,
+   "name": "MEV_Balcony_House22.zfs (39451579 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    1.2334,
+    -1.9982,
+    0.9184
+   ],
+   "pos_site": [
+    -3.5366,
+    -38.9582,
+    0.2684
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -27.5765,
+     -10.2659,
+     -20.8327
+    ],
+    "max": [
+     16.56,
+     46.2973,
+     9.0094
+    ]
+   }
+  },
+  {
+   "scan_index": 72,
+   "name": "MEV_Balcony_House89.zfs (100773485 points, 8895x16829)",
+   "point_count": 149668232,
+   "pos_centered": [
+    -4.4886,
+    6.3806,
+    -8.306
+   ],
+   "pos_site": [
+    -9.2586,
+    -30.5794,
+    -8.956
+   ],
+   "is_core": true,
+   "height_band": "below_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 9.403739281409383e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -70.9801,
+     -59.8501,
+     -34.307
+    ],
+    "max": [
+     13.6612,
+     43.4381,
+     15.695
+    ]
+   }
+  },
+  {
+   "scan_index": 73,
+   "name": "MEV_Balcony_House27.zfs (39472959 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    3.7766,
+    7.7981,
+    0.4602
+   ],
+   "pos_site": [
+    -0.9934,
+    -29.1619,
+    -0.1898
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 3.3306690738754696e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -71.1238,
+     -52.151,
+     -23.5408
+    ],
+    "max": [
+     25.2987,
+     39.4547,
+     7.4612
+    ]
+   }
+  },
+  {
+   "scan_index": 74,
+   "name": "MEV_Balcony_House26.zfs (39694376 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    3.3867,
+    5.6632,
+    0.4015
+   ],
+   "pos_site": [
+    -1.3833,
+    -31.2968,
+    -0.2485
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 4.056269773754672e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -44.6316,
+     -45.2069,
+     -14.5995
+    ],
+    "max": [
+     15.2131,
+     38.8998,
+     7.4025
+    ]
+   }
+  },
+  {
+   "scan_index": 75,
+   "name": "MEV_Balcony_House29.zfs (40312928 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    5.7733,
+    12.0576,
+    0.2481
+   ],
+   "pos_site": [
+    1.0033,
+    -24.9024,
+    -0.4019
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -67.5919,
+     -54.7558,
+     -10.7529
+    ],
+    "max": [
+     29.0232,
+     28.2044,
+     9.4838
+    ]
+   }
+  },
+  {
+   "scan_index": 76,
+   "name": "MEV_Balcony_House28.zfs (40658813 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    6.1931,
+    9.9281,
+    0.2079
+   ],
+   "pos_site": [
+    1.4231,
+    -27.0319,
+    -0.4421
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 3.798273933526934e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -35.8351,
+     -53.3859,
+     -4.1918
+    ],
+    "max": [
+     15.1425,
+     31.5593,
+     9.2089
+    ]
+   }
+  },
+  {
+   "scan_index": 77,
+   "name": "MEV_Balcony_House31.zfs (38631402 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    3.4188,
+    14.297,
+    0.1791
+   ],
+   "pos_site": [
+    -1.3512,
+    -22.663,
+    -0.4709
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.139334693251214e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -73.8374,
+     -59.3032,
+     -19.8219
+    ],
+    "max": [
+     29.495,
+     43.1473,
+     16.0944
+    ]
+   }
+  },
+  {
+   "scan_index": 78,
+   "name": "MEV_Balcony_House7.zfs (34387829 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    1.6692,
+    20.7606,
+    0.1608
+   ],
+   "pos_site": [
+    -3.1008,
+    -16.1994,
+    -0.4892
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.220446049250313e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -72.5866,
+     -61.8989,
+     -33.8402
+    ],
+    "max": [
+     26.9949,
+     47.7295,
+     10.1618
+    ]
+   }
+  },
+  {
+   "scan_index": 79,
+   "name": "MEV_Balcony_House25.zfs (35757259 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    -0.0946,
+    4.4604,
+    0.1428
+   ],
+   "pos_site": [
+    -4.8646,
+    -32.4996,
+    -0.5072
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 2.4429982776981637e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -81.6219,
+     -55.4407,
+     -32.8582
+    ],
+    "max": [
+     31.4878,
+     51.1253,
+     9.1438
+    ]
+   }
+  },
+  {
+   "scan_index": 80,
+   "name": "MEV_Balcony_House30.zfs (36879357 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    1.2744,
+    7.6567,
+    0.1127
+   ],
+   "pos_site": [
+    -3.4956,
+    -29.3033,
+    -0.5373
+   ],
+   "is_core": true,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 6.661338147750939e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -63.9212,
+     -51.8373,
+     -32.8883
+    ],
+    "max": [
+     15.7035,
+     44.2843,
+     9.1137
+    ]
+   }
+  },
+  {
+   "scan_index": 81,
+   "name": "MEV_Balcony_House2.zfs (26687640 points, 3886x10013)",
+   "point_count": 38426056,
+   "pos_centered": [
+    2.112,
+    33.1164,
+    0.2132
+   ],
+   "pos_site": [
+    -2.658,
+    -3.8436,
+    -0.4368
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.9790044677046553e-17,
+   "declared_bounds_centered": {
+    "min": [
+     -84.7523,
+     -74.4347,
+     -33.7878
+    ],
+    "max": [
+     47.746,
+     61.3702,
+     22.2142
+    ]
+   }
+  },
+  {
+   "scan_index": 82,
+   "name": "MEV_Balcony_House4.zfs (26123223 points, 4256x10013)",
+   "point_count": 42591048,
+   "pos_centered": [
+    0.7472,
+    27.5333,
+    0.5917
+   ],
+   "pos_site": [
+    -4.0228,
+    -9.4267,
+    -0.0583
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 9.791479096254754e-18,
+   "declared_bounds_centered": {
+    "min": [
+     -67.1546,
+     -73.6928,
+     -33.4093
+    ],
+    "max": [
+     20.9732,
+     60.5025,
+     22.5927
+    ]
+   }
+  },
+  {
+   "scan_index": 83,
+   "name": "MEV_Balcony_House5.zfs (28659831 points, 4451x10013)",
+   "point_count": 44553400,
+   "pos_centered": [
+    0.6332,
+    24.1643,
+    0.3548
+   ],
+   "pos_site": [
+    -4.1368,
+    -12.7957,
+    -0.2952
+   ],
+   "is_core": false,
+   "height_band": "alcove_floor",
+   "has_non_identity_pose": true,
+   "rotation_orthonormal_error": 1.1102230246251565e-16,
+   "declared_bounds_centered": {
+    "min": [
+     -83.3942,
+     -63.5728,
+     -33.6462
+    ],
+    "max": [
+     41.1853,
+     54.5202,
+     19.3558
+    ]
+   }
+  }
+ ],
+ "station_summary": {
+  "n_stations": 84,
+  "n_core_stations": 67,
+  "station_z_m": {
+   "min": -10.3204,
+   "max": 2.7509,
+   "median": 0.1956,
+   "p05": -2.6488,
+   "p95": 2.2171
+  },
+  "height_band_counts": {
+   "alcove_floor": 67,
+   "upper_wall": 13,
+   "below_floor": 4
+  },
+  "core_station_indices": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   50,
+   51,
+   52,
+   54,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   79,
+   80
+  ],
+  "total_points": 2653419990,
+  "note": "Z+F 5010C station heights split into three groups: the balcony / alcove floor band (67 stations, z -3..+1.5 m), 13 stations in the upper wall band (z > 1.5 m) and 4 below the floor deck (z < -3 m, set out on the talus / lower ledge). `is_core` flags the stations inside the child core volume."
+ },
+ "station_inspection": {
+  "station_1": {
+   "scan_index": 1,
+   "name": "MEV_Balcony_House86.zfs (7651884 points, 2229x5007)",
+   "description": "ScanWorld: MEV_Balcony_House86.zfs",
+   "point_count": 9726658,
+   "sampled_points_in_cache": 5759,
+   "pos_centered": [
+    -6.2758,
+    -16.9289,
+    0.5334
+   ],
+   "height_band": "alcove_floor",
+   "is_core": true,
+   "pose": {
+    "translation_site": [
+     -11.045831,
+     -53.888868,
+     -0.116626
+    ],
+    "rotation_quaternion_wxyz": [
+     0.294587596,
+     0.0,
+     0.0,
+     -0.955624481
+    ],
+    "rotation_matrix_site": [
+     [
+      -0.826436297,
+      0.563030236,
+      0.0
+     ],
+     [
+      -0.563030236,
+      -0.826436297,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rotation_orthonormal_error": 2.220446049250313e-16
+   },
+   "declared_bounds_centered": {
+    "min": [
+     -12.4105,
+     -19.0752,
+     0.1479
+    ],
+    "max": [
+     4.7241,
+     -2.4051,
+     4.5762
+    ]
+   },
+   "declared_bounds_span_m": [
+    17.1346,
+    16.6701,
+    4.4282
+   ],
+   "row_column_index_bounds": {
+    "rows": [
+     0.0,
+     1942.0
+    ],
+    "columns": [
+     0.0,
+     5005.0
+    ]
+   },
+   "sample_cloud": {
+    "bbox_centered": [
+     -7.2227,
+     -1.4727,
+     -18.1645,
+     -2.8319,
+     0.165,
+     4.4876
+    ],
+    "centroid_centered": [
+     -6.1139,
+     -16.9842,
+     1.0002
+    ],
+    "z_percentiles": {
+     "1": 0.186,
+     "50": 1.078,
+     "99": 1.921
+    },
+    "mean_intensity": 0.4792
+   },
+   "pairwise_residual_with": {
+    "partner": 13,
+    "median_point_to_plane_mm": 15.0536,
+    "mean_point_to_plane_mm": 19.7307,
+    "p90_point_to_plane_mm": 43.8788,
+    "median_nn_euclidean_mm": 30.6076,
+    "overlap_points": 5743,
+    "planarity_frac": 0.9977,
+    "station_separation_m": 0.979,
+    "interpretation": "Highest median residual of all 12 registration pairs (15.05 mm, 4.8x the 3.13 mm global median) but with planarity_frac 0.998 - the overlap surface is a very clean plane, so this is a systematic scan-to-scan offset along the plane normal, not noise. Station 13 is the 37.6 M-point 4451x10013 sweep; both stations stand ~18.1 m from the centred origin on the approach ledge, so the residual reads as a small registration offset on a long baseline rather than a local surface defect. Keep the 1-13 overlap as a 15 mm error band; do not let it set the TSDF voxel size (0.04 m core / 0.02 m hero sit at 2.7x / 1.3x of it)."
+   }
+  },
+  "station_13": {
+   "scan_index": 13,
+   "name": "MEV_Balcony_House85.zfs (32258242 points, 4451x10013)",
+   "description": "ScanWorld: MEV_Balcony_House85.zfs",
+   "point_count": 37645120,
+   "sampled_points_in_cache": 24321,
+   "pos_centered": [
+    -5.3107,
+    -16.7653,
+    0.5345
+   ],
+   "height_band": "alcove_floor",
+   "is_core": true,
+   "pose": {
+    "translation_site": [
+     -10.080694,
+     -53.725332,
+     -0.115513
+    ],
+    "rotation_quaternion_wxyz": [
+     0.921492588,
+     0.0,
+     0.0,
+     -0.388395945
+    ],
+    "rotation_matrix_site": [
+     [
+      0.698297181,
+      0.715807968,
+      0.0
+     ],
+     [
+      -0.715807968,
+      0.698297181,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "rotation_orthonormal_error": 2.4104018996146004e-17
+   },
+   "declared_bounds_centered": {
+    "min": [
+     -12.3164,
+     -19.2879,
+     0.17
+    ],
+    "max": [
+     -2.1115,
+     -9.0003,
+     5.5463
+    ]
+   },
+   "declared_bounds_span_m": [
+    10.2049,
+    10.2876,
+    5.3764
+   ],
+   "row_column_index_bounds": {
+    "rows": [
+     0.0,
+     3759.0
+    ],
+    "columns": [
+     0.0,
+     10011.0
+    ]
+   },
+   "sample_cloud": {
+    "bbox_centered": [
+     -9.834,
+     -3.8068,
+     -18.3257,
+     -9.9222,
+     0.1792,
+     5.2327
+    ],
+    "centroid_centered": [
+     -5.346,
+     -16.768,
+     0.9676
+    ],
+    "z_percentiles": {
+     "1": 0.19,
+     "50": 0.961,
+     "99": 1.968
+    },
+    "mean_intensity": 0.4791
+   },
+   "pairwise_residual_with": {
+    "partner": 1,
+    "median_point_to_plane_mm": 15.0536,
+    "mean_point_to_plane_mm": 19.7307,
+    "p90_point_to_plane_mm": 43.8788,
+    "median_nn_euclidean_mm": 30.6076,
+    "overlap_points": 5743,
+    "planarity_frac": 0.9977,
+    "station_separation_m": 0.979
+   }
+  },
+  "pair_station_1_station_13": {
+   "overlap_points": 5743,
+   "median_point_to_plane_mm": 15.0536,
+   "mean_point_to_plane_mm": 19.7307,
+   "p90_point_to_plane_mm": 43.8788,
+   "median_nn_euclidean_mm": 30.6076,
+   "planarity_frac": 0.9977,
+   "station_a": 1,
+   "station_b": 13,
+   "station_separation_m": 0.979,
+   "context": "preflight.registration: max residual of the 12 overlap pairs"
+  },
+  "registration_context": {
+   "n_pairs": 12,
+   "median_mm": 3.1251,
+   "mean_mm": 4.4681,
+   "p90_mm": 5.9882,
+   "max_mm": 15.0536,
+   "outlier_station_b_indices_over_15mm": [
+    13
+   ],
+   "registration_locked": true
+  }
+ },
+ "distribution": {
+  "percentiles": {
+   "x": {
+    "0.1": -26.0794,
+    "0.5": -22.4926,
+    "1": -20.9284,
+    "5": -15.0752,
+    "25": -3.014,
+    "50": 1.4999,
+    "75": 4.4442,
+    "95": 8.1389,
+    "99": 10.5445,
+    "99.5": 11.2878,
+    "99.9": 12.2704
+   },
+   "y": {
+    "0.1": -33.5916,
+    "0.5": -28.2568,
+    "1": -26.998,
+    "5": -23.5474,
+    "25": -9.6208,
+    "50": -0.9219,
+    "75": 9.0906,
+    "95": 24.9532,
+    "99": 34.4221,
+    "99.5": 36.5137,
+    "99.9": 37.5706
+   },
+   "z": {
+    "0.1": -14.8016,
+    "0.5": -13.6004,
+    "1": -12.1031,
+    "5": -9.1641,
+    "25": -1.2401,
+    "50": 0.4579,
+    "75": 2.4743,
+    "95": 4.3825,
+    "99": 5.1798,
+    "99.5": 5.5262,
+    "99.9": 7.6527
+   }
+  },
+  "mean": [
+   -0.0009,
+   0.0504,
+   0.0012
+  ],
+  "centroid": [
+   -0.0009,
+   0.0504,
+   0.0012
+  ],
+  "bbox_centered_zup_m": [
+   -46.0643,
+   13.6441,
+   -52.6005,
+   45.7744,
+   -16.8876,
+   10.0361
+  ],
+  "span_m": [
+   59.7084,
+   98.3749,
+   26.9237
+  ],
+  "hist_x_0p5m": {
+   "axis": "x",
+   "bin_m": 0.5,
+   "bin_edges": [
+    -46.5,
+    -46.0,
+    -45.5,
+    -45.0,
+    -44.5,
+    -44.0,
+    -43.5,
+    -43.0,
+    -42.5,
+    -42.0,
+    -41.5,
+    -41.0,
+    -40.5,
+    -40.0,
+    -39.5,
+    -39.0,
+    -38.5,
+    -38.0,
+    -37.5,
+    -37.0,
+    -36.5,
+    -36.0,
+    -35.5,
+    -35.0,
+    -34.5,
+    -34.0,
+    -33.5,
+    -33.0,
+    -32.5,
+    -32.0,
+    -31.5,
+    -31.0,
+    -30.5,
+    -30.0,
+    -29.5,
+    -29.0,
+    -28.5,
+    -28.0,
+    -27.5,
+    -27.0,
+    -26.5,
+    -26.0,
+    -25.5,
+    -25.0,
+    -24.5,
+    -24.0,
+    -23.5,
+    -23.0,
+    -22.5,
+    -22.0,
+    -21.5,
+    -21.0,
+    -20.5,
+    -20.0,
+    -19.5,
+    -19.0,
+    -18.5,
+    -18.0,
+    -17.5,
+    -17.0,
+    -16.5,
+    -16.0,
+    -15.5,
+    -15.0,
+    -14.5,
+    -14.0,
+    -13.5,
+    -13.0,
+    -12.5,
+    -12.0,
+    -11.5,
+    -11.0,
+    -10.5,
+    -10.0,
+    -9.5,
+    -9.0,
+    -8.5,
+    -8.0,
+    -7.5,
+    -7.0,
+    -6.5,
+    -6.0,
+    -5.5,
+    -5.0,
+    -4.5,
+    -4.0,
+    -3.5,
+    -3.0,
+    -2.5,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0
+   ],
+   "counts": [
+    1,
+    2,
+    3,
+    2,
+    1,
+    5,
+    2,
+    11,
+    14,
+    17,
+    17,
+    16,
+    13,
+    4,
+    8,
+    8,
+    12,
+    11,
+    16,
+    15,
+    29,
+    30,
+    19,
+    8,
+    29,
+    39,
+    27,
+    29,
+    31,
+    51,
+    30,
+    27,
+    38,
+    55,
+    108,
+    124,
+    115,
+    124,
+    150,
+    175,
+    183,
+    227,
+    274,
+    376,
+    712,
+    993,
+    1314,
+    2260,
+    2239,
+    2540,
+    2685,
+    2974,
+    3518,
+    5806,
+    6939,
+    8139,
+    8315,
+    6601,
+    5410,
+    4759,
+    4002,
+    3697,
+    3054,
+    3765,
+    3373,
+    3639,
+    4832,
+    5061,
+    5409,
+    3519,
+    3129,
+    3739,
+    4640,
+    5037,
+    9729,
+    13979,
+    14375,
+    17281,
+    18813,
+    22333,
+    23058,
+    23350,
+    26155,
+    24113,
+    19882,
+    22582,
+    30565,
+    41568,
+    29486,
+    29837,
+    32845,
+    37598,
+    44916,
+    50749,
+    57915,
+    63791,
+    67273,
+    60446,
+    64971,
+    69445,
+    70403,
+    63496,
+    50566,
+    54593,
+    47117,
+    51901,
+    41386,
+    29576,
+    24791,
+    19615,
+    20199,
+    9840,
+    9220,
+    8374,
+    5792,
+    4892,
+    3335,
+    1215,
+    789,
+    231,
+    2
+   ],
+   "max_bin_count": 70403,
+   "mode_m": 3.5
+  },
+  "hist_y_0p5m": {
+   "axis": "y",
+   "bin_m": 0.5,
+   "bin_edges": [
+    -53.0,
+    -52.5,
+    -52.0,
+    -51.5,
+    -51.0,
+    -50.5,
+    -50.0,
+    -49.5,
+    -49.0,
+    -48.5,
+    -48.0,
+    -47.5,
+    -47.0,
+    -46.5,
+    -46.0,
+    -45.5,
+    -45.0,
+    -44.5,
+    -44.0,
+    -43.5,
+    -43.0,
+    -42.5,
+    -42.0,
+    -41.5,
+    -41.0,
+    -40.5,
+    -40.0,
+    -39.5,
+    -39.0,
+    -38.5,
+    -38.0,
+    -37.5,
+    -37.0,
+    -36.5,
+    -36.0,
+    -35.5,
+    -35.0,
+    -34.5,
+    -34.0,
+    -33.5,
+    -33.0,
+    -32.5,
+    -32.0,
+    -31.5,
+    -31.0,
+    -30.5,
+    -30.0,
+    -29.5,
+    -29.0,
+    -28.5,
+    -28.0,
+    -27.5,
+    -27.0,
+    -26.5,
+    -26.0,
+    -25.5,
+    -25.0,
+    -24.5,
+    -24.0,
+    -23.5,
+    -23.0,
+    -22.5,
+    -22.0,
+    -21.5,
+    -21.0,
+    -20.5,
+    -20.0,
+    -19.5,
+    -19.0,
+    -18.5,
+    -18.0,
+    -17.5,
+    -17.0,
+    -16.5,
+    -16.0,
+    -15.5,
+    -15.0,
+    -14.5,
+    -14.0,
+    -13.5,
+    -13.0,
+    -12.5,
+    -12.0,
+    -11.5,
+    -11.0,
+    -10.5,
+    -10.0,
+    -9.5,
+    -9.0,
+    -8.5,
+    -8.0,
+    -7.5,
+    -7.0,
+    -6.5,
+    -6.0,
+    -5.5,
+    -5.0,
+    -4.5,
+    -4.0,
+    -3.5,
+    -3.0,
+    -2.5,
+    -2.0,
+    -1.5,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5,
+    10.0,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.5,
+    15.0,
+    15.5,
+    16.0,
+    16.5,
+    17.0,
+    17.5,
+    18.0,
+    18.5,
+    19.0,
+    19.5,
+    20.0,
+    20.5,
+    21.0,
+    21.5,
+    22.0,
+    22.5,
+    23.0,
+    23.5,
+    24.0,
+    24.5,
+    25.0,
+    25.5,
+    26.0,
+    26.5,
+    27.0,
+    27.5,
+    28.0,
+    28.5,
+    29.0,
+    29.5,
+    30.0,
+    30.5,
+    31.0,
+    31.5,
+    32.0,
+    32.5,
+    33.0,
+    33.5,
+    34.0,
+    34.5,
+    35.0,
+    35.5,
+    36.0,
+    36.5,
+    37.0,
+    37.5,
+    38.0,
+    38.5,
+    39.0,
+    39.5,
+    40.0,
+    40.5,
+    41.0,
+    41.5,
+    42.0,
+    42.5,
+    43.0,
+    43.5,
+    44.0,
+    44.5,
+    45.0,
+    45.5,
+    46.0
+   ],
+   "counts": [
+    1,
+    4,
+    6,
+    5,
+    7,
+    10,
+    24,
+    26,
+    17,
+    9,
+    10,
+    7,
+    5,
+    7,
+    9,
+    12,
+    7,
+    5,
+    15,
+    11,
+    11,
+    32,
+    28,
+    19,
+    24,
+    49,
+    24,
+    21,
+    53,
+    54,
+    58,
+    104,
+    106,
+    113,
+    99,
+    114,
+    130,
+    178,
+    175,
+    196,
+    226,
+    258,
+    298,
+    327,
+    452,
+    641,
+    671,
+    906,
+    1412,
+    1821,
+    2721,
+    4056,
+    5797,
+    8739,
+    12482,
+    9624,
+    8935,
+    9006,
+    8593,
+    8792,
+    7782,
+    5987,
+    4096,
+    3598,
+    4132,
+    4469,
+    7724,
+    8676,
+    12910,
+    17668,
+    19828,
+    21725,
+    21196,
+    20674,
+    15677,
+    9811,
+    10498,
+    10647,
+    11149,
+    13308,
+    11470,
+    10075,
+    8498,
+    8927,
+    9889,
+    12087,
+    12931,
+    14892,
+    15302,
+    15386,
+    17058,
+    18252,
+    17420,
+    19138,
+    20982,
+    23328,
+    23086,
+    28024,
+    22869,
+    29426,
+    31938,
+    36673,
+    31676,
+    18576,
+    16668,
+    17909,
+    16191,
+    16159,
+    13734,
+    12747,
+    12626,
+    13885,
+    15765,
+    16585,
+    16624,
+    19015,
+    27192,
+    27193,
+    29506,
+    31352,
+    24918,
+    20862,
+    23105,
+    17102,
+    15872,
+    15902,
+    15590,
+    16189,
+    15592,
+    15418,
+    16276,
+    15200,
+    12348,
+    17340,
+    15238,
+    12388,
+    10145,
+    6687,
+    4761,
+    6006,
+    6069,
+    6016,
+    4398,
+    4368,
+    5197,
+    6546,
+    6317,
+    6298,
+    6059,
+    5362,
+    4954,
+    6022,
+    8504,
+    9687,
+    9680,
+    9351,
+    9565,
+    7764,
+    5272,
+    4401,
+    3959,
+    3377,
+    2897,
+    1940,
+    1508,
+    1427,
+    1623,
+    1259,
+    1231,
+    1933,
+    3015,
+    3377,
+    2877,
+    2482,
+    1817,
+    1631,
+    1365,
+    1164,
+    3132,
+    4215,
+    2055,
+    914,
+    300,
+    184,
+    150,
+    83,
+    17,
+    28,
+    38,
+    13,
+    23,
+    6,
+    1,
+    2,
+    0,
+    0,
+    0,
+    1
+   ],
+   "max_bin_count": 36673,
+   "mode_m": -2.5
+  },
+  "hist_z_0p25m": {
+   "axis": "z",
+   "bin_m": 0.25,
+   "bin_edges": [
+    -17.0,
+    -16.75,
+    -16.5,
+    -16.25,
+    -16.0,
+    -15.75,
+    -15.5,
+    -15.25,
+    -15.0,
+    -14.75,
+    -14.5,
+    -14.25,
+    -14.0,
+    -13.75,
+    -13.5,
+    -13.25,
+    -13.0,
+    -12.75,
+    -12.5,
+    -12.25,
+    -12.0,
+    -11.75,
+    -11.5,
+    -11.25,
+    -11.0,
+    -10.75,
+    -10.5,
+    -10.25,
+    -10.0,
+    -9.75,
+    -9.5,
+    -9.25,
+    -9.0,
+    -8.75,
+    -8.5,
+    -8.25,
+    -8.0,
+    -7.75,
+    -7.5,
+    -7.25,
+    -7.0,
+    -6.75,
+    -6.5,
+    -6.25,
+    -6.0,
+    -5.75,
+    -5.5,
+    -5.25,
+    -5.0,
+    -4.75,
+    -4.5,
+    -4.25,
+    -4.0,
+    -3.75,
+    -3.5,
+    -3.25,
+    -3.0,
+    -2.75,
+    -2.5,
+    -2.25,
+    -2.0,
+    -1.75,
+    -1.5,
+    -1.25,
+    -1.0,
+    -0.75,
+    -0.5,
+    -0.25,
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25,
+    6.5,
+    6.75,
+    7.0,
+    7.25,
+    7.5,
+    7.75,
+    8.0,
+    8.25,
+    8.5,
+    8.75,
+    9.0,
+    9.25,
+    9.5,
+    9.75,
+    10.0,
+    10.25
+   ],
+   "counts": [
+    10,
+    42,
+    80,
+    134,
+    148,
+    181,
+    268,
+    357,
+    460,
+    941,
+    1291,
+    1504,
+    1544,
+    1321,
+    867,
+    868,
+    755,
+    889,
+    1364,
+    16898,
+    1753,
+    2512,
+    3186,
+    2749,
+    3496,
+    4274,
+    5063,
+    7344,
+    7062,
+    4628,
+    4519,
+    4283,
+    4829,
+    5817,
+    5774,
+    5322,
+    4383,
+    3648,
+    3050,
+    2467,
+    1815,
+    1624,
+    1610,
+    1515,
+    1318,
+    1028,
+    852,
+    817,
+    746,
+    871,
+    1067,
+    12790,
+    25272,
+    9785,
+    7787,
+    8252,
+    12969,
+    9034,
+    10085,
+    10481,
+    11521,
+    16840,
+    116777,
+    91505,
+    52354,
+    55078,
+    45491,
+    39678,
+    64478,
+    59487,
+    60900,
+    51639,
+    51960,
+    50374,
+    54761,
+    44686,
+    36110,
+    32975,
+    33567,
+    37057,
+    45582,
+    37385,
+    33987,
+    40750,
+    46852,
+    54289,
+    21232,
+    13974,
+    8455,
+    5078,
+    3745,
+    912,
+    315,
+    183,
+    424,
+    410,
+    367,
+    284,
+    268,
+    406,
+    313,
+    191,
+    136,
+    143,
+    141,
+    70,
+    30,
+    4,
+    1
+   ],
+   "max_bin_count": 116777,
+   "mode_m": -1.5
+  },
+  "intensity": {
+   "min": 0.0013,
+   "p05": 0.1469,
+   "median": 0.4313,
+   "p95": 0.6283,
+   "max": 0.9999,
+   "stretch_used_for_display": "P05..P95"
+  }
+ },
+ "vertical_bands": {
+  "cliff_overhang_roof": {
+   "label": "cliff_overhang_roof",
+   "n_points": 57082,
+   "fraction": 0.036615,
+   "bbox_centered_zup_m": [
+    -42.093,
+    10.467,
+    -52.228,
+    43.382,
+    4.5,
+    10.036
+   ],
+   "centroid_centered_m": [
+    -2.455,
+    1.576,
+    5.087
+   ],
+   "z_percentiles": {
+    "1": 4.506,
+    "50": 4.856,
+    "99": 8.43
+   },
+   "mean_intensity": 0.3953,
+   "mean_xy_density_pts_m2": 11.359
+  },
+  "alcove_floor_roomblock": {
+   "label": "alcove_floor_roomblock",
+   "n_points": 1373605,
+   "fraction": 0.881101,
+   "bbox_centered_zup_m": [
+    -41.847,
+    13.644,
+    -51.075,
+    45.774,
+    -4.5,
+    4.5
+   ],
+   "centroid_centered_m": [
+    1.266,
+    1.104,
+    0.712
+   ],
+   "z_percentiles": {
+    "1": -4.001,
+    "50": 0.603,
+    "99": 4.415
+   },
+   "mean_intensity": 0.4297,
+   "mean_xy_density_pts_m2": 255.589
+  },
+  "canyon_talus_dropoff": {
+   "label": "canyon_talus_dropoff",
+   "n_points": 128277,
+   "fraction": 0.082283,
+   "bbox_centered_zup_m": [
+    -46.064,
+    1.101,
+    -52.601,
+    36.303,
+    -16.888,
+    -4.501
+   ],
+   "centroid_centered_m": [
+    -12.473,
+    -11.91,
+    -9.874
+   ],
+   "z_percentiles": {
+    "1": -14.967,
+    "50": -9.875,
+    "99": -4.869
+   },
+   "mean_intensity": 0.325,
+   "mean_xy_density_pts_m2": 30.592
+  },
+  "thresholds_m": {
+   "roof_z_ge": 4.5,
+   "talus_z_lt": -4.5,
+   "alcove_deck_z_m": -1.375,
+   "alcove_deck_derivation": "strongest 0.25 m Z histogram bin in [-4, 0) m = the balcony / alcove floor deck plane",
+   "derivation": "0.25 m Z histogram: main roomblock mode -1.5..+4.5 m, a distinct ceiling plane at +4.5..+5.5 m (local minimum at +5.5/+6.0), and a separate talus population below -4.5 m (local minimum at -5.0/-5.5)."
+  }
+ },
+ "local_wall_frame": {
+  "centroid_xy_centered_m": [
+   0.8768,
+   -1.4249
+  ],
+  "xy_eigenvalues_m2": [
+   102.352988,
+   9.822163
+  ],
+  "wall_axis_deg_from_x": 69.945,
+  "u_axis_along_wall": [
+   0.342927,
+   0.939362
+  ],
+  "v_axis_normal": [
+   -0.939362,
+   0.342927
+  ],
+  "anisotropy": 10.421,
+  "note": "The alcove cliff face strikes ~70 deg from +X, so axis-aligned YZ / XZ slices are oblique; use (u, v) for true perpendicular cross-sections and keep the axis-aligned boxes for the DyadicLattice / vgm_forge TSDF grid."
+ },
+ "masonry_clusters": {
+  "method": "0.5 m XY occupancy grid over the whole sample, threshold at 25% of the peak cell count, 4-connected components, ranked by cell count",
+  "grid_cell_m": 0.5,
+  "threshold_pts_per_cell": 1378.75,
+  "n_components": 30,
+  "clusters": [
+   {
+    "id": "roomblock_00",
+    "n_grid_cells": 74,
+    "footprint_m2": 59.5,
+    "n_points": 300015,
+    "density_pts_m2": 5042.27,
+    "bbox_centered_zup_m": [
+     -1.5,
+     5.5,
+     -8.5,
+     -0.0,
+     -2.739,
+     4.838
+    ],
+    "centroid_centered_m": [
+     2.081,
+     -4.121,
+     1.929
+    ],
+    "z_percentiles": {
+     "1": -1.379,
+     "50": 1.905,
+     "99": 4.506
+    }
+   },
+   {
+    "id": "roomblock_01",
+    "n_grid_cells": 33,
+    "footprint_m2": 19.25,
+    "n_points": 95106,
+    "density_pts_m2": 4940.57,
+    "bbox_centered_zup_m": [
+     5.5,
+     9.0,
+     5.001,
+     10.5,
+     -2.988,
+     3.997
+    ],
+    "centroid_centered_m": [
+     7.128,
+     7.248,
+     0.799
+    ],
+    "z_percentiles": {
+     "1": -2.098,
+     "50": 0.696,
+     "99": 3.794
+    }
+   },
+   {
+    "id": "roomblock_02",
+    "n_grid_cells": 22,
+    "footprint_m2": 9.0,
+    "n_points": 63282,
+    "density_pts_m2": 7031.33,
+    "bbox_centered_zup_m": [
+     -6.999,
+     -4.0,
+     -18.0,
+     -15.0,
+     -10.866,
+     2.447
+    ],
+    "centroid_centered_m": [
+     -5.543,
+     -16.486,
+     0.641
+    ],
+    "z_percentiles": {
+     "1": -1.415,
+     "50": 0.604,
+     "99": 2.264
+    }
+   },
+   {
+    "id": "roomblock_03",
+    "n_grid_cells": 17,
+    "footprint_m2": 7.5,
+    "n_points": 47424,
+    "density_pts_m2": 6323.2,
+    "bbox_centered_zup_m": [
+     -9.5,
+     -7.0,
+     -19.5,
+     -16.5,
+     -10.685,
+     2.824
+    ],
+    "centroid_centered_m": [
+     -8.167,
+     -17.921,
+     -0.075
+    ],
+    "z_percentiles": {
+     "1": -1.464,
+     "50": -0.047,
+     "99": 2.439
+    }
+   },
+   {
+    "id": "roomblock_04",
+    "n_grid_cells": 9,
+    "footprint_m2": 5.0,
+    "n_points": 29994,
+    "density_pts_m2": 5998.8,
+    "bbox_centered_zup_m": [
+     -3.0,
+     -1.0,
+     -2.5,
+     -0.0,
+     -8.953,
+     5.166
+    ],
+    "centroid_centered_m": [
+     -2.085,
+     -1.434,
+     0.986
+    ],
+    "z_percentiles": {
+     "1": -1.521,
+     "50": 0.384,
+     "99": 5.05
+    }
+   },
+   {
+    "id": "roomblock_05",
+    "n_grid_cells": 9,
+    "footprint_m2": 6.25,
+    "n_points": 26543,
+    "density_pts_m2": 4246.88,
+    "bbox_centered_zup_m": [
+     2.5,
+     5.0,
+     3.0,
+     5.5,
+     -4.086,
+     4.403
+    ],
+    "centroid_centered_m": [
+     3.776,
+     4.268,
+     -0.355
+    ],
+    "z_percentiles": {
+     "1": -4.075,
+     "50": -1.527,
+     "99": 4.383
+    }
+   },
+   {
+    "id": "roomblock_06",
+    "n_grid_cells": 7,
+    "footprint_m2": 3.75,
+    "n_points": 21495,
+    "density_pts_m2": 5732.0,
+    "bbox_centered_zup_m": [
+     0.0,
+     1.5,
+     -10.0,
+     -7.5,
+     0.515,
+     3.497
+    ],
+    "centroid_centered_m": [
+     0.679,
+     -8.836,
+     2.206
+    ],
+    "z_percentiles": {
+     "1": 0.74,
+     "50": 2.19,
+     "99": 3.406
+    }
+   },
+   {
+    "id": "roomblock_07",
+    "n_grid_cells": 7,
+    "footprint_m2": 2.5,
+    "n_points": 18125,
+    "density_pts_m2": 7250.0,
+    "bbox_centered_zup_m": [
+     -3.5,
+     -2.5,
+     5.0,
+     7.5,
+     -10.348,
+     8.641
+    ],
+    "centroid_centered_m": [
+     -2.95,
+     6.188,
+     -7.722
+    ],
+    "z_percentiles": {
+     "1": -10.186,
+     "50": -8.67,
+     "99": 7.547
+    }
+   }
+  ]
+ },
+ "boxes": {
+  "parent_alcove_box": {
+   "label": "parent_alcove",
+   "bbox_centered_zup_m": [
+    -26.0,
+    13.0,
+    -33.0,
+    39.0,
+    -16.0,
+    9.0
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "span_m": [
+    39.0,
+    72.0,
+    25.0
+   ],
+   "center_centered_m": [
+    -6.5,
+    3.0,
+    -3.5
+   ],
+   "n_points_inside": 1555688,
+   "point_fraction_inside": 0.997899,
+   "voxel_budgets": [
+    {
+     "res_m": 0.1,
+     "grid": [
+      391,
+      721,
+      251
+     ],
+     "voxels": 70759661,
+     "bytes_per_voxel": 15.0,
+     "peak_ram_gib": 0.989,
+     "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping",
+     "min_dyadic_depth_for_res": 4,
+     "depth_ok": true,
+     "recommended_dyadic_depth": 9
+    },
+    {
+     "res_m": 0.08,
+     "grid": [
+      489,
+      901,
+      313
+     ],
+     "voxels": 137904357,
+     "bytes_per_voxel": 15.0,
+     "peak_ram_gib": 1.927,
+     "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping",
+     "min_dyadic_depth_for_res": 4,
+     "depth_ok": true,
+     "recommended_dyadic_depth": 9
+    }
+   ],
+   "ram_budget_gib": 16.0,
+   "ram_budget_ok": true,
+   "dyadic": {
+    "max_half_span_m": 36.0,
+    "spans_m": [
+     39.0,
+     72.0,
+     25.0
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 9,
+    "step_m_at_safe_depth": 0.001953125,
+    "step_mm_at_safe_depth": 1.953125,
+    "lattice_ladder": [
+     {
+      "depth": 6,
+      "step_m": 0.015625,
+      "step_mm": 15.625,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 1023.9375
+     },
+     {
+      "depth": 7,
+      "step_m": 0.0078125,
+      "step_mm": 7.8125,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 511.9688
+     },
+     {
+      "depth": 8,
+      "step_m": 0.00390625,
+      "step_mm": 3.90625,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 255.9844
+     },
+     {
+      "depth": 9,
+      "step_m": 0.001953125,
+      "step_mm": 1.953125,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 127.9922
+     },
+     {
+      "depth": 10,
+      "step_m": 0.0009765625,
+      "step_mm": 0.976562,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 63.9961
+     },
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 15.999
+     }
+    ]
+   },
+   "note": "Layer 1 continuous field: full alcove + cliff overhang + approach trails. Primary ray-carved TSDF parent volume.",
+   "percentiles_inside": {
+    "x": {
+     "1": -20.5466,
+     "50": 1.5079,
+     "99": 10.5312
+    },
+    "y": {
+     "1": -26.7975,
+     "50": -0.8962,
+     "99": 34.3291
+    },
+    "z": {
+     "1": -12.1,
+     "50": 0.4625,
+     "99": 5.1711
+    }
+   }
+  },
+  "child_core_box": {
+   "label": "child_core",
+   "bbox_centered_zup_m": [
+    -10.0,
+    10.5,
+    -20.5,
+    17.0,
+    -11.0,
+    6.5
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "span_m": [
+    20.5,
+    37.5,
+    17.5
+   ],
+   "center_centered_m": [
+    0.25,
+    -1.75,
+    -2.25
+   ],
+   "n_points_inside": 1230350,
+   "point_fraction_inside": 0.78921,
+   "voxel_budgets": [
+    {
+     "res_m": 0.04,
+     "grid": [
+      513,
+      939,
+      439
+     ],
+     "voxels": 211469373,
+     "bytes_per_voxel": 15.0,
+     "peak_ram_gib": 2.954,
+     "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping",
+     "min_dyadic_depth_for_res": 5,
+     "depth_ok": true,
+     "recommended_dyadic_depth": 10
+    },
+    {
+     "res_m": 0.035,
+     "grid": [
+      587,
+      1072,
+      501
+     ],
+     "voxels": 315261264,
+     "bytes_per_voxel": 15.0,
+     "peak_ram_gib": 4.404,
+     "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping",
+     "min_dyadic_depth_for_res": 5,
+     "depth_ok": true,
+     "recommended_dyadic_depth": 10
+    }
+   ],
+   "ram_budget_gib": 8.0,
+   "ram_budget_ok": true,
+   "dyadic": {
+    "max_half_span_m": 18.75,
+    "spans_m": [
+     20.5,
+     37.5,
+     17.5
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 19200.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 10,
+    "step_m_at_safe_depth": 0.0009765625,
+    "step_mm_at_safe_depth": 0.976562,
+    "lattice_ladder": [
+     {
+      "depth": 7,
+      "step_m": 0.0078125,
+      "step_mm": 7.8125,
+      "guard_ratio": 2400.0,
+      "guard_ok": true,
+      "max_full_span_m": 511.9688
+     },
+     {
+      "depth": 8,
+      "step_m": 0.00390625,
+      "step_mm": 3.90625,
+      "guard_ratio": 4800.0,
+      "guard_ok": true,
+      "max_full_span_m": 255.9844
+     },
+     {
+      "depth": 9,
+      "step_m": 0.001953125,
+      "step_mm": 1.953125,
+      "guard_ratio": 9600.0,
+      "guard_ok": true,
+      "max_full_span_m": 127.9922
+     },
+     {
+      "depth": 10,
+      "step_m": 0.0009765625,
+      "step_mm": 0.976562,
+      "guard_ratio": 19200.0,
+      "guard_ok": true,
+      "max_full_span_m": 63.9961
+     },
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 38400.0,
+      "guard_ok": false,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 76800.0,
+      "guard_ok": false,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 153600.0,
+      "guard_ok": false,
+      "max_full_span_m": 7.9995
+     }
+    ]
+   },
+   "note": "Layer 1/2 masonry cliff dwelling: rooms, balcony, twin kivas, entry passage. Recommended 0.04 m (0.035 m only if a 5.7 GiB peak fits the box budget).",
+   "percentiles_inside": {
+    "x": {
+     "1": -8.9467,
+     "50": 1.5101,
+     "99": 9.7423
+    },
+    "y": {
+     "1": -19.2192,
+     "50": -1.8004,
+     "99": 15.8258
+    },
+    "z": {
+     "1": -9.9806,
+     "50": 0.8474,
+     "99": 5.1484
+    }
+   }
+  },
+  "child_hero_box": {
+   "label": "child_hero",
+   "bbox_centered_zup_m": [
+    -3.0,
+    6.0,
+    -10.0,
+    1.0,
+    -5.0,
+    6.0
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "span_m": [
+    9.0,
+    11.0,
+    11.0
+   ],
+   "center_centered_m": [
+    1.5,
+    -4.5,
+    0.5
+   ],
+   "n_points_inside": 409010,
+   "point_fraction_inside": 0.26236,
+   "voxel_budgets": [
+    {
+     "res_m": 0.02,
+     "grid": [
+      451,
+      551,
+      551
+     ],
+     "voxels": 136924051,
+     "bytes_per_voxel": 15.0,
+     "peak_ram_gib": 1.913,
+     "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping",
+     "min_dyadic_depth_for_res": 6,
+     "depth_ok": true,
+     "recommended_dyadic_depth": 12
+    }
+   ],
+   "ram_budget_gib": null,
+   "ram_budget_ok": true,
+   "dyadic": {
+    "max_half_span_m": 5.5,
+    "spans_m": [
+     9.0,
+     11.0,
+     11.0
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 22528.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 12,
+    "step_m_at_safe_depth": 0.000244140625,
+    "step_mm_at_safe_depth": 0.244141,
+    "lattice_ladder": [
+     {
+      "depth": 9,
+      "step_m": 0.001953125,
+      "step_mm": 1.953125,
+      "guard_ratio": 2816.0,
+      "guard_ok": true,
+      "max_full_span_m": 127.9922
+     },
+     {
+      "depth": 10,
+      "step_m": 0.0009765625,
+      "step_mm": 0.976562,
+      "guard_ratio": 5632.0,
+      "guard_ok": true,
+      "max_full_span_m": 63.9961
+     },
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 11264.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 22528.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 45056.0,
+      "guard_ok": false,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 90112.0,
+      "guard_ok": false,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 180224.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     }
+    ]
+   },
+   "note": "Highest-density architectural focus: densest 9x11x11 m block in the complex, which contains the Layer-2 thin-wall hot-spot cluster. 2 cm hero TSDF.",
+   "percentiles_inside": {
+    "x": {
+     "1": -2.8798,
+     "50": 1.6678,
+     "99": 5.6777
+    },
+    "y": {
+     "1": -9.8148,
+     "50": -3.9327,
+     "99": 0.8009
+    },
+    "z": {
+     "1": -1.6113,
+     "50": 1.8103,
+     "99": 4.8115
+    }
+   }
+  }
+ },
+ "thin_wall_candidate_boxes": [
+  {
+   "rank": 0,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -2.0,
+    -0.002,
+    -39.7,
+    -38.649,
+    0.0,
+    2.0
+   ],
+   "bbox_centered_zup_m": [
+    2.75,
+    5.0,
+    -2.75,
+    -1.5,
+    0.5,
+    2.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 119882,
+   "residency_median_m": 0.3302,
+   "n_points_inside": 14044,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     113,
+     63,
+     113
+    ],
+    "voxels": 804447,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.011,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     2.25,
+     1.25,
+     2.25
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  },
+  {
+   "rank": 1,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -2.0,
+    -0.0,
+    -41.998,
+    -40.133,
+    0.001,
+    2.0
+   ],
+   "bbox_centered_zup_m": [
+    2.75,
+    5.0,
+    -5.25,
+    -3.0,
+    0.5,
+    2.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 53377,
+   "residency_median_m": 0.3192,
+   "n_points_inside": 17094,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     113,
+     113,
+     113
+    ],
+    "voxels": 1442897,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.02,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     2.25,
+     2.25,
+     2.25
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  },
+  {
+   "rank": 2,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -4.0,
+    -2.001,
+    -40.0,
+    -38.663,
+    0.0,
+    1.854
+   ],
+   "bbox_centered_zup_m": [
+    0.75,
+    3.0,
+    -3.25,
+    -1.5,
+    0.5,
+    2.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 53134,
+   "residency_median_m": 0.3757,
+   "n_points_inside": 16041,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     113,
+     89,
+     113
+    ],
+    "voxels": 1136441,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.016,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     2.25,
+     1.75,
+     2.25
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  },
+  {
+   "rank": 3,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -12.0,
+    -10.006,
+    -55.822,
+    -54.0,
+    -1.991,
+    -0.0
+   ],
+   "bbox_centered_zup_m": [
+    -7.25,
+    -5.0,
+    -19.0,
+    -17.0,
+    -1.5,
+    0.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 43970,
+   "residency_median_m": 0.3587,
+   "n_points_inside": 18851,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     113,
+     101,
+     113
+    ],
+    "voxels": 1289669,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.018,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     2.25,
+     2.0,
+     2.25
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  },
+  {
+   "rank": 4,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -3.958,
+    -2.0,
+    -42.0,
+    -40.0,
+    0.0,
+    2.0
+   ],
+   "bbox_centered_zup_m": [
+    0.75,
+    3.0,
+    -5.25,
+    -3.0,
+    0.5,
+    2.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 43621,
+   "residency_median_m": 0.3454,
+   "n_points_inside": 23364,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     113,
+     113,
+     113
+    ],
+    "voxels": 1442897,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.02,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     2.25,
+     2.25,
+     2.25
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  },
+  {
+   "rank": 5,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -2.0,
+    -0.542,
+    -45.999,
+    -44.0,
+    0.33,
+    2.0
+   ],
+   "bbox_centered_zup_m": [
+    2.75,
+    4.25,
+    -9.25,
+    -7.0,
+    0.75,
+    2.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 40054,
+   "residency_median_m": 0.4619,
+   "n_points_inside": 16150,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     76,
+     113,
+     101
+    ],
+    "voxels": 867388,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.012,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     1.5,
+     2.25,
+     2.0
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  },
+  {
+   "rank": 6,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -3.999,
+    -2.002,
+    -43.999,
+    -42.0,
+    0.009,
+    2.0
+   ],
+   "bbox_centered_zup_m": [
+    0.75,
+    3.0,
+    -7.25,
+    -5.0,
+    0.5,
+    2.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 35091,
+   "residency_median_m": 0.317,
+   "n_points_inside": 14318,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     113,
+     113,
+     113
+    ],
+    "voxels": 1442897,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.02,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     2.25,
+     2.25,
+     2.25
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  },
+  {
+   "rank": 7,
+   "source": "preflight.thin_wall_summary.core_sub_boxes",
+   "site_bbox": [
+    -4.0,
+    -2.001,
+    -40.0,
+    -38.646,
+    -1.071,
+    -0.0
+   ],
+   "bbox_centered_zup_m": [
+    0.75,
+    3.0,
+    -3.25,
+    -1.5,
+    -0.5,
+    0.75
+   ],
+   "bbox_order": "[xmin, xmax, ymin, ymax, zmin, zmax]",
+   "opposing_pairs": 31896,
+   "residency_median_m": 0.3667,
+   "n_points_inside": 9167,
+   "voxel_budget_0p02": {
+    "res_m": 0.02,
+    "grid": [
+     113,
+     89,
+     63
+    ],
+    "voxels": 633591,
+    "bytes_per_voxel": 15.0,
+    "peak_ram_gib": 0.009,
+    "peak_ram_note": "ray-carved TSDF: float32 distance + float32 weight + uint8 rgb + bookkeeping"
+   },
+   "dyadic": {
+    "max_half_span_m": 1.125,
+    "spans_m": [
+     2.25,
+     1.75,
+     1.25
+    ],
+    "guard_limit": 32766.0,
+    "guard_ratio_at_safe_depth": 18432.0,
+    "guard_ok": true,
+    "safe_max_dyadic_depth": 14,
+    "step_m_at_safe_depth": 6.103515625e-05,
+    "step_mm_at_safe_depth": 0.061035,
+    "lattice_ladder": [
+     {
+      "depth": 11,
+      "step_m": 0.00048828125,
+      "step_mm": 0.488281,
+      "guard_ratio": 2304.0,
+      "guard_ok": true,
+      "max_full_span_m": 31.998
+     },
+     {
+      "depth": 12,
+      "step_m": 0.000244140625,
+      "step_mm": 0.244141,
+      "guard_ratio": 4608.0,
+      "guard_ok": true,
+      "max_full_span_m": 15.999
+     },
+     {
+      "depth": 13,
+      "step_m": 0.0001220703125,
+      "step_mm": 0.12207,
+      "guard_ratio": 9216.0,
+      "guard_ok": true,
+      "max_full_span_m": 7.9995
+     },
+     {
+      "depth": 14,
+      "step_m": 6.103515625e-05,
+      "step_mm": 0.061035,
+      "guard_ratio": 18432.0,
+      "guard_ok": true,
+      "max_full_span_m": 3.9998
+     },
+     {
+      "depth": 15,
+      "step_m": 3.0517578125e-05,
+      "step_mm": 0.030518,
+      "guard_ratio": 36864.0,
+      "guard_ok": false,
+      "max_full_span_m": 1.9999
+     },
+     {
+      "depth": 16,
+      "step_m": 1.52587890625e-05,
+      "step_mm": 0.015259,
+      "guard_ratio": 73728.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.9999
+     },
+     {
+      "depth": 17,
+      "step_m": 7.62939453125e-06,
+      "step_mm": 0.007629,
+      "guard_ratio": 147456.0,
+      "guard_ok": false,
+      "max_full_span_m": 0.5
+     }
+    ]
+   },
+   "route": "Layer 2 strict-manifold Forma (+ --weld, exact analytical Jolt colliders)"
+  }
+ ],
+ "routing_recommendations": {
+  "layer1_parent_tsdf": {
+   "box": "parent_alcove_box",
+   "res_m": 0.08,
+   "why": "closed alcove + overhang + trails; 0.08 m keeps the voxel count at 137,904,357 voxels (1.927 GiB)."
+  },
+  "layer1_core_tsdf": {
+   "box": "child_core_box",
+   "res_m": 0.04,
+   "why": "masonry roomblock; 0.04 m is 2.7x the worst 15 mm registration residual and stays inside the 8 GiB budget."
+  },
+  "layer2_thin_walls": {
+   "boxes": "thin_wall_candidate_boxes",
+   "route": "strict-manifold Forma + --weld + Broken-P1 FEM L2 0.000 deg RMSE + exact analytical Jolt colliders (never volumetric TSDF)",
+   "count": 8
+  },
+  "layer3_organics": {
+   "route": "balcony_organics_layer3.json -> Forma timbers + MultiMesh brush scatter"
+  },
+  "graze_mask": "preflight grazing_silhouette: |cos incidence| < 0.15 inflates surface noise at the alcove lip; mask before TSDF."
+ },
+ "diagnostics": {
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "total_runtime_s": 85.474,
+  "notes": [
+   "No vgm_forge / VORK / Godot invocation; this is a planning + audit artifact.",
+   "All boxes snap outward onto a 0.5 m (parent 1.0 m) grid so they land on the DyadicLattice cleanly.",
+   "peak_ram_gib = voxels * 15 B (float32 distance + float32 weight + uint8 rgb + bookkeeping), the same model used by the preflight."
+  ],
+  "plate_runtime_s": 0.571
+ }
+}

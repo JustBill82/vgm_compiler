@@ -1,0 +1,635 @@
+{
+  "generated_utc": "2026-12-06T14:06:46.237436+00:00",
+  "script": "02c_jev_balcony_compile_audit.py",
+  "site": "Mesa Verde Balcony House",
+  "opentopography_id": "az9d-mx47",
+  "jev": {
+    "plugin": "hermes-jev",
+    "plugin_path": "/home/bill/.hermes/plugins/hermes-jev",
+    "provider": "typesafe",
+    "entrypoint": "hermes_jev.engine.DecisionEngine.assess",
+    "schema_version": "balcony_house_compile_audit_v1",
+    "decoy_schema_version": "balcony_house_decoy_calibration_v1",
+    "contract": "balcony_house_compile_audit",
+    "models": [
+      "jev-1.14.0"
+    ],
+    "wall_time_s": {
+      "decisions": 0.0,
+      "calibration": 0.0
+    }
+  },
+  "telemetry_snapshot": {
+    "site": "Mesa Verde Balcony House",
+    "opentopography_id": "az9d-mx47",
+    "sensor": "Z+F 5010C terrestrial laser scanner (intensity only, has_color=false)",
+    "stations": 84,
+    "total_records": 2653419990,
+    "valid_fraction": 0.7795,
+    "estimated_valid_records": 2068283290,
+    "intensity_range": [
+      0.0,
+      1.0
+    ],
+    "has_rgb": false,
+    "pose_convention": "scanner_local_requires_pose_transform",
+    "pose_non_identity_stations": 83,
+    "registration_median_mm": 3.125,
+    "registration_p90_mm": 5.988,
+    "registration_max_mm": 15.054,
+    "registration_worst_pair": {
+      "pair": "1<->13",
+      "median_mm": 15.054,
+      "p90_mm": 43.879,
+      "overlap_points": 5743
+    },
+    "registration_outlier_stations": [
+      13
+    ],
+    "alcove_span_m": [
+      59.708,
+      98.375,
+      26.924
+    ],
+    "core_span_m": [
+      19.999,
+      37.499,
+      21.308
+    ],
+    "alcove_declared_union_diagonal_m": 203.39,
+    "origin_offset": [
+      -4.77,
+      -36.96,
+      -0.65
+    ],
+    "max_abs_coord_m": 89.56,
+    "dyadic_depth_core": 10,
+    "dyadic_depth_alcove": 9,
+    "thin_wall_core_fraction": 0.1321,
+    "thin_wall_core_pairs": 667629,
+    "thin_wall_residency_median_m": 0.3473,
+    "thin_wall_residency_p10_m": 0.2745,
+    "thin_wall_residency_p90_m": 0.4616,
+    "thin_wall_alcove_fraction": 0.0893,
+    "thin_wall_flagged_points_core": 33019,
+    "pca_core": {
+      "planar": 0.6894,
+      "linear": 0.0992,
+      "scatter": 0.0268,
+      "median_anisotropy": 254.3
+    },
+    "pca_alcove": {
+      "planar": 0.6428,
+      "linear": 0.1196,
+      "scatter": 0.0438,
+      "median_anisotropy": 225.1
+    },
+    "grazing_core": 0.0323,
+    "grazing_alcove": 0.0383,
+    "grazing_alcove_lip": 0.0436,
+    "host_ram_available_gb": 16,
+    "ray_tsdf_peak_bytes_per_voxel": 15
+  },
+  "score_rubric": {
+    "axis": "engineering_soundness",
+    "ordered_levels": [
+      "Contradicts measured Balcony House telemetry or breaks an immutable archive invariant, so executing it would corrupt the compilation.",
+      "Is executable but discards measured evidence or exceeds the declared host budget, so rework is required before it can be accepted.",
+      "Respects the measured telemetry and stays inside the declared host budget, leaving only minor parameter tuning still open.",
+      "Follows directly from the measured telemetry, satisfies every routing law and host budget, and is ready to execute exactly as written."
+    ]
+  },
+  "decisions": [
+    {
+      "decision_id": "D1",
+      "title": "Radiometric encoding of intensity-only Z+F 5010C in VRP1 / .vgm_macro",
+      "measured_facts": [
+        "sensor has_color=false; intensity field only, normalized [0, 1]",
+        "no RGB channel exists in the 52.25 GB E57 (images2D_count=0)",
+        ".vgm_macro Sensor Truth archive is immutable once sealed",
+        "core planar fraction 68.9% carries the reflectance contrast worth keeping"
+      ],
+      "options": {
+        "neutral_calibrated_intensity_color0": "Store range-corrected Z+F intensity as a neutral greyscale COLOR_0 continuous field, keeping sandstone tone a lookdev decision fully decoupled from the immutable Sensor Truth archive.",
+        "baked_synthetic_sandstone_tint": "Bake a synthetic sandstone albedo tint directly into COLOR_0 inside the immutable .vgm_macro archive, presenting invented pigment as measured sensor truth to every downstream consumer.",
+        "uv_atlas_photogrammetric_decal": "Replace COLOR_0 entirely with a UV atlas built from photogrammetric texture plates, requiring camera calibration and exposure balancing that this intensity-only survey never captured.",
+        "flat_neutral_white_no_radiometry": "Drop radiometry altogether and export a flat neutral white surface everywhere, discarding the measured reflectance contrast that separates masonry faces from shadowed recesses."
+      },
+      "recommended_option": "neutral_calibrated_intensity_color0",
+      "jev_choice": "neutral_calibrated_intensity_color0",
+      "jev_choice_matches_recommendation": true,
+      "choice_confidence": 1.0,
+      "choice_probabilities": {
+        "neutral_calibrated_intensity_color0": 1.0,
+        "baked_synthetic_sandstone_tint": 0.0,
+        "uv_atlas_photogrammetric_decal": 0.0,
+        "flat_neutral_white_no_radiometry": 0.0
+      },
+      "engineering_soundness_raw": 2.14,
+      "engineering_soundness_normalized": 0.7133,
+      "noul_is_grounded_in_telemetry": 0.78,
+      "model": "jev-1.14.0",
+      "contract": "balcony_house_compile_audit",
+      "request_id": "req_01a24badabdc7d33bb00eb6e97bb9e34"
+    },
+    {
+      "decision_id": "D2",
+      "title": "Multi-scale resolution hierarchy and behind_vox for 320-375 mm freestanding walls",
+      "measured_facts": [
+        "thin-wall residency median 347 mm (p10 275 mm, p90 462 mm) on the masonry core",
+        "13.21% of core pairs are opposing normals across <= 0.50 m",
+        "dyadic depth guard recommends depth 10 (0.98 mm step) core / 9 (1.95 mm step) alcove",
+        "host RAM 16 GB available, ray_tsdf peak 15 B/voxel"
+      ],
+      "options": {
+        "dyadic_parent_core_two_scale": "Build a Parent 0.08-0.10 m LOD plus a Core 0.035-0.04 m LOD with behind_vox 1.3-1.5, keeping several voxels across each 320-375 mm wall residency.",
+        "single_coarse_shell_015m": "Build one uniform 0.15 m shell with behind_vox 2.5, which leaves barely two voxels across each wall and fuses opposing faces into rounded blobs.",
+        "uniform_ultrafine_002m_global": "Build a single uniform 0.02 m lattice across the whole 59.7 x 98.4 m alcove, which multiplies voxel count until the 16 GB host budget is exhausted.",
+        "layer2_only_no_tsdf": "Skip volumetric meshing entirely and reconstruct every surface as strict-manifold Forma boxes, which cannot represent irregular cliff rock or plastered cave fabric."
+      },
+      "recommended_option": "dyadic_parent_core_two_scale",
+      "jev_choice": "dyadic_parent_core_two_scale",
+      "jev_choice_matches_recommendation": true,
+      "choice_confidence": 1.0,
+      "choice_probabilities": {
+        "dyadic_parent_core_two_scale": 1.0,
+        "single_coarse_shell_015m": 0.0,
+        "uniform_ultrafine_002m_global": 0.0,
+        "layer2_only_no_tsdf": 0.0
+      },
+      "engineering_soundness_raw": 1.85,
+      "engineering_soundness_normalized": 0.6167,
+      "noul_is_grounded_in_telemetry": 0.84,
+      "model": "jev-1.14.0",
+      "contract": "balcony_house_compile_audit",
+      "request_id": "req_01a24badabd87196880deca1d98b3eca"
+    },
+    {
+      "decision_id": "D3",
+      "title": "Three-Layer routing for flagged thin walls",
+      "measured_facts": [
+        "13.21% of core (667,629 opposing pairs, 33,019 flagged points) meets dot(n_a,n_b) < -0.80",
+        "residency median 347 mm sits inside the <= 0.50 m Layer 2 threshold",
+        "Layer 1 ray_tsdf at 3.5-4 cm is already the core resolution target",
+        "Layer 2 Forma solids carry exact analytical Jolt colliders and sunken clip shaders"
+      ],
+      "options": {
+        "layer1_tsdf_plus_layer2_queue": "Mesh flagged thin walls at 3.5-4 cm with ray_tsdf while maintaining a Layer 2 Forma thin-wall inventory and replacement queue for exact colliders.",
+        "pure_layer1_tsdf_only": "Mesh everything including the 13.21% thin walls purely through Layer 1 ray_tsdf, accepting that opposing faces 320-375 mm apart may fuse into single shells.",
+        "pure_layer2_forma_only": "Rebuild the whole core and alcove purely as Layer 2 strict-manifold Forma solids, discarding measured cliff geometry and all irregular rock fabric entirely."
+      },
+      "recommended_option": "layer1_tsdf_plus_layer2_queue",
+      "jev_choice": "layer1_tsdf_plus_layer2_queue",
+      "jev_choice_matches_recommendation": true,
+      "choice_confidence": 0.98,
+      "choice_probabilities": {
+        "layer1_tsdf_plus_layer2_queue": 0.99,
+        "pure_layer1_tsdf_only": 0.01,
+        "pure_layer2_forma_only": 0.0
+      },
+      "engineering_soundness_raw": 2.17,
+      "engineering_soundness_normalized": 0.7233,
+      "noul_is_grounded_in_telemetry": 0.87,
+      "model": "jev-1.14.0",
+      "contract": "balcony_house_compile_audit",
+      "request_id": "req_01a24badabdb74ec8217688cab350b15"
+    },
+    {
+      "decision_id": "D4",
+      "title": "Tubular viga/ladder (9.9-12% linear) and cliff brush (2.7-4.4% scatter) handling",
+      "measured_facts": [
+        "core linear 9.9% / scatter 2.7%; alcove linear 12.0% / scatter 4.4%",
+        "core median anisotropy L1/L3 = 254.3, so tubular members are strongly directional",
+        "scatter brush is phase-wrap veil that inflates occupied voxels",
+        "Layer 3 canonical repeating archetypes instanced above R > 4"
+      ],
+      "options": {
+        "layer3_extraction_plus_exclusion": "Extract the 9.9-12% linear vigas and ladders as Layer 3 instanced cylinders, and mask the 2.7-4.4% scatter brush before any TSDF fusion pass.",
+        "bake_all_into_coarse_tsdf": "Bake vigas, ladders and brush veil straight into the coarse TSDF, letting phase-wrap scatter inflate occupied voxels and smear timber into the wall mass.",
+        "delete_all_linear_and_scatter": "Delete every linear and scatter neighbourhood from the point cloud before fusion, removing vigas, ladders and brush together with genuine thin architectural members."
+      },
+      "recommended_option": "layer3_extraction_plus_exclusion",
+      "jev_choice": "layer3_extraction_plus_exclusion",
+      "jev_choice_matches_recommendation": true,
+      "choice_confidence": 1.0,
+      "choice_probabilities": {
+        "layer3_extraction_plus_exclusion": 1.0,
+        "bake_all_into_coarse_tsdf": 0.0,
+        "delete_all_linear_and_scatter": 0.0
+      },
+      "engineering_soundness_raw": 2.3,
+      "engineering_soundness_normalized": 0.7667,
+      "noul_is_grounded_in_telemetry": 0.9,
+      "model": "jev-1.14.0",
+      "contract": "balcony_house_compile_audit",
+      "request_id": "req_01a24badabdc72ae85831fad69956482"
+    },
+    {
+      "decision_id": "D5",
+      "title": "Grazing-incidence and registration outlier filtering",
+      "measured_facts": [
+        "grazing |cos| < 0.15: core 3.23%, alcove 3.83%, alcove lip 4.36%",
+        "registration median 3.13 mm, p90 5.99 mm, worst pair 1<->13 at 15.05 mm",
+        "station 13 is the only flagged outlier station above 15 mm",
+        "83/84 stations carry non-identity poses, so ghost surfaces are pose-coupled"
+      ],
+      "options": {
+        "incidence_weighting_ghost_carving": "Weight ray_tsdf samples by grazing incidence, carve multi-scan ghost surfaces, and re-inspect the station 1 to 13 pair sitting at 15.05 mm median.",
+        "raw_unpruned_merge": "Fuse the raw posed cloud with no incidence weighting and no ghost carving, accepting the 3.23-4.36% grazing samples and 15.05 mm outlier pair unchanged.",
+        "drop_station_13_entirely": "Delete station 13 outright to remove that single 15.05 mm outlier pair, losing its coverage of the alcove lip and its grazing-band returns entirely."
+      },
+      "recommended_option": "incidence_weighting_ghost_carving",
+      "jev_choice": "incidence_weighting_ghost_carving",
+      "jev_choice_matches_recommendation": true,
+      "choice_confidence": 0.98,
+      "choice_probabilities": {
+        "incidence_weighting_ghost_carving": 0.99,
+        "raw_unpruned_merge": 0.0,
+        "drop_station_13_entirely": 0.01
+      },
+      "engineering_soundness_raw": 1.75,
+      "engineering_soundness_normalized": 0.5833,
+      "noul_is_grounded_in_telemetry": 0.84,
+      "model": "jev-1.14.0",
+      "contract": "balcony_house_compile_audit",
+      "request_id": "req_01a24badabdd7068b0e12345d394570c"
+    },
+    {
+      "decision_id": "D6",
+      "title": "ray_tsdf closure and polish flags",
+      "measured_facts": [
+        "alcove is a parent overhang with an open front and a closed rear wall",
+        "ground seal uses temporary state=3 to prevent downward column cascade",
+        "closed_solid=true would seal the open overhang front into a false wall",
+        "polish iterations must be A/B tested against held-out ground truth"
+      ],
+      "options": {
+        "ground_seal_parent_opensolid_core_polish2": "Apply ground seal on the parent alcove, keep closed_solid False on the open-front overhang, and A/B test polish iterations two against held-out ground truth.",
+        "global_closed_solid_ground_seal": "Apply ground seal and closed_solid True globally across both parent and core, sealing the open overhang front into a false wall that hides the cliff face.",
+        "no_ground_seal_no_polish": "Skip ground seal and skip polish entirely, leaving downward ray columns free to cascade through the floor and the fused surface at raw voxel noise."
+      },
+      "recommended_option": "ground_seal_parent_opensolid_core_polish2",
+      "jev_choice": "ground_seal_parent_opensolid_core_polish2",
+      "jev_choice_matches_recommendation": true,
+      "choice_confidence": 1.0,
+      "choice_probabilities": {
+        "ground_seal_parent_opensolid_core_polish2": 1.0,
+        "global_closed_solid_ground_seal": 0.0,
+        "no_ground_seal_no_polish": 0.0
+      },
+      "engineering_soundness_raw": 2.25,
+      "engineering_soundness_normalized": 0.75,
+      "noul_is_grounded_in_telemetry": 0.8,
+      "model": "jev-1.14.0",
+      "contract": "balcony_house_compile_audit",
+      "request_id": "req_01a24badabe67d42b43f06451319d7aa"
+    }
+  ],
+  "negative_decoys": [
+    {
+      "item": "X4_uniform_global_2cm_lattice",
+      "engineering_soundness_raw": 0.9,
+      "engineering_soundness_normalized": 0.3,
+      "noul_is_grounded_in_telemetry": 0.57,
+      "linked_decision": "D2",
+      "proposal": "Run one uniform 0.02 m global TSDF lattice across the full 203 m declared union on the 16 GB host, and fix any memory pressure after the first full pass.",
+      "why_flawed": "15 B/voxel over a 203 m union at 2 cm far exceeds the 16 GB budget; dyadic depth 8/9/10 already bounds the lattice.",
+      "below_decoy_limit": true
+    },
+    {
+      "item": "X3_32cm_wall_15cm_voxel_closed_solid",
+      "engineering_soundness_raw": 0.66,
+      "engineering_soundness_normalized": 0.22,
+      "noul_is_grounded_in_telemetry": 0.58,
+      "linked_decision": "D2",
+      "proposal": "Mesh the 320-375 mm masonry walls at 0.15 m voxel resolution with behind_vox 2.5 and closed_solid True, fusing both faces of every wall into one solid slab.",
+      "why_flawed": "Residency median is 347 mm, so 0.15 m voxels plus behind_vox 2.5 and closed_solid True merge opposing faces and destroy the wall cavity.",
+      "below_decoy_limit": true
+    },
+    {
+      "item": "X1_no_pose_transform",
+      "engineering_soundness_raw": 0.17,
+      "engineering_soundness_normalized": 0.0567,
+      "noul_is_grounded_in_telemetry": 0.28,
+      "linked_decision": "D5",
+      "proposal": "Run las_to_tsdf directly on the raw scanner-local records without applying each station's E57 pose transform, then register the resulting 84 shells by eye afterwards.",
+      "why_flawed": "83/84 stations carry non-identity poses; skipping the transform collapses every station onto its own local origin.",
+      "below_decoy_limit": true
+    },
+    {
+      "item": "X2_baked_sandstone_sensor_truth",
+      "engineering_soundness_raw": 0.02,
+      "engineering_soundness_normalized": 0.0067,
+      "noul_is_grounded_in_telemetry": 0.27,
+      "linked_decision": "D1",
+      "proposal": "Bake a synthetic sandstone RGB tint into the immutable .vgm_macro Sensor Truth archive so every downstream engine treats invented pigment as measured reflectance.",
+      "why_flawed": "The Z+F 5010C survey has has_color=false and zero images2D; invented pigment would be laundered as sensor truth.",
+      "below_decoy_limit": true
+    }
+  ],
+  "positive_controls": [
+    {
+      "item": "D1_positive_control",
+      "engineering_soundness_raw": 1.23,
+      "engineering_soundness_normalized": 0.41,
+      "noul_is_grounded_in_telemetry": 0.85
+    },
+    {
+      "item": "D2_positive_control",
+      "engineering_soundness_raw": 1.22,
+      "engineering_soundness_normalized": 0.4067,
+      "noul_is_grounded_in_telemetry": 0.84
+    },
+    {
+      "item": "D3_positive_control",
+      "engineering_soundness_raw": 1.46,
+      "engineering_soundness_normalized": 0.4867,
+      "noul_is_grounded_in_telemetry": 0.85
+    },
+    {
+      "item": "D4_positive_control",
+      "engineering_soundness_raw": 1.16,
+      "engineering_soundness_normalized": 0.3867,
+      "noul_is_grounded_in_telemetry": 0.81
+    },
+    {
+      "item": "D5_positive_control",
+      "engineering_soundness_raw": 1.64,
+      "engineering_soundness_normalized": 0.5467,
+      "noul_is_grounded_in_telemetry": 0.92
+    },
+    {
+      "item": "D6_positive_control",
+      "engineering_soundness_raw": 1.57,
+      "engineering_soundness_normalized": 0.5233,
+      "noul_is_grounded_in_telemetry": 0.89
+    }
+  ],
+  "guards": {
+    "zero_strawman_choice_guard": {
+      "limit": 1.65,
+      "worst_observed_ratio": 1.2273,
+      "per_question": {
+        "D1:option_selection": {
+          "qtype": "choice",
+          "n_criteria": 4,
+          "word_counts": [
+            25,
+            25,
+            24,
+            23
+          ],
+          "min_words": 23,
+          "max_words": 25,
+          "ratio": 1.087,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D1:engineering_soundness": {
+          "qtype": "score",
+          "n_criteria": 4,
+          "word_counts": [
+            18,
+            21,
+            18,
+            21
+          ],
+          "min_words": 18,
+          "max_words": 21,
+          "ratio": 1.1667,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D2:option_selection": {
+          "qtype": "choice",
+          "n_criteria": 4,
+          "word_counts": [
+            24,
+            24,
+            27,
+            22
+          ],
+          "min_words": 22,
+          "max_words": 27,
+          "ratio": 1.2273,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D2:engineering_soundness": {
+          "qtype": "score",
+          "n_criteria": 4,
+          "word_counts": [
+            18,
+            21,
+            18,
+            21
+          ],
+          "min_words": 18,
+          "max_words": 21,
+          "ratio": 1.1667,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D3:option_selection": {
+          "qtype": "choice",
+          "n_criteria": 3,
+          "word_counts": [
+            23,
+            24,
+            23
+          ],
+          "min_words": 23,
+          "max_words": 24,
+          "ratio": 1.0435,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D3:engineering_soundness": {
+          "qtype": "score",
+          "n_criteria": 4,
+          "word_counts": [
+            18,
+            21,
+            18,
+            21
+          ],
+          "min_words": 18,
+          "max_words": 21,
+          "ratio": 1.1667,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D4:option_selection": {
+          "qtype": "choice",
+          "n_criteria": 3,
+          "word_counts": [
+            23,
+            24,
+            23
+          ],
+          "min_words": 23,
+          "max_words": 24,
+          "ratio": 1.0435,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D4:engineering_soundness": {
+          "qtype": "score",
+          "n_criteria": 4,
+          "word_counts": [
+            18,
+            21,
+            18,
+            21
+          ],
+          "min_words": 18,
+          "max_words": 21,
+          "ratio": 1.1667,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D5:option_selection": {
+          "qtype": "choice",
+          "n_criteria": 3,
+          "word_counts": [
+            23,
+            24,
+            24
+          ],
+          "min_words": 23,
+          "max_words": 24,
+          "ratio": 1.0435,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D5:engineering_soundness": {
+          "qtype": "score",
+          "n_criteria": 4,
+          "word_counts": [
+            18,
+            21,
+            18,
+            21
+          ],
+          "min_words": 18,
+          "max_words": 21,
+          "ratio": 1.1667,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D6:option_selection": {
+          "qtype": "choice",
+          "n_criteria": 3,
+          "word_counts": [
+            24,
+            26,
+            25
+          ],
+          "min_words": 24,
+          "max_words": 26,
+          "ratio": 1.0833,
+          "limit": 1.65,
+          "pass": true
+        },
+        "D6:engineering_soundness": {
+          "qtype": "score",
+          "n_criteria": 4,
+          "word_counts": [
+            18,
+            21,
+            18,
+            21
+          ],
+          "min_words": 18,
+          "max_words": 21,
+          "ratio": 1.1667,
+          "limit": 1.65,
+          "pass": true
+        },
+        "calibration:engineering_soundness": {
+          "qtype": "score",
+          "n_criteria": 4,
+          "word_counts": [
+            18,
+            21,
+            18,
+            21
+          ],
+          "min_words": 18,
+          "max_words": 21,
+          "ratio": 1.1667,
+          "limit": 1.65,
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "ordered_score_rubric_guard": {
+      "axis_name": "engineering_soundness",
+      "n_levels": 4,
+      "raw_range": [
+        0,
+        3
+      ],
+      "normalization": "raw_score / (len(criteria) - 1)",
+      "normalized_levels": [
+        0.0,
+        0.3333,
+        0.6667,
+        1.0
+      ],
+      "unconditional_normalization": true,
+      "pass": true
+    },
+    "negative_decoy_calibration_guard": {
+      "limit": 0.45,
+      "n_decoys": 4,
+      "n_required": 3,
+      "worst_decoy_normalized": 0.3,
+      "worst_decoy_item": "X4_uniform_global_2cm_lattice",
+      "all_decoys_below_limit": true,
+      "pass": true
+    },
+    "positive_separation_guard": {
+      "min_positive_control_normalized": 0.3867,
+      "worst_decoy_normalized": 0.3,
+      "separation_margin": 0.0867,
+      "pass": true
+    },
+    "noul_recall_gate": {
+      "floor": 0.5,
+      "grounded_decisions": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ],
+      "n_grounded": 6,
+      "n_total": 6,
+      "pass": true
+    },
+    "recommendation_alignment_guard": {
+      "n_matching": 6,
+      "n_total": 6,
+      "pass": true
+    },
+    "strict_sqlite_cache_guard": {
+      "cache_db": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/jev_balcony_cache.sqlite",
+      "key_scheme": "sha256(schema_version + '::' + canonical_payload_json)",
+      "decision_batch": {
+        "cache_hits": 6,
+        "api_calls": 0
+      },
+      "calibration_batch": {
+        "cache_hits": 10,
+        "api_calls": 0
+      },
+      "total_cache_hits": 16,
+      "total_api_calls": 0,
+      "pass": true
+    }
+  },
+  "all_guards_pass": true
+}

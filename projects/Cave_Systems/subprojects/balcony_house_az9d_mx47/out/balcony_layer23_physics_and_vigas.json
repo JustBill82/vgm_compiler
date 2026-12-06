@@ -1,0 +1,530 @@
+{
+  "schema_version": "balcony_layer23_physics_v1",
+  "guards": {
+    "guard_a_interior_shrubs_excluded": 0,
+    "guard_a_exterior_talus_shrubs_kept": 0,
+    "guard_b_boundary_slivers_rejected": [
+      "tube_000",
+      "tube_001",
+      "tube_003",
+      "tube_004",
+      "tube_007",
+      "tube_013",
+      "tube_018",
+      "tube_019",
+      "tube_020",
+      "tube_021",
+      "tube_022",
+      "tube_027",
+      "tube_028",
+      "tube_029",
+      "tube_030",
+      "tube_036",
+      "tube_037",
+      "tube_038"
+    ],
+    "guard_b_clean_interior_vigas": 6
+  },
+  "forma_viga_archetype": {
+    "glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_viga.glb",
+    "bytes": 7632,
+    "watertight": true,
+    "non_manifold_edges": 0
+  },
+  "clean_juniper_vigas": [
+    {
+      "id": "viga_00",
+      "source_id": "tube_001",
+      "p0_zup": [
+        2.5635,
+        6.9739,
+        1.2527
+      ],
+      "p1_zup": [
+        4.244,
+        6.7016,
+        1.3484
+      ],
+      "center_zup": [
+        3.4038,
+        6.8377,
+        1.3005
+      ],
+      "axis_zup": [
+        0.98557,
+        -0.15971,
+        0.05613
+      ],
+      "length_m": 1.705,
+      "radius_m": 0.0484,
+      "radial_rmse_mm": 14.071,
+      "dist_to_hero_face_m": 1.756,
+      "jolt_collider": {
+        "shape": "CylinderShape3D",
+        "center_godot": [
+          3.4038,
+          1.3005,
+          -6.8377
+        ],
+        "axis_godot": [
+          0.98557,
+          0.05613,
+          0.15971
+        ],
+        "height": 1.705,
+        "radius": 0.0484
+      }
+    },
+    {
+      "id": "viga_01",
+      "source_id": "tube_002",
+      "p0_zup": [
+        1.7489,
+        -2.3231,
+        1.4004
+      ],
+      "p1_zup": [
+        0.5648,
+        -1.7473,
+        1.3422
+      ],
+      "center_zup": [
+        1.1569,
+        -2.0352,
+        1.3713
+      ],
+      "axis_zup": [
+        -0.89844,
+        0.43687,
+        -0.04411
+      ],
+      "length_m": 1.3179,
+      "radius_m": 0.0389,
+      "radial_rmse_mm": 16.4,
+      "dist_to_hero_face_m": 2.747,
+      "jolt_collider": {
+        "shape": "CylinderShape3D",
+        "center_godot": [
+          1.1569,
+          1.3713,
+          2.0352
+        ],
+        "axis_godot": [
+          -0.89844,
+          -0.04411,
+          -0.43687
+        ],
+        "height": 1.3179,
+        "radius": 0.0389
+      }
+    },
+    {
+      "id": "viga_02",
+      "source_id": "tube_009",
+      "p0_zup": [
+        3.3412,
+        -3.406,
+        1.9739
+      ],
+      "p1_zup": [
+        2.9682,
+        -3.2079,
+        1.9562
+      ],
+      "center_zup": [
+        3.1547,
+        -3.3069,
+        1.9651
+      ],
+      "axis_zup": [
+        -0.88238,
+        0.46867,
+        -0.04182
+      ],
+      "length_m": 0.4228,
+      "radius_m": 0.0217,
+      "radial_rmse_mm": 6.637,
+      "dist_to_hero_face_m": 2.659,
+      "jolt_collider": {
+        "shape": "CylinderShape3D",
+        "center_godot": [
+          3.1547,
+          1.9651,
+          3.3069
+        ],
+        "axis_godot": [
+          -0.88238,
+          -0.04182,
+          -0.46867
+        ],
+        "height": 0.4228,
+        "radius": 0.0217
+      }
+    },
+    {
+      "id": "viga_03",
+      "source_id": "tube_024",
+      "p0_zup": [
+        -2.0347,
+        -2.6769,
+        1.254
+      ],
+      "p1_zup": [
+        -1.8992,
+        -2.6597,
+        1.2449
+      ],
+      "center_zup": [
+        -1.9669,
+        -2.6683,
+        1.2495
+      ],
+      "axis_zup": [
+        0.98989,
+        0.1255,
+        -0.06616
+      ],
+      "length_m": 0.1368,
+      "radius_m": 0.0299,
+      "radial_rmse_mm": 14.257,
+      "dist_to_hero_face_m": 0.965,
+      "jolt_collider": {
+        "shape": "CylinderShape3D",
+        "center_godot": [
+          -1.9669,
+          1.2495,
+          2.6683
+        ],
+        "axis_godot": [
+          0.98989,
+          -0.06616,
+          -0.1255
+        ],
+        "height": 0.1368,
+        "radius": 0.0299
+      }
+    },
+    {
+      "id": "viga_04",
+      "source_id": "tube_026",
+      "p0_zup": [
+        -0.6918,
+        -3.1679,
+        1.4592
+      ],
+      "p1_zup": [
+        -0.6125,
+        -3.1762,
+        1.5184
+      ],
+      "center_zup": [
+        -0.6522,
+        -3.172,
+        1.4888
+      ],
+      "axis_zup": [
+        0.79806,
+        -0.0833,
+        0.5968
+      ],
+      "length_m": 0.0993,
+      "radius_m": 0.0356,
+      "radial_rmse_mm": 13.573,
+      "dist_to_hero_face_m": 2.308,
+      "jolt_collider": {
+        "shape": "CylinderShape3D",
+        "center_godot": [
+          -0.6522,
+          1.4888,
+          3.172
+        ],
+        "axis_godot": [
+          0.79806,
+          0.5968,
+          0.0833
+        ],
+        "height": 0.0993,
+        "radius": 0.0356
+      }
+    },
+    {
+      "id": "viga_05",
+      "source_id": "tube_033",
+      "p0_zup": [
+        -0.1674,
+        -1.6666,
+        1.4178
+      ],
+      "p1_zup": [
+        -0.2846,
+        -1.9488,
+        1.431
+      ],
+      "center_zup": [
+        -0.226,
+        -1.8077,
+        1.4244
+      ],
+      "axis_zup": [
+        -0.38315,
+        -0.92267,
+        0.04329
+      ],
+      "length_m": 0.3058,
+      "radius_m": 0.0403,
+      "radial_rmse_mm": 8.157,
+      "dist_to_hero_face_m": 2.667,
+      "jolt_collider": {
+        "shape": "CylinderShape3D",
+        "center_godot": [
+          -0.226,
+          1.4244,
+          1.8077
+        ],
+        "axis_godot": [
+          -0.38315,
+          0.04329,
+          0.92267
+        ],
+        "height": 0.3058,
+        "radius": 0.0403
+      }
+    }
+  ],
+  "exterior_talus_shrubs": [],
+  "jolt_box_colliders": [
+    {
+      "id": "thin_wall_box_00",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        3.875,
+        -2.125,
+        1.625
+      ],
+      "size_zup": [
+        2.25,
+        1.25,
+        2.25
+      ],
+      "center_godot": [
+        3.875,
+        1.625,
+        2.125
+      ],
+      "size_godot": [
+        2.25,
+        2.25,
+        1.25
+      ],
+      "residency_median_m": 0.3302
+    },
+    {
+      "id": "thin_wall_box_01",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        3.875,
+        -4.125,
+        1.625
+      ],
+      "size_zup": [
+        2.25,
+        2.25,
+        2.25
+      ],
+      "center_godot": [
+        3.875,
+        1.625,
+        4.125
+      ],
+      "size_godot": [
+        2.25,
+        2.25,
+        2.25
+      ],
+      "residency_median_m": 0.3192
+    },
+    {
+      "id": "thin_wall_box_02",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        1.875,
+        -2.375,
+        1.625
+      ],
+      "size_zup": [
+        2.25,
+        1.75,
+        2.25
+      ],
+      "center_godot": [
+        1.875,
+        1.625,
+        2.375
+      ],
+      "size_godot": [
+        2.25,
+        2.25,
+        1.75
+      ],
+      "residency_median_m": 0.3757
+    },
+    {
+      "id": "thin_wall_box_03",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        -6.125,
+        -18.0,
+        -0.375
+      ],
+      "size_zup": [
+        2.25,
+        2.0,
+        2.25
+      ],
+      "center_godot": [
+        -6.125,
+        -0.375,
+        18.0
+      ],
+      "size_godot": [
+        2.25,
+        2.25,
+        2.0
+      ],
+      "residency_median_m": 0.3587
+    },
+    {
+      "id": "thin_wall_box_04",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        1.875,
+        -4.125,
+        1.625
+      ],
+      "size_zup": [
+        2.25,
+        2.25,
+        2.25
+      ],
+      "center_godot": [
+        1.875,
+        1.625,
+        4.125
+      ],
+      "size_godot": [
+        2.25,
+        2.25,
+        2.25
+      ],
+      "residency_median_m": 0.3454
+    },
+    {
+      "id": "thin_wall_box_05",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        3.5,
+        -8.125,
+        1.75
+      ],
+      "size_zup": [
+        1.5,
+        2.25,
+        2.0
+      ],
+      "center_godot": [
+        3.5,
+        1.75,
+        8.125
+      ],
+      "size_godot": [
+        1.5,
+        2.0,
+        2.25
+      ],
+      "residency_median_m": 0.4619
+    },
+    {
+      "id": "thin_wall_box_06",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        1.875,
+        -6.125,
+        1.625
+      ],
+      "size_zup": [
+        2.25,
+        2.25,
+        2.25
+      ],
+      "center_godot": [
+        1.875,
+        1.625,
+        6.125
+      ],
+      "size_godot": [
+        2.25,
+        2.25,
+        2.25
+      ],
+      "residency_median_m": 0.317
+    },
+    {
+      "id": "thin_wall_box_07",
+      "shape": "BoxShape3D",
+      "role": "thin_wall_safety_proxy",
+      "center_zup": [
+        1.875,
+        -2.375,
+        0.125
+      ],
+      "size_zup": [
+        2.25,
+        1.75,
+        1.25
+      ],
+      "center_godot": [
+        1.875,
+        0.125,
+        2.375
+      ],
+      "size_godot": [
+        2.25,
+        1.25,
+        1.75
+      ],
+      "residency_median_m": 0.3667
+    },
+    {
+      "id": "alcove_balcony_deck_slab",
+      "shape": "BoxShape3D",
+      "role": "walkable_plaza_deck",
+      "center_zup": [
+        1.0,
+        -3.0,
+        -1.525
+      ],
+      "size_zup": [
+        16.0,
+        26.0,
+        0.3
+      ],
+      "center_godot": [
+        1.0,
+        -1.525,
+        3.0
+      ],
+      "size_godot": [
+        16.0,
+        0.3,
+        26.0
+      ]
+    }
+  ]
+}

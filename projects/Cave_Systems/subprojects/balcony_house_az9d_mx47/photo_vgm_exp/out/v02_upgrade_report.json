@@ -1,0 +1,40 @@
+{
+  "schema_version": "balcony_photo_vgm_v02_report",
+  "total_sec": 32.02,
+  "fix1_mask_pct": 57.41,
+  "fix2_plateau_max_z_before_m": 32.98,
+  "fix2_plateau_max_z_after_m": 16.37,
+  "fix3_seam_chromaticity_gain": [
+    1.6509,
+    1.4546,
+    1.3833
+  ],
+  "n_forma_trees": 89,
+  "closed_loop_passes": [
+    {
+      "psnr_all_db": 10.72,
+      "mae_all": 0.2324,
+      "psnr_rock_db": 13.96,
+      "mae_rock": 0.141,
+      "pass": 1,
+      "render_sec": 3.01
+    },
+    {
+      "psnr_all_db": 10.87,
+      "mae_all": 0.2223,
+      "psnr_rock_db": 15.01,
+      "mae_rock": 0.1108,
+      "pass": 2,
+      "render_sec": 3.06
+    },
+    {
+      "psnr_all_db": 10.92,
+      "mae_all": 0.2187,
+      "psnr_rock_db": 15.37,
+      "mae_rock": 0.1002,
+      "pass": 3,
+      "render_sec": 4.37
+    }
+  ],
+  "showcase_jpg": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/balcony_4tier_photo_lidar_showcase_v02.jpg"
+}

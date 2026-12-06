@@ -1,0 +1,1137 @@
+{
+  "schema_version": "balcony_soda_cliff_tier0_v2",
+  "total_sec": 9.91,
+  "camera_locked": {
+    "pos_zup": [
+      -78.12,
+      -20.98,
+      2.29
+    ],
+    "tgt_zup": [
+      -2.4,
+      1.58,
+      0.33
+    ],
+    "fov_h_deg": 48.696,
+    "focal_px": 1657.36,
+    "lens_mm_36": 39.777
+  },
+  "depth_calibration": {
+    "scale_a": 2.6,
+    "slant_cu": -36.512,
+    "offset_b_m": 19.954,
+    "lidar_overlap_median_abs_err_seam_locked_m": 1.277
+  },
+  "tier0_soda_cliff_024m": {
+    "surface_mode": "structured_range_image_vmh1_zero_rib",
+    "dyadic_depth": 8,
+    "open_edges_lod0": 4670,
+    "open_edges_root": 678,
+    "delta_open_edges_root": -3992,
+    "zero_tear_pass": true,
+    "vgm_macro_mb": 19.78,
+    "vgm_zst_mb": 12.53,
+    "glb": {
+      "path": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_soda_cliff_024m_masked.glb",
+      "bytes": 17807836,
+      "parts": {
+        "balcony_soda_cliff_024m": {
+          "corners_in": 2047080,
+          "verts_out": 343511,
+          "tris": 682360
+        }
+      }
+    }
+  },
+  "layer3_forma_forest": {
+    "archetypes": {
+      "pinyon_tall": {
+        "glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_pinyon_tall.glb",
+        "bytes": 149660
+      },
+      "juniper_mesa": {
+        "glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_mesa.glb",
+        "bytes": 112288
+      },
+      "cliff_shrub": {
+        "glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_cliff_shrub.glb",
+        "bytes": 70368
+      }
+    },
+    "n_instances": 67,
+    "instances": [
+      {
+        "id": "juniper_000_s00",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          10.505,
+          29.531,
+          27.904
+        ],
+        "scale_zup": [
+          2.257,
+          2.257,
+          2.434
+        ],
+        "yaw_deg": 263.0
+      },
+      {
+        "id": "juniper_000_s01",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          4.829,
+          -13.149,
+          19.872
+        ],
+        "scale_zup": [
+          3.337,
+          3.337,
+          3.244
+        ],
+        "yaw_deg": 223.3
+      },
+      {
+        "id": "juniper_000_s02",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -0.112,
+          -0.067,
+          13.621
+        ],
+        "scale_zup": [
+          3.088,
+          3.088,
+          3.123
+        ],
+        "yaw_deg": 286.5
+      },
+      {
+        "id": "juniper_000_s03",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -0.89,
+          -4.629,
+          14.264
+        ],
+        "scale_zup": [
+          3.414,
+          3.414,
+          3.319
+        ],
+        "yaw_deg": 336.5
+      },
+      {
+        "id": "juniper_000_s04",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          3.835,
+          4.674,
+          19.913
+        ],
+        "scale_zup": [
+          2.779,
+          2.779,
+          2.328
+        ],
+        "yaw_deg": 277.3
+      },
+      {
+        "id": "juniper_000_s05",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -12.254,
+          -28.139,
+          9.949
+        ],
+        "scale_zup": [
+          2.426,
+          2.426,
+          2.671
+        ],
+        "yaw_deg": 185.0
+      },
+      {
+        "id": "juniper_000_s06",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          16.352,
+          51.087,
+          30.129
+        ],
+        "scale_zup": [
+          2.345,
+          2.345,
+          2.454
+        ],
+        "yaw_deg": 276.2
+      },
+      {
+        "id": "juniper_000_s07",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -6.452,
+          -15.282,
+          11.806
+        ],
+        "scale_zup": [
+          2.677,
+          2.677,
+          2.739
+        ],
+        "yaw_deg": 196.3
+      },
+      {
+        "id": "juniper_000_s08",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -1.958,
+          -18.504,
+          16.604
+        ],
+        "scale_zup": [
+          3.496,
+          3.496,
+          2.914
+        ],
+        "yaw_deg": 349.0
+      },
+      {
+        "id": "juniper_000_s09",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          2.011,
+          -20.613,
+          22.836
+        ],
+        "scale_zup": [
+          3.252,
+          3.252,
+          2.784
+        ],
+        "yaw_deg": 129.4
+      },
+      {
+        "id": "juniper_000_s10",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          7.677,
+          23.289,
+          22.26
+        ],
+        "scale_zup": [
+          2.611,
+          2.611,
+          2.4
+        ],
+        "yaw_deg": 252.4
+      },
+      {
+        "id": "juniper_000_s11",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          0.138,
+          -9.294,
+          16.551
+        ],
+        "scale_zup": [
+          3.676,
+          3.676,
+          3.071
+        ],
+        "yaw_deg": 196.9
+      },
+      {
+        "id": "juniper_000_s12",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -9.094,
+          -21.113,
+          10.221
+        ],
+        "scale_zup": [
+          3.012,
+          3.012,
+          3.437
+        ],
+        "yaw_deg": 25.2
+      },
+      {
+        "id": "juniper_000_s13",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -3.781,
+          -8.542,
+          12.217
+        ],
+        "scale_zup": [
+          3.042,
+          3.042,
+          3.315
+        ],
+        "yaw_deg": 149.4
+      },
+      {
+        "id": "juniper_000_s14",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          5.491,
+          15.03,
+          19.629
+        ],
+        "scale_zup": [
+          3.22,
+          3.22,
+          2.877
+        ],
+        "yaw_deg": 205.4
+      },
+      {
+        "id": "juniper_000_s15",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          7.604,
+          33.461,
+          18.552
+        ],
+        "scale_zup": [
+          3.033,
+          3.033,
+          3.513
+        ],
+        "yaw_deg": 135.3
+      },
+      {
+        "id": "juniper_000_s16",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          -6.843,
+          -17.756,
+          12.689
+        ],
+        "scale_zup": [
+          3.675,
+          3.675,
+          3.106
+        ],
+        "yaw_deg": 119.4
+      },
+      {
+        "id": "juniper_000_s17",
+        "archetype": "juniper_mesa",
+        "zone": "upper_mesa",
+        "base_zup": [
+          5.307,
+          4.64,
+          25.668
+        ],
+        "scale_zup": [
+          3.361,
+          3.361,
+          3.642
+        ],
+        "yaw_deg": 110.1
+      },
+      {
+        "id": "juniper_001",
+        "archetype": "pinyon_tall",
+        "zone": "upper_mesa",
+        "base_zup": [
+          10.382,
+          53.416,
+          22.681
+        ],
+        "scale_zup": [
+          2.76,
+          2.76,
+          3.896
+        ],
+        "yaw_deg": 65.4
+      },
+      {
+        "id": "juniper_002_s00",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -0.256,
+          15.064,
+          -3.14
+        ],
+        "scale_zup": [
+          3.566,
+          3.566,
+          3.037
+        ],
+        "yaw_deg": 205.3
+      },
+      {
+        "id": "juniper_002_s01",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -3.287,
+          21.754,
+          -15.357
+        ],
+        "scale_zup": [
+          2.966,
+          2.966,
+          3.088
+        ],
+        "yaw_deg": 43.8
+      },
+      {
+        "id": "juniper_002_s02",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -9.085,
+          6.437,
+          -19.781
+        ],
+        "scale_zup": [
+          4.845,
+          4.845,
+          4.796
+        ],
+        "yaw_deg": 294.0
+      },
+      {
+        "id": "juniper_002_s03",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -7.008,
+          1.007,
+          -13.231
+        ],
+        "scale_zup": [
+          2.966,
+          2.966,
+          2.729
+        ],
+        "yaw_deg": 45.5
+      },
+      {
+        "id": "juniper_002_s04",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -3.011,
+          13.319,
+          -7.066
+        ],
+        "scale_zup": [
+          4.764,
+          4.764,
+          4.417
+        ],
+        "yaw_deg": 58.0
+      },
+      {
+        "id": "juniper_002_s05",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -9.303,
+          -6.507,
+          -13.119
+        ],
+        "scale_zup": [
+          3.32,
+          3.32,
+          3.419
+        ],
+        "yaw_deg": 290.0
+      },
+      {
+        "id": "juniper_002_s06",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -10.213,
+          -1.776,
+          -17.701
+        ],
+        "scale_zup": [
+          6.032,
+          6.032,
+          5.126
+        ],
+        "yaw_deg": 270.1
+      },
+      {
+        "id": "juniper_002_s07",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -8.049,
+          14.294,
+          -21.483
+        ],
+        "scale_zup": [
+          3.726,
+          3.726,
+          4.123
+        ],
+        "yaw_deg": 171.2
+      },
+      {
+        "id": "juniper_002_s08",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -5.413,
+          29.992,
+          -21.95
+        ],
+        "scale_zup": [
+          4.718,
+          4.718,
+          4.944
+        ],
+        "yaw_deg": 278.8
+      },
+      {
+        "id": "juniper_002_s09",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -4.558,
+          14.817,
+          -12.441
+        ],
+        "scale_zup": [
+          2.97,
+          2.97,
+          2.946
+        ],
+        "yaw_deg": 229.5
+      },
+      {
+        "id": "juniper_002_s10",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -2.071,
+          9.71,
+          -4.479
+        ],
+        "scale_zup": [
+          4.486,
+          4.486,
+          4.078
+        ],
+        "yaw_deg": 126.5
+      },
+      {
+        "id": "juniper_002_s11",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -3.409,
+          33.012,
+          -18.909
+        ],
+        "scale_zup": [
+          4.833,
+          4.833,
+          4.301
+        ],
+        "yaw_deg": 329.3
+      },
+      {
+        "id": "juniper_002_s12",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -5.17,
+          21.712,
+          -19.141
+        ],
+        "scale_zup": [
+          2.89,
+          2.89,
+          3.149
+        ],
+        "yaw_deg": 313.2
+      },
+      {
+        "id": "juniper_002_s13",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -3.92,
+          25.544,
+          -18.078
+        ],
+        "scale_zup": [
+          5.024,
+          5.024,
+          4.955
+        ],
+        "yaw_deg": 294.5
+      },
+      {
+        "id": "juniper_002_s14",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -11.43,
+          -5.315,
+          -17.767
+        ],
+        "scale_zup": [
+          4.992,
+          4.992,
+          5.193
+        ],
+        "yaw_deg": 144.1
+      },
+      {
+        "id": "juniper_002_s15",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -1.701,
+          31.904,
+          -15.724
+        ],
+        "scale_zup": [
+          4.328,
+          4.328,
+          4.455
+        ],
+        "yaw_deg": 146.8
+      },
+      {
+        "id": "juniper_002_s16",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -11.209,
+          -2.322,
+          -20.581
+        ],
+        "scale_zup": [
+          3.672,
+          3.672,
+          4.149
+        ],
+        "yaw_deg": 286.7
+      },
+      {
+        "id": "juniper_002_s17",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -9.366,
+          10.472,
+          -20.909
+        ],
+        "scale_zup": [
+          4.656,
+          4.656,
+          4.315
+        ],
+        "yaw_deg": 77.7
+      },
+      {
+        "id": "juniper_003",
+        "archetype": "pinyon_tall",
+        "zone": "alcove_rim",
+        "base_zup": [
+          1.329,
+          46.195,
+          -4.111
+        ],
+        "scale_zup": [
+          2.79,
+          2.79,
+          4.112
+        ],
+        "yaw_deg": 343.5
+      },
+      {
+        "id": "juniper_004",
+        "archetype": "pinyon_tall",
+        "zone": "alcove_rim",
+        "base_zup": [
+          -3.655,
+          2.982,
+          -4.255
+        ],
+        "scale_zup": [
+          2.652,
+          2.652,
+          4.379
+        ],
+        "yaw_deg": 196.1
+      },
+      {
+        "id": "juniper_006",
+        "archetype": "juniper_mesa",
+        "zone": "alcove_rim",
+        "base_zup": [
+          -0.986,
+          30.442,
+          -4.972
+        ],
+        "scale_zup": [
+          4.415,
+          4.415,
+          3.596
+        ],
+        "yaw_deg": 132.2
+      },
+      {
+        "id": "juniper_007",
+        "archetype": "juniper_mesa",
+        "zone": "alcove_rim",
+        "base_zup": [
+          -3.09,
+          19.44,
+          -7.603
+        ],
+        "scale_zup": [
+          3.819,
+          3.819,
+          3.947
+        ],
+        "yaw_deg": 70.1
+      },
+      {
+        "id": "juniper_008",
+        "archetype": "juniper_mesa",
+        "zone": "alcove_rim",
+        "base_zup": [
+          -1.938,
+          28.211,
+          -9.177
+        ],
+        "scale_zup": [
+          4.254,
+          4.254,
+          4.746
+        ],
+        "yaw_deg": 312.0
+      },
+      {
+        "id": "juniper_009",
+        "archetype": "cliff_shrub",
+        "zone": "alcove_rim",
+        "base_zup": [
+          -3.022,
+          9.071,
+          -6.686
+        ],
+        "scale_zup": [
+          1.367,
+          1.367,
+          1.698
+        ],
+        "yaw_deg": 184.6
+      },
+      {
+        "id": "juniper_010",
+        "archetype": "cliff_shrub",
+        "zone": "alcove_rim",
+        "base_zup": [
+          -4.66,
+          0.52,
+          -6.767
+        ],
+        "scale_zup": [
+          1.417,
+          1.417,
+          1.456
+        ],
+        "yaw_deg": 227.0
+      },
+      {
+        "id": "juniper_011",
+        "archetype": "cliff_shrub",
+        "zone": "alcove_rim",
+        "base_zup": [
+          0.838,
+          45.485,
+          -7.794
+        ],
+        "scale_zup": [
+          2.87,
+          2.87,
+          1.3
+        ],
+        "yaw_deg": 81.5
+      },
+      {
+        "id": "juniper_012",
+        "archetype": "cliff_shrub",
+        "zone": "alcove_rim",
+        "base_zup": [
+          -18.941,
+          -26.712,
+          -4.626
+        ],
+        "scale_zup": [
+          2.521,
+          2.521,
+          1.3
+        ],
+        "yaw_deg": 158.9
+      },
+      {
+        "id": "juniper_013",
+        "archetype": "cliff_shrub",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -3.334,
+          19.384,
+          -10.908
+        ],
+        "scale_zup": [
+          1.927,
+          1.927,
+          1.97
+        ],
+        "yaw_deg": 265.0
+      },
+      {
+        "id": "juniper_014_s00",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -17.407,
+          -17.607,
+          -12.156
+        ],
+        "scale_zup": [
+          4.022,
+          4.022,
+          4.491
+        ],
+        "yaw_deg": 171.8
+      },
+      {
+        "id": "juniper_014_s01",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -17.353,
+          -17.267,
+          -14.472
+        ],
+        "scale_zup": [
+          3.411,
+          3.411,
+          3.142
+        ],
+        "yaw_deg": 43.8
+      },
+      {
+        "id": "juniper_014_s02",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -24.246,
+          -24.967,
+          -12.915
+        ],
+        "scale_zup": [
+          3.609,
+          3.609,
+          3.98
+        ],
+        "yaw_deg": 189.0
+      },
+      {
+        "id": "juniper_014_s03",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -13.217,
+          -12.535,
+          -16.211
+        ],
+        "scale_zup": [
+          4.79,
+          4.79,
+          4.138
+        ],
+        "yaw_deg": 55.4
+      },
+      {
+        "id": "juniper_014_s04",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -10.995,
+          -14.287,
+          -7.906
+        ],
+        "scale_zup": [
+          5.256,
+          5.256,
+          4.407
+        ],
+        "yaw_deg": 277.9
+      },
+      {
+        "id": "juniper_014_s05",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -20.634,
+          -20.003,
+          -14.713
+        ],
+        "scale_zup": [
+          2.877,
+          2.877,
+          3.255
+        ],
+        "yaw_deg": 246.1
+      },
+      {
+        "id": "juniper_014_s06",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -11.706,
+          -12.408,
+          -14.122
+        ],
+        "scale_zup": [
+          4.259,
+          4.259,
+          4.617
+        ],
+        "yaw_deg": 1.4
+      },
+      {
+        "id": "juniper_014_s07",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -22.603,
+          -24.023,
+          -10.767
+        ],
+        "scale_zup": [
+          4.069,
+          4.069,
+          3.45
+        ],
+        "yaw_deg": 73.7
+      },
+      {
+        "id": "juniper_014_s08",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -27.86,
+          -27.12,
+          -13.286
+        ],
+        "scale_zup": [
+          2.293,
+          2.293,
+          2.618
+        ],
+        "yaw_deg": 350.8
+      },
+      {
+        "id": "juniper_014_s09",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -23.05,
+          -22.537,
+          -15.311
+        ],
+        "scale_zup": [
+          5.361,
+          5.361,
+          4.868
+        ],
+        "yaw_deg": 157.3
+      },
+      {
+        "id": "juniper_014_s10",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -20.744,
+          -21.588,
+          -11.699
+        ],
+        "scale_zup": [
+          3.722,
+          3.722,
+          3.781
+        ],
+        "yaw_deg": 18.5
+      },
+      {
+        "id": "juniper_014_s11",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -9.08,
+          -12.053,
+          -10.609
+        ],
+        "scale_zup": [
+          3.086,
+          3.086,
+          2.631
+        ],
+        "yaw_deg": 333.0
+      },
+      {
+        "id": "juniper_014_s12",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -14.709,
+          -17.868,
+          -8.244
+        ],
+        "scale_zup": [
+          3.81,
+          3.81,
+          3.56
+        ],
+        "yaw_deg": 260.1
+      },
+      {
+        "id": "juniper_014_s13",
+        "archetype": "pinyon_tall",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -15.43,
+          -14.595,
+          -18.296
+        ],
+        "scale_zup": [
+          3.841,
+          3.841,
+          3.46
+        ],
+        "yaw_deg": 97.2
+      },
+      {
+        "id": "juniper_015",
+        "archetype": "cliff_shrub",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -6.883,
+          9.54,
+          -11.961
+        ],
+        "scale_zup": [
+          1.626,
+          1.626,
+          1.308
+        ],
+        "yaw_deg": 337.2
+      },
+      {
+        "id": "juniper_016",
+        "archetype": "cliff_shrub",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -3.266,
+          23.839,
+          -15.949
+        ],
+        "scale_zup": [
+          2.309,
+          2.309,
+          1.743
+        ],
+        "yaw_deg": 68.9
+      },
+      {
+        "id": "juniper_017",
+        "archetype": "cliff_shrub",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -2.037,
+          40.268,
+          -19.948
+        ],
+        "scale_zup": [
+          2.565,
+          2.565,
+          1.958
+        ],
+        "yaw_deg": 60.5
+      },
+      {
+        "id": "juniper_018",
+        "archetype": "cliff_shrub",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -2.44,
+          44.027,
+          -20.948
+        ],
+        "scale_zup": [
+          1.222,
+          1.222,
+          1.3
+        ],
+        "yaw_deg": 338.1
+      },
+      {
+        "id": "juniper_019",
+        "archetype": "cliff_shrub",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -6.101,
+          32.984,
+          -24.644
+        ],
+        "scale_zup": [
+          1.352,
+          1.352,
+          1.396
+        ],
+        "yaw_deg": 324.8
+      },
+      {
+        "id": "juniper_020",
+        "archetype": "cliff_shrub",
+        "zone": "canyon_floor",
+        "base_zup": [
+          -12.05,
+          -6.516,
+          -20.124
+        ],
+        "scale_zup": [
+          3.138,
+          3.138,
+          1.534
+        ],
+        "yaw_deg": 131.0
+      }
+    ]
+  }
+}

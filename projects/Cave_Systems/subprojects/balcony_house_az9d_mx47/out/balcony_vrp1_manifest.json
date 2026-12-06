@@ -1,0 +1,721 @@
+{
+  "schema_version": "balcony_vrp1_manifest_v1",
+  "source_e57": "/mnt/expansion/balcony_house_az9d_mx47/raw/MEV_Balcony_Registered.e57",
+  "origin_offset_zup": [
+    -4.77,
+    -36.96,
+    -0.65
+  ],
+  "radiometric_policy": "neutral_calibrated_intensity_grayscale_u8_plus_raw_f32",
+  "alcove_bbox_centered": [
+    -48.0,
+    16.0,
+    -56.0,
+    48.0,
+    -19.0,
+    12.0
+  ],
+  "core_bbox_centered": [
+    -13.0,
+    12.5,
+    -23.0,
+    19.5,
+    -13.5,
+    11.5
+  ],
+  "max_abs_coord_m": 55.9432,
+  "disjoint_gt_rule": "(gidx % 2003 == 1) & (gidx % stride_alcove != 0) & (gidx % stride_core != 0)",
+  "alcove_vrp1": {
+    "path": "/mnt/expansion/balcony_house_az9d_mx47/derived/balcony_alcove_84.vrp1",
+    "scans": 84,
+    "points": 167570238,
+    "bytes": 3183835874
+  },
+  "core_vrp1": {
+    "path": "/mnt/expansion/balcony_house_az9d_mx47/derived/balcony_core_hi.vrp1",
+    "scans": 84,
+    "points": 409672738,
+    "bytes": 7783783374
+  },
+  "heldout_gt": {
+    "path": "/mnt/expansion/balcony_house_az9d_mx47/derived/balcony_heldout_gt.npz",
+    "total_points": 744758,
+    "core_points": 611507,
+    "bytes": 12104199
+  },
+  "total_sec": 1488.29,
+  "per_scan": [
+    {
+      "scan_index": 0,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1758255,
+      "core_pts": 5269942
+    },
+    {
+      "scan_index": 1,
+      "point_count": 9726658,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1274973,
+      "core_pts": 3825290
+    },
+    {
+      "scan_index": 2,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1649096,
+      "core_pts": 4620532
+    },
+    {
+      "scan_index": 3,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 961008,
+      "core_pts": 2832923
+    },
+    {
+      "scan_index": 4,
+      "point_count": 11148362,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1539849,
+      "core_pts": 4619409
+    },
+    {
+      "scan_index": 5,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1763489,
+      "core_pts": 5287130
+    },
+    {
+      "scan_index": 6,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1468631,
+      "core_pts": 2211323
+    },
+    {
+      "scan_index": 7,
+      "point_count": 42751240,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1947122,
+      "core_pts": 395064
+    },
+    {
+      "scan_index": 8,
+      "point_count": 8555254,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1310926,
+      "core_pts": 2222228
+    },
+    {
+      "scan_index": 9,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1409459,
+      "core_pts": 4
+    },
+    {
+      "scan_index": 10,
+      "point_count": 9231064,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1436682,
+      "core_pts": 4309546
+    },
+    {
+      "scan_index": 11,
+      "point_count": 10863020,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1125191,
+      "core_pts": 3374274
+    },
+    {
+      "scan_index": 12,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2859718,
+      "core_pts": 8011982
+    },
+    {
+      "scan_index": 13,
+      "point_count": 37645120,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2300182,
+      "core_pts": 6441827
+    },
+    {
+      "scan_index": 14,
+      "point_count": 9776718,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1051519,
+      "core_pts": 3154586
+    },
+    {
+      "scan_index": 15,
+      "point_count": 40518564,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2153171,
+      "core_pts": 6029814
+    },
+    {
+      "scan_index": 16,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2933751,
+      "core_pts": 8218472
+    },
+    {
+      "scan_index": 17,
+      "point_count": 8915686,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 779812,
+      "core_pts": 2339458
+    },
+    {
+      "scan_index": 18,
+      "point_count": 9481364,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1396021,
+      "core_pts": 4186097
+    },
+    {
+      "scan_index": 19,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1823982,
+      "core_pts": 5472036
+    },
+    {
+      "scan_index": 20,
+      "point_count": 7509000,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1087080,
+      "core_pts": 2904938
+    },
+    {
+      "scan_index": 21,
+      "point_count": 8253516,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 820885,
+      "core_pts": 2462945
+    },
+    {
+      "scan_index": 22,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2652976,
+      "core_pts": 7428984
+    },
+    {
+      "scan_index": 23,
+      "point_count": 11143356,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1257543,
+      "core_pts": 3769202
+    },
+    {
+      "scan_index": 24,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2900894,
+      "core_pts": 8111969
+    },
+    {
+      "scan_index": 25,
+      "point_count": 37254652,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2034869,
+      "core_pts": 5696885
+    },
+    {
+      "scan_index": 26,
+      "point_count": 10627738,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1003068,
+      "core_pts": 3008152
+    },
+    {
+      "scan_index": 27,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2698919,
+      "core_pts": 7533212
+    },
+    {
+      "scan_index": 28,
+      "point_count": 7769312,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1077096,
+      "core_pts": 3097230
+    },
+    {
+      "scan_index": 29,
+      "point_count": 9931904,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1209738,
+      "core_pts": 740
+    },
+    {
+      "scan_index": 30,
+      "point_count": 9831784,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1021804,
+      "core_pts": 3060766
+    },
+    {
+      "scan_index": 31,
+      "point_count": 9856814,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1370712,
+      "core_pts": 4103971
+    },
+    {
+      "scan_index": 32,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2682798,
+      "core_pts": 7510636
+    },
+    {
+      "scan_index": 33,
+      "point_count": 9366226,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1272022,
+      "core_pts": 3812084
+    },
+    {
+      "scan_index": 34,
+      "point_count": 9451328,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1269546,
+      "core_pts": 3808666
+    },
+    {
+      "scan_index": 35,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 3019504,
+      "core_pts": 8460271
+    },
+    {
+      "scan_index": 36,
+      "point_count": 8264906,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1182049,
+      "core_pts": 3375626
+    },
+    {
+      "scan_index": 37,
+      "point_count": 6838196,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1005537,
+      "core_pts": 2992271
+    },
+    {
+      "scan_index": 38,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2711982,
+      "core_pts": 7564995
+    },
+    {
+      "scan_index": 39,
+      "point_count": 9321172,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1303663,
+      "core_pts": 3910917
+    },
+    {
+      "scan_index": 40,
+      "point_count": 9366226,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1453959,
+      "core_pts": 4361094
+    },
+    {
+      "scan_index": 41,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1718501,
+      "core_pts": 534139
+    },
+    {
+      "scan_index": 42,
+      "point_count": 44543388,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2292307,
+      "core_pts": 234992
+    },
+    {
+      "scan_index": 43,
+      "point_count": 37344760,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2315096,
+      "core_pts": 6481640
+    },
+    {
+      "scan_index": 44,
+      "point_count": 9251088,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1461570,
+      "core_pts": 4377232
+    },
+    {
+      "scan_index": 45,
+      "point_count": 43071624,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1454569,
+      "core_pts": 4071964
+    },
+    {
+      "scan_index": 46,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2101882,
+      "core_pts": 5888222
+    },
+    {
+      "scan_index": 47,
+      "point_count": 41149320,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1428190,
+      "core_pts": 3999457
+    },
+    {
+      "scan_index": 48,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2731757,
+      "core_pts": 7642976
+    },
+    {
+      "scan_index": 49,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1641255,
+      "core_pts": 3563477
+    },
+    {
+      "scan_index": 50,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2933421,
+      "core_pts": 8217060
+    },
+    {
+      "scan_index": 51,
+      "point_count": 8750488,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1230924,
+      "core_pts": 3683482
+    },
+    {
+      "scan_index": 52,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1732931,
+      "core_pts": 5196829
+    },
+    {
+      "scan_index": 53,
+      "point_count": 10107114,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1008373,
+      "core_pts": 68726
+    },
+    {
+      "scan_index": 54,
+      "point_count": 41900220,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1502649,
+      "core_pts": 4207574
+    },
+    {
+      "scan_index": 55,
+      "point_count": 178075668,
+      "stride_alcove": 32,
+      "stride_core": 10,
+      "alcove_pts": 3735773,
+      "core_pts": 681954
+    },
+    {
+      "scan_index": 56,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2705946,
+      "core_pts": 7549384
+    },
+    {
+      "scan_index": 57,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2751117,
+      "core_pts": 7700673
+    },
+    {
+      "scan_index": 58,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1594472,
+      "core_pts": 4761439
+    },
+    {
+      "scan_index": 59,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2946220,
+      "core_pts": 8233658
+    },
+    {
+      "scan_index": 60,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2918145,
+      "core_pts": 8166667
+    },
+    {
+      "scan_index": 61,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2606136,
+      "core_pts": 7274680
+    },
+    {
+      "scan_index": 62,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2412007,
+      "core_pts": 6562813
+    },
+    {
+      "scan_index": 63,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1773426,
+      "core_pts": 5306133
+    },
+    {
+      "scan_index": 64,
+      "point_count": 11153368,
+      "stride_alcove": 6,
+      "stride_core": 2,
+      "alcove_pts": 1773258,
+      "core_pts": 5319660
+    },
+    {
+      "scan_index": 65,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2982079,
+      "core_pts": 8339340
+    },
+    {
+      "scan_index": 66,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2606272,
+      "core_pts": 203706
+    },
+    {
+      "scan_index": 67,
+      "point_count": 41039188,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2352174,
+      "core_pts": 6504558
+    },
+    {
+      "scan_index": 68,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2964660,
+      "core_pts": 8284223
+    },
+    {
+      "scan_index": 69,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2979765,
+      "core_pts": 8336578
+    },
+    {
+      "scan_index": 70,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2595428,
+      "core_pts": 7247348
+    },
+    {
+      "scan_index": 71,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2790662,
+      "core_pts": 7796511
+    },
+    {
+      "scan_index": 72,
+      "point_count": 149668232,
+      "stride_alcove": 32,
+      "stride_core": 10,
+      "alcove_pts": 2791940,
+      "core_pts": 8788330
+    },
+    {
+      "scan_index": 73,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2750794,
+      "core_pts": 7674276
+    },
+    {
+      "scan_index": 74,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2769471,
+      "core_pts": 7730061
+    },
+    {
+      "scan_index": 75,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2832290,
+      "core_pts": 7900234
+    },
+    {
+      "scan_index": 76,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2865991,
+      "core_pts": 8001723
+    },
+    {
+      "scan_index": 77,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2702392,
+      "core_pts": 7494212
+    },
+    {
+      "scan_index": 78,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2402885,
+      "core_pts": 1587890
+    },
+    {
+      "scan_index": 79,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2402175,
+      "core_pts": 6684325
+    },
+    {
+      "scan_index": 80,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 2483595,
+      "core_pts": 6887672
+    },
+    {
+      "scan_index": 81,
+      "point_count": 38426056,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1791940,
+      "core_pts": 29947
+    },
+    {
+      "scan_index": 82,
+      "point_count": 42591048,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1762499,
+      "core_pts": 210777
+    },
+    {
+      "scan_index": 83,
+      "point_count": 44553400,
+      "stride_alcove": 14,
+      "stride_core": 5,
+      "alcove_pts": 1993820,
+      "core_pts": 448705
+    }
+  ]
+}

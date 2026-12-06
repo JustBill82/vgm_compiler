@@ -1,0 +1,407 @@
+{
+  "schema_version": "optical_sensor_extract_v1",
+  "input_image": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/input/balcony_soda_canyon.png",
+  "width": 1500,
+  "height": 1004,
+  "intrinsics_K": [
+    [
+      10827.715238925635,
+      0.0,
+      750.0
+    ],
+    [
+      0.0,
+      10827.715238925635,
+      502.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "focal_px_depth_pro": 10827.72,
+  "fov_h_deg_depth_pro": 7.925,
+  "poisson_integration": {
+    "solve_sec": 1.571,
+    "rel_residual": 8.492139084652577e-15,
+    "rms_depth_adj_pct": 0.427
+  },
+  "silhouette_stripped_pct": 45.528,
+  "tree_mask_pct": 38.632,
+  "synth_closure_pct": 44.812,
+  "intrinsic_lighting": {
+    "L_sun_cam_cv": [
+      -0.6756,
+      -0.7096,
+      -0.1998
+    ],
+    "sky_ambient_ratio": 0.261,
+    "e_median_rock": 0.7479,
+    "albedo_median_srgb": [
+      0.6341,
+      0.512,
+      0.3999
+    ]
+  },
+  "layer3_trees": [
+    {
+      "id": "juniper_000",
+      "zone": "upper_mesa",
+      "area_px": 287980,
+      "u_center": 842.0,
+      "v_center": 124.0,
+      "u_base": 1210.0,
+      "v_base": 289.0,
+      "width_px": 1494,
+      "height_px": 360,
+      "z_median_m": 25.336,
+      "mean_srgb": [
+        0.3198,
+        0.2993,
+        0.1853
+      ]
+    },
+    {
+      "id": "juniper_001",
+      "zone": "upper_mesa",
+      "area_px": 2650,
+      "u_center": 25.0,
+      "v_center": 105.0,
+      "u_base": 27.0,
+      "v_base": 135.0,
+      "width_px": 51,
+      "height_px": 72,
+      "z_median_m": 26.671,
+      "mean_srgb": [
+        0.3562,
+        0.3141,
+        0.1901
+      ]
+    },
+    {
+      "id": "juniper_002",
+      "zone": "canyon_floor",
+      "area_px": 166942,
+      "u_center": 521.0,
+      "v_center": 869.0,
+      "u_base": 444.0,
+      "v_base": 985.0,
+      "width_px": 920,
+      "height_px": 592,
+      "z_median_m": 20.511,
+      "mean_srgb": [
+        0.293,
+        0.2647,
+        0.1407
+      ]
+    },
+    {
+      "id": "juniper_003",
+      "zone": "alcove_rim",
+      "area_px": 2647,
+      "u_center": 29.0,
+      "v_center": 530.0,
+      "u_base": 26.0,
+      "v_base": 566.0,
+      "width_px": 57,
+      "height_px": 84,
+      "z_median_m": 23.255,
+      "mean_srgb": [
+        0.2818,
+        0.2563,
+        0.1075
+      ]
+    },
+    {
+      "id": "juniper_004",
+      "zone": "alcove_rim",
+      "area_px": 2529,
+      "u_center": 728.0,
+      "v_center": 556.0,
+      "u_base": 714.0,
+      "v_base": 592.0,
+      "width_px": 66,
+      "height_px": 109,
+      "z_median_m": 22.008,
+      "mean_srgb": [
+        0.4036,
+        0.3466,
+        0.2072
+      ]
+    },
+    {
+      "id": "juniper_005",
+      "zone": "alcove_rim",
+      "area_px": 360,
+      "u_center": 763.0,
+      "v_center": 516.0,
+      "u_base": 762.0,
+      "v_base": 530.0,
+      "width_px": 25,
+      "height_px": 30,
+      "z_median_m": 22.349,
+      "mean_srgb": [
+        0.3889,
+        0.3355,
+        0.1907
+      ]
+    },
+    {
+      "id": "juniper_006",
+      "zone": "alcove_rim",
+      "area_px": 3354,
+      "u_center": 258.0,
+      "v_center": 566.0,
+      "u_base": 241.0,
+      "v_base": 590.0,
+      "width_px": 97,
+      "height_px": 79,
+      "z_median_m": 22.558,
+      "mean_srgb": [
+        0.4229,
+        0.3878,
+        0.2033
+      ]
+    },
+    {
+      "id": "juniper_007",
+      "zone": "alcove_rim",
+      "area_px": 4127,
+      "u_center": 401.0,
+      "v_center": 615.0,
+      "u_base": 407.0,
+      "v_base": 650.0,
+      "width_px": 89,
+      "height_px": 92,
+      "z_median_m": 22.054,
+      "mean_srgb": [
+        0.4191,
+        0.3872,
+        0.2126
+      ]
+    },
+    {
+      "id": "juniper_008",
+      "zone": "alcove_rim",
+      "area_px": 4994,
+      "u_center": 288.0,
+      "v_center": 637.0,
+      "u_base": 268.0,
+      "v_base": 672.0,
+      "width_px": 95,
+      "height_px": 106,
+      "z_median_m": 22.289,
+      "mean_srgb": [
+        0.2975,
+        0.2643,
+        0.1505
+      ]
+    },
+    {
+      "id": "juniper_009",
+      "zone": "alcove_rim",
+      "area_px": 545,
+      "u_center": 608.0,
+      "v_center": 623.0,
+      "u_base": 599.0,
+      "v_base": 638.0,
+      "width_px": 33,
+      "height_px": 41,
+      "z_median_m": 21.808,
+      "mean_srgb": [
+        0.2957,
+        0.2322,
+        0.0993
+      ]
+    },
+    {
+      "id": "juniper_010",
+      "zone": "alcove_rim",
+      "area_px": 681,
+      "u_center": 769.0,
+      "v_center": 631.0,
+      "u_base": 758.0,
+      "v_base": 648.8,
+      "width_px": 36,
+      "height_px": 37,
+      "z_median_m": 21.629,
+      "mean_srgb": [
+        0.2556,
+        0.2232,
+        0.1159
+      ]
+    },
+    {
+      "id": "juniper_011",
+      "zone": "alcove_rim",
+      "area_px": 412,
+      "u_center": 56.0,
+      "v_center": 624.0,
+      "u_base": 31.0,
+      "v_base": 631.0,
+      "width_px": 59,
+      "height_px": 18,
+      "z_median_m": 23.058,
+      "mean_srgb": [
+        0.4848,
+        0.3962,
+        0.2433
+      ]
+    },
+    {
+      "id": "juniper_012",
+      "zone": "alcove_rim",
+      "area_px": 1450,
+      "u_center": 1401.0,
+      "v_center": 647.0,
+      "u_base": 1422.0,
+      "v_base": 658.0,
+      "width_px": 89,
+      "height_px": 36,
+      "z_median_m": 19.55,
+      "mean_srgb": [
+        0.4909,
+        0.4164,
+        0.1895
+      ]
+    },
+    {
+      "id": "juniper_013",
+      "zone": "canyon_floor",
+      "area_px": 903,
+      "u_center": 406.0,
+      "v_center": 703.0,
+      "u_base": 406.0,
+      "v_base": 716.0,
+      "width_px": 45,
+      "height_px": 46,
+      "z_median_m": 22.145,
+      "mean_srgb": [
+        0.4868,
+        0.3976,
+        0.2232
+      ]
+    },
+    {
+      "id": "juniper_014",
+      "zone": "canyon_floor",
+      "area_px": 97165,
+      "u_center": 1161.0,
+      "v_center": 902.0,
+      "u_base": 1220.0,
+      "v_base": 993.0,
+      "width_px": 545,
+      "height_px": 316,
+      "z_median_m": 18.241,
+      "mean_srgb": [
+        0.3352,
+        0.3048,
+        0.1512
+      ]
+    },
+    {
+      "id": "juniper_015",
+      "zone": "canyon_floor",
+      "area_px": 533,
+      "u_center": 566.0,
+      "v_center": 747.0,
+      "u_base": 559.0,
+      "v_base": 758.7,
+      "width_px": 41,
+      "height_px": 33,
+      "z_median_m": 20.938,
+      "mean_srgb": [
+        0.2945,
+        0.2523,
+        0.1663
+      ]
+    },
+    {
+      "id": "juniper_016",
+      "zone": "canyon_floor",
+      "area_px": 1065,
+      "u_center": 331.0,
+      "v_center": 793.0,
+      "u_base": 329.0,
+      "v_base": 810.0,
+      "width_px": 53,
+      "height_px": 40,
+      "z_median_m": 22.113,
+      "mean_srgb": [
+        0.4367,
+        0.3927,
+        0.2486
+      ]
+    },
+    {
+      "id": "juniper_017",
+      "zone": "canyon_floor",
+      "area_px": 518,
+      "u_center": 58.0,
+      "v_center": 845.0,
+      "u_base": 76.0,
+      "v_base": 860.0,
+      "width_px": 55,
+      "height_px": 42,
+      "z_median_m": 22.226,
+      "mean_srgb": [
+        0.4293,
+        0.3821,
+        0.2856
+      ]
+    },
+    {
+      "id": "juniper_018",
+      "zone": "canyon_floor",
+      "area_px": 381,
+      "u_center": 14.0,
+      "v_center": 865.0,
+      "u_base": 14.0,
+      "v_base": 875.0,
+      "width_px": 26,
+      "height_px": 27,
+      "z_median_m": 21.915,
+      "mean_srgb": [
+        0.3984,
+        0.3683,
+        0.2685
+      ]
+    },
+    {
+      "id": "juniper_019",
+      "zone": "canyon_floor",
+      "area_px": 486,
+      "u_center": 141.0,
+      "v_center": 968.0,
+      "u_base": 143.0,
+      "v_base": 979.0,
+      "width_px": 31,
+      "height_px": 32,
+      "z_median_m": 20.469,
+      "mean_srgb": [
+        0.2475,
+        0.2331,
+        0.1341
+      ]
+    },
+    {
+      "id": "juniper_020",
+      "zone": "canyon_floor",
+      "area_px": 2078,
+      "u_center": 884.5,
+      "v_center": 986.5,
+      "u_base": 872.0,
+      "v_base": 999.0,
+      "width_px": 90,
+      "height_px": 44,
+      "z_median_m": 19.773,
+      "mean_srgb": [
+        0.3126,
+        0.2935,
+        0.1671
+      ]
+    }
+  ],
+  "total_sec": 97.45
+}
