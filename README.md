@@ -17,7 +17,7 @@ Side-by-side comparison of legacy static meshes vs. native `las_to_tsdf` + `vgm_
 ![Skull Cave — Side A Static vs. Side B VGM Macro-DAG](docs/images/skull_cave_vgm_ab.jpg)
 
 ### Maya Lowlands — Bare-Earth LiDAR Prospection & 44 km² Multi-Scale VGM2 *(Locations Redacted)*
-Deterministic bare-earth morphology detection under virgin forest canopy (left: 5 m DTM hillshade + LRM; right: co-registered satellite canopy; coordinates and sheet IDs redacted) compiled straight into a 7.20M-triangle, three-layer VGM2 landscape with togglable Forma structures and 24k real-CHM trees.
+Deterministic bare-earth morphology detection under virgin forest canopy—**calibrated directly against [Esparza Olguín & Pérez Gutiérrez (2009)](https://www.mesoweb.com/pari/journal/0903) and Esparza Olguín's UNAM pre-LiDAR ground survey of Pol Box** (~154 canopy-mapped structures, *albarrada* houselots, and Sacbeob 1–3)—compiled straight into a 7.20M-triangle, three-layer VGM2 landscape with togglable Forma structures and 24k real-CHM trees. *(Left: 5 m DTM hillshade + LRM; right: co-registered satellite canopy; coordinates and sheet IDs redacted.)*
 
 ![Maya Lowlands Verified Sites — Locations Redacted](docs/images/maya_lidar_finds_redacted.jpg)
 
@@ -103,7 +103,7 @@ Raw scans and non-commercial data are **not redistributed** in this repository. 
 | **Balcony House TLS** (Mesa Verde National Park, Z+F 5010C) | OpenHeritage3D / CyArk · [doi:10.26301/az9d-mx47](https://doi.org/10.26301/az9d-mx47) ([Project](https://openheritage3d.org/project.php?id=az9d-mx47)) | CC-BY-NC-SA *(not redistributed)* | Thin-wall preflight (`<= 0.50 m`) & tubular viga/foliage extraction |
 | **Subterranean Mine Tunnel Benchmark** | Zenodo · [doi:10.5281/zenodo.18835599](https://doi.org/10.5281/zenodo.18835599) | CC-BY-4.0 | Subterranean tunnel meshing & multi-LOD benchmark |
 | **Maya Lowlands Bare-Earth LiDAR** | OpenTopography `MX19_Inomata` (Aguada Fénix, Pomona, Moral-Reforma), NASA Goddard G-LiHT (`MX13E_Britton` / `MX13W_Britton`), INEGI 1:10,000 5 m *Terreno*, Copernicus GLO-30, UMD Hansen GFC-2024-v1.12, OpenStreetMap | Respective open/public data licenses | Bare-earth morphological detection, resolution scaling & falsification bounds |
-| **Pol Box Pre-LiDAR Ground Survey** | Octavio Q. Esparza Olguín & Vania E. Pérez Gutiérrez (2009), *"Archaeological and Epigraphic Studies in Pol Box, Quintana Roo,"* *The PARI Journal* IX(3):1–16 ([Mesoweb](https://www.mesoweb.com/pari/journal/0903)); Octavio Q. Esparza Olguín, *"Pol Box: estudio preliminar del patrón de asentamiento de un sitio maya del sur de Quintana Roo,"* *VI Coloquio Pedro Bosch Gimpera* (UNAM/IIA), pp. 473–487 | Published archaeological literature *(cited; PDFs not redistributed)* | Ground-truth fine-tuning & 5 m detection-limit calibration (~154 mapped structures, *albarradas*, and Sacbeob 1–3 under canopy) |
+| **Pol Box Pre-LiDAR Ground Survey** | Octavio Q. Esparza Olguín & Vania E. Pérez Gutiérrez (2009), *"Archaeological and Epigraphic Studies in Pol Box, Quintana Roo,"* *The PARI Journal* IX(3):1–16 ([Mesoweb](https://www.mesoweb.com/pari/journal/0903)); Octavio Q. Esparza Olguín, *"Pol Box: estudio preliminar del patrón de asentamiento de un sitio maya del sur de Quintana Roo,"* *VI Coloquio Pedro Bosch Gimpera* (UNAM/IIA), pp. 473–487 | Published archaeological literature *(cited; PDFs not redistributed)* | Used directly to calibrate the Maya bare-earth detection engine & 5 m resolution limits (~154 canopy-mapped structures, *albarradas*, and Sacbeob 1–3) |
 
 ## License
 
