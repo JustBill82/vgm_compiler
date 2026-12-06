@@ -18,6 +18,7 @@ build/
 *~
 
 # Compiled C++20 native binaries & libraries (build via `make`)
+bin/
 tools/vgm/vgm_forge
 tools/vgm/las_to_tsdf
 tools/vgm/ray_tsdf
@@ -66,6 +67,8 @@ projects/lovecraft_cyclopean/source/
 *.vrp1
 *.vgm_macro
 *.vgm_macro.zst
+*.vgm_phys
+*.vgm_replay
 *.zst
 *.glb
 *.gltf

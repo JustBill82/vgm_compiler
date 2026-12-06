@@ -1,18 +1,30 @@
 CXX ?= g++
 CXXFLAGS := -O3 -std=c++20 -fopenmp -Wall
-EXT_CXXFLAGS := -O3 -std=c++20 -shared -fPIC -fvisibility=hidden -Wall
+EXT_CXXFLAGS := -O3 -std=c++20 -ffp-contract=off -shared -fPIC -fvisibility=hidden -Wall -Wextra -Werror
+RT_HEADLESS_CXXFLAGS := -O3 -march=native -std=c++20 -ffp-contract=off -Wall -Wextra -Werror
 
 VGM_DIR := tools/vgm
+VGM_RT_DIR := tools/vgm_rt
+VGM_RT_INC := -I$(VGM_RT_DIR)/include
+VGM_RT_HDRS := $(wildcard $(VGM_RT_DIR)/include/*.hpp)
+VGM_RT_CORE_SRCS := \
+	$(VGM_RT_DIR)/src/vgm_rt_collision.cpp \
+	$(VGM_RT_DIR)/src/vgm_rt_spatial.cpp \
+	$(VGM_RT_DIR)/src/vgm_rt_sim.cpp
+
 BINS := $(VGM_DIR)/vgm_forge $(VGM_DIR)/las_to_tsdf $(VGM_DIR)/ray_tsdf
 GDEXT := $(VGM_DIR)/libvgm2_native.so
+RT_HEADLESS := bin/vgm_sim_headless
 
-.PHONY: all bins gdext test clean
+.PHONY: all bins gdext vgm_rt test test_engine clean
 
-all: bins gdext
+all: bins gdext vgm_rt
 
 bins: $(BINS)
 
 gdext: $(GDEXT)
+
+vgm_rt: $(RT_HEADLESS)
 
 $(VGM_DIR)/vgm_forge: $(VGM_DIR)/vgm_forge.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
@@ -23,11 +35,22 @@ $(VGM_DIR)/las_to_tsdf: $(VGM_DIR)/las_to_tsdf.cpp
 $(VGM_DIR)/ray_tsdf: $(VGM_DIR)/ray_tsdf.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-$(VGM_DIR)/libvgm2_native.so: $(VGM_DIR)/vgm2_godot_ext.cpp $(VGM_DIR)/gdextension_interface.h
-	$(CXX) $(EXT_CXXFLAGS) $(VGM_DIR)/vgm2_godot_ext.cpp -o $@
+$(RT_HEADLESS): $(VGM_RT_CORE_SRCS) $(VGM_RT_DIR)/src/vgm_sim_headless.cpp $(VGM_RT_HDRS)
+	@mkdir -p bin
+	$(CXX) $(RT_HEADLESS_CXXFLAGS) $(VGM_RT_INC) $(VGM_RT_CORE_SRCS) $(VGM_RT_DIR)/src/vgm_sim_headless.cpp -o $@
+
+$(VGM_DIR)/libvgm2_native.so: $(VGM_DIR)/vgm2_godot_ext.cpp $(VGM_DIR)/gdextension_interface.h $(VGM_RT_CORE_SRCS) $(VGM_RT_DIR)/src/vgm_godot_bridge.cpp $(VGM_RT_HDRS)
+	$(CXX) $(EXT_CXXFLAGS) -DVGM_RT_ENABLE_BRIDGE $(VGM_RT_INC) \
+		$(VGM_DIR)/vgm2_godot_ext.cpp \
+		$(VGM_RT_CORE_SRCS) \
+		$(VGM_RT_DIR)/src/vgm_godot_bridge.cpp \
+		-o $@
 
 test: all
 	python3 tools/test_vgm_engine.py
 
+test_engine: gdext vgm_rt
+	python3 tools/vgm_rt/tests/test_vgm_rt.py
+
 clean:
-	rm -f $(BINS) $(GDEXT)
+	rm -f $(BINS) $(GDEXT) $(RT_HEADLESS)

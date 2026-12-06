@@ -1740,6 +1740,12 @@ static void bind_method(const GdStringName& cls_sn, const char* name, GDExtensio
     G.dtor_string_name(&msn);
 }
 
+#ifdef VGM_RT_ENABLE_BRIDGE
+extern "C" bool vgm_rt_gdext_init(GDExtensionInterfaceGetProcAddress p_get_proc, GDExtensionClassLibraryPtr p_library);
+extern "C" void vgm_rt_gdext_register();
+extern "C" void vgm_rt_gdext_deinit();
+#endif
+
 static void initialize_vgm2_ext(void*, GDExtensionInitializationLevel p_level) {
     if (p_level != GDEXTENSION_INITIALIZATION_SCENE) return;
     GdStringName cls_sn = make_sn("Vgm2NativeKernel");
@@ -1802,14 +1808,22 @@ static void initialize_vgm2_ext(void*, GDExtensionInitializationLevel p_level) {
         }
         g_step_cut_keys_init = true;
     }
+#ifdef VGM_RT_ENABLE_BRIDGE
+    vgm_rt_gdext_register();
+#endif
 }
 
 static void deinitialize_vgm2_ext(void*, GDExtensionInitializationLevel p_level) {
-    if (p_level == GDEXTENSION_INITIALIZATION_SCENE && g_step_cut_keys_init) {
-        for (int k = 0; k < SK_COUNT; ++k) {
-            G.variant_destroy(&g_step_cut_keys[k]);
+    if (p_level == GDEXTENSION_INITIALIZATION_SCENE) {
+#ifdef VGM_RT_ENABLE_BRIDGE
+        vgm_rt_gdext_deinit();
+#endif
+        if (g_step_cut_keys_init) {
+            for (int k = 0; k < SK_COUNT; ++k) {
+                G.variant_destroy(&g_step_cut_keys[k]);
+            }
+            g_step_cut_keys_init = false;
         }
-        g_step_cut_keys_init = false;
     }
 }
 
@@ -1939,6 +1953,12 @@ extern "C" __attribute__((visibility("default"))) GDExtensionBool vgm2_gdext_ini
         !check_ptr(reinterpret_cast<const void*>(G.dict_idx),         "Missing dictionary_operator_index")) {
         return 0;
     }
+
+#ifdef VGM_RT_ENABLE_BRIDGE
+    if (!vgm_rt_gdext_init(p_get_proc, p_library)) {
+        return 0;
+    }
+#endif
 
     r_init->minimum_initialization_level = GDEXTENSION_INITIALIZATION_SCENE;
     r_init->userdata = nullptr;

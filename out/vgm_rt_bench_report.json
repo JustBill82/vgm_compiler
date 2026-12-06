@@ -1,0 +1,112 @@
+{
+  "engine": "vgm_runtime (C++20 Sovereign Core + Godot 4.7.1 RenderingServer Shell)",
+  "arena": {
+    "terrain_vgm": "/home/bill/Documents/Projects/vgm_compiler/projects/European_Castles/spis_castle_sk/out/vgm2/spis_terrain_0p5m.vgm_macro",
+    "masonry_vgm": "/home/bill/Documents/Projects/vgm_compiler/projects/European_Castles/spis_castle_sk/out/vgm2/spis_masonry_v1.vgm_macro",
+    "colliders_json": "/home/bill/Documents/Projects/vgm_compiler/projects/European_Castles/spis_castle_sk/out/spis_layer2_colliders.json",
+    "phys_mmap": "/home/bill/Documents/Projects/vgm_compiler/out/spis_lower_bailey.vgm_phys",
+    "center_zup": [
+      -68.0,
+      -148.0,
+      24.33
+    ],
+    "half_extent_m": 48.0
+  },
+  "gate_1_build": {
+    "passed": true,
+    "warnings": 0
+  },
+  "gate_2_3_5_headless_and_determinism": {
+    "headless_run1": {
+      "ticks": 3600,
+      "entities_initial": 5000,
+      "entities_final": 5000,
+      "projectiles_final": 477,
+      "terrain_tris": 0,
+      "collider_boxes": 59,
+      "collider_cylinders": 0,
+      "total_merges": 21404,
+      "total_iframe_deflects": 44173,
+      "total_kills": 3480,
+      "mass_spawned": 29884,
+      "mass_accounted": 29884,
+      "arena_overflow_allocs": 0,
+      "slab_used_bytes": 2814208,
+      "boot_ms": 0.94,
+      "phys_mmapped": true,
+      "phys_mmap_bytes": 1115200,
+      "mean_tick_us": 239.972,
+      "p99_tick_us": 389.787,
+      "ticks_per_sec": 4167.157,
+      "stage_us": {
+        "flowfield_amortized_us": 30.926,
+        "spatial_csr_us": 36.646,
+        "swarm_us": 110.862,
+        "merge_us": 31.725,
+        "projectile_us": 28.736
+      },
+      "state_hash_hex": "0x64ac21fb17198d57"
+    },
+    "headless_run2_hash": "0x64ac21fb17198d57",
+    "raw_vgm_parity_hash": "0x64ac21fb17198d57",
+    "raw_vgm_boot_ms": 36.775,
+    "raw_vs_phys_mmap_parity": true,
+    "godot_3600_hash": "0x64ac21fb17198d57",
+    "bit_exact_parity": true,
+    "stress_5k_bolts": {
+      "ticks": 600,
+      "entities_initial": 5000,
+      "entities_final": 4992,
+      "projectiles_final": 4919,
+      "terrain_tris": 0,
+      "collider_boxes": 59,
+      "collider_cylinders": 0,
+      "total_merges": 16609,
+      "total_iframe_deflects": 93140,
+      "total_kills": 1743,
+      "mass_spawned": 23344,
+      "mass_accounted": 23344,
+      "arena_overflow_allocs": 0,
+      "slab_used_bytes": 3002176,
+      "boot_ms": 1.368,
+      "phys_mmapped": true,
+      "phys_mmap_bytes": 1115200,
+      "mean_tick_us": 523.583,
+      "p99_tick_us": 743.564,
+      "ticks_per_sec": 1909.916,
+      "stage_us": {
+        "flowfield_amortized_us": 31.417,
+        "spatial_csr_us": 29.172,
+        "swarm_us": 109.841,
+        "merge_us": 60.318,
+        "projectile_us": 290.134
+      },
+      "state_hash_hex": "0xeedfc49cb54f729b"
+    }
+  },
+  "gate_4_6_godot_integrated_300f": {
+    "active_entities_end": 4117,
+    "active_projectiles_end": 455,
+    "arena_overflow_allocs": 0,
+    "bridge_rids_created": 8,
+    "bridge_rids_freed": 8,
+    "frames": 300,
+    "leaked_rids": 0,
+    "max_drawn_tris": 275947,
+    "missing_hole_clusters": 0,
+    "multimesh_flush_us_mean": 37.6508033333333,
+    "multimesh_pack_us_mean": 20.89536,
+    "rt_boot_ms": 1.105,
+    "sim_tick_us_mean": 263.085413333333,
+    "total_engine_step_ms_mean": 0.3215,
+    "total_engine_step_ms_p99": 0.515,
+    "total_iframe_deflects": 19635,
+    "total_merges": 10027,
+    "total_rids_created": 644,
+    "total_rids_freed": 644,
+    "world_cut_us_mean": 17.5618266666667,
+    "world_rids_created": 636,
+    "world_rids_freed": 636
+  },
+  "all_gates_passed": true
+}
