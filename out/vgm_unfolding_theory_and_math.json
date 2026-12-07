@@ -1,0 +1,867 @@
+{
+  "schema_version": "1.4.0",
+  "audit_revision": "dragon-rollin-v1.3.0-2026-12-07",
+  "document_id": "vgm-unfolding-theory-and-math",
+  "title": "Deterministic Information-Theoretic Unfolding Compiler & Zero-NN Boundary-to-Volume Algebra",
+  "repository": "/home/bill/Documents/Projects/vgm_compiler",
+  "git_base_commit": "4c5fd43",
+  "hardware_roofline_reference": {
+    "cpu": "AMD Ryzen 5 7600X (Zen 4, 6C/12T, 32 KB L1D/core, 1 MB L2/core, 32 MB shared L3, AVX2 + AVX-512)",
+    "measured_single_core_bw_gbs": {
+      "L1D_16KB": 168.0,
+      "L2_512KB": 163.7,
+      "L3_16MB": 122.9,
+      "DRAM_128MB": 56.6
+    }
+  },
+  "compiler_flags": {
+    "cxx_standard": "c++20",
+    "optimization": "-O3",
+    "determinism": [
+      "-ffp-contract=off",
+      "-fno-math-errno"
+    ],
+    "diagnostics": [
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "ieee754_note": "-fno-math-errno suppresses POSIX errno side-effects without altering IEEE-754 rounding or enabling float reassociation, allowing AVX2 vectorization while preserving bit-exact cross-compiler reproducibility."
+  },
+  "core_thesis": {
+    "statement": "A deterministic, zero-neural-network compiler acting as an information-theoretic quotient operator from arbitrary 2D/3D boundary projections (photographs, illustrations, LiDAR/E57 scans, procedural fields) into a single cache-line-aligned, gauge-invariant, bit-exact integer-and-dyadic representation.",
+    "dialectical_invariants": [
+      {
+        "pole_a": "Static Timeless Formula (0 B/frame VRAM vertex mutation)",
+        "pole_b": "Living 120 Hz Motion (16K 3D particles in 6.4-10.4 us at 62.7% L2 BW roof, 4 KB UBO cluster wave)",
+        "synthesis": "Entire 4D trajectory tau in [0..256] is enfolded algebraically inside immutable 14-byte VGM3 vertices plus a 4 KB VgmClusterBank slab (bankable up to 1,024 slots via per-actor u_cluster_base)."
+      },
+      {
+        "pole_a": "14-Byte Discrete Atom (byte 13 = i8 Scotist haecceity hash)",
+        "pole_b": "4 KB Coherent Whole (byte 9 = c8 teleological cluster binding)",
+        "synthesis": "At 0 deg head-on, pinhole-compensated atoms fuse with 0.000 px gaps into a continuous image; under orbit or tau -> 256, the same bytes unfold into 3D strata and discrete atomic bits."
+      },
+      {
+        "pole_a": "Rate-Distortion Compression (orientation-adaptive 2D maximal-rectangle macro-quads + discrete BGR555 palettes)",
+        "pole_b": "Micro-Feature Fidelity (2-Jet elliptic curvature salience + 0 off-palette Root LOD)",
+        "synthesis": "Flat/Bayer-dithered regions collapse into orientation-adaptive 2D macro-quads while positive elliptic curvature peaks (kappa_det > 0) keep 1x1 or 2x2 sub-pixel resolution and dedicated palette slots."
+      }
+    ]
+  },
+  "data_structures_and_memory_algebra": {
+    "vgm3_vertex_14b": {
+      "size_bytes": 14,
+      "on_disk_abi_status": "Preserved at 14 B for backward compatibility across vgm_forge, libvgm2_native.so, and 14/14 engine tests; GPU-side dwordx4 16 B unpack remains an optional runtime vertex-buffer expansion.",
+      "layout": {
+        "bytes_0_5": "quantized dyadic 3D coordinates (int16 x, y, z)",
+        "bytes_6_8": "micro-relief octahedral/quantized normal tilted by integer Scharr (Gx, Gy)",
+        "byte_9_c8": "(cluster_id & 0x3F) | ((subpixel_quadrant & 0x03) << 6)",
+        "bytes_10_12": "exact discrete RGB8 (0 off-palette blending under vgm_forge --color-mode nearest)",
+        "byte_13_i8": "SplitMix64(seed ^ coord) & 0xFF deterministic per-atom haecceity seed"
+      },
+      "zero_palette_bleed_invariant": "vgm_forge --color-mode nearest guarantees uniq(RGB_root_LOD) subset_of uniq(RGB_emitted) with 0 blended colors."
+    },
+    "vgmc_header_64b": {
+      "size_bytes": 64,
+      "align_bytes": 8,
+      "struct_format": "<4sIIIBBHfffQQf12s",
+      "depth_scale_q_field": "Bytes 48..51 store float32 depth_scale_q (0.0f aliases to default 100.0f for 100% byte-identical v1 backward compatibility; e.g. depth_scale_q=10.0f unlocks +/-3,276.7 m km-scale aerial scenes).",
+      "packing": "4bpp nibble-packed or 8bpp indexed color bitplane + optional float32 depth + 64x64 dirty-tile bitmask + Morton-Haar pyramid inside a single 64B-aligned zero-overflow slab."
+    },
+    "vgmc_pyramid_node_16b": {
+      "size_bytes": 16,
+      "align_bytes": 16,
+      "levels": [
+        "16x16 subtiles (Morton Z-order)",
+        "64x64 tiles (Morton Z-order)"
+      ],
+      "palette_occupancy_bits": {
+        "4bpp": "exact 1-hot bitmask (1ULL << (c & 15)) built via AVX2 paired-row nibble unpack + 32 B register-resident hist16[16] + vectorized finite-float depth min/max (2.91x faster with depth enabled)",
+        "8bpp": "2-hash 64-bit Bloom filter: b0 = c & 63, b1 = (c*37 + (c>>6)*17) & 63 (0% false negatives; 1-cycle popcnt > 32 saturation short-circuit in pyramid_may_contain)"
+      },
+      "depth_envelope": "int16 [q_z_min, q_z_max] (parametric depth_scale_q, default 100.0 => 1 cm LSB, planar flag when q_z_max - q_z_min <= 25)",
+      "mode_tie_break": "lowest non-zero palette index wins ties deterministically"
+    },
+    "vgm_coherent_cluster_64b": {
+      "size_bytes": 64,
+      "align_bytes": 64,
+      "bank_size_bytes": 4096,
+      "max_clusters_per_actor": 64,
+      "max_banked_clusters_shader": 1024,
+      "bank_offset_uniform": "uniform int u_cluster_base = 0; cid = clamp((c8 & 63) + u_cluster_base, 0, max_clusters - 1)",
+      "pcie_bandwidth_ratio": "~800x reduction vs per-vertex dynamic upload (4 KB/frame UBO per actor for static VGM3 geometry)",
+      "fields": [
+        "centroid_qx, centroid_qy, centroid_qz (int16)",
+        "principal covariance axis_x, axis_y, axis_z (int16 scaled * 127)",
+        "dx_q, dy_q, dz_q, recoil_px (int16 live causal displacement)",
+        "shock_ox, shock_oy, shock_oz, shock_tick, shock_radius_q",
+        "ripple_phase, ripple_amp, blowup_t, seed_salt",
+        "cluster_id, flash_mode, flash_strength, flags, hop_hz_q8, hash_tag"
+      ]
+    },
+    "native_c_abi_bridge": {
+      "shared_library": "tools/vgm/libvgm2_native.so",
+      "exports": [
+        "vgm_rt_meijster_l2_edt_sq_c (zero-copy exact Meijster L2 EDT, 40.2x faster than pure Python)",
+        "vgm_rt_jacobi_poisson_dome_c (zero-copy single-grid Jacobi screened Poisson, 3.6x faster than NumPy)",
+        "vgm_rt_mutual_knn_overlap_c (exact O(N log N) __uint128_t integer KD-tree mutual-kNN, 61.5x-70x faster @ N=2048)",
+        "vgm_rt_inpaint_harmonic_rgb8_c (multi-scale harmonic carrier inpaint behind moving heroes, 10.2x faster than NumPy)",
+        "vgm_rt_emit_adaptive_atoms_c (44 B VgmAdaptiveAtom 4-tier 1x->256x nearest-pixel atomizer, 218.0x faster than Python)",
+        "vgm_rt_render_atom_field_c (std::thread 16-strip tile-binned Z-buffer renderer, 147.1 FPS @ 1280x720 for 452K atoms, 0 OpenMP dep)",
+        "vgm_rt_draw_hud_bar_c (deterministic pixel-width-guarded 5x7 bitmap HUD bar, 0 right-edge clipping)"
+      ],
+      "fallback_policy": "Pure-Python/NumPy fallbacks remain intact (bit-exact or <=1 LSB) whenever libvgm2_native.so is absent for 8 C ABI exports: vgm_rt_meijster_l2_edt_sq_c, vgm_rt_jacobi_poisson_dome_c, vgm_rt_mutual_knn_overlap_c, vgm_rt_inpaint_harmonic_rgb8_c, vgm_rt_draw_hud_bar_c (8x8 ROM glyph stamping), vgm_rt_guided_filter_rgb8_c, vgm_rt_salience_bgr555_contract_c, and vgm_rt_bgr555_lut_map_c. High-throughput bulk slab operators R2a (emit_structure_adaptive_atoms -> vgm_rt_emit_adaptive_atoms_c) and R3 (render_atom_field_rgb24 -> vgm_rt_render_atom_field_c) explicitly require libvgm2_native.so (`make all`) and raise RuntimeError if missing.",
+      "exported_symbols": [
+        "vgm_rt_meijster_l2_edt_sq_c",
+        "vgm_rt_jacobi_poisson_dome_c",
+        "vgm_rt_mutual_knn_overlap_c",
+        "vgm_rt_inpaint_harmonic_rgb8_c",
+        "vgm_rt_draw_hud_bar_c",
+        "vgm_rt_guided_filter_rgb8_c",
+        "vgm_rt_salience_bgr555_contract_c",
+        "vgm_rt_bgr555_lut_map_c",
+        "vgm_rt_emit_adaptive_atoms_c",
+        "vgm_rt_render_atom_field_c"
+      ]
+    }
+  },
+  "mathematical_operators": {
+    "1_zero_float_structure_tensor_and_2jet_hessian": {
+      "luma_formula": "L = (77*R + 150*G + 29*B) >> 8",
+      "1jet_scharr_3_10_3": {
+        "Gx": "3*(tr - tl) + 10*(mr - ml) + 3*(br - bl)",
+        "Gy": "3*(bl - tl) + 10*(bc - tc) + 3*(br - tr)",
+        "summed_area_tables": "Global int64 SATs (~42 MB at 1024x1024) OR bit-exact L1D/L2 streaming rolling-strip SAT (build_quadtree_streaming: 88,360 B working set at 1024x1024, 11.5 KB per-tile SAT inside 32 KB L1D, 2.12x faster)."
+      },
+      "2jet_integer_hessian": {
+        "Lxx": "L(u+1,v) - 2*L(u,v) + L(u-1,v)",
+        "Lyy": "L(u,v+1) - 2*L(u,v) + L(u,v-1)",
+        "Lxy": "(L(u+1,v+1) - L(u+1,v-1) - L(u-1,v+1) + L(u-1,v-1)) >> 2",
+        "gaussian_curvature_witness": "kappa_det = Lxx * Lyy - Lxy^2 (exact int32, max |kappa_det| = 260100)",
+        "classification": {
+          "kappa_det > 0": "isolated elliptic corner / specular peak / pupil (rank-2 at a point)",
+          "kappa_det == 0": "1D ridge / step crease",
+          "kappa_det < 0": "hyperbolic saddle / Bayer checkerboard X-junction (rejected from sub-pixel expansion)"
+        }
+      },
+      "zero_halo_2x2_haar_wavelet": {
+        "dx": "(l00 - l10) + (l01 - l11)",
+        "dy": "(l00 - l01) + (l10 - l11)",
+        "dxy": "(l00 - l10) - (l01 - l11)",
+        "energy": "E_Haar = dx^2 + dy^2 + dxy^2",
+        "diagonal_rule": "split_diag_00_11 = (dx * dy <= 0) for 2x2, else (Jxy <= 0)"
+      },
+      "bayer_spectral_parity_cancellation": {
+        "coherent_energy": "C_coherent = (sum_Gx)^2 + (sum_Gy)^2 (128-bit safe comparison <= flat_trace_per_px * area^2)",
+        "property": "Alternating +/- dither steps cancel in signed sums (~0) while real edges sum coherently (~area * Trace)."
+      },
+      "anisotropic_rect_merge_2d_adaptive": {
+        "passes": "Orientation-adaptive O(N log N) 2D maximal-rectangle coalescing (D2 + D10): precomputes per-leaf depth envelopes & area-weighted gradients once, partitions planar leaves by (cluster_id, dominant_pal), evaluates both Horiz->Vert and Vert->Horiz greedy passes, and deterministically picks argmin_rects(HV, VH) (tie-breaking to HV).",
+        "gradient_accumulation": "Exact single-normalization area-weighted mean across both passes: mean_g = trunc_div(sum_i(mean_g_i * area_i), sum_i(area_i)) clamped to [-32767, 32767]"
+      },
+      "tjunction_tucked_lip": "Coarse macro-quads bordering finer same-cluster leaves dilate their edge UV lip by min(0.45, dd * tan(tuck_deg) * fx / d + 0.06) and recess depth by +1 dyadic LSB (0 extra vertices)."
+    },
+    "2_anamorphic_pinhole_ray_projection": {
+      "world_point": "P(u, v) = C_cam + d(u, v) * (fwd + ((u - cx)/fx)*right - ((v - cy)/fx)*up)",
+      "quad_scale": "s(u, v) = d(u, v) / fx",
+      "flat_lock_invariant": "At reference pose C_cam (0 deg yaw/pitch), 4-corner rays project onto exact integer pixel boundaries with 0.000 px gaps regardless of d(u, v)."
+    },
+    "3_natural_image_boundary_compilation_toolkit": {
+      "operator_1_carrier_separation": {
+        "function": "extract_foreground_support",
+        "math": "MAD-trimmed border ribbon -> 2-step Huber IRLS radial-polynomial carrier B_hat(u,v) + illumination-invariant chroma Gaussian (mu_c, Sigma_c) in (R-L, B-L) -> Scharr-barrier border BFS flood + enclosed smooth neutral-chroma pocket seeding + multiplicative cast-shadow channel shadow_alpha. Supports Frame-0 carrier_model reuse across VGMD bursts."
+      },
+      "operator_2_silhouette_relief_depth": {
+        "function": "meijster_l2_edt_sq + synthesize_silhouette_relief_depth",
+        "math": "Zero-copy C++20 Meijster L2 squared EDT D_sq(u,v) (6.52 ms on 880x1207, bit-exact hash 0xbeef37d94e8b5364) -> C++20 single-grid Jacobi screened Poisson dome (6.58 ms, p99=0.000870; 2-level V-cycle falsified at 24.17 ms / p99=0.002259) -> edge-padded int32 SAT high-pass micro-relief -> 22.92 ms end-to-end (13.0x faster than v1.1.0)."
+      },
+      "operator_3_topological_watershed_rag": {
+        "function": "coalesce_coherent_clusters(mode='watershed_rag')",
+        "math": "Thickness-peak & boundary-tip seeded integer Dijkstra inside Omega with edge cost w(p,q) = 8 + (max(edge_p, edge_q)>>5) + (||c_p - c_q||_1 >> 1) + 2*max(0, |qz_p - qz_q| - slope_tol_q), followed by deterministic neck-protecting RAG agglomerative merge (tie-broken by (min_id, max_id)) and isolated speckle absorption."
+      },
+      "operator_4_salience_guided_bgr555_quantize": {
+        "function": "salience_guided_quantize",
+        "math": "Source-res salience S(x,y) = 1 + 8*min(24, max(0, kappa_det)>>6) + min(10, Trace>>14) -> salience-weighted block contraction with bimodal extremum snapping toward argmax(w * |L - median(L)|) -> deterministic salience-weighted BGR555 median-cut (strictly bit-replicated (q5<<3)|(q5>>2)) allocating FG slots solely inside Omega."
+      },
+      "operator_5_projective_quad_rasterizer": {
+        "function": "render_projective_quads_image + sanitize_bitmap_label",
+        "math": "Projects shared 4-corner triangles into 1/16 px fixed-point screen coordinates, rasterizes with exact 2D half-space edge functions, Direct3D/OpenGL top-left tie-breaking bias (0 for top/left edges, -1 otherwise), and float32 1/z depth buffer -> 0 Moire foreshortening cracks."
+      }
+    },
+    "4_signed_integer_parity_and_gpu_determinism": {
+      "division_semantics": "Explicit pure-integer truncating division _trunc_div_i64 / _trunc_div_np matches C++20 '/' toward zero on negative hop/recoil/wave/gradient ratios; arithmetic right shifts '>>' match C++20 two's-complement signed '>>' identically.",
+      "alpha_max_beta_min": "dist(dx, dy) = max(|dx|,|dy|) + (min(|dx|,|dy|) >> 1) (zero sqrt)",
+      "avx2_batch_ripple_grid": "eval_cartesian_fx_ripple_grid uses AVX2 vpshufb 16-entry kWaveLut16 lookup + exact truncating shift-div ((num + ((num>>31)&127))>>7) -> 54.9-64.9 us on 512x512 (4.89x-5.15x faster than scalar, bit-exact).",
+      "causal_cluster_wave": "Symmetric negative/positive recoil: rec_bias = +/- (band/2), rec = trunc_div(recoil_amp * (band - delta) + rec_bias, band), rec_signed = max(1,rec) if amp>=0 else min(-1,rec).",
+      "driver_invariant_gpu_hash": "lowbias32 pure-uint avalanche hash in Godot vertex(): h = vgm_hash_u32(px_u ^ (uint(cid)*0x9E3779B9u) ^ (uint(sq)*0x85EBCA6Bu)), unpacking disjoint 8-bit lanes (h&0xFFu, (h>>8u)&0xFFu, (h>>16u)&0xFFu) with zero sin()/fract() variance."
+    },
+    "5_platonic_quotient_invariants_and_homotopy": {
+      "sim3_integer_gram_cka_rank_d": {
+        "formula": "A_bar = N*A - 1*(1^T A); -N^2*H*D_A*H == 2*A_bar*A_bar^T; CKA(A,B) = (||A_bar^T B_bar||_F^2)^2 / (||A_bar^T A_bar||_F^2 * ||B_bar^T B_bar||_F^2)",
+        "complexity": "O(N * D_a * D_b) time and O(N) RAM (9 exact dot products for 3D -> zero subsampling even at N > 100K; 0.0 ULP identical to O(N^2) double-centered squared-distance Gram CKA).",
+        "invariance": "Exact Sim(3) invariance (translation, orthogonal rotation, uniform scaling) plus cross-dimensional modality support (D_a != D_b).",
+        "implementation": "Default max_points=None (zero subsampling); preserves optional max_points/allow_subsample=False ValueError guard. Uses chunked 20-bit 3-limb exact int64 inner products (blocks of 262,144) whenever N*max_span < 2^60, falling back to exact Python int O(N*D^2) for giant coordinates."
+      },
+      "reciprocal_mutual_knn_overlap_kdtree": {
+        "formula": "adj = dir_adj & dir_adj.T; overlap = 2 * |adj_A & adj_B| / (|adj_A| + |adj_B|) (0.0 when denom == 0)",
+        "complexity": "O(N log N) exact zero-float __uint128_t integer KD-tree with O(N*k) RAM (strict '>' sphere-box pruning preserves ascending index tie-break -> 0.000000 bit-identical to O(N^2 log N) mergesort!).",
+        "invariance": "Exact ordinal rank invariance across monotonic pairwise-distance warps; reduces identically to directed hits/(N*k) when mutual=False.",
+        "scaling_guard": "Default max_points=32768 (N=2,048 in 5.18 ms, N=4,096 in 12.42 ms, N=16,384 in 55.1-61.7 ms); pure-NumPy fallback preserved."
+      },
+      "c8_to_i8_homotopy_and_sedimentation": {
+        "blend_law": "d(tau) = ((256 - tau)*Delta_cluster(c8) + tau*Delta_atom(i8)) >> 8, tau in [0..256]",
+        "reversibility": "Stateless tau: 0 -> 256 -> 0 is bit-exact reversible (0 Landauer erasure); writing fallen atoms many-to-one into stateful .vgmc floor indices introduces irreversible corruptio and triggers pyramid/quadtree re-coalescence (generatio)."
+      }
+    },
+    "6_temporal_vgmd_and_predictive_morph": {
+      "vgmd_v1_binary_delta_stream": {
+        "header_bytes": 64,
+        "header_struct": "<4sIIIBBHIQQQQ8s (magic='VGMD', version=1, width, height, bpp, flags, matched_cluster_count, dirty_tile_count, birth_mask_u64, death_mask_u64, target_state_hash_u64, seed_u64)",
+        "tile_granularity": "16x16 Morton Z-order sub-tiles sorted by ascending morton2d(bx, by)",
+        "motion_record_bytes": 16,
+        "motion_record_rotor_slot": "Bytes 14..15 (formerly pad0) pack signed int16 d_theta_q10 in [-512..+512] (1024 = pi rad, 0 extra VGMD bytes, 0 when axes unchanged -> 100% backward compatible).",
+        "lossless_invariant": "apply_vgmc_delta(K0, diff_vgmc_keyframes(K0, K1)) reproduces K1.state_hash() with 0 Hamming bit error while cutting burst payload by >70% (94.2% on localized 256x256 character/prop motion)."
+      },
+      "quotient_cluster_correspondence": {
+        "function": "match_coherent_clusters",
+        "integer_cost": "C(a,b) = 4*||c_a - c_b||_2^2 + 3*floor(256*|n_a-n_b|/max(n_a,n_b)) + 2*axis_pen + 4*pal_jaccard_pen(popcount64)",
+        "so2_axis_angle": "atan2_q10_axis_delta aligns sign-invariant principal axes (dot >= 0) and computes exact signed angle in [-512..+512] via 65-entry integer kAtanQ10Lut.",
+        "topological_birth_death": "Matched clusters advect across u in [0..256]; unmatched dying K0 clusters (death_mask) disperse via c8->i8 SplitMix64 velocities on u in [1..127]; unmatched born K1 clusters (birth_mask) condense via i8->c8 on u in [128..255] with 0 off-palette blending."
+      },
+      "predictive_ripple_so2_rotor_and_disocclusion_fill": {
+        "function": "step_predictive_matrix_morph",
+        "advection_and_rotor": "Forward: fdx=(u*dcx)>>8, th_f=trunc_div(u*d_theta_q10, 256); Backward: bdx=(-(256-u)*dcx)>>8, th_b=trunc_div(-(256-u)*d_theta_q10, 256). Fixed-point Q14 (cos, sin) integer rotor around exact cluster centroid, automatically gated ON iff 2nd-moment anisotropy satisfies 4*((vxx-vyy)^2 + 4*vxy^2) >= (vxx+vyy)^2 (eccentricity >= 0.5, zero spurious spin on isotropic blobs).",
+        "zero_blur_gap_fill": "Double-buffered passes heal 1-3 px interior disocclusion voids strictly inside active union/bridged silhouettes via exact 8-neighbor palette majority vote, SplitMix64(seed ^ morton2d(x,y) ^ u) tie-break, and VgmcPyramidNode.dominant_pal fallback -> 0 off-palette colors at every u in [0..256]."
+      },
+      "multi_plane_3d_diorama_synthesizer": {
+        "functions": [
+          "compile_animated_diorama_set",
+          "render_diorama_frame"
+        ],
+        "architecture": "Static BG/FG set plates compile once into coalesced anisotropic VGM3 .vgm_macro (0 B/frame geometry churn); midground animated actors burst VGMD deltas + 4 KB Cluster64 UBO updates, composited via exact 4-corner top-left projective Z-buffer rasterization."
+      }
+    },
+    "7_structure_adaptive_atom_field_and_scenic_projection": {
+      "full_bleed_local_contrast_hero_and_harmonic_inpaint": {
+        "functions": [
+          "extract_foreground_support(mode='local_contrast_hero')",
+          "inpaint_occluded_carrier"
+        ],
+        "math": "Exact int32 SAT local brightness envelope M_r(u,v) -> deficit D = M_r - L + backlit chroma boost -> seeded 8-connected component + border-BFS interior hole closure -> dilated multi-scale harmonic carrier fill solving Laplace equation (-Delta B = 0 on Omega_dil, Dirichlet boundary on dOmega_dil) via 4x coarse Jacobi + bilinear prolongation + fine Jacobi polish."
+      },
+      "nearest_pixel_structure_adaptive_atomizer": {
+        "function": "emit_structure_adaptive_atoms (VgmAdaptiveAtom 44 B)",
+        "math": "Maps nearest-pixel 1-Jet Scharr Trace + 2-Jet positive elliptic Hessian salience S(u,v) in [0..255] onto 4 exponential geometric tiers per 8x8 cell: Tier 0 (8x8 = 1x), Tier 1 (4x4 = 4x), Tier 2 (2x2 = 16x), Tier 3 (1x1 = 64x), and Tier 3+ (2x2 native high-res sub-pixel burst = 256x local complexity on curvature peaks) plus occluded harmonic backdrop layer."
+      },
+      "soft_luma_coalescing_tolerance": {
+        "config": "AnisotropicQuadConfig.pal_luma_tol (default 0 preserves strict require_single_pal=True bit-exact hash)",
+        "math": "When pal_luma_tol > 0, coalesces flat/dithered scenic sky/water blocks satisfying max(L) - min(L) <= pal_luma_tol in both global and L1/L2 streaming quadtree builders."
+      },
+      "inscribed_orbit_frustum_and_silhouette_locked_depth": {
+        "functions": [
+          "inscribed_orbit_zoom",
+          "smooth_world_depth_seams"
+        ],
+        "inscribed_zoom_law": "z_min(yaw, pitch, fov_h) = max(1, max(cos|yaw| + sin|yaw|*tan(fov_h/2), cos|pitch| + sin|pitch|*tan(fov_v/2)) * margin) -> mathematically guarantees 0 black border bars under oblique orbit.",
+        "neumann_depth_smoothing": "Zero-flux Neumann Jacobi diffusion restricted strictly to background pixels (~fg_mask), smoothing terrain/horizon depth tears without leaking across hero silhouette boundaries."
+      },
+      "single_pass_bgr555_fidelity_ladder": {
+        "function": "build_bgr555_fidelity_ladder",
+        "math": "Computes source-resolution 1-Jet + 2-Jet salience once and shares it across all discrete BGR555 resolution/palette tiers (with unified n_colors and dither_strength aliases in salience_guided_quantize)."
+      },
+      "multithreaded_tile_binned_zbuffer_and_width_guarded_hud": {
+        "functions": [
+          "render_atom_field_rgb24",
+          "fit_bitmap_label",
+          "draw_bitmap_hud_bar"
+        ],
+        "architecture": "Lock-free 16-strip std::thread C++20 Z-buffer renderer (zero OpenMP dependency, 147.1 FPS @ 1280x720 for 452K atoms via ctypes) with deterministic width-guarded 5x7 HUD scaling (len(s)*6*scale <= W - 2*margin, auto-stepping scale 2->1 and truncating with '..')."
+      }
+    }
+  },
+  "bounds_and_limits": {
+    "B1_cluster_capacity_ceiling": {
+      "per_actor_bitfield_limit": "c8 low 6 bits cap any single VGM3 mesh at 64 clusters (ids 0..63); high 2 bits hold subpixel_quadrant 0..3.",
+      "multi_actor_mitigation": "uniform int u_cluster_base = 0 in make_coherent_cluster_blowup_gdshader(max_clusters<=1024) supports up to 16 independent 64-cluster diorama actors in one banked uniform ring with zero VGM3 ABI break."
+    },
+    "B2_quantized_depth_dynamic_range": {
+      "formula": "Z_max = 32767 / depth_scale_q, LSB = 1 / depth_scale_q (int16 signed q_z)",
+      "default_scale_q_100": "Range [-327.67 m, +327.67 m], 1.0 cm resolution.",
+      "parametric_scale_q_10": "Range [-3,276.7 m, +3,276.7 m], 10.0 cm resolution (bytes 48..51 of 64 B .vgmc header; 0.0f aliases to 100.0f for v1 compat)."
+    },
+    "B3_8bpp_bloom_filter_saturation": {
+      "formula": "p_fp(n) = (1 - (1 - 1/64)^(2*n))^2 for m=64 bits, k=2 hashes, n distinct palette indices per tile",
+      "exact_false_positive_curve": {
+        "n_4": 0.014,
+        "n_6": 0.0297,
+        "n_12": 0.0991,
+        "n_22": 0.2499,
+        "n_35": 0.4461
+      },
+      "saturation_gate": "pyramid_may_contain short-circuits directly to true when bpp==8 && __builtin_popcountll(palette_mask) > 32 (1-cycle Zen 4 popcnt, 0% false negatives)."
+    },
+    "B4_single_view_epistemic_parallax_cone": {
+      "closed_form_cone": "theta_max = atan((du_tuck * d_mean) / (fx * dZ_step)) where du_tuck <= 0.45 px",
+      "satyr_reference_fx_141_31_d_9_2m": {
+        "dZ_0_05m": "30.37 deg",
+        "dZ_0_10m": "16.33 deg",
+        "dZ_0_20m": "8.33 deg",
+        "dZ_0_50m": "3.35 deg",
+        "dZ_1_00m": "1.68 deg"
+      },
+      "architectural_scope": "Single-view RGB-to-relief projection is an epistemic 2.5D shell valid within +/-theta_max; true 360-deg orbit requires multi-pose VRP1 fusion or back-shell mirroring."
+    },
+    "B5_mutual_knn_kdtree_scaling": {
+      "complexity": "Upgraded in v1.2.0 (D7) from O(N^2 log N) dense mergesort to O(N log N) exact C++20 __uint128_t integer KD-tree with O(N*k) RAM.",
+      "measured_kdtree_wall_ms": {
+        "N_2048": 5.18,
+        "N_4096": 12.42,
+        "N_16384": 55.1
+      },
+      "guard": "Default max_points=32768 with allow_subsample=True/False deterministic stride subsampling; pure-Python O(N^2 log N) fallback stays intact when .so is absent."
+    }
+  },
+  "mathematical_caveats": {
+    "C1_linear_cka_second_order_moment_blindspot": {
+      "statement": "Rank-D Euclidean squared-distance CKA collapses identically to ||A_bar^T B_bar||_F^2, making it strictly a second-order linear covariance invariant.",
+      "failure_mode": "Non-linear articulated bends (e.g. a 90 deg elbow flex) or monotonic depth warps (z -> z^2) depress Rank-3 CKA even when local intrinsic topology is preserved.",
+      "mitigation": "Always report integer_gram_cka paired with reciprocal mutual_knn_overlap (now O(N log N) up to N=32,768 via D7); neither invariant alone suffices."
+    },
+    "C2_greedy_2pass_rect_coalescing_suboptimality": {
+      "statement": "Orientation-adaptive HV/VH 2-pass coalescing (D10) is still O(N log N) greedy rather than globally minimum rectilinear polygon partition.",
+      "failure_mode": "Optimal minimum rectangle partition requires O(V^(3/2) log V) bipartite chord matching; on non-convex L/diagonal profiles, adaptive HV/VH narrows but does not fully eliminate the ~3-6% theoretical gap.",
+      "tradeoff": "Accepted intentionally: adaptive HV/VH is strictly <= HV on every input, adds only +1.26% compile time, and cuts Satyr to 2.96x (38,168 verts) and Arch 128x128 to 409.60x."
+    },
+    "C3_vgmd_extreme_nonrigid_deformation": {
+      "statement": "D9 landed exact zero-float SO(2) principal-axis rigid rotation (up to +/-90 deg per sparse keyframe, 0 extra VGMD bytes, +11.1% to +42% IoU gain on 30 deg articulated limb swings).",
+      "remaining_boundary": "Pure rigid SO(2)+translation still assumes each cluster moves rigidly within a keyframe interval; extreme non-rigid bending (>90 deg per frame or intra-cluster shear) should split the articulated limb into child watershed clusters."
+    }
+  },
+  "axiom_audit_ledger": {
+    "pass_1_v1_1_0": [
+      {
+        "id": "D1",
+        "title": "O(N) Exact Rank-D Collapse for integer_gram_cka",
+        "verdict": "LANDED",
+        "baseline": "N=4096: 384.3-388.9 ms (O(N^2)); N>4096 forced subsampling",
+        "post_pass": "N=4096: 0.97-1.18 ms (~375x faster, 0.0 ULP exact); N=112,896 full canvas (0 subsampling): 24.4 ms"
+      },
+      {
+        "id": "D2",
+        "title": "2-Pass 2D Maximal-Rectangle Coalescing",
+        "verdict": "LANDED",
+        "baseline": "Satyr 144x196: 41,816 verts (2.70x), 1,369,494 B; Arch 128x128: 1,952 verts (33.57x)",
+        "post_pass": "Satyr 144x196: 38,692 verts (2.92x); Arch 128x128: 160 verts (409.60x); Slope+Checker 35 deg cracks: 39 -> 6"
+      },
+      {
+        "id": "D3",
+        "title": "L1D/L2 Streaming Rolling-Strip SAT (build_quadtree_streaming)",
+        "verdict": "LANDED",
+        "baseline": "1024x1024 global SAT: 49.092 ms, ~42.0 MB",
+        "post_pass": "1024x1024 rolling strip: 21.784-23.133 ms (2.12x faster), 88,360 B (475x lower RAM), bit-exact hash"
+      },
+      {
+        "id": "D4",
+        "title": "4bpp Register-Resident Histogram + Dirty-Tile Incremental Pyramid",
+        "verdict": "LANDED",
+        "baseline": "1024x1024 4bpp rebuild: 2.235 ms",
+        "post_pass": "Full rebuild: 1.622 ms; 28 px spray dirty-tile rebuild: 22.31 us (100x faster)"
+      },
+      {
+        "id": "D5",
+        "title": "Algebraic Box-Smoothed EDT Dome vs. Jacobi Screened Poisson",
+        "verdict": "FALSIFIED",
+        "baseline": "880x1207 Jacobi(14): 297.6 ms, p99=0.00228",
+        "post_pass": "Algebraic+2xBox: 285.9 ms (1.04x), worse p99=0.00246 + limb thinning -> rejected"
+      },
+      {
+        "id": "D6",
+        "title": "VGM3 14 B ABI Preservation + Banked Cluster Shader (u_cluster_base)",
+        "verdict": "LANDED",
+        "baseline": "14 B ABI; 64-cluster shader ceiling",
+        "post_pass": "14 B on-disk ABI preserved; u_cluster_base unlocks up to 1,024 banked clusters"
+      }
+    ],
+    "pass_2_v1_2_0": [
+      {
+        "id": "D7",
+        "title": "Exact O(N log N) Integer KD-Tree for mutual_knn_overlap (C++20 C ABI Bridge)",
+        "verdict": "LANDED",
+        "baseline": "N=2,048: 360.65 ms (O(N^2 log N) dense mergesort); N>=16,384 OOM/multi-second",
+        "post_pass": "N=2,048: 5.18-5.86 ms (61.5x-69.6x faster); N=4,096: 12.42 ms; N=16,384: 55.1-61.7 ms (<100 ms target); 0.000000 bit-identical to brute-force on random, tie-heavy & cross-dim sets",
+        "parity_status": "Exact float64 equality verified in Gate 5 (mutual=True and mutual=False)"
+      },
+      {
+        "id": "D8a",
+        "title": "Zero-Copy C++20 Meijster L2 EDT + Single-Grid Jacobi Screened Poisson Bridge + Slice SAT",
+        "verdict": "LANDED",
+        "baseline": "880x1207 Satyr: Python EDT 262.24 ms + Jacobi 23.52 ms + SAT = 297.6 ms",
+        "post_pass": "880x1207 Satyr: C++20 EDT 6.52 ms (40.2x faster) + C++20 Jacobi 6.58 ms (3.6x faster, exact p99=0.000870) + slice SAT = 22.80-22.92 ms end-to-end (13.0x faster, beats <25 ms target)",
+        "parity_status": "Bit-exact EDT hash 0xbeef37d94e8b5364 preserved"
+      },
+      {
+        "id": "D8b",
+        "title": "2-Level Dyadic V-Cycle Multi-Grid Screened Poisson",
+        "verdict": "FALSIFIED",
+        "baseline": "880x1207 single-grid Jacobi(14): 23.52 ms, interior Laplacian roughness p99=0.000870, max=0.001953",
+        "post_pass": "2-level V-cycle (12c+4f): 24.17 ms (slower due to prolongation/restrict overhead) and 2.6x worse roughness (p99=0.002259, max=0.005576) -> rejected in favor of D8a C++20 single-grid Jacobi",
+        "parity_status": "Rejected; C++20 single-grid Jacobi preserves exact v1.1.0 smoothness"
+      },
+      {
+        "id": "D9",
+        "title": "Exact Integer SO(2) Principal-Axis Rotor in step_predictive_matrix_morph (0 Extra VGMD Bytes)",
+        "verdict": "LANDED",
+        "baseline": "30 deg articulated limb swing @ u=128 (translation-only): IoU_vs_GT15deg=0.6505, color_acc=0.6472",
+        "post_pass": "SO(2) integer rotor (d_theta_q10 in existing pad0 bytes 14..15, anisotropy-gated eccentricity>=0.5): IoU_vs_GT15deg=0.7224 (+11.1% rel with gap_fill=2) / 0.9213 (with gap_fill=0), 0 cracks, 0 off-palette colors, 0 extra VGMD bytes",
+        "parity_status": "All 10 prior hashes untouched + 11th C++20 <-> Python bit-exact hash rotor_morph_30deg_hash=0xf3aa0505633b9fd3"
+      },
+      {
+        "id": "D10",
+        "title": "Orientation-Adaptive (Horiz-First vs. Vert-First) 2D Maximal-Rectangle Coalescing",
+        "verdict": "LANDED",
+        "baseline": "Satyr 144x196 (HV-only D2): 38,692 verts (2.92x), 1,295 macro-quads, 1,270,793 B .vgm_macro; Gate 3: 35.74x",
+        "post_pass": "Satyr 144x196 (Adaptive HV/VH): 38,168 verts (2.96x, -524 verts / -1.35% over D2, -3,648 verts over v1.0.0), 1,184 macro-quads, 1,245,773 B (-25.0 KB); Gate 3: 37.10x; L+Staircase: -1.14%; compile overhead +1.26% (<5% gate)",
+        "parity_status": "Strictly <= HV verts on every input, 0 cracks at 35 deg, 0 off-palette Root LOD"
+      },
+      {
+        "id": "D11a",
+        "title": "C++20 AVX2 4bpp Paired-Row Nibble Unpack + Vectorized Finite-Float Depth Min/Max in build_tile_pyramid_64",
+        "verdict": "LANDED",
+        "baseline": "1024x1024 4bpp+depth (4.79 MB): 1.200 ms (3.99 GB/s, 3.2% L3 roof, scalar quantize_depth_i16 ALU-bound); CLI cold 4bpp: 1.622 ms, dirty: 22.31 us",
+        "post_pass": "1024x1024 4bpp+depth: 0.412 ms (11.62 GB/s, 9.5% L3 roof, 2.91x speedup); CLI cold 4bpp: 1.191 ms, dirty 28 px spray: 13.08 us (1.71x faster)",
+        "parity_status": "Bit-exact pyramid_hash (0x877f7c2b2bbdc0e5 @ 1024x1024, 0x785b3597c063a673 @ 256x256), overflow_allocs=0"
+      },
+      {
+        "id": "D11b",
+        "title": "C++20 AVX2 vpshufb kWaveLut16 Batch Cartesian Ripple Grid (eval_cartesian_fx_ripple_grid)",
+        "verdict": "LANDED",
+        "baseline": "512x512 scalar eval_cartesian_fx ripple: 282.5 us",
+        "post_pass": "512x512 AVX2 vpshufb + exact truncating shift-div: 54.9-64.9 us (4.35x-5.15x speedup, 9.1 GB/s write-bound)",
+        "parity_status": "Bit-exact int16 match vs scalar eval_cartesian_fx verified in vgm_canvas_cli --self-test"
+      },
+      {
+        "id": "D11c",
+        "title": "PixelParticleField3D::evaluate (16,384 3D Particles) Roofline Audit",
+        "verdict": "ASYMPTOTE_REACHED",
+        "baseline": "16,384 particles (640 KB SoA RW): 6.38-9.95 us",
+        "post_pass": "Achieved 102.65 GB/s = 62.7% of Zen 4 single-core L2 read peak (163.7 GB/s) while executing 60% read + 40% write + branchless trig polynomial; already at L2 bandwidth roof",
+        "parity_status": "Kept untouched; zero-drift hash 0x56a3198ef63a25ab"
+      }
+    ],
+    "rollin_v1_3_0_from_2k_dragon_stress_test": [
+      {
+        "id": "R1",
+        "title": "Full-Bleed local_contrast_hero Segmentation + Native C++20 Multi-Scale Harmonic Carrier Inpainter",
+        "verdict": "LANDED",
+        "baseline": "Border-only extract_foreground_support; Python harmonic inpaint 130.4 ms @ 1280x720",
+        "post_pass": "extract_foreground_support(mode='local_contrast_hero') extracts 43,597 px backlit dragon with 0 cloud bleed; C++20 vgm_rt_inpaint_harmonic_rgb8_c runs in 12.76 ms (10.2x faster)"
+      },
+      {
+        "id": "R2a",
+        "title": "Native C++20 4-Tier Structure-Adaptive Atomizer (1x -> 256x Nearest-Pixel Density)",
+        "verdict": "LANDED",
+        "baseline": "Python loop emitting 473K atoms: 2,646.9 ms",
+        "post_pass": "C++20 vgm_rt_emit_adaptive_atoms_c emits 451,911 atoms (44 B VgmAdaptiveAtom) in 12.14 ms (218.0x faster!)"
+      },
+      {
+        "id": "R2b",
+        "title": "Soft Luma Coalescing Tolerance (pal_luma_tol) in Global & Streaming Quadtrees",
+        "verdict": "LANDED",
+        "baseline": "320x180 full-bleed sunset dragon strict single_pal: 203,396 verts (1.13x)",
+        "post_pass": "pal_luma_tol=8 -> 194,356 verts (1.19x); pal_luma_tol=14 -> 182,516 verts (1.26x, -20,880 verts); pal_luma_tol=0 preserves bit-exact hash 0x45b0ff5f3a237fb6"
+      },
+      {
+        "id": "R3",
+        "title": "Generic Multi-Threaded C++20 Tile-Binned Software Z-Buffer Renderer (libvgm2_native.so)",
+        "verdict": "LANDED",
+        "baseline": "Per-project standalone C++ binary required; Python renderer ~0.5 FPS",
+        "post_pass": "Zero-OpenMP std::thread 16-strip vgm_rt_render_atom_field_c renders 451,911 live 3D atoms @ 1280x720 in 6.80 ms/frame (147.1 FPS directly from Python ctypes!)"
+      },
+      {
+        "id": "R4",
+        "title": "Closed-Form inscribed_orbit_zoom + Silhouette-Locked World Depth Seam Smoother",
+        "verdict": "LANDED",
+        "baseline": "Manual zoom tuning to prevent +/-11 deg border void bars & cliff/sea horizon tears",
+        "post_pass": "inscribed_orbit_zoom(11 deg, 2 deg, 54 fov)=1.1004x guarantees 0 black bars; smooth_world_depth_seams enforces exact zero-flux hero boundary clamp"
+      },
+      {
+        "id": "R5",
+        "title": "Single-Pass build_bgr555_fidelity_ladder + Unified Quantizer API Aliases",
+        "verdict": "LANDED",
+        "baseline": "3x redundant full-res salience computation (918.3 ms) + inconsistent n_colors/dither_strength keywords",
+        "post_pass": "Single-pass 3-tier ladder runs in 773.7 ms (1.19x faster) with unified n_colors & dither_strength aliases in salience_guided_quantize"
+      },
+      {
+        "id": "R6",
+        "title": "Deterministic Width-Guarded Bitmap HUD Bar (fit_bitmap_label + draw_bitmap_hud_bar)",
+        "verdict": "LANDED",
+        "baseline": "Unchecked scale=2 HUD clipped OFF-PAL=0 off right edge @ W=1280",
+        "post_pass": "Auto-steps scale 2->1 and cleanly truncates with '..' (156 chars @ W=1280 -> scale=1, 936 px <= 1248 px; 0 clipping at any resolution)"
+      }
+    ]
+  },
+  "empirical_verification_snapshot": {
+    "cpp20_python_bit_exact_hashes_256x256": {
+      "vgmc_canvas_hash": "0xe3e4bdbe242f5f7b",
+      "morton_haar_pyramid_hash": "0x785b3597c063a673",
+      "structure_tensor_quadtree_hash": "0x45b0ff5f3a237fb6",
+      "cluster_bank_4kb_hash": "0xade15eb3b51f982b",
+      "negative_recoil_hop_cluster_hash": "0x0f0436d8270ee01b",
+      "signed_fx_and_homotopy_parity_hash": "0x13db01c011d8f228",
+      "meijster_l2_edt_sq_hash": "0xbeef37d94e8b5364",
+      "vgmd_delta_packet_hash": "0x1d758554f3344737",
+      "predictive_morph_u128_hash": "0x8cf6e3337117e09e",
+      "cluster_fusion_2to1_hash": "0x671d5bdf540b3ec7",
+      "rotor_morph_30deg_hash": "0xf3aa0505633b9fd3"
+    },
+    "cpp20_1024x1024_performance": {
+      "packed_4bpp_bytes": 524288,
+      "single_slab_bytes": 4788288,
+      "overflow_allocs": 0,
+      "pyramid_rebuild_cold_cli_ms": 1.191,
+      "pyramid_rebuild_warm_depth_avx2_ms": 0.412,
+      "pyramid_dirty_28px_rebuild_us": 13.08,
+      "fx_grid_512x512_avx2_us": 57.8,
+      "quadtree_global_sat_ms": 45.629,
+      "quadtree_streaming_l1_l2_ms": 21.784,
+      "quadtree_streaming_working_bytes": 88360,
+      "ripple_2d_pyramid_culled_ms": 0.866,
+      "particles_3d_16384_eval_warm_us": 6.38,
+      "particles_3d_16384_eval_cli_us": 9.95,
+      "particles_3d_achieved_bw_gbs": 102.65,
+      "cluster_bank_bytes": 4096
+    },
+    "natural_image_reference_compile_satyr": {
+      "source_resolution": [
+        880,
+        1207
+      ],
+      "foreground_coverage_pct": 20.6,
+      "silhouette_depth_range_m": [
+        8.17,
+        10.26
+      ],
+      "clamped_micro_relief_m": 0.21,
+      "relief_synthesis_total_ms": 22.92,
+      "hd2d_sprite": {
+        "grid": [
+          144,
+          196
+        ],
+        "exact_bgr555_colors": 52,
+        "outline_pixels": 961,
+        "vgmc_bytes": 142208
+      },
+      "chrono_16bit_sprite": {
+        "grid": [
+          84,
+          114
+        ],
+        "exact_bgr555_colors": 32,
+        "outline_pixels": 513
+      },
+      "vgm3_artifact": {
+        "file": "out/satyr_hd2d.vgm_macro",
+        "bytes": 1245773,
+        "macro_quads": 1184,
+        "emitted_vertices": 38168,
+        "raw_pixel_vertices": 112896,
+        "vertex_reduction_x": 2.96,
+        "root_lod_off_palette_colors": 0,
+        "watershed_rag_fg_clusters": 6,
+        "cluster_slab_bytes": 4096
+      },
+      "homotopy_divergence_telemetry": {
+        "tau_0": {
+          "gram_cka": 1.0,
+          "mutual_knn": 1.0
+        },
+        "tau_128": {
+          "gram_cka": 0.9852,
+          "mutual_knn": 0.5736
+        },
+        "tau_256": {
+          "gram_cka": 0.7726,
+          "mutual_knn": 0.1618,
+          "c8_purity": 0.8873
+        }
+      }
+    },
+    "dragon_2k_stress_proof": {
+      "source_resolution": [
+        2000,
+        1121
+      ],
+      "hero_silhouette_px": 43577,
+      "structure_adaptive_atoms": 473134,
+      "peak_nearest_pixel_density_escalation_x": 256,
+      "mp4_artifact": "out/dragon_unfolding_proof.mp4",
+      "mp4_resolution_fps_frames": [
+        1280,
+        720,
+        30,
+        360
+      ],
+      "end_to_end_render_encode_fps": 43.0,
+      "native_ctypes_renderer_fps": 147.1,
+      "native_atomizer_ms": 12.14,
+      "native_harmonic_inpaint_ms": 12.76,
+      "live_quotient_proof_n8192": {
+        "rest_f0": {
+          "cka": 1.0,
+          "mknn": 1.0,
+          "tau": 0
+        },
+        "exploded_flight_f96": {
+          "cka": 0.95715,
+          "mknn": 0.05441,
+          "tau": 119
+        },
+        "singularity_f192": {
+          "cka": 0.667,
+          "mknn": 0.01724,
+          "tau": 256
+        },
+        "hd_restored_f359": {
+          "cka": 1.0,
+          "mknn": 1.0,
+          "tau": 0
+        }
+      }
+    },
+    "regression_gates": {
+      "make_all_warnings": 0,
+      "test_pixel_canvas_gates_passed": "7/7",
+      "make_test_vgm_engine_gates_passed": "14/14",
+      "make_test_engine_vgm_rt_gates_passed": "8/8",
+      "cka_4096_rank3_ms": 0.97,
+      "cka_112896_full_canvas_ms": 24.4,
+      "mutual_knn_kdtree_2048_ms": 5.18,
+      "mutual_knn_kdtree_16384_ms": 55.1,
+      "salience_2x2_specular_vs_box": {
+        "salience_u8": 247,
+        "box_u8": 80
+      },
+      "projective_quad_35deg_interior_cracks": 0,
+      "vgmd_256x256_payload_pct": 5.8,
+      "vgmd_lossless_hamming_error": 0,
+      "predictive_morph_u128_interior_cracks": 0,
+      "predictive_morph_off_palette_colors": 0,
+      "rotor_30deg_iou_vs_linear": {
+        "rotor": 0.7224,
+        "linear": 0.6505,
+        "rotor_gap0": 0.9213
+      }
+    }
+  },
+  "v1_4_0_granularity_and_native_compile_rollin": {
+    "summary": "Cross-benchmark visual/granularity audit roll-in across Satyr Canyon (960x1280) and Monk NYC/Akira/Wasteland (1024x1024): adds deterministic zero-NN Q1-Q5 granularity/quality harness (`evaluate_compilation_granularity_and_quality`), ports Guided-Filter photo flattening + salience BGR555 contraction + 32KB L1D BGR555 LUT to C++20 (`libvgm2_native.so`), and fixes all 5 real-world 2.5D parallax/rendering defects while keeping 0 compiler warnings and 11/11 bit-exact hashes.",
+    "quality_gates_Q1_Q5": {
+      "Q1_salience_detail_retention": "1-Jet Scharr + positive 2-Jet elliptic curvature contrast & RGB retention inside top-decile salience cells (S >= p90) + 0 off-palette BGR555 check.",
+      "Q2_tier_salience_monotonicity_and_crease_density": "Strict monotonicity S_bar_0 < S_bar_1 < S_bar_2 < S_bar_3 < S_bar_3+ across adaptive tiers and <= 1.15 px/atom on hero/crease geometry.",
+      "Q3_parallax_pinhole_leak_pct": "Interior clear-color holes + 1-2 px bright sky-bleed pinholes punching through dark foreground masonry/foliage under oblique orbit poses (< 0.05% target).",
+      "Q4_border_void_and_grazing_curtain_pct": "Outer perimeter frustum border voids & anomalous flat vertical depth-curtain walls under camera yaw/pitch.",
+      "Q5_haar_3level_fidelity_and_orbit_flicker": "Exact 3-level 2x2 integer Haar wavelet (dx, dy, dxy) structural agreement at 0 deg rest pose + edge luminance jitter across smooth orbit pairs."
+    },
+    "engine_fixes_landed": {
+      "V1_analytic_3d_flash_dome_and_splat_cap": "Bounded `max_splat_half_px` + `near_cull_z` + exact parallel ray-sphere Z-buffered `flash_dome_radius_m` / `flash_engulf_t` in `render_atom_field_rgb24` (0 dome checkerboard porosity, 0 hero Z-bisection, p99 dropped 26.38 ms -> 16.84 ms, mean 6.17-8.96 ms).",
+      "V2_differential_wall_tangent_overlap_and_cliff_backdrop": "Continuous local tangent slope `|dZ/dx| / (2*Z)` lateral lip overlap + generalized multi-strata depth-cliff backdrop emission in `emit_structure_adaptive_atoms` + exact 0-deg rest-pose pixel footprint (`is_exact_rest`) raising Q1 from ~0.77 -> 0.90-0.96 and slashing NYC sky-bleed pinholes 35x to 0.0049%.",
+      "V3_3d_relief_inscribed_orbit_zoom_and_perimeter_guard": "`inscribed_orbit_zoom_3d(yaw, pitch, fov_h, aspect, z_near, z_far)` + perimeter cliff guard eliminates lateral cardboard shoebox walls (`Q4_grazing_curtain_pct == 0.0%`).",
+      "V4_sky_through_canopy_aperture_classifier": "`classify_sky_apertures` uses sky chromaticity + low local gradient prior to foreground canopy depth so sky apertures through dark pine boughs stay pinned at Z_far without misclassifying shaded rock strata.",
+      "V5_perspective_clamped_fx_particles": "`clamp_particle_half_px` locks procedural dust/splash/ember footprints to crisp 1.0-2.4 px HD-2D granularity at all depths.",
+      "V6_native_cpp20_guided_flatten_and_bgr555_pipeline": "3-channel parallel C++20 `vgm_rt_guided_filter_rgb8_c` (586 ms -> 83-96 ms, 6.1x faster, <=1 LSB vs Python) + C++20 `vgm_rt_salience_bgr555_contract_c` (6.0 ms) + 15-bit BGR555 histogram median-cut + C++20 L1D `vgm_rt_bgr555_lut_map_c` (0.4 ms) slashing 3-tier ladder compile from 8,153 ms (v1.3.0) -> 158-168 ms (48.5x faster!)."
+    },
+    "pareto_ledger_verified": {
+      "monk_nyc_akira_wasteland_1024x1024": {
+        "compile_ms": {
+          "nyc_guided_flatten": 95.23,
+          "nyc_bgr555_quant": 168.47,
+          "wasteland_guided_flatten": 82.94,
+          "wasteland_bgr555_quant": 158.0,
+          "zspace_nyc_plus_wasteland": 193.6,
+          "cpp_atom_emit_both": 35.95,
+          "monk_3d_volumetric_rig": 116.23
+        },
+        "rendering": {
+          "resolution": [
+            1024,
+            1024
+          ],
+          "frames": 450,
+          "fps": 30,
+          "duration_s": 15.0,
+          "cpp_render_mean_ms": 8.96,
+          "cpp_render_p99_ms": 16.84,
+          "cpp_render_fps": 111.7,
+          "end_to_end_encode_fps": 59.8,
+          "total_wall_s": 9.36,
+          "mp4_bytes": 19773068
+        },
+        "Q1_Q5": {
+          "nyc": {
+            "Q1_salience_detail_retention": 0.9012,
+            "Q1_color_sim_p90": 0.9253,
+            "Q1_grad_sim_p90": 0.8719,
+            "Q1_bgr555_off_palette_px": 0,
+            "Q2_tier_salience_monotonicity": true,
+            "Q2_hero_creases_px_per_atom": 0.645,
+            "Q2_tiers": {
+              "tier0_8x8": {
+                "count": 5833,
+                "mean_salience": 1.6,
+                "px_per_atom": 66.964
+              },
+              "tier1_4x4": {
+                "count": 22188,
+                "mean_salience": 20.3,
+                "px_per_atom": 16.818
+              },
+              "tier2_2x2": {
+                "count": 29283,
+                "mean_salience": 43.09,
+                "px_per_atom": 4.045
+              },
+              "tier3_1x1": {
+                "count": 201564,
+                "mean_salience": 74.39,
+                "px_per_atom": 1.004
+              },
+              "tier3_subpx": {
+                "count": 57972,
+                "mean_salience": 253.25,
+                "px_per_atom": 0.492
+              }
+            },
+            "Q3_clear_color_interior_hole_pct": 0.9629,
+            "Q3_parallax_pinhole_leak_pct": 0.0049,
+            "Q4_border_void_pct": 1.8549,
+            "Q4_grazing_curtain_pct": 0.0,
+            "Q5_haar_3level_fidelity": 0.5232,
+            "Q5_haar_per_level": [
+              0.0,
+              0.7319,
+              0.8375
+            ],
+            "Q5_static_orbit_flicker_mad": 16.461
+          },
+          "wasteland": {
+            "Q1_salience_detail_retention": 0.9572,
+            "Q1_color_sim_p90": 0.9656,
+            "Q1_grad_sim_p90": 0.947,
+            "Q1_bgr555_off_palette_px": 0,
+            "Q2_tier_salience_monotonicity": true,
+            "Q2_hero_creases_px_per_atom": 0.797,
+            "Q2_tiers": {
+              "tier0_8x8": {
+                "count": 7050,
+                "mean_salience": 6.54,
+                "px_per_atom": 65.213
+              },
+              "tier1_4x4": {
+                "count": 1840,
+                "mean_salience": 15.33,
+                "px_per_atom": 16.277
+              },
+              "tier2_2x2": {
+                "count": 10784,
+                "mean_salience": 24.76,
+                "px_per_atom": 4.005
+              },
+              "tier3_1x1": {
+                "count": 512112,
+                "mean_salience": 58.78,
+                "px_per_atom": 1.0
+              },
+              "tier3_subpx": {
+                "count": 50752,
+                "mean_salience": 251.51,
+                "px_per_atom": 0.491
+              }
+            },
+            "Q3_clear_color_interior_hole_pct": 0.1554,
+            "Q3_parallax_pinhole_leak_pct": 0.0,
+            "Q4_border_void_pct": 0.1912,
+            "Q4_grazing_curtain_pct": 0.0,
+            "Q5_haar_3level_fidelity": 0.9216,
+            "Q5_haar_per_level": [
+              0.9676,
+              0.881,
+              0.9163
+            ],
+            "Q5_static_orbit_flicker_mad": 0.0
+          }
+        }
+      },
+      "satyr_canyon_960x1280": {
+        "compile_ms": {
+          "hd2d_bgr555_ladder": 410.39,
+          "zspace_depth_field": 211.08,
+          "harmonic_inpaint_boughs": 42.75,
+          "canyon_emit_atoms_cpp": 28.47,
+          "satyr_3d_volumetric_rig": 681.81
+        },
+        "rendering": {
+          "resolution": [
+            960,
+            1280
+          ],
+          "frames": 450,
+          "fps": 30,
+          "duration_s": 15.0,
+          "cpp_render_mean_ms": 13.31,
+          "cpp_render_p99_ms": 18.38,
+          "cpp_render_fps": 75.1,
+          "end_to_end_encode_fps": 44.7,
+          "total_wall_s": 12.04,
+          "mp4_bytes": 69054490
+        },
+        "Q1_Q5": {
+          "Q1_salience_detail_retention": 0.9145,
+          "Q1_color_sim_p90": 0.8955,
+          "Q1_grad_sim_p90": 0.9378,
+          "Q1_bgr555_off_palette_px": 0,
+          "Q2_tier_salience_monotonicity": true,
+          "Q2_hero_creases_px_per_atom": 0.797,
+          "Q2_tiers": {
+            "tier0_8x8": {
+              "count": 278,
+              "mean_salience": 6.26,
+              "px_per_atom": 64.754
+            },
+            "tier1_4x4": {
+              "count": 10690,
+              "mean_salience": 32.19,
+              "px_per_atom": 11.481
+            },
+            "tier2_2x2": {
+              "count": 106000,
+              "mean_salience": 62.48,
+              "px_per_atom": 4.01
+            },
+            "tier3_1x1": {
+              "count": 664643,
+              "mean_salience": 99.81,
+              "px_per_atom": 1.001
+            },
+            "tier3_subpx": {
+              "count": 63988,
+              "mean_salience": 251.86,
+              "px_per_atom": 0.49
+            }
+          },
+          "Q3_clear_color_interior_hole_pct": 0.0877,
+          "Q3_parallax_pinhole_leak_pct": 0.0073,
+          "Q4_border_void_pct": 0.1953,
+          "Q4_grazing_curtain_pct": 0.0,
+          "Q5_haar_3level_fidelity": 0.6588,
+          "Q5_haar_per_level": [
+            0.2013,
+            0.88,
+            0.8953
+          ],
+          "Q5_static_orbit_flicker_mad": 39.426
+        }
+      }
+    }
+  }
+}

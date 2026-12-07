@@ -120,6 +120,26 @@ int main(int argc, char** argv) {
     const double pyr_ms = std::chrono::duration<double, std::milli>(tp1 - tp0).count();
     const uint64_t h_pyr = canvas.pyramid_hash();
 
+    // Benchmark incremental dirty-tile pyramid update on a localized 4-tile spray mutation
+    vgm_rt::PixelCanvas dirty_bench;
+    dirty_bench.init(cfg);
+    std::memcpy(dirty_bench.packed_data(), canvas.packed_data(), canvas.packed_bytes());
+    if (dirty_bench.has_depth() && canvas.has_depth()) {
+        std::memcpy(dirty_bench.depth_data(), canvas.depth_data(), static_cast<size_t>(width) * height * sizeof(float));
+    }
+    dirty_bench.rebuild_pyramid(100.0f);
+    dirty_bench.clear_dirty_tiles();
+    vgm_rt::SprayParams dsp{};
+    dsp.color_idx = 9u;
+    dsp.stroke_id = 777u;
+    dsp.radius_px = 28.0f;
+    dsp.density = 0.85f;
+    dirty_bench.spray_disc(static_cast<float>(width) * 0.5f, static_cast<float>(height) * 0.5f, dsp);
+    auto tpd0 = Clock::now();
+    dirty_bench.update_pyramid_dirty(100.0f);
+    auto tpd1 = Clock::now();
+    const double pyr_dirty_us = std::chrono::duration<double, std::micro>(tpd1 - tpd0).count();
+
     // Benchmark 2D block-culled ripple (localized shockwave annulus + full-canvas wave)
     vgm_rt::CanvasConfig rcfg = cfg;
     rcfg.enable_depth = false;
@@ -188,6 +208,22 @@ int main(int argc, char** argv) {
     const double quadtree_ms = std::chrono::duration<double, std::milli>(tt1 - tt0).count();
     const uint64_t h_quad = tensor.hash_leaves(leaves);
 
+    // D3: Benchmark L1/L2-resident rolling dyadic strip quadtree & verify bit-exact parity!
+    std::vector<vgm_rt::DyadicQuadLeaf> stream_leaves;
+    size_t stream_work_bytes = 0u;
+    auto tts0 = Clock::now();
+    vgm_rt::IntegerStructureTensor::build_quadtree_streaming(
+        rgba.data(), pal_idx.data(), canvas.has_depth() ? qz.data() : nullptr, nullptr,
+        width, height, qcfg, stream_leaves, &stream_work_bytes);
+    auto tts1 = Clock::now();
+    const double quadtree_stream_ms = std::chrono::duration<double, std::milli>(tts1 - tts0).count();
+    const uint64_t h_quad_stream = tensor.hash_leaves(stream_leaves);
+    if (self_test && (h_quad_stream != h_quad || stream_leaves.size() != leaves.size())) {
+        std::fprintf(stderr, "[FAIL] Streaming dyadic strip quadtree hash mismatch: 0x%llx != 0x%llx\n",
+                     static_cast<unsigned long long>(h_quad_stream), static_cast<unsigned long long>(h_quad));
+        return 1;
+    }
+
     // Exercise 64B Coherent Cluster Bank (4 KB slab + causal wave step)
     vgm_rt::VgmClusterBank bank;
     bank.clear();
@@ -210,6 +246,247 @@ int main(int argc, char** argv) {
     }
     bank.step_causal_wave(1u, 20u, 5, 36, 12, 2, seed);
     const uint64_t h_cluster = bank.state_hash();
+
+    // Negative recoil / negative hop & signed shift/division parity probe (matches Python bit-for-bit!)
+    // At tick=22: hop_phase=3 (kHopLut16[3]=117 -> -1521/127 = -11), cluster 3 delta=13 (-87/36 = -2).
+    // Both strictly test C++ truncating '/' vs Python floor '//' on negative non-multiples!
+    vgm_rt::VgmClusterBank neg_bank = bank;
+    neg_bank.step_causal_wave(1u, 22u, 5, 36, -13, -3, seed);
+    const uint64_t h_neg_cluster = neg_bank.state_hash();
+
+    vgm_rt::StateHasher h_fx;
+    for (int32_t iy = 0; iy < 32; ++iy) {
+        for (int32_t ix = 0; ix < 32; ++ix) {
+            const auto r = vgm_rt::eval_cartesian_fx(ix, iy, 16, 16, 11u, seed, false, 24, -32767);
+            h_fx.feed_u16(static_cast<uint16_t>(r.dx));
+            h_fx.feed_u16(static_cast<uint16_t>(r.dy));
+            h_fx.feed_u16(static_cast<uint16_t>(r.dz));
+            const auto s = vgm_rt::eval_cartesian_fx(ix, iy, 16, 16, 22u, seed, true, 24, -32767);
+            h_fx.feed_u16(static_cast<uint16_t>(s.dx));
+            h_fx.feed_u16(static_cast<uint16_t>(s.dy));
+            h_fx.feed_u16(static_cast<uint16_t>(s.dz));
+        }
+    }
+    const auto h_neg_hom = vgm_rt::eval_homotopy_blend(117, -27, -15, -9, -13, -17, 19, 3);
+    h_fx.feed_u16(static_cast<uint16_t>(h_neg_hom.dx));
+    h_fx.feed_u16(static_cast<uint16_t>(h_neg_hom.dy));
+    h_fx.feed_u16(static_cast<uint16_t>(h_neg_hom.dz));
+    const uint64_t h_fx_parity = h_fx.finish();
+
+    // Exact integer Meijster L2 EDT parity probe (matches Python meijster_l2_edt_sq bit-for-bit!)
+    std::vector<uint8_t> fg_mask(npix, 0u);
+    for (size_t i = 0; i < npix; ++i) fg_mask[i] = (pal_idx[i] != 0u) ? 1u : 0u;
+    std::vector<uint32_t> edt_sq;
+    vgm_rt::compute_l2_edt_sq(fg_mask.data(), width, height, edt_sq);
+    vgm_rt::StateHasher h_edt;
+    h_edt.feed_u32(width);
+    h_edt.feed_u32(height);
+    for (size_t i = 0; i < npix; ++i) h_edt.feed_u32(edt_sq[i]);
+    const uint64_t h_edt_hash = h_edt.finish();
+
+    // Temporal VGMD delta + predictive ripple-fill morph + 2-into-1 cluster fusion C++20 <-> Python parity probes!
+    uint64_t h_vgmd_packet = 0ull;
+    uint64_t h_morph_u128 = 0ull;
+    uint64_t h_fusion_2to1 = 0ull;
+    {
+        vgm_rt::CanvasConfig mcfg{};
+        mcfg.width = 64u;
+        mcfg.height = 64u;
+        mcfg.bpp = 4u;
+        mcfg.enable_depth = false;
+        mcfg.seed = 0x517CC1B727220A95ull;
+
+        vgm_rt::PixelCanvas k0, k1, recon, morph_out;
+        k0.init(mcfg);
+        k1.init(mcfg);
+        recon.init(mcfg);
+        std::vector<uint8_t> cl0(64u * 64u, 0u);
+        std::vector<uint8_t> cl1(64u * 64u, 0u);
+        uint64_t pm0[64]{}, pm1[64]{};
+
+        // Articulated 2-part sprite: torso (cid=1, shifts +8px X) + swinging limb (cid=2, shifts +12px X, -4px Y)
+        auto fill_box = [&](vgm_rt::PixelCanvas& cv, std::vector<uint8_t>& cm, uint64_t pm[64],
+                            uint32_t x0, uint32_t y0, uint32_t x1, uint32_t y1, uint8_t pal_a, uint8_t pal_b, uint8_t cid) {
+            for (uint32_t y = y0; y < y1; ++y) {
+                for (uint32_t x = x0; x < x1; ++x) {
+                    const uint8_t col = (((x + y) & 1u) == 0u) ? pal_a : pal_b;
+                    cv.set_pixel(x, y, col);
+                    cm[static_cast<size_t>(y) * 64u + x] = cid;
+                    pm[cid] |= vgm_rt::palette_bloom_mask(col, 4u);
+                }
+            }
+        };
+        fill_box(k0, cl0, pm0, 12u, 20u, 24u, 36u, 5u, 6u, 1u);
+        fill_box(k0, cl0, pm0, 24u, 24u, 32u, 32u, 9u, 10u, 2u);
+        fill_box(k1, cl1, pm1, 20u, 20u, 32u, 36u, 5u, 6u, 1u);
+        fill_box(k1, cl1, pm1, 36u, 20u, 44u, 28u, 9u, 10u, 2u);
+        k0.rebuild_pyramid();
+        k1.rebuild_pyramid();
+
+        auto build_bank = [](const std::vector<uint8_t>& cm) {
+            vgm_rt::VgmClusterBank bk;
+            bk.clear();
+            for (uint8_t cid = 1u; cid <= 4u; ++cid) {
+                int64_t sx = 0, sy = 0, cnt = 0;
+                for (uint32_t y = 0u; y < 64u; ++y) {
+                    for (uint32_t x = 0u; x < 64u; ++x) {
+                        if (cm[static_cast<size_t>(y) * 64u + x] == cid) {
+                            sx += static_cast<int64_t>(x);
+                            sy += static_cast<int64_t>(y);
+                            ++cnt;
+                        }
+                    }
+                }
+                if (cnt > 0) {
+                    auto& c = bk.clusters[cid];
+                    c.cluster_id = cid;
+                    c.centroid_qx = static_cast<int16_t>((sx / cnt) - 32);
+                    c.centroid_qy = static_cast<int16_t>((sy / cnt) - 32);
+                    c.centroid_qz = 1000;
+                    c.pixel_count = static_cast<uint16_t>(cnt);
+                    c.flags = vgm_rt::CLUSTER_FLAG_ACTIVE;
+                }
+            }
+            return bk;
+        };
+
+        vgm_rt::VgmClusterBank bk0 = build_bank(cl0);
+        vgm_rt::VgmClusterBank bk1 = build_bank(cl1);
+        std::vector<uint8_t> delta;
+        vgm_rt::diff_vgmc_keyframes(k0, k1, &bk0, &bk1, pm0, pm1, delta, true);
+        vgm_rt::StateHasher hp;
+        hp.feed_bytes(delta.data(), delta.size());
+        h_vgmd_packet = hp.finish();
+
+        // Verify 0-Hamming-bit keyframe reconstruction lock in C++20
+        std::memcpy(recon.packed_data(), k0.packed_data(), k0.packed_bytes());
+        recon.rebuild_pyramid();
+        vgm_rt::VgmdHeader dhdr{};
+        std::vector<vgm_rt::VgmdClusterMotion> dmots;
+        if (!vgm_rt::apply_vgmc_delta(recon, delta.data(), delta.size(), &dhdr, &dmots) ||
+            recon.state_hash() != k1.state_hash()) {
+            std::fprintf(stderr, "[FAIL] VGMD lossless keyframe reconstruction mismatch!\n");
+            return 1;
+        }
+
+        vgm_rt::VgmdMatchResult corr = vgm_rt::match_coherent_clusters(bk0, bk1, pm0, pm1);
+        vgm_rt::PredictiveMorphConfig pcfg{};
+        pcfg.ripple_amp_px = 1;
+        pcfg.gap_fill_passes = 2u;
+        pcfg.seed = mcfg.seed;
+        uint32_t healed_cnt = 0u;
+        vgm_rt::step_predictive_matrix_morph(k0, k1, cl0.data(), cl1.data(), corr, 128u, pcfg, morph_out, &healed_cnt);
+        h_morph_u128 = morph_out.state_hash();
+
+        // 2-into-1 topological cluster fusion: {cid=1, cid=2} -> {cid=1}
+        vgm_rt::PixelCanvas f0, f1, fout;
+        f0.init(mcfg);
+        f1.init(mcfg);
+        std::vector<uint8_t> fcl0(64u * 64u, 0u), fcl1(64u * 64u, 0u);
+        uint64_t fpm0[64]{}, fpm1[64]{};
+        fill_box(f0, fcl0, fpm0, 10u, 22u, 22u, 38u, 4u, 5u, 1u);
+        fill_box(f0, fcl0, fpm0, 42u, 22u, 54u, 38u, 8u, 9u, 2u);
+        fill_box(f1, fcl1, fpm1, 22u, 20u, 42u, 40u, 4u, 9u, 1u);
+        f0.rebuild_pyramid();
+        f1.rebuild_pyramid();
+        vgm_rt::VgmClusterBank fbk0 = build_bank(fcl0);
+        vgm_rt::VgmClusterBank fbk1 = build_bank(fcl1);
+        vgm_rt::VgmdMatchResult fcorr = vgm_rt::match_coherent_clusters(fbk0, fbk1, fpm0, fpm1);
+        vgm_rt::StateHasher hf;
+        hf.feed_u64(fcorr.birth_mask);
+        hf.feed_u64(fcorr.death_mask);
+        for (uint32_t uq : {64u, 128u, 192u, 256u}) {
+            vgm_rt::step_predictive_matrix_morph(f0, f1, fcl0.data(), fcl1.data(), fcorr, uq, pcfg, fout, nullptr);
+            hf.feed_u64(fout.state_hash());
+        }
+        h_fusion_2to1 = hf.finish();
+    }
+
+    // Axiom Audit Pass 2 D9: 30-deg articulated limb swing SO(2) rotor bit-exact C++20 <-> Python parity hash
+    uint64_t h_rotor_30deg = 0ull;
+    {
+        vgm_rt::CanvasConfig rcfg{};
+        rcfg.width = 64u;
+        rcfg.height = 64u;
+        rcfg.bpp = 4u;
+        rcfg.enable_depth = false;
+        rcfg.seed = 0x517CC1B727220A95ull;
+
+        vgm_rt::PixelCanvas r0, r1, rout;
+        r0.init(rcfg);
+        r1.init(rcfg);
+        std::vector<uint8_t> rcl0(64u * 64u, 0u), rcl1(64u * 64u, 0u);
+        uint64_t rpm0[64]{}, rpm1[64]{};
+
+        // Elongated 28x6 limb centered at (32, 32): 0 deg (cos=16384, sin=0) -> +30 deg (cos=14189, sin=8192)
+        auto fill_rotated_bar = [&](vgm_rt::PixelCanvas& cv, std::vector<uint8_t>& cm, uint64_t pm[64],
+                                    int32_t cos_q14, int32_t sin_q14) {
+            for (uint32_t y = 0u; y < 64u; ++y) {
+                const int64_t dy = static_cast<int64_t>(y) - 32;
+                for (uint32_t x = 0u; x < 64u; ++x) {
+                    const int64_t dx = static_cast<int64_t>(x) - 32;
+                    // Inverse rotate into local bar coordinates (pure integer!)
+                    const int64_t lx = (dx * cos_q14 + dy * sin_q14 + 8192) >> 14;
+                    const int64_t ly = (-dx * sin_q14 + dy * cos_q14 + 8192) >> 14;
+                    if (lx >= -14 && lx <= 14 && ly >= -3 && ly <= 3) {
+                        const uint8_t col = (lx >= 0) ? 7u : 5u;
+                        cv.set_pixel(x, y, col);
+                        cm[static_cast<size_t>(y) * 64u + x] = 1u;
+                        pm[1] |= vgm_rt::palette_bloom_mask(col, 4u);
+                    }
+                }
+            }
+        };
+        fill_rotated_bar(r0, rcl0, rpm0, 16384, 0);    // 0 deg
+        fill_rotated_bar(r1, rcl1, rpm1, 14189, 8192); // +30 deg
+        r0.rebuild_pyramid();
+        r1.rebuild_pyramid();
+
+        vgm_rt::VgmClusterBank rbk0, rbk1;
+        rbk0.clear(); rbk1.clear();
+        auto set_cl = [](vgm_rt::VgmClusterBank& bk, const std::vector<uint8_t>& cm, int16_t ax, int16_t ay) {
+            uint16_t cnt = 0u;
+            for (uint8_t v : cm) if (v == 1u) ++cnt;
+            auto& c = bk.clusters[1];
+            c.cluster_id = 1u;
+            c.centroid_qx = 0; c.centroid_qy = 0; c.centroid_qz = 1000;
+            c.axis_x = ax; c.axis_y = ay; c.axis_z = 0;
+            c.pixel_count = cnt;
+            c.flags = vgm_rt::CLUSTER_FLAG_ACTIVE;
+        };
+        set_cl(rbk0, rcl0, 127, 0);
+        set_cl(rbk1, rcl1, 110, 64);
+
+        vgm_rt::VgmdMatchResult rcorr = vgm_rt::match_coherent_clusters(rbk0, rbk1, rpm0, rpm1);
+        vgm_rt::PredictiveMorphConfig rpcfg{};
+        rpcfg.ripple_amp_px = 0;
+        rpcfg.gap_fill_passes = 2u;
+        rpcfg.seed = rcfg.seed;
+        vgm_rt::step_predictive_matrix_morph(r0, r1, rcl0.data(), rcl1.data(), rcorr, 128u, rpcfg, rout, nullptr);
+        h_rotor_30deg = rout.state_hash();
+    }
+
+    // Axiom Audit Pass 2 D11: Batch AVX2 vpshufb Cartesian ripple grid benchmark & exact parity check
+    double fx_grid_avx2_us = 0.0;
+    {
+        std::vector<int16_t> dz_batch(512u * 512u, 0);
+        const auto tf0 = Clock::now();
+        vgm_rt::eval_cartesian_fx_ripple_grid(512u, 512u, 256, 256, 37, 200, dz_batch.data());
+        const auto tf1 = Clock::now();
+        fx_grid_avx2_us = std::chrono::duration<double, std::micro>(tf1 - tf0).count();
+        if (self_test) {
+            for (uint32_t y = 0u; y < 512u; y += 7u) {
+                for (uint32_t x = 0u; x < 512u; x += 5u) {
+                    const int16_t exp = vgm_rt::eval_cartesian_fx(
+                        static_cast<int32_t>(x), static_cast<int32_t>(y), 256, 256, 37, 0ull, false, 200).dz;
+                    if (dz_batch[static_cast<size_t>(y) * 512u + x] != exp) {
+                        std::fprintf(stderr, "[FAIL] AVX2 eval_cartesian_fx_ripple_grid parity mismatch at (%u,%u)!\n", x, y);
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
 
     const uint64_t h_canvas = canvas.state_hash();
     const uint64_t h_ripple2d = rippled.state_hash();
@@ -255,25 +532,34 @@ int main(int argc, char** argv) {
     std::printf(
         "{\"width\":%u,\"height\":%u,\"bpp\":%u,\"packed_bytes\":%zu,\"slab_bytes\":%zu,"
         "\"painted_geom\":%llu,\"painted_disc\":%llu,\"painted_stroke\":%llu,\"painted_ascii\":%llu,"
-        "\"paint_ms\":%.3f,\"pyr_ms\":%.3f,\"ripple2d_ms\":%.3f,\"ripple2d_changed\":%llu,"
-        "\"particles_3d\":%u,\"ripple3d_us\":%.2f,\"quadtree_ms\":%.3f,\"quadtree_leaves\":%zu,"
+        "\"paint_ms\":%.3f,\"pyr_ms\":%.3f,\"pyr_dirty_us\":%.2f,\"ripple2d_ms\":%.3f,\"ripple2d_changed\":%llu,"
+        "\"particles_3d\":%u,\"ripple3d_us\":%.2f,\"fx_grid_avx2_us\":%.2f,\"quadtree_ms\":%.3f,\"quadtree_stream_ms\":%.3f,\"quadtree_stream_bytes\":%zu,\"quadtree_leaves\":%zu,"
         "\"cluster_bank_bytes\":%zu,\"cluster0_flash\":%u,\"cluster1_dz\":%d,\"cluster3_recoil\":%d,"
         "\"canvas_hash\":\"0x%016llx\",\"pyramid_hash\":\"0x%016llx\",\"quadtree_hash\":\"0x%016llx\","
-        "\"cluster_hash\":\"0x%016llx\",\"ripple2d_hash\":\"0x%016llx\",\"part3d_hash\":\"0x%016llx\","
+        "\"cluster_hash\":\"0x%016llx\",\"neg_cluster_hash\":\"0x%016llx\",\"fx_parity_hash\":\"0x%016llx\",\"edt_l2_hash\":\"0x%016llx\","
+        "\"vgmd_delta_packet_hash\":\"0x%016llx\",\"predictive_morph_u128_hash\":\"0x%016llx\",\"cluster_fusion_2to1_hash\":\"0x%016llx\",\"rotor_morph_30deg_hash\":\"0x%016llx\","
+        "\"ripple2d_hash\":\"0x%016llx\",\"part3d_hash\":\"0x%016llx\","
         "\"overflow_allocs\":%llu}\n",
         width, height, static_cast<unsigned>(bpp), canvas.packed_bytes(), canvas.slab_bytes(),
         static_cast<unsigned long long>(painted_geom),
         static_cast<unsigned long long>(painted_disc),
         static_cast<unsigned long long>(painted_stroke),
         static_cast<unsigned long long>(painted_ascii),
-        paint_ms, pyr_ms, ripple2d_ms, static_cast<unsigned long long>(ripple_changed),
-        n_part, ripple3d_us, quadtree_ms, leaves.size(),
+        paint_ms, pyr_ms, pyr_dirty_us, ripple2d_ms, static_cast<unsigned long long>(ripple_changed),
+        n_part, ripple3d_us, fx_grid_avx2_us, quadtree_ms, quadtree_stream_ms, stream_work_bytes, leaves.size(),
         sizeof(bank), static_cast<unsigned>(bank.clusters[0].flash_mode),
         static_cast<int>(bank.clusters[1].dz_q), static_cast<int>(bank.clusters[3].recoil_px),
         static_cast<unsigned long long>(h_canvas),
         static_cast<unsigned long long>(h_pyr),
         static_cast<unsigned long long>(h_quad),
         static_cast<unsigned long long>(h_cluster),
+        static_cast<unsigned long long>(h_neg_cluster),
+        static_cast<unsigned long long>(h_fx_parity),
+        static_cast<unsigned long long>(h_edt_hash),
+        static_cast<unsigned long long>(h_vgmd_packet),
+        static_cast<unsigned long long>(h_morph_u128),
+        static_cast<unsigned long long>(h_fusion_2to1),
+        static_cast<unsigned long long>(h_rotor_30deg),
         static_cast<unsigned long long>(h_ripple2d),
         static_cast<unsigned long long>(h_part3d),
         static_cast<unsigned long long>(canvas.overflow_allocs()));

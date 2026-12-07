@@ -1,0 +1,104 @@
+{
+  "document_id": "dragon-unfolding-benchmark-proof",
+  "source_image": {
+    "path": "/home/bill/.t3/userdata/attachments/e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-c0d6145e-1a8e-4b0e-8604-4e48778c79b7.jpg",
+    "width": 2000,
+    "height": 1121
+  },
+  "render_spec": {
+    "mp4_path": "/home/bill/Documents/Projects/vgm_compiler/out/dragon_unfolding_proof.mp4",
+    "mp4_bytes": 50832670,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 30,
+    "frames": 360,
+    "duration_s": 12.0,
+    "end_to_end_render_encode_s": 8.381,
+    "effective_render_encode_fps": 42.95
+  },
+  "structure_adaptive_atoms": {
+    "0": 3845,
+    "1": 9760,
+    "2": 43120,
+    "3": 327335,
+    "tier3_subpx": 78180,
+    "dragon_atoms": 43037,
+    "sky_behind_atoms": 10894,
+    "total_atoms": 473134,
+    "peak_density_escalation_ratio": "256x (4 sub-px per 1x1 cell vs 1 macro-quad per 8x8 flat sky cell)",
+    "atoms_slab_bytes": 19871628
+  },
+  "vgm3_artifact": {
+    "path": "/home/bill/Documents/Projects/vgm_compiler/out/dragon_hd2d.vgm_macro",
+    "bytes": 6918357,
+    "grid": [
+      320,
+      180
+    ],
+    "macro_quads": 9112,
+    "emitted_vertices": 204288,
+    "raw_pixel_vertices": 230400,
+    "vertex_reduction_x": 1.128,
+    "root_lod_off_palette_colors": 0
+  },
+  "operator_timings_ms": {
+    "zero_nn_dragon_silhouette_and_inpaint_ms": 623.9,
+    "structure_tensor_and_2jet_hessian_1280x720_ms": 18.25,
+    "d8_cpp20_meijster_edt_and_poisson_dome_1280x720_ms": 20.92,
+    "bgr555_3tier_salience_ladder_ms": 918.25,
+    "d10_vgm3_macro_compile_ms": 2176.33,
+    "structure_adaptive_atomizer_ms": 2646.92,
+    "d1_rank3_cka_mean_per_kf_ms": 1.725,
+    "d7_kdtree_mknn_mean_per_kf_ms": 16.721,
+    "total_pipeline_wall_s": 15.62
+  },
+  "verified_mathematical_proof_keyframes": {
+    "frame_0": {
+      "cka": 1.0,
+      "mknn": 1.0,
+      "tau": 0
+    },
+    "frame_12": {
+      "cka": 1.0,
+      "mknn": 0.99794,
+      "tau": 0
+    },
+    "frame_96": {
+      "cka": 0.95715,
+      "mknn": 0.05441,
+      "tau": 119
+    },
+    "frame_178": {
+      "cka": 0.70613,
+      "mknn": 0.01871,
+      "tau": 256
+    },
+    "frame_192": {
+      "cka": 0.667,
+      "mknn": 0.01724,
+      "tau": 256
+    },
+    "frame_224": {
+      "cka": 0.99992,
+      "mknn": 0.99657,
+      "tau": 0
+    },
+    "frame_268": {
+      "cka": 0.99991,
+      "mknn": 0.99609,
+      "tau": 0
+    },
+    "frame_345": {
+      "cka": 0.99998,
+      "mknn": 0.99681,
+      "tau": 0
+    },
+    "frame_359": {
+      "cka": 1.0,
+      "mknn": 1.0,
+      "tau": 0
+    }
+  }
+}

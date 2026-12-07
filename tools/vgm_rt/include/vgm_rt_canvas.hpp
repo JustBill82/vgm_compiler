@@ -98,6 +98,11 @@ inline constexpr bool pyramid_may_contain(const VgmcPyramidNode& n, uint8_t c, u
     if ((n.flags & PYR_FLAG_UNIFORM_PAL) != 0u) {
         return (n.active_count == 0u) ? (c == 0u) : (n.dominant_pal == c);
     }
+    // Bound C: once an 8bpp 64-bit 2-hash Bloom filter exceeds 50% fill (>32 set bits, P_fp >= 25%),
+    // bypass coarse Bloom rejection and descend cleanly to 16x16 nodes / exact checks.
+    if (bpp == 8u && __builtin_popcountll(n.palette_mask) > 32) {
+        return true;
+    }
     const uint64_t m = palette_bloom_mask(c, bpp);
     return (n.palette_mask & m) == m;
 }
@@ -218,7 +223,206 @@ struct AnisotropicQuadConfig {
     int32_t  depth_weight        = 1;
     bool     require_single_pal  = true;
     bool     use_bayer_cancel    = true;  // Use signed-sum coherent energy C_coherent instead of raw Trace
+    int32_t  pal_luma_tol        = 0;     // Soft luma-span tolerance (0 = strict single_pal; >0 allows dithered sky coalescing!)
 };
+
+// Exact zero-float O(W*H) Meijster L2 squared Euclidean distance transform to nearest mask==0 pixel.
+// Bit-exact counterpart to Python `vgm_core.pixel_canvas.meijster_l2_edt_sq`.
+void compute_l2_edt_sq(const uint8_t* fg_mask, uint32_t w, uint32_t h, std::vector<uint32_t>& out_dist_sq);
+
+// Single-grid Jacobi screened Poisson relaxation on Omega (`fg_mask != 0`) matching Python `synthesize_silhouette_relief_depth`.
+void jacobi_poisson_dome(const uint8_t* fg_mask,
+                         const float* edt,
+                         uint32_t w,
+                         uint32_t h,
+                         uint32_t n_iters,
+                         float scale_rhs,
+                         float edt_floor_weight,
+                         float* out_u) noexcept;
+
+// Exact zero-float O(N log N) integer KD-tree mutual/directed k-NN overlap (0.000000 bit-identical to O(N^2 log N) mergesort!).
+double mutual_knn_overlap_exact(const int64_t* pts_a,
+                                const int64_t* pts_b,
+                                uint32_t n,
+                                uint32_t dim_a,
+                                uint32_t dim_b,
+                                uint32_t k,
+                                bool mutual);
+
+// Batch zero-float Cartesian ripple grid kernel (AVX2 vpshufb kWaveLut16 when compiled with __AVX2__, exact scalar fallback).
+void eval_cartesian_fx_ripple_grid(uint32_t w,
+                                   uint32_t h,
+                                   int32_t cx,
+                                   int32_t cy,
+                                   int32_t tick,
+                                   int32_t ripple_radius,
+                                   int16_t* out_dz) noexcept;
+
+// Exact zero-float SO(2) principal-axis signed angle delta in Q10 (1024 = pi rad, [-512..+512]) & Q14 (cos, sin) LUTs.
+int16_t atan2_q10_axis_delta(int32_t ax0, int32_t ay0, int32_t ax1, int32_t ay1) noexcept;
+void cos_sin_q14(int32_t theta_q10, int32_t& out_cos, int32_t& out_sin) noexcept;
+
+// Multi-scale deterministic harmonic backdrop inpainter for occluded carrier behind moving/articulated heroes (R1).
+void inpaint_harmonic_rgb8(const uint8_t* rgb_in,
+                           const uint8_t* mask,
+                           uint32_t w,
+                           uint32_t h,
+                           uint32_t dilate_px,
+                           uint32_t coarse_iters,
+                           uint32_t fine_iters,
+                           uint8_t* rgb_out) noexcept;
+
+// Canonical 44-byte subject-agnostic Structure-Adaptive 3D Atom (1x -> 4x -> 16x -> 64x/256x nearest-pixel density, R2).
+struct alignas(4) VgmAdaptiveAtom {
+    float    u0;           // Source pixel center X in [0..W]
+    float    v0;           // Source pixel center Y in [0..H]
+    float    half_w;       // Half-width in pixels (0.35, 0.5, 1.0, 2.0, 4.0)
+    float    half_h;       // Half-height in pixels
+    float    z_m;          // Base 3D ray depth (meters)
+    float    aux_f;        // Optional normalized articulation span [0..1] (e.g. limb distance from pivot)
+    uint8_t  tier;         // 0=8x8 macro, 1=4x4, 2=2x2, 3=1x1/sub-px hyper-atom
+    uint8_t  layer_id;     // 0=world backdrop, 1=articulated hero, 2=inpainted backdrop behind hero
+    int8_t   group_sign;   // -1, 0, +1 symmetric articulation sign
+    uint8_t  cluster_id;   // Coherent cluster ID (0..63)
+    uint8_t  i8_hash;      // Scotist haecceity seed
+    uint8_t  salience;     // 0..255 nearest-pixel 1-Jet + 2-Jet salience
+    uint8_t  rgb_hd[3];    // Native high-res RGB
+    uint8_t  rgb_t1[3];    // Fidelity Tier 1 (e.g. HD-2D 64c BGR555)
+    uint8_t  rgb_t2[3];    // Fidelity Tier 2 (e.g. 16-bit 32c BGR555)
+    uint8_t  rgb_t3[3];    // Fidelity Tier 3 (e.g. Low-Fi 4bpp 16c BGR555)
+    uint8_t  pad[2];
+};
+static_assert(sizeof(VgmAdaptiveAtom) == 44, "VgmAdaptiveAtom must be 44 bytes");
+
+struct AdaptiveAtomConfig {
+    uint8_t  t1_sal_thresh         = 34u;
+    uint8_t  t2_sal_thresh         = 76u;
+    uint8_t  t3_sal_thresh         = 145u;
+    uint8_t  hero_subpx_thresh     = 175u;
+    uint8_t  bg_subpx_thresh       = 205u;
+    uint8_t  emit_inpaint_bg       = 1u;
+    uint8_t  emit_cliff_backdrop   = 1u;   // Multi-strata depth-cliff backdrop support (eliminates white sky rain streaks, v1.4.0)
+    uint8_t  pad0                  = 0u;
+    float    depth_cliff_thresh_m  = 3.5f; // |Z_neighbor - Z| threshold for depth-cliff lip & backdrop emission (0 disables)
+    float    depth_cliff_lip_scale = 0.28f;// Foreground depth-cliff lateral tangent overlap factor
+    uint64_t seed                  = 0x517CC1B727220A95ull;
+};
+
+struct AdaptiveAtomCounts {
+    uint32_t total_atoms      = 0u;
+    uint32_t tier0_macro      = 0u;
+    uint32_t tier1_med        = 0u;
+    uint32_t tier2_edge       = 0u;
+    uint32_t tier3_native     = 0u;
+    uint32_t tier3_subpx      = 0u;
+    uint32_t hero_atoms       = 0u;
+    uint32_t backdrop_atoms   = 0u;
+};
+
+// Emit nearest-pixel 4-tier structure-adaptive 3D atom slab in C++20 (< 15 ms for 500K atoms!).
+void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
+                                   uint32_t src_w,
+                                   uint32_t src_h,
+                                   const uint8_t* rgb_hd,
+                                   const uint8_t* rgb_inpaint,
+                                   const uint8_t* rgb_t1,
+                                   const uint8_t* rgb_t2,
+                                   const uint8_t* rgb_t3,
+                                   const float* world_z,
+                                   const float* hero_z,
+                                   const uint8_t* hero_mask,
+                                   const int8_t* group_sign,
+                                   const float* aux_span,
+                                   const uint8_t* salience,
+                                   uint32_t w,
+                                   uint32_t h,
+                                   const AdaptiveAtomConfig& cfg,
+                                   std::vector<VgmAdaptiveAtom>& out_atoms,
+                                   AdaptiveAtomCounts* out_counts = nullptr);
+
+// Subject-agnostic multi-threaded tile-binned software Z-buffer atom field renderer (R3 + R6).
+struct AtomRenderParams {
+    uint32_t out_w            = 1280u;
+    uint32_t out_h            = 720u;
+    float    fov_h_deg        = 54.0f;
+    float    ref_cam_y        = -12.0f;
+    float    yaw_deg          = 0.0f;
+    float    pitch_deg        = 0.0f;
+    float    zoom             = 1.0f;
+    float    hero_active      = 0.0f;
+    float    artic_phase      = 0.0f;
+    float    artic_amp        = 0.46f;
+    float    heave_z          = 0.0f;
+    float    glide_y          = 0.0f;
+    float    hero_pivot_u     = 0.50f;
+    float    hero_pivot_v     = 0.50f;
+    float    hero_pivot_z     = 8.1f;
+    float    explode_t        = 0.0f;
+    float    hero_explode_mul = 0.52f;
+    float    bg_explode_mul   = 1.15f;
+    float    sing_t           = 0.0f;
+    float    sing_u           = 0.50f;
+    float    sing_v           = 0.50f;
+    float    sing_z           = 10.5f;
+    float    bang_flash       = 0.0f;
+    float    pix_stage        = 0.0f;  // 0=HD, 1=Tier1, 2=Tier2, 3=Tier3 (spatial + BGR555 ladder)
+    float    restore_t        = 0.0f;  // >0 enables nearest-pixel salience-ordered HD restoration cascade
+    float    scan_u           = -1.0f; // >=0 sweeps structure-tensor highlight wave across X
+    float    wave_time_s         = 0.0f;
+    float    ground_wave_v       = 0.57f;
+    float    max_splat_half_px   = 14.0f; // Screen-space splat half-extent cap (prevents near-plane fill-rate spikes, v1.4.0)
+    float    near_cull_z         = 0.65f; // Near-frustum cull plane in meters (v1.4.0)
+    float    flash_dome_radius_m = 0.0f;  // Analytic Z-buffered 3D spherical flash dome radius centered at sing_uvz (0=off, v1.4.0)
+    float    flash_engulf_t      = 0.0f;  // Optical flash dome opacity / engulfment intensity [0..1] (v1.4.0)
+    uint8_t  bg_rgb[3]           = {10u, 7u, 14u};
+    uint8_t  draw_hud            = 0u;
+    char     hud_text[192]       = {};
+};
+
+// Render an entire VgmAdaptiveAtom slab to RGB24 using std::thread 16-strip Z-buffering (0 OpenMP dependency!).
+void render_atom_field_rgb24(const VgmAdaptiveAtom* atoms,
+                             size_t n_atoms,
+                             const AtomRenderParams& p,
+                             uint8_t* out_rgb24) noexcept;
+
+// Exact O(N) C++20 separable Guided-Filter RGB8 photo flattener + soft-knee chroma damping (v1.4.0).
+void guided_filter_flatten_rgb8(const uint8_t* rgb_in,
+                                uint32_t w,
+                                uint32_t h,
+                                uint32_t radius,
+                                float eps,
+                                uint32_t passes,
+                                float sat_scale,
+                                float sat_cap,
+                                uint32_t luma_levels,
+                                uint8_t* rgb_out) noexcept;
+
+// Exact C++20 salience-weighted block contraction + optional bimodal extremum snap (v1.4.0).
+void salience_bgr555_contract(const uint8_t* rgb_in,
+                              const float* sal_in,
+                              uint32_t sw,
+                              uint32_t sh,
+                              uint32_t gw,
+                              uint32_t gh,
+                              float salience_power,
+                              float bimodal_snap,
+                              float* out_small_rgb,
+                              float* out_small_sal) noexcept;
+
+// Exact O(N + U*K) C++20 15-bit BGR555 nearest-palette LUT mapper (v1.4.0).
+void bgr555_lut_map(const uint8_t* px_rgb,
+                    uint32_t n_px,
+                    const uint8_t* pal_rgb,
+                    uint32_t n_pal,
+                    uint8_t* out_indices) noexcept;
+
+// Width-checked deterministic 5x7 bitmap HUD bar (auto-steps scale 2->1 and truncates cleanly -> 0 right-edge clipping, R6).
+void draw_bitmap_hud_bar(uint8_t* rgb24,
+                         uint32_t w,
+                         uint32_t h,
+                         const char* text,
+                         int32_t preferred_scale = 2,
+                         uint32_t margin_x = 16u) noexcept;
 
 // Pure-integer Scharr 3:10:3 + 2-Jet Hessian + 2x2 Intra-Block Haar + Signed-Sum Bayer-Canceling SAT
 class IntegerStructureTensor {
@@ -247,6 +451,18 @@ public:
                         const AnisotropicQuadConfig& cfg,
                         std::vector<DyadicQuadLeaf>& out_leaves) const;
 
+    // L1/L2-resident rolling dyadic strip quadtree builder (~88 KB working set on 1024x1024 vs 42 MB global SAT!)
+    // Bit-exact identical leaves & hash to `build()` + `build_quadtree()`, zero global int64 overflow even at 8K x 8K!
+    static void build_quadtree_streaming(const uint8_t* rgba,
+                                         const uint8_t* pal_indices,
+                                         const int16_t* q_z,
+                                         const uint8_t* cluster_ids,
+                                         uint32_t w,
+                                         uint32_t h,
+                                         const AnisotropicQuadConfig& cfg,
+                                         std::vector<DyadicQuadLeaf>& out_leaves,
+                                         size_t* out_working_bytes = nullptr);
+
     uint64_t hash_leaves(const std::vector<DyadicQuadLeaf>& leaves) const noexcept;
 };
 
@@ -254,14 +470,15 @@ public:
 // PixelCanvas Config, Spray & Header
 // ============================================================================
 struct CanvasConfig {
-    uint32_t width        = 1024u;
-    uint32_t height       = 1024u;
-    uint8_t  bpp          = 4u;      // 4 (16-color bit-packed) or 8 (256-color)
-    bool     enable_depth = false;   // Optional per-pixel float32 depth plane
-    float    origin_x     = 0.0f;    // World-space X (meters) of pixel (0, 0)
-    float    origin_y     = 0.0f;    // World-space Y (meters) of pixel (0, 0)
-    float    pixel_size_m = 0.0625f; // World-space meters per pixel (default 6.25 cm)
-    uint64_t seed         = 0x517CC1B727220A95ull;
+    uint32_t width         = 1024u;
+    uint32_t height        = 1024u;
+    uint8_t  bpp           = 4u;      // 4 (16-color bit-packed) or 8 (256-color)
+    bool     enable_depth  = false;   // Optional per-pixel float32 depth plane
+    float    origin_x      = 0.0f;    // World-space X (meters) of pixel (0, 0)
+    float    origin_y      = 0.0f;    // World-space Y (meters) of pixel (0, 0)
+    float    pixel_size_m  = 0.0625f; // World-space meters per pixel (default 6.25 cm)
+    uint64_t seed          = 0x517CC1B727220A95ull;
+    float    depth_scale_q = 100.0f;  // Bound B: dynamic int16 depth quantizer scale (default 100 = 1cm, +-327.67m)
 };
 
 struct SprayParams {
@@ -311,9 +528,63 @@ struct alignas(8) VgmcHeader {
     float    pixel_size_m;
     uint64_t seed;
     uint64_t state_hash;
-    uint8_t  pad[16];
+    float    depth_scale_q; // 0.0f => default 100.0f (100% backward-compatible with v1 .vgmc)
+    uint8_t  pad[12];
 };
 static_assert(sizeof(VgmcHeader) == 64, "VgmcHeader must be exactly 64 bytes");
+
+// ============================================================================
+// Temporal VGMD v1 Dirty-Tile Delta Packet (16x16 Sub-Tiles) & Morph Kernel
+// ============================================================================
+enum VgmdFlags : uint8_t {
+    VGMD_FLAG_HAS_DEPTH_Q16 = 1u << 0, // int16 quantized depth slice (scale_q = 100)
+    VGMD_FLAG_HAS_DEPTH_F32 = 1u << 1, // exact float32 depth slice for 0-ULP state_hash lock
+};
+
+struct alignas(8) VgmdHeader {
+    char     magic[4];              // "VGMD"
+    uint32_t version;               // 1
+    uint32_t width;
+    uint32_t height;
+    uint8_t  bpp;                   // 4 or 8
+    uint8_t  flags;                 // VgmdFlags
+    uint16_t matched_cluster_count; // VgmdClusterMotion entries
+    uint32_t dirty_tile_count;      // 16x16 dirty sub-tiles
+    uint64_t birth_mask;            // dst cluster IDs born in K1
+    uint64_t death_mask;            // src cluster IDs dying from K0
+    uint64_t target_state_hash;     // Exact K1.state_hash()
+    uint64_t seed;
+    uint8_t  pad[8];
+};
+static_assert(sizeof(VgmdHeader) == 64, "VgmdHeader must be exactly 64 bytes");
+
+constexpr uint16_t VGMD_MOTION_FLAG_MATCHED = 1u;
+constexpr uint16_t VGMD_MOTION_FLAG_ROTOR   = 2u;
+
+struct alignas(4) VgmdClusterMotion {
+    uint8_t  src_cid     = 0u;
+    uint8_t  dst_cid     = 0u;
+    uint16_t flags       = 0u; // bit 0 = matched, bit 1 = non-zero principal-axis SO(2) rotor
+    int16_t  dcx_q       = 0;
+    int16_t  dcy_q       = 0;
+    int16_t  dc_qz       = 0;
+    int16_t  d_axis_x    = 0;
+    int16_t  d_axis_y    = 0;
+    int16_t  d_theta_q10 = 0;  // Signed SO(2) principal-axis rotation delta in [-512..+512] (1024 = pi rad, 0 extra bytes!)
+};
+static_assert(sizeof(VgmdClusterMotion) == 16, "VgmdClusterMotion must be exactly 16 bytes");
+
+struct VgmdMatchResult {
+    std::vector<VgmdClusterMotion> matches;
+    uint64_t birth_mask = 0ull;
+    uint64_t death_mask = 0ull;
+};
+
+struct PredictiveMorphConfig {
+    int32_t  ripple_amp_px   = 1;    // Directional velocity ripple amplitude (pixels, 0 = rigid)
+    uint32_t gap_fill_passes = 2u;   // Interior disocclusion gap-fill passes (1-3px cracks)
+    uint64_t seed            = 0x517CC1B727220A95ull;
+};
 
 // Stateless zero-float dyadic integer FX kernel (compile-time constexpr, bit-identical across all CPUs/GPUs!)
 struct DyadicOffset {
@@ -378,6 +649,31 @@ inline constexpr DyadicOffset eval_cartesian_fx(
     const int32_t dy = static_cast<int32_t>(std::clamp<int64_t>(static_cast<int64_t>(vy) * t64, -32767, 32767));
     const int32_t dz = static_cast<int32_t>(std::clamp<int64_t>(dz64, -32767, 32767));
     return {clamp_dyadic_i16(dx), clamp_dyadic_i16(dy), clamp_dyadic_i16(dz)};
+}
+
+// Pure-integer c8 -> i8 homotopy displacement blend (matches Python homotopy_fission_and_sediment bit-for-bit!)
+// Uses C++20 two's-complement arithmetic right shifts (>>) and truncating signed division (/) identically to Python.
+inline constexpr DyadicOffset eval_homotopy_blend(
+    int32_t tau,
+    int32_t cdx, int32_t cdy, int32_t cdz,
+    int32_t vx, int32_t vy, int32_t vz,
+    int32_t gravity_div = 2
+) noexcept {
+    const int64_t tau_i = std::clamp<int64_t>(tau, 0, 256);
+    const int64_t w_cl = 256 - tau_i;
+    const int64_t t_step = tau_i >> 2;
+    const int64_t gdiv = (gravity_div > 1) ? static_cast<int64_t>(gravity_div) : 1;
+    const int64_t atom_dx = static_cast<int64_t>(vx) * t_step;
+    const int64_t atom_dy = -static_cast<int64_t>(vz) * t_step + (t_step * t_step * 3) / gdiv;
+    const int64_t atom_dz = ((static_cast<int64_t>(vy) * t_step) >> 1) - (t_step * 2);
+    const int64_t dx = (w_cl * static_cast<int64_t>(cdx) + tau_i * atom_dx) >> 8;
+    const int64_t dy = (w_cl * static_cast<int64_t>(cdy) + tau_i * atom_dy) >> 8;
+    const int64_t dz = (w_cl * static_cast<int64_t>(cdz) + tau_i * atom_dz) >> 8;
+    return {
+        clamp_dyadic_i16(static_cast<int32_t>(std::clamp<int64_t>(dx, -32767, 32767))),
+        clamp_dyadic_i16(static_cast<int32_t>(std::clamp<int64_t>(dy, -32767, 32767))),
+        clamp_dyadic_i16(static_cast<int32_t>(std::clamp<int64_t>(dz, -32767, 32767))),
+    };
 }
 
 // Bit-exact cell hash shared with Python vgm_core/pixel_canvas.py
@@ -592,6 +888,50 @@ private:
 };
 
 void ascii_glyph_8x8(char ch, uint8_t out_rows[8]) noexcept;
+
+// Quotient-matched Cluster64 correspondence (exact zero-float integer cost matrix + deterministic assignment)
+VgmdMatchResult match_coherent_clusters(
+    const VgmClusterBank& prev_bank,
+    const VgmClusterBank& next_bank,
+    const uint64_t prev_pal_masks[64],
+    const uint64_t next_pal_masks[64],
+    int64_t max_match_cost = 65536
+);
+
+// Encode sparse 16x16 dirty-tile VGMD v1 binary delta packet (0-Hamming-bit keyframe lock at u=256)
+bool diff_vgmc_keyframes(
+    const PixelCanvas& prev_canvas,
+    const PixelCanvas& next_canvas,
+    const VgmClusterBank* prev_bank,
+    const VgmClusterBank* next_bank,
+    const uint64_t* prev_pal_masks,
+    const uint64_t* next_pal_masks,
+    std::vector<uint8_t>& out_delta,
+    bool exact_depth_f32 = true
+);
+
+// Apply VGMD v1 delta packet onto `canvas` in-place (reconstructs K_next bit-for-bit!)
+bool apply_vgmc_delta(
+    PixelCanvas& canvas,
+    const uint8_t* delta_bytes,
+    size_t delta_size,
+    VgmdHeader* out_header = nullptr,
+    std::vector<VgmdClusterMotion>* out_motions = nullptr
+);
+
+// Zero-float 120 Hz predictive lattice advection, directional velocity ripple, c8<->i8 birth/death
+// condensation, and zero-blur interior disocclusion gap-fill (bit-exact with Python!)
+bool step_predictive_matrix_morph(
+    const PixelCanvas& prev_canvas,
+    const PixelCanvas& next_canvas,
+    const uint8_t* prev_cluster_map,
+    const uint8_t* next_cluster_map,
+    const VgmdMatchResult& corr,
+    uint32_t u_q8,
+    const PredictiveMorphConfig& cfg,
+    PixelCanvas& out_canvas,
+    uint32_t* out_healed_pixels = nullptr
+);
 
 // ============================================================================
 // PixelParticleField3D — Sub-100us 16K 3D Ray-Depth Ripple & Blowup Field

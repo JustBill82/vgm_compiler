@@ -1,0 +1,165 @@
+{
+  "benchmark": "monk_nyc_akira_wasteland_2p5d_hd2d_zspace_proof",
+  "engine_version": "v1.4.0 (C++20 Guided-Filter + C++20 BGR555 Contraction/LUT + Analytic Z-Buffered Akira Dome + Depth-Cliff Backdrop + 3D Inscribed Orbit Zoom)",
+  "quantizer_speedup_vs_v1_3_0": {
+    "previous_canyon_ladder_ms": 8153.4,
+    "new_nyc_ladder_ms": 168.47,
+    "new_wasteland_ladder_ms": 158.0,
+    "speedup_factor": 48.4
+  },
+  "quality_audit_Q1_Q5": {
+    "nyc": {
+      "Q1_salience_detail_retention": 0.9012,
+      "Q1_color_sim_p90": 0.9253,
+      "Q1_grad_sim_p90": 0.8719,
+      "Q1_bgr555_off_palette_px": 0,
+      "Q2_tier_salience_monotonicity": true,
+      "Q2_hero_creases_px_per_atom": 0.645,
+      "Q2_tiers": {
+        "tier0_8x8": {
+          "count": 5833,
+          "mean_salience": 1.6,
+          "px_per_atom": 66.964
+        },
+        "tier1_4x4": {
+          "count": 22188,
+          "mean_salience": 20.3,
+          "px_per_atom": 16.818
+        },
+        "tier2_2x2": {
+          "count": 29283,
+          "mean_salience": 43.09,
+          "px_per_atom": 4.045
+        },
+        "tier3_1x1": {
+          "count": 201564,
+          "mean_salience": 74.39,
+          "px_per_atom": 1.004
+        },
+        "tier3_subpx": {
+          "count": 57972,
+          "mean_salience": 253.25,
+          "px_per_atom": 0.492
+        }
+      },
+      "Q3_clear_color_interior_hole_pct": 0.9629,
+      "Q3_parallax_pinhole_leak_pct": 0.0049,
+      "Q4_border_void_pct": 1.8549,
+      "Q4_grazing_curtain_pct": 0.0,
+      "Q5_haar_3level_fidelity": 0.5232,
+      "Q5_haar_per_level": [
+        0.0,
+        0.7319,
+        0.8375
+      ],
+      "Q5_static_orbit_flicker_mad": 16.461
+    },
+    "wasteland": {
+      "Q1_salience_detail_retention": 0.9572,
+      "Q1_color_sim_p90": 0.9656,
+      "Q1_grad_sim_p90": 0.947,
+      "Q1_bgr555_off_palette_px": 0,
+      "Q2_tier_salience_monotonicity": true,
+      "Q2_hero_creases_px_per_atom": 0.797,
+      "Q2_tiers": {
+        "tier0_8x8": {
+          "count": 7050,
+          "mean_salience": 6.54,
+          "px_per_atom": 65.213
+        },
+        "tier1_4x4": {
+          "count": 1840,
+          "mean_salience": 15.33,
+          "px_per_atom": 16.277
+        },
+        "tier2_2x2": {
+          "count": 10784,
+          "mean_salience": 24.76,
+          "px_per_atom": 4.005
+        },
+        "tier3_1x1": {
+          "count": 512112,
+          "mean_salience": 58.78,
+          "px_per_atom": 1.0
+        },
+        "tier3_subpx": {
+          "count": 50752,
+          "mean_salience": 251.51,
+          "px_per_atom": 0.491
+        }
+      },
+      "Q3_clear_color_interior_hole_pct": 0.1554,
+      "Q3_parallax_pinhole_leak_pct": 0.0,
+      "Q4_border_void_pct": 0.1912,
+      "Q4_grazing_curtain_pct": 0.0,
+      "Q5_haar_3level_fidelity": 0.9216,
+      "Q5_haar_per_level": [
+        0.9676,
+        0.881,
+        0.9163
+      ],
+      "Q5_static_orbit_flicker_mad": 0.0
+    }
+  },
+  "compilation_ms": {
+    "nyc_guided_flatten": 95.23,
+    "nyc_bgr555_quant": 168.47,
+    "wasteland_guided_flatten": 82.94,
+    "wasteland_bgr555_quant": 158.0,
+    "zspace_nyc_plus_wasteland": 193.6,
+    "cpp_atom_emit_both": 35.95,
+    "monk_3d_volumetric_rig": 116.23
+  },
+  "geometry_and_atoms": {
+    "nyc_atoms": {
+      "total_atoms": 316840,
+      "tier0_macro": 5745,
+      "tier1_med": 21756,
+      "tier2_edge": 29200,
+      "tier3_native": 201507,
+      "tier3_subpx": 57972,
+      "hero_atoms": 0,
+      "backdrop_atoms": 660
+    },
+    "wasteland_atoms": {
+      "total_atoms": 582538,
+      "tier0_macro": 7050,
+      "tier1_med": 1840,
+      "tier2_edge": 10784,
+      "tier3_native": 512112,
+      "tier3_subpx": 50752,
+      "hero_atoms": 0,
+      "backdrop_atoms": 0
+    },
+    "monk_3d_atoms": 40941,
+    "akira_dome_atoms": 22000,
+    "nyc_z_range_m": [
+      7.02,
+      28.5
+    ],
+    "wasteland_z_range_m": [
+      6.85,
+      26.31
+    ]
+  },
+  "rendering": {
+    "resolution": [
+      1024,
+      1024
+    ],
+    "frames": 450,
+    "fps": 30,
+    "duration_s": 15.0,
+    "cpp_render_mean_ms": 8.96,
+    "cpp_render_p99_ms": 16.84,
+    "cpp_render_fps": 111.7,
+    "end_to_end_encode_fps": 59.8,
+    "total_wall_s": 9.36,
+    "mp4_bytes": 19773068
+  },
+  "outputs": {
+    "mp4": "/home/bill/Documents/Projects/vgm_compiler/out/monk_nyc_akira_wasteland.mp4",
+    "contact_sheet": "/home/bill/Documents/Projects/vgm_compiler/out/monk_nyc_wasteland_proof_sheet.png",
+    "zspace_plate": "/home/bill/Documents/Projects/vgm_compiler/out/monk_nyc_wasteland_zspace_plate.png"
+  }
+}
