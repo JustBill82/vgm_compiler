@@ -23,7 +23,7 @@ import numpy as np
 import scipy.ndimage as ndi
 from PIL import Image
 
-STUDIO_ROOT = Path("/home/bill/Documents/Projects/vgm_compiler")
+STUDIO_ROOT = Path(__file__).resolve().parents[4]
 if str(STUDIO_ROOT) not in sys.path:
     sys.path.insert(0, str(STUDIO_ROOT))
 
@@ -238,6 +238,13 @@ def main() -> None:
     cliff_info = write_uv_tangent_glb_yup(cliff_glb, "balcony_tier0_photo_cliff_v03", c_verts, c_tris, c_uvs)
     print(f"[Godot Export Tier 0 Cliff] {cliff_info['verts']:,d} verts | {cliff_info['tris']:,d} tris | {cliff_info['bytes']/1e6:.2f} MB", flush=True)
 
+    def _rel_sub(p: Path | str) -> str:
+        pp = Path(p).resolve()
+        try:
+            return str(pp.relative_to(SUB_DIR.resolve()))
+        except ValueError:
+            return str(p)
+
     # Pre-composite RGBA frond PNGs for Godot alpha-scissor + export curved frond canopy GLBs with tangents
     frond_atlases_godot = {}
     for sp_name in ("pinyon", "juniper"):
@@ -246,8 +253,8 @@ def main() -> None:
         p_nrm = TEX_DIR / f"frond_{sp_name}_normal.png"
         p_rgba = compose_rgba_frond(p_alb, p_op, TEX_DIR / f"frond_{sp_name}_rgba.png")
         frond_atlases_godot[sp_name] = {
-            "rgba_png": str(p_rgba),
-            "normal_png": str(p_nrm),
+            "rgba_png": _rel_sub(p_rgba),
+            "normal_png": _rel_sub(p_nrm),
         }
 
     archetypes = M03B.build_botanical_tree_archetypes()
@@ -256,8 +263,8 @@ def main() -> None:
         f_glb = FORMA_DIR / f"balcony_{arch_name}_fronds_v03.glb"
         fi = write_uv_tangent_glb_yup(f_glb, f"balcony_{arch_name}_fronds_v03", spec["verts"], spec["tris"], spec["uvs"])
         arch_manifest[arch_name] = {
-            "wood_glb": str(spec["wood_glb"]),
-            "frond_glb": str(f_glb),
+            "wood_glb": _rel_sub(spec["wood_glb"]),
+            "frond_glb": _rel_sub(f_glb),
             "frond_species": spec["frond_species"],
             "frond_tris": fi["tris"],
         }
@@ -282,12 +289,12 @@ def main() -> None:
 
     manifest = {
         "schema_version": "balcony_photo_tier0_godot_v03",
-        "cliff_glb": str(cliff_glb),
+        "cliff_glb": _rel_sub(cliff_glb),
         "cliff_verts": cliff_info["verts"],
         "cliff_tris": cliff_info["tris"],
-        "cliff_albedo_png": str(TEX_DIR / "cliff_albedo_v03.png"),
-        "cliff_normal_png": str(TEX_DIR / "cliff_normal_v03.png"),
-        "cliff_rough_png": str(TEX_DIR / "cliff_rough_v03.png"),
+        "cliff_albedo_png": _rel_sub(TEX_DIR / "cliff_albedo_v03.png"),
+        "cliff_normal_png": _rel_sub(TEX_DIR / "cliff_normal_v03.png"),
+        "cliff_rough_png": _rel_sub(TEX_DIR / "cliff_rough_v03.png"),
         "calibration_diag": cal_diag,
         "overlook_bookmark": {
             "name": "Soda Canyon Overlook (4-Tier Photo+LiDAR)",

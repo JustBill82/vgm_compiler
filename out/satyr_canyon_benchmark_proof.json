@@ -49,7 +49,7 @@
   },
   "inputs": {
     "background": {
-      "path": "/home/bill/.t3/userdata/attachments/e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-b4dd57d7-4cd4-4cc5-b1f0-ab5ed5fa13cb.jpg",
+      "path": "<local_input_image.jpg>",
       "src_size": [
         1500,
         2000
@@ -60,7 +60,7 @@
       ]
     },
     "satyr": {
-      "path": "/home/bill/.t3/userdata/attachments/e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-de2a55e8-671a-4bfa-b0a8-2a365d7b1188.png",
+      "path": "<local_input_image.png>",
       "src_size": [
         880,
         1207
@@ -117,8 +117,8 @@
     "mp4_bytes": 69054490
   },
   "outputs": {
-    "mp4": "/home/bill/Documents/Projects/vgm_compiler/out/satyr_canyon_tapdance_climb.mp4",
-    "contact_sheet": "/home/bill/Documents/Projects/vgm_compiler/out/satyr_canyon_proof_sheet.png",
-    "zspace_plate": "/home/bill/Documents/Projects/vgm_compiler/out/satyr_canyon_zspace_plate.png"
+    "mp4": "out/satyr_canyon_tapdance_climb.mp4",
+    "contact_sheet": "out/satyr_canyon_proof_sheet.png",
+    "zspace_plate": "out/satyr_canyon_zspace_plate.png"
   }
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": "balcony_photo_tier0_godot_v03",
-  "cliff_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_tier0_photo_cliff_v03.glb",
+  "cliff_glb": "vgm_build/balcony_tier0_photo_cliff_v03.glb",
   "cliff_verts": 349676,
   "cliff_tris": 695303,
-  "cliff_albedo_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/cliff_albedo_v03.png",
-  "cliff_normal_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/cliff_normal_v03.png",
-  "cliff_rough_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/cliff_rough_v03.png",
+  "cliff_albedo_png": "photo_vgm_exp/out/vork_v03/textures/cliff_albedo_v03.png",
+  "cliff_normal_png": "photo_vgm_exp/out/vork_v03/textures/cliff_normal_v03.png",
+  "cliff_rough_png": "photo_vgm_exp/out/vork_v03/textures/cliff_rough_v03.png",
   "calibration_diag": {
     "model": "inv_depth_irls",
     "n_overlap_px": 347421,
@@ -33,30 +33,30 @@
   },
   "frond_atlases": {
     "pinyon": {
-      "rgba_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_pinyon_rgba.png",
-      "normal_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_pinyon_normal.png"
+      "rgba_png": "photo_vgm_exp/out/vork_v03/textures/frond_pinyon_rgba.png",
+      "normal_png": "photo_vgm_exp/out/vork_v03/textures/frond_pinyon_normal.png"
     },
     "juniper": {
-      "rgba_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_juniper_rgba.png",
-      "normal_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_juniper_normal.png"
+      "rgba_png": "photo_vgm_exp/out/vork_v03/textures/frond_juniper_rgba.png",
+      "normal_png": "photo_vgm_exp/out/vork_v03/textures/frond_juniper_normal.png"
     }
   },
   "archetypes": {
     "pinyon_tall": {
-      "wood_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_pinyon_wood_v03.glb",
-      "frond_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_pinyon_tall_fronds_v03.glb",
+      "wood_glb": "forma_src/balcony_pinyon_wood_v03.glb",
+      "frond_glb": "forma_src/balcony_pinyon_tall_fronds_v03.glb",
       "frond_species": "pinyon",
       "frond_tris": 560
     },
     "juniper_mesa": {
-      "wood_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_wood_v03.glb",
-      "frond_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_mesa_fronds_v03.glb",
+      "wood_glb": "forma_src/balcony_juniper_wood_v03.glb",
+      "frond_glb": "forma_src/balcony_juniper_mesa_fronds_v03.glb",
       "frond_species": "juniper",
       "frond_tris": 416
     },
     "cliff_shrub": {
-      "wood_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_shrub_wood_v03.glb",
-      "frond_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_cliff_shrub_fronds_v03.glb",
+      "wood_glb": "forma_src/balcony_shrub_wood_v03.glb",
+      "frond_glb": "forma_src/balcony_cliff_shrub_fronds_v03.glb",
       "frond_species": "juniper",
       "frond_tris": 224
     }

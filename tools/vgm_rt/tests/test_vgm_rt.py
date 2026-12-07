@@ -830,7 +830,7 @@ def _bake_sculpted_masonry_glb(sculpt_data: dict, out_glb: Path) -> dict:
         f.write(struct.pack("<I4s", len(bin_chunk), b"BIN\x00"))
         f.write(bin_chunk)
     return {
-        "glb_path": str(out_glb),
+        "glb_path": _rel_path(out_glb),
         "glb_bytes": out_glb.stat().st_size,
         "baked_vertices": len(nodes),
         "baked_active_tris": len(tris),
@@ -909,9 +909,26 @@ def gate_8_masonry_clay_sculpting(tmp: Path) -> dict:
     }
 
 
+def _rel_path(p: Path) -> str:
+    try:
+        return str(p.resolve().relative_to(ROOT.resolve()))
+    except ValueError:
+        return str(p)
+
+
 def main() -> None:
     print("=== vgm_runtime Falsification & Regression Gate (8 Gates) ===")
     g1 = gate_1_zero_warning_build()
+    missing_assets = [
+        p for p in (DEFAULT_TERRAIN_VGM, DEFAULT_MASONRY_VGM, DEFAULT_COLLIDERS) if not p.is_file()
+    ]
+    if missing_assets and not DEFAULT_PHYS_MMAP.is_file():
+        print(
+            "  [SKIP GATES 2-8] Local LiDAR arena assets not present in this checkout.\n"
+            "  Provide VGM_RT_TERRAIN_VGM, VGM_RT_MASONRY_VGM, VGM_RT_COLLIDERS_JSON, or VGM_RT_PHYS_MMAP "
+            "to run the full 8-gate hardware benchmark."
+        )
+        return
     with tempfile.TemporaryDirectory(prefix="vgm_rt_gate_") as td:
         tmp = Path(td)
         g235 = gate_2_and_3_and_5_headless_and_cross_runner(tmp)
@@ -923,10 +940,10 @@ def main() -> None:
     report = {
         "engine": "vgm_runtime (C++20 Sovereign Core + Continuum Kernel + Godot 4.7.1 RenderingServer Shell)",
         "arena": {
-            "terrain_vgm": str(DEFAULT_TERRAIN_VGM),
-            "masonry_vgm": str(DEFAULT_MASONRY_VGM),
-            "colliders_json": str(DEFAULT_COLLIDERS),
-            "phys_mmap": str(DEFAULT_PHYS_MMAP),
+            "terrain_vgm": _rel_path(DEFAULT_TERRAIN_VGM),
+            "masonry_vgm": _rel_path(DEFAULT_MASONRY_VGM),
+            "colliders_json": _rel_path(DEFAULT_COLLIDERS),
+            "phys_mmap": _rel_path(DEFAULT_PHYS_MMAP),
             "center_zup": list(ARENA_CENTER),
             "half_extent_m": ARENA_HALF_EXT,
         },

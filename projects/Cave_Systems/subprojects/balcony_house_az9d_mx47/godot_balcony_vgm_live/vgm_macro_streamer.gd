@@ -10,12 +10,18 @@ extends Node3D
 ##   - Layer 2 analytical Jolt colliders + Layer 3 Forma juniper viga MultiMeshInstance3D
 ##   - 5 Balcony House vistas (`1`-`5`), headlamp (`F`), audit toggle (`M`), WASD+Mouse+QE+Scroll
 
-const VGM_DIR := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build"
-const PHYSICS_JSON := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_layer23_physics_and_vigas.json"
-const ANATOMY_JSON := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_spatial_anatomy.json"
-const VIGA_GLB := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_viga.glb"
-const PHOTO_TIER0_JSON := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_photo_tier0_forest_v03.json"
-const BENCH_JSON_OUT := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/godot_balcony_vgm2_bench.json"
+var BALCONY_ROOT: String = ProjectSettings.globalize_path("res://..").simplify_path()
+var VGM_DIR: String = BALCONY_ROOT.path_join("vgm_build")
+var PHYSICS_JSON: String = BALCONY_ROOT.path_join("out/balcony_layer23_physics_and_vigas.json")
+var ANATOMY_JSON: String = BALCONY_ROOT.path_join("out/balcony_spatial_anatomy.json")
+var VIGA_GLB: String = BALCONY_ROOT.path_join("forma_src/balcony_juniper_viga.glb")
+var PHOTO_TIER0_JSON: String = BALCONY_ROOT.path_join("out/balcony_photo_tier0_forest_v03.json")
+var BENCH_JSON_OUT: String = BALCONY_ROOT.path_join("out/godot_balcony_vgm2_bench.json")
+
+func _resolve_balcony_path(p: String) -> String:
+	if p.is_empty() or p.is_absolute_path():
+		return p
+	return BALCONY_ROOT.path_join(p)
 
 const TAU_PX := 1.4
 const MAX_STREAM_CLUSTERS_PER_FRAME: int = 6
@@ -384,7 +390,8 @@ func _build_viga_multimesh(vigas: Array) -> int:
 		mm.set_instance_transform(i, Transform3D(basis, center))
 	return vigas.size()
 
-func _load_all_meshes(path: String) -> Array:
+func _load_all_meshes(raw_path: String) -> Array:
+	var path: String = _resolve_balcony_path(raw_path)
 	var out: Array = []
 	if not FileAccess.file_exists(path):
 		push_warning("Missing GLB asset: " + path)
@@ -416,7 +423,8 @@ func _load_all_meshes(path: String) -> Array:
 	root_node.free()
 	return out
 
-func _load_image_texture(path: String) -> ImageTexture:
+func _load_image_texture(raw_path: String) -> ImageTexture:
+	var path: String = _resolve_balcony_path(raw_path)
 	if not FileAccess.file_exists(path):
 		push_warning("Missing texture image: " + path)
 		return null

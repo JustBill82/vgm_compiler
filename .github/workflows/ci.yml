@@ -17,10 +17,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: python3 -m pip install --upgrade pip numpy scipy
+        run: python3 -m pip install --upgrade pip numpy scipy pillow requests
 
-      - name: Build C++20 VGM binaries and Godot GDExtension
+      - name: Build C++20 VGM binaries, Godot GDExtension, and vgm_rt runtime
         run: make all
 
-      - name: Run VGM invariant and ABI test suite
-        run: python3 tools/test_vgm_engine.py
+      - name: Verify vgm_core module exports
+        run: python3 -c "import vgm_core; [getattr(vgm_core, m) for m in vgm_core.__all__]; print('vgm_core exports OK:', vgm_core.__all__)"
+
+      - name: Run VGM invariant, photo_sensor, and pixel_canvas test suites
+        run: make test

@@ -1,6 +1,6 @@
 # VGM Compiler
 
-**Three-Layer Virtual Geometry Macro-DAG (`VGM` / `VGM2`) compiler**, **out-of-core C++20/OpenMP LiDAR → TSDF meshers**, **native Godot 4.7 GDExtension streamer**, **Archaeological LiDAR Detection & Falsification Engine**, and **[Forma](https://github.com/wrong-nebula/forma) 0.4+ / [vork](https://pypi.org/project/vork/) 0.6+ engine wrappers**.
+**Three-Layer Virtual Geometry Macro-DAG (`VGM` / `VGM2` / `VGM3`) compiler**, **out-of-core C++20/OpenMP LiDAR → TSDF meshers**, **sovereign C++20 `vgm_rt` simulation & continuum kernel**, **deterministic pixel-canvas / 2.5D HD-2D unfolding compiler**, **posed optical photo-sensor backdrop engine**, **native Godot 4.7 GDExtension streamer**, **Archaeological LiDAR Detection & Falsification Engine**, and **[Forma](https://github.com/wrong-nebula/forma) 0.4+ / [vork](https://pypi.org/project/vork/) 0.6+ engine wrappers**.
 
 > This sort of grew out of endless agent iterations when building a stop-motion Blender studio for my son and stop-motion book illustration out of Blender for my wife, which led towards building 3D shooters for my son out of historical paintings, which led to compiling large datasets for more accurate generation, to throwing entire LiDAR datasets at Forma. Big thanks to [ericflo/webgpu-virtual-mesh](https://github.com/ericflo/webgpu-virtual-mesh) and [wrong-nebula/forma](https://github.com/wrong-nebula/forma) for high-speed compiling and near-instant data visualization.
 
@@ -32,46 +32,63 @@ The same three-layer compiler driven purely by literature: Gutenberg text mined 
 
 ### Requirements
 - Linux x86_64 with `g++` (C++20 + OpenMP)
-- Python 3.11+ and `numpy`
-- Optional: [Godot 4.7](https://godotengine.org/) (for `libvgm2_native.so` live streaming), [Forma 0.4+](https://github.com/wrong-nebula/forma) (for Layer 2/3 pure-Rust CSG), [vork 0.6+](https://pypi.org/project/vork/) (for optional GPU path-traced lookdev), and Blender (for `tools/forma_to_game.py`)
+- Python 3.11+ with `numpy`, `scipy`, `pillow` (and `requests` for `vgm_core.http_polite`)
+- Optional: [Godot 4.7](https://godotengine.org/) (for `libvgm2_native.so` live streaming & `VgmRtBridge`), [Forma 0.4+](https://github.com/wrong-nebula/forma) (for Layer 2/3 pure-Rust CSG), [vork 0.6+](https://pypi.org/project/vork/) (for optional GPU path-traced lookdev), and Blender (for `tools/forma_to_game.py`)
 
 ### Build & Test
 
 ```bash
 make all
-python3 tools/test_vgm_engine.py
+make test
 ```
 
-`make all` compiles the four zero-dependency C++20 targets under `tools/vgm/`:
-- `tools/vgm/vgm_forge` — Alternating-boundary Macro-Cluster DAG & Broken-P1 Hammer-Stroud FEM L2 normal/cavity compiler (`delta_open_edges <= 0`, `0.000°` sharp-arris RMSE, dyadic `float64→int15` large-world spatial lattice, `<0.1 ms` CPU DAG cut evaluator, local `--phys-bubble` cuts).
+`make all` compiles the six zero-dependency C++20 targets under `tools/vgm/` and `bin/`:
+- `tools/vgm/vgm_forge` — Alternating-boundary Macro-Cluster DAG & Broken-P1 Hammer-Stroud FEM L2 normal/cavity compiler (`delta_open_edges <= 0`, `0.000°` sharp-arris RMSE, dyadic `float64→int15` large-world spatial lattice, `<0.1 ms` CPU DAG cut evaluator, local `--phys-bubble` cuts, `--color-mode nearest` palette-lock mode).
 - `tools/vgm/las_to_tsdf` — Out-of-core LAS 1.2 → Curless-Levoy tangent-plane TSDF Marching Cubes mesher with cave-air sign sealing.
 - `tools/vgm/ray_tsdf` — Out-of-core posed multi-station (`VRP1`) ray-carved Curless-Levoy TSDF mesher with range weighting, asymmetric behind-surface thickness for thin walls, free-space ray carving, and unified outward-into-air winding for open exteriors and interior galleries.
-- `tools/vgm/libvgm2_native.so` — Portable (`-O3 -fPIC -fvisibility=hidden`, no `-march=native`) Godot 4.7 GDExtension providing bounds-checked `mmap` VGM2 loading, crack-free residency-aware CSR DAG cuts, 6-plane frustum culling, indexed `decode_cluster`, and bounded LRU eviction.
+- `tools/vgm/libvgm2_native.so` — Portable (`-O3 -fPIC -fvisibility=hidden`, no `-march=native`) Godot 4.7 GDExtension & C ABI library providing bounds-checked `mmap` VGM2/VGM3 loading, crack-free residency-aware CSR DAG cuts, 6-plane frustum culling, indexed `decode_cluster`, bounded LRU eviction, `VgmRtBridge` (`step_sim`, continuum bodies, MultiMesh packing), and native `vgm_rt_canvas` pixel-unfolding slab operators.
+- `bin/vgm_sim_headless` — Sovereign deterministic C++20 `vgm_rt` headless runner (5,000-entity spatial-hash CSR swarm, 500-bolt collision, zero-parse `.vgm_phys` mmap, volumetric Neo-Hookean continuum / fracture / bounded LiDAR masonry-clay sculpting).
+- `bin/vgm_canvas_cli` — Native C++20 deterministic pixel-canvas, Morton-Haar pyramid, structure-tensor anisotropic quadtree, 4 KB coherent cluster bank, and temporal `VGMD` CLI.
 
 > **Godot ABI Note:** `tools/vgm/vgm2_godot_ext.cpp` targets Linux x86_64 Godot 4.7 opaque builtin struct layouts via `tools/vgm/gdextension_interface.h`.
 
 ## Architecture
 
-- **`vgm_core/`** — Pure-Python/NumPy subject-agnostic engine wrappers (zero `bpy` dependency):
-  - `vgm_engine.py` — Three-Layer VGM/VGM2 Macro-DAG & LiDAR/TSDF ingest bridge (`ingest_tls_tsdf`, `ingest_25d_heightfield_vmh1`, `compile_vgm_dag`, `audit_thin_wall_preflight`, `export_indexed_glb`, `make_sunken_clip_shader_gdshader`, `make_nested_volume_clip_shader_gdshader`, `make_epistemic_organic_gdshader`, `extract_tubular_and_foliage_organics`).
+- **`vgm_core/`** — Pure-Python/NumPy subject-agnostic engine wrappers (lazy-loaded via `vgm_core.__all__`, zero `bpy` dependency):
+  - `vgm_engine.py` — Three-Layer VGM/VGM2/VGM3 Macro-DAG & LiDAR/TSDF ingest bridge (`ingest_tls_tsdf`, `ingest_25d_heightfield_vmh1`, `compile_vgm_dag`, `audit_thin_wall_preflight`, `export_indexed_glb`, `make_sunken_clip_shader_gdshader`, `make_nested_volume_clip_shader_gdshader`, `make_epistemic_organic_gdshader`, `extract_tubular_and_foliage_organics`).
+  - `pixel_canvas.py` — Deterministic color-bit pixel canvas, 2.5D HD-2D unfolding compiler, SNES BGR555 palette-locked quantization (`photo_safe` + sprite modes), Morton-Haar 64-bit occupancy pyramid, anisotropic dyadic quadtree, temporal `VGMD` deltas, 4 KB coherent cluster bank, and `Q1–Q5` granularity/quality Pareto gates with bit-exact C++20↔Python parity.
+  - `photo_sensor.py` — Posed optical range-and-radiance Tier-0 backdrop engine (`build_edge_aware_foliage_mask`, `calibrate_oblique_depth_to_reference`, `clamp_horizon_plateau`, `synthesize_banded_exemplar_pbr`, `build_uv_range_mesh`, `solve_seam_chromaticity_gain`, `detect_canopy_crowns_watershed`, `generate_botanical_frond_atlas`, `closed_loop_albedo_step`).
   - `forma_engine.py` — Wrapper for [Forma](https://github.com/wrong-nebula/forma) 0.4+ (pure-Rust polyhedral B-rep/CSG): strict-manifold evaluator (`WT=ok NM=0`), `SceneAnchors` sightline auditor, zero-GPU 4-view previewer, and Forma→vork OpenPBR mounting bridge.
   - `vork_engine.py` — Wrapper for headless [vork](https://pypi.org/project/vork/) 0.6+ path-tracing (`VorkSceneBuilder`, `VorkMaterials`, `write_packed`, `add_instanced_mesh`, `dual_emitter_mesh`, `vork_check`, `audit_vork_framing`, inline Slang compositors).
-- **`tools/`** — Native C++20/OpenMP kernel, game-conditioning CLI, and verification suites:
+  - `http_polite.py` — Rate-limit-proof serial HTTP/MediaWiki provenance fetcher, resumable SHA-256 disk cache, and offline `.tar.zst` bundle helper.
+- **`tools/`** — Native C++20/OpenMP kernels, sovereign simulation runtime, game-conditioning CLI, and verification suites:
   - `tools/vgm/` — `vgm_forge.cpp`, `las_to_tsdf.cpp`, `ray_tsdf.cpp`, `vgm2_godot_ext.cpp`, and `gdextension_interface.h`.
+  - `tools/vgm_rt/` — Sovereign C++20 deterministic runtime (`vgm_rt_arena.hpp`, `vgm_rt_collision.cpp`, `vgm_rt_spatial.cpp`, `vgm_rt_continuum.cpp`, `vgm_rt_canvas.cpp`, `vgm_rt_sim.cpp`, `vgm_godot_bridge.cpp`, `vgm_sim_headless.cpp`, `vgm_canvas_cli.cpp`) plus `tests/test_vgm_rt.py` (8-gate determinism, continuum & masonry-clay falsification suite).
   - `tools/forma_to_game.py` — Forma-to-Godot conditioning pipeline (weld, budget decimate, OpenGL3 metallic cap, world box UVs, BVH Cavity-AO bake, AABB colliders).
-  - `tools/test_vgm_engine.py`, `tools/test_forma_engine.py`, `tools/test_vork_engine.py` — Automated invariant and integration test suites.
-- **`projects/`** — Downstream LiDAR, VGM2, and Godot 4.7 world pipelines (source scripts only; raw scans, corpora, and compiled binary assets are gitignored):
+  - `tools/test_vgm_engine.py`, `tools/test_photo_sensor.py`, `tools/test_pixel_canvas.py`, `tools/test_forma_engine.py`, `tools/test_vork_engine.py` — Automated invariant, C++20↔Python parity, and integration test suites.
+- **`projects/`** — Downstream LiDAR, VGM2/VGM3, pixel-unfolding, and Godot 4.7 world pipelines (source scripts only; raw scans, corpora, local input media, and compiled binary assets are gitignored):
   - `projects/maya_lidar/` — Archaeological Bare-Earth LiDAR Detection & Falsification Engine (`engine/`, `scripts/`, `tools/`). Unverified candidate dossiers, coordinates, and site-specific verification subprojects (`results/`, `verify/`, `subprojects/`) are intentionally excluded from version control to prevent looting risk.
   - `projects/Cave_Systems/` — Archaeological TLS/LiDAR reconstruction pipelines & Godot twins (`chavin_de_huantar`, `skull_cave`, `qin_tomb`, `balcony_house_az9d_mx47`, `zenodo_mine_tunnel`).
   - `projects/house_of_usher_vgm/` — Literary-to-VGM2 10-room Gothic manor + `data_footprint/` + Godot live streamer.
   - `projects/lovecraft_cyclopean/` — Lovecraft Cyclopean architecture generators + Godot walkers.
-- **`docs/reports/`** — VGM2 hardening and epistemic organic cleanup audit reports.
+  - `projects/school_of_athens_snes/`, `projects/dragon_proof/`, `projects/monk_nyc_wasteland_proof/`, `projects/satyr_canyon_proof/` — Deterministic 2.5D HD-2D pixel-canvas unfolding & temporal `VGMD` benchmark scripts (supply local input images via environment variables).
+- **`docs/reports/`** & **`out/`** — VGM2 hardening reports, math/unfolding specifications (`out/vgm_unfolding_theory_and_math.json`, `out/vgm_rt_math_deltas_rollin.json`), and reproducible benchmark proofs.
 
 ## Verification
 
 ```bash
-# Core C++20 compiler, TSDF, and GDExtension ABI suite (11 tests, no external tools required)
+# All self-contained core suites (no external assets or Godot required):
+#   - tools/test_vgm_engine.py   (14 VGM/VGM2/VGM3 compiler, TSDF & GDExtension ABI tests)
+#   - tools/test_photo_sensor.py (6 optical range-and-radiance & PBR tests)
+#   - tools/test_pixel_canvas.py (7 pixel-canvas/VGMD/HD-2D gates, 11/11 C++20<->Python hashes)
 make test
+
+# Pixel-canvas & HD-2D unfolding parity suite only
+make test_canvas
+
+# Sovereign vgm_rt 8-gate runtime, continuum & masonry-clay suite
+# (Gate 1 builds cleanly anywhere; Gates 2-8 run when VGM_RT_* arena assets & Godot 4.7 are provided)
+make test_engine
 
 # Optional: Forma 0.4+ wrapper suite (requires `forma` in PATH)
 python3 tools/test_forma_engine.py

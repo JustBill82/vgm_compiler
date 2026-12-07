@@ -10,8 +10,9 @@
 #   [/]   Micro-detail strength | P Synthetic closure mask | F Headlamp | H HUD
 #   WASD + Mouse + Q/E + Scroll (Shift fast, Alt slow, Esc release mouse)
 set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 GODOT_BIN="${GODOT_BIN:-$(command -v godot4 || command -v godot || echo "$HOME/.local/bin/godot")}"
-PROJ_DIR="${1:-/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/godot_balcony_vgm_live}"
+PROJ_DIR="${1:-$SCRIPT_DIR/godot_balcony_vgm_live}"
 mkdir -p /tmp/godot_data /tmp/godot_cfg /tmp/godot_cache
 export XDG_DATA_HOME=/tmp/godot_data
 export XDG_CONFIG_HOME=/tmp/godot_cfg

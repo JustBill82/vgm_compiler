@@ -1,8 +1,16 @@
-"""Standalone VGM / VGM2, Forma 0.4+, VORK 0.6+, and Optical Photo-Sensor core engine package."""
+"""Standalone VGM / VGM2, Pixel-Canvas 2.5D HD-2D Unfolding, Optical Photo-Sensor,
+Forma 0.4+, VORK 0.6+, and Polite HTTP Provenance core engine package."""
 
 import importlib
 
-__all__ = ["forma_engine", "http_polite", "photo_sensor", "vgm_engine", "vork_engine"]
+__all__ = [
+    "forma_engine",
+    "http_polite",
+    "photo_sensor",
+    "pixel_canvas",
+    "vgm_engine",
+    "vork_engine",
+]
 
 
 def __getattr__(name: str):

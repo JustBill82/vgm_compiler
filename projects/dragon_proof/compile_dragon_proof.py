@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import struct
 import subprocess
 import sys
@@ -31,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from vgm_core import pixel_canvas as PC
 
-DRAGON_IMG = Path("/home/bill/.t3/userdata/attachments/e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-c0d6145e-1a8e-4b0e-8604-4e48778c79b7.jpg")
+DRAGON_IMG = Path(os.environ.get("DRAGON_IMG", str(Path(__file__).resolve().parent / "input" / "dragon.jpg")))
 OUT_DIR = ROOT / "out"
 WORK_DIR = Path(__file__).resolve().parent
 RENDER_BIN = WORK_DIR / "dragon_render_fast"

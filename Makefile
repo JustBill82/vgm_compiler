@@ -19,7 +19,7 @@ GDEXT := $(VGM_DIR)/libvgm2_native.so
 RT_HEADLESS := bin/vgm_sim_headless
 RT_CANVAS_CLI := bin/vgm_canvas_cli
 
-.PHONY: all bins gdext vgm_rt test test_engine clean
+.PHONY: all bins gdext vgm_rt test test_canvas test_engine clean
 
 all: bins gdext vgm_rt
 
@@ -55,6 +55,11 @@ $(VGM_DIR)/libvgm2_native.so: $(VGM_DIR)/vgm2_godot_ext.cpp $(VGM_DIR)/gdextensi
 
 test: all
 	python3 tools/test_vgm_engine.py
+	python3 tools/test_photo_sensor.py
+	python3 tools/test_pixel_canvas.py
+
+test_canvas: gdext vgm_rt
+	python3 tools/test_pixel_canvas.py
 
 test_engine: gdext vgm_rt
 	python3 tools/vgm_rt/tests/test_vgm_rt.py

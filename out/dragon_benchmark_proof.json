@@ -1,12 +1,12 @@
 {
   "document_id": "dragon-unfolding-benchmark-proof",
   "source_image": {
-    "path": "/home/bill/.t3/userdata/attachments/e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-c0d6145e-1a8e-4b0e-8604-4e48778c79b7.jpg",
+    "path": "<local_input_image.jpg>",
     "width": 2000,
     "height": 1121
   },
   "render_spec": {
-    "mp4_path": "/home/bill/Documents/Projects/vgm_compiler/out/dragon_unfolding_proof.mp4",
+    "mp4_path": "out/dragon_unfolding_proof.mp4",
     "mp4_bytes": 50832670,
     "resolution": [
       1280,
@@ -31,7 +31,7 @@
     "atoms_slab_bytes": 19871628
   },
   "vgm3_artifact": {
-    "path": "/home/bill/Documents/Projects/vgm_compiler/out/dragon_hd2d.vgm_macro",
+    "path": "out/dragon_hd2d.vgm_macro",
     "bytes": 6918357,
     "grid": [
       320,

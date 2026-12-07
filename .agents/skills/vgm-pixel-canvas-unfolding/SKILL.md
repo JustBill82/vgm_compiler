@@ -51,9 +51,9 @@ When asked for an *N-image 2D block for creating animations*:
 1. **Granularity & Quality Audit (`Q1–Q5`):** Run `PC.evaluate_compilation_granularity_and_quality(ref_rgb, rendered_0deg, atoms, oblique_frames=..., bg_rgb=audit_sentinel_bg)` using an out-of-gamut dark sentinel `bg_rgb` (never matching real sky color) and verify `Q1 >= 0.90`, `Q2` monotonic + `<= 1.15 px/atom`, `Q3 < 0.05%`, `Q4` `0%` curtains, `0` off-palette BGR555 pixels.
 2. **Engine Regression Suite (29/29 Gates):**
    ```bash
-   make -C /home/bill/Documents/Projects/vgm_compiler all && \
-   python3 /home/bill/Documents/Projects/vgm_compiler/tools/test_pixel_canvas.py && \
-   make -C /home/bill/Documents/Projects/vgm_compiler test && \
-   make -C /home/bill/Documents/Projects/vgm_compiler test_engine
+   make all && \
+   python3 tools/test_pixel_canvas.py && \
+   make test && \
+   make test_engine
    ```
 3. **Discord Companion MP4 (`< 8 MB`):** Encode 2-pass `libx264 -preset slow -pix_fmt yuv420p -movflags +faststart` targeting `~6.8–7.4 MB` (`br_k = int(target_mb * 8192 * 0.96 / duration_s)`).

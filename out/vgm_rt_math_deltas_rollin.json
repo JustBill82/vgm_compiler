@@ -51,7 +51,11 @@
         "g1_scrambled_vol_err_pct": 0.0,
         "g2_stiff100x_vol_ratio": 1.038,
         "g3_penetrations": 0,
-        "g3_monotonic_coulomb_slip_m": [4.54, 1.37, 1.19],
+        "g3_monotonic_coulomb_slip_m": [
+          4.54,
+          1.37,
+          1.19
+        ],
         "g4_permanent_plastic_dent_rad": 0.42,
         "g4_fractures": 107,
         "g4_mass_err": 0.0,
@@ -63,7 +67,7 @@
       "gate_8_masonry_clay": {
         "g8a_plastic_hold_m": 0.267,
         "g8a_vol_rel_err_pct": 0.0361,
-        "g8a_dminv_det_rel_drift": 2.38e-7,
+        "g8a_dminv_det_rel_drift": 2.38e-07,
         "g8b_boundary_drift_m": 0.0,
         "g8b_anchor_drift_m": 0.0,
         "g8b_world_penetrations": 0,
@@ -89,7 +93,7 @@
       "perf_1024x1024": {
         "ripple2d_ms": 0.865,
         "ripple3d_16k_us": 10.28,
-        "pyramid_ms": 1.20,
+        "pyramid_ms": 1.2,
         "fx_avx2_us": 57.2,
         "cka_4096_ms": 0.96,
         "cka_112k_ms": 22.7
@@ -102,7 +106,7 @@
       "subsystem": "vgm_rt_continuum",
       "title": "Dihedral bending gradient sign inversion (restoring positive-stiffness hinges)",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:240-262"
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:240-262"
       ],
       "prior_math": "With e = x1 - x0, n1 = e x (x2 - x0), n2 = (x3 - x0) x e, sin(theta) = (h1 x h2) . e_hat, eval_dihedral_hinge returned g2 = +(|e|/|n1|) h1 and g3 = +(|e|/|n2|) h2 (and linearly derived g0, g1). Perturbing x2 along +h1 rotates h1 toward -e_hat x h1, decreasing (h1 x h2) . e_hat, so d(theta)/dx2 = -(|e|/|n1|) h1. Every nodal gradient had exact cosine -1.000000 against finite-difference grad(theta), injecting grad(-0.5 * k * (theta - theta_rest)^2) (negative-stiffness anti-restoring torque).",
       "fixed_math": "Set s2 = -|e|/|n1| and s3 = -|e|/|n2|, propagating the exact sign into g2, g3, g0 = (c20 - 1) g2 + (c30 - 1) g3, and g1 = -c20 g2 - c30 g3 so grad_E += k * (theta - theta_rest) * grad(theta) minimizes the convex quadratic bending energy E = 0.5 * k * (theta - theta_rest)^2.",
@@ -115,8 +119,8 @@
       "subsystem": "vgm_rt_continuum",
       "title": "Remove adaptive alpha_g attenuation from inertial energy target y_i",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:2598-2615",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:2938-2956"
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:2598-2615",
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:2938-2956"
       ],
       "prior_math": "Inertial target pred_z[i] = x_z + h * (damp * v_z) + alpha_g * h^2 * g_z attenuated gravity inside the Incremental Potential objective 0.5*(m/h^2)*||x - y||^2, while updating alpha_g = clamp((nvz - old_vz)/(h*g_z), 0, 1). Under default damping_rayleigh = 0.02, free-fall recurrence alpha_{t+1} = alpha_t - (damping_rayleigh * |v_z|)/(h * |g_z|) collapsed alpha_g to 0.0 permanently at tick 12 (t = 0.200s, fall = 0.163m), arresting gravity in mid-air; resting nodes (alpha_g = 0) also levitated forever after support removal.",
       "fixed_math": "Set exact Incremental Potential inertial target y_z = x_z + h * (damp * v_z) + h^2 * g_z (unit gravity weight independent of alpha_g), and measure diagnostic free-fall ratio against damped prior velocity: alpha_g = clamp((nvz - damp * old_vz)/(h * g_z), 0, 1).",
@@ -129,8 +133,8 @@
       "subsystem": "vgm_rt_continuum",
       "title": "World-space left quaternion multiplication (dq * q) and 180-deg saddle escape in Cayley polar decomposition",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:116-184",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:1901-1910"
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:116-184",
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:1901-1910"
       ],
       "prior_math": "omega = sum_c (r_c x f_c) / (|tr(R^T F)| + eps) is a world-space axial increment targeting R' = exp([omega]_x) R, which maps to left quaternion product q' = (1, 0.5*omega) * q. Both extract_polar_rot_det and the duplicated inline singularity block computed right product q * (1, 0.5*omega), rotating around body-space R^T omega instead of world-space omega and diverging on rotated sheared F. Pure 180-deg rotations also had omega = 0, stalling at R = I.",
       "fixed_math": "Replaced right product with exact left product nq = (1, dq) * q (cross term +dq x q), deduplicated the inline ARAP singularity call to invoke extract_polar_rot_det directly, and added an it == 0 antipodal saddle branch (tr(R^T F) < 0 and ||omega||^2 < 1e-8 * ||F||_F^2) that extracts unit rotation axis u from the largest-norm column of (F + I) = 2 u u^T and initializes q = (0, u).",
@@ -143,7 +147,7 @@
       "subsystem": "vgm_rt_continuum",
       "title": "Exact rotation-invariant 3x3 symmetric largest eigenvalue via transcendental-free Cardano-Newton",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:352-389"
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:352-389"
       ],
       "prior_math": "tet_max_principal_strain returned sqrt(max(C00, C11, C22)) - 1 for C = F^T F. By the Schur-Horn theorem, max_i C_ii <= lambda_max(C) is a lower bound (mislabeled upper bound) that depends on the material coordinate basis, underestimating principal stretch by 54.2% on a 45-deg rotated diag(2, 0.5, 1).",
       "fixed_math": "Decompose symmetric PSD C = F^T F into trace mean q = tr(C)/3 and deviatoric B = C - q I with scale p = sqrt(||B||_F^2 / 6) and normalized invariant r = clamp(det(B)/(2 p^3), -1, 1). Solve the strictly convex depressed cubic t^3 - 3t - 2r = 0 for largest root t in [1, 2] via 5 pure IEEE-754 Newton iterations (initialized at t0 = 1 + sqrt(2(1+r)/3) for r < -0.5 to handle the r = -1 double root, else t0 = 2), giving exact lambda_max(C) = q + p*t and strain sqrt(lambda_max) - 1 with zero transcendentals.",
@@ -156,8 +160,8 @@
       "subsystem": "vgm_rt_continuum_and_collision",
       "title": "Exact sloped-ground sphere clearance and walkable terrain normal preservation",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:316-319",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_collision.hpp:176-194"
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:316-319",
+        "tools/vgm_rt/include/vgm_rt_collision.hpp:176-194"
       ],
       "prior_math": "query_world_halfspaces computed g_gap = ((z - r) - gh.z) * n_z = (z - gh.z) * n_z - r * cos(theta), erroneously shrinking the sphere radius by cos(theta) on slopes. Compounded by CollisionWorld::query_ground returning flat normal (0, 0, 1) whenever any_scarp == 0 (all slopes < arccos(0.65) = 49.5 deg), erasing tangential gravity and friction tilt.",
       "fixed_math": "Exact signed distance from sphere center (x, y, z) of radius r to tangent plane through (x, y, gh.z) with unit outward normal n is g_gap = (z - gh.z) * n_z - r. CollisionWorld::query_ground now always bilinearly interpolates and unit-normalizes (nx, ny, nz) from the 4 already-loaded HeightTexels regardless of HF_SCARP.",
@@ -170,9 +174,9 @@
       "subsystem": "vgm_rt_continuum",
       "title": "Conservative symmetric clay Laplacian fairing, complete fallback hinge severing, and true 4-cleavage/step cap",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:2026-2041",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:2335-2337",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_continuum.cpp:2448-2465"
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:2026-2041",
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:2335-2337",
+        "tools/vgm_rt/src/vgm_rt_continuum.cpp:2448-2465"
       ],
       "prior_math": "Clay 1-ring fairing added +fair_k*(x_i - mean_i) only to node i (asymmetric non-conservative force); fallback element cleavage checked only vertices i0, i1 against hng_i0, hng_i1 (leaving i2 and hng_i2/i3 coupled); and the loop broke on total_fractures > 0 (1 cleavage/step despite comment claiming 4).",
       "fixed_math": "Replaced asymmetric fairing with exact conservative gradient of E_fair = 0.5 * sum_{(i->j), i in clay} (0.10 * sw_i / deg_i) * ||x_i - x_j||^2 (adding +f to i and -f to free neighbor j); checked all 3 triangle vertices {i0, i1, i2} against all 4 hinge vertices {hng_i0..i3}; and introduced per-step counter step_fractures capped at 4.",
@@ -185,9 +189,9 @@
       "subsystem": "vgm_rt_collision_and_vgm_phys",
       "title": "Sound 1-Lipschitz cell-diagonal SDF2D early-out guard (+710 mm vs unsound +520 mm)",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_collision.hpp:251-255",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_collision.hpp:288-291",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:850-878"
+        "tools/vgm_rt/include/vgm_rt_collision.hpp:251-255",
+        "tools/vgm_rt/include/vgm_rt_collision.hpp:288-291",
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:850-878"
       ],
       "prior_math": "SDF2D early-outs skipped full bilinear sampling whenever s00.dist_mm > int16(r*1000) + 520 on a 0.5m grid. Since a 1-Lipschitz signed distance field satisfies |d(p) - d(s00)| <= ||p - s00||_2 <= cell_m * sqrt(2) = 707.1 mm, the +520 mm guard created a 187.1 mm diagonal blind spot on walls facing (-1, -1), and int16 arithmetic could overflow for large query margins.",
       "fixed_math": "Derived exact cell-diagonal bound diag_mm = ceil(1414.2136 / sdf_inv_cell) + 2 (710 mm for 0.5 m cells) and evaluated s00.dist_mm > ceil(r*1000) + diag_mm in int32_t.",
@@ -200,11 +204,11 @@
       "subsystem": "vgm_rt_collision_and_vgm_phys",
       "title": "Elevation-independent cave/overhang HF_MULTILAYER detection and non-destructive mmap triangle CSR build",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_collision.hpp:450-455",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:608-799",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:1936-1942"
+        "tools/vgm_rt/include/vgm_rt_collision.hpp:450-455",
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:608-799",
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:1936-1942"
       ],
-      "prior_math": "build_accel baked HeightTexels via query_ground_exact_csr(wx, wy, default_ground_z + 100.0f, 1000.0f), where ceiling detection required hz > ref_z + 0.1f = default_ground_z + 100.1m — making cave detection mathematically dead below +100.1m, with no > 1.5m dual-floor separation check. Moreover, load_vgm_phys_mmap called build_accel(4.0f, 1.0f) when num_multilayer_tris > 0, overwriting the mmapped 2.5D heightfield and mipmaps.",
+      "prior_math": "build_accel baked HeightTexels via query_ground_exact_csr(wx, wy, default_ground_z + 100.0f, 1000.0f), where ceiling detection required hz > ref_z + 0.1f = default_ground_z + 100.1m \u2014 making cave detection mathematically dead below +100.1m, with no > 1.5m dual-floor separation check. Moreover, load_vgm_phys_mmap called build_accel(4.0f, 1.0f) when num_multilayer_tris > 0, overwriting the mmapped 2.5D heightfield and mipmaps.",
       "fixed_math": "Extracted build_tri_csr_(tri_cell_m, ..., update_default_z) to construct only the triangle CSR without mutating hf_ptr_/mip1_ptr_/mip2_ptr_. In build_accel, perform an elevation-independent vertical column scan per texel tracking min_floor_z, max_floor_z (n.z > 0.15) and max_ceil_z (n.z < -0.15), flagging HF_MULTILAYER iff (found_ceil && max_ceil_z > min_floor_z + 0.1m) || (max_floor_z - min_floor_z > 1.5m). Call build_tri_csr_(1.0f, ..., false) on mmap load.",
       "invariant_restored": "Exact cave ceiling and multi-deck floor detection at any elevation while preserving mmapped heightfield/mipmaps when multilayer triangles coexist.",
       "quantitative_before_vs_after": "Test 6d verifies a cave ceiling at z = +4.0m (96m below old threshold) triggers multilayer_texel_count() > 0 while Spis 2.5D terrain retains terrain_tris == 0 in .vgm_phys.",
@@ -215,9 +219,9 @@
       "subsystem": "vgm_rt_collision_and_vgm_phys",
       "title": "Multi-cell clearance expansion in is_point_blocked_2d, thin-wall & sub-pixel EDT shift in bake_sdf2d, and interior raycast_cyl hit",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:1062-1114",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:1172-1186",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:1582-1645"
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:1062-1114",
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:1172-1186",
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:1582-1645"
       ],
       "prior_math": "(a) is_point_blocked_2d probed only the single 4m cell of (x, y) without expanding by clearance_r, dropping margins across 4m seams. (b) bake_sdf2d sampled zero-margin point occupancy on a 0.5m grid so thin walls <= 0.5m between vertices vanished (sd = 32m), and omitted the -0.5*CELL_M sub-pixel interface shift, causing a 0.5m discontinuity at the 2.25m narrow-band boundary. (c) raycast_cyl checked only entry root t0 >= 0, missing rays originating inside a cylinder.",
       "fixed_math": "(a) Expanded primitive CSR query range to [floor((x - clearance_r - p_min_x)*p_inv), floor((x + clearance_r - p_min_x)*p_inv)] in both axes. (b) Added half-diagonal inflated conservative seed occ_seed (r = 0.5*sqrt(2)*CELL_M) for exterior EDT d2_out, applied sub-pixel interface shift max(0, (sqrt(d2_out) - 0.5)*CELL_M) / min(0, -(sqrt(d2_in) - 0.5)*CELL_M), and triggered analytical narrow-band refinement whenever |d_edt| <= 2.25m or cell_maybe_has_primitives(wx, wy, 2.5m). (c) Added t = 0 interior solid hit with outward radial normal in raycast_cyl matching raycast_obb.",
@@ -230,8 +234,8 @@
       "subsystem": "vgm_rt_spatial",
       "title": "4-way symmetric cliff/buffer baking and Dial bucket snapshot + INF_DIST overflow protection",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_spatial.cpp:224-252",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_spatial.cpp:417-487"
+        "tools/vgm_rt/src/vgm_rt_spatial.cpp:224-252",
+        "tools/vgm_rt/src/vgm_rt_spatial.cpp:417-487"
       ],
       "prior_math": "FlowField128::bake_static_world Pass 2 wrote COST_BLOCKED in-place during row-major (y, x) iteration, giving South/West cliff neighbors cost 1 and North/East neighbors cost 3. In FlowField128::rebuild, clamping nd >= INF_DIST to INF_DIST - 1 = 64999 pushed into active bucket (64999 >> 2) & 63 == b, and same-bucket Godunov updates ((nd >> 2) == cur_b) could overwrite unread items in bucket_items[b].",
       "fixed_math": "Split Pass 2 into Pass 2a (immutable z_grid cliff marking -> COST_BLOCKED) and Pass 2b (4-neighbor buffer cost = 3 reading finalized COST_BLOCKED without mutating it, 0 extra heap memory). In rebuild(), drop distances >= INF_DIST (nd < dv && nd < INF_DIST), copy active bucket into stack L1 array active_items[BUCKET_CAP] before iterating, and advance cur_b only when bucket_cnt[b] == 0.",
@@ -244,7 +248,7 @@
       "subsystem": "vgm_rt_sim",
       "title": "Enable terrain collision for horizontal (v.z == 0) and uphill (v.z > 0) projectiles",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:1306-1308"
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:1306-1308"
       ],
       "prior_math": "step_projectiles gated terrain raycasting with check_terr = (v.z < 0.0f) && !segment_strictly_above_terrain(...), so every horizontal burst/nova/stress bolt (v.z == 0) and every uphill bolt (v.z > 0) flew straight through rising hills and cliffs.",
       "fixed_math": "Removed the (v.z < 0.0f) precondition; check_terr now depends purely on the exact hierarchical (z_min, z_max) quadtree horizon test !segment_strictly_above_terrain(p0.x, p0.y, p1.x, p1.y, min(p0.z, p1.z)).",
@@ -257,12 +261,12 @@
       "subsystem": "vgm_rt_sim",
       "title": "Swept SDF2D sphere-tracing, continuum wall occlusion, exact non-flat cylinder intersection, dynamic DDA width, and post-CSR drift padding",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_sim.hpp:115",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:386-389",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:976-988",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:1126-1230",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:1314-1465",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:1554-1565"
+        "tools/vgm_rt/include/vgm_rt_sim.hpp:115",
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:386-389",
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:976-988",
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:1126-1230",
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:1314-1465",
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:1554-1565"
       ],
       "prior_math": "(a) SDF2D bolt wall check tested only endpoint p1, letting fast bolts tunnel across walls. (b) Continuum swept impact tested [p0, p1] before wall occlusion, letting bolts hit continuum bodies behind solid walls. (c) Non-flat (seg.z != 0) entity test checked cylinder containment only at 3D closest point t_proj instead of intersecting XY and Z intervals. (d) Amanatides-Woo DDA scanned fixed 3x3 cells (+-1.5m), missing fused elites up to r = 1.80m. (e) step_merges and step_projectiles queried CSR built before step_swarm and midpoint merge teleports without displacement padding.",
       "fixed_math": "(a) Replaced endpoint probe with 1-Lipschitz SDF2D sphere-tracing along [p0, p1] (advancing dt = (sd - pr)/|seg_xy| up to 8 steps). (b) Clamped continuum impact segment to p_cont_end = world_hit.hit ? (p0 + seg * max_t) : p1. (c) Solved exact XY disk quadratic interval [t_xy0, t_xy1] intersected with Z slab interval [t_z0, t_z1] on [0, max_t] (hit iff t_lo <= t_hi at entry t_lo). (d) Set dda_rad = max(1, ceil(pad * inv_cell_size)). (e) Tracked exact scalar last_max_entity_drift_m_ across step_swarm and step_merges, expanding per-cell post-CSR AABBs in step_merges and search pad in step_projectiles.",
@@ -275,7 +279,7 @@
       "subsystem": "vgm_rt_sim",
       "title": "Eliminate South-row neighbor starvation bias in step_swarm Pass 1 Poly6 repulsion",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:425-728"
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:425-728"
       ],
       "prior_math": "MAX_NEIGHBORS = 8 was shared globally across rows in South -> Own -> North order. Whenever the 3 South cells contained >= 8 entities, the loop terminated on r_idx = 0, starving the entity's own cell and the entire North row, creating net northward drift and allowing zero-distance collapse inside the own cell.",
       "fixed_math": "Reordered rows to Own -> South -> North and precomputed exact symmetric per-row quotas per active cell: cs = min(slen, 2), cn = min(nlen, 2), co = min(olen, 8 - cs - cn), distributing any unused slack in symmetric South/North pairs first, then own row, then residual. Identical quota table drives AVX-512, AVX2, SSE2, and scalar paths.",
@@ -288,9 +292,9 @@
       "subsystem": "vgm_rt_canvas_and_pixel_canvas",
       "title": "Fix integer_gram_cka to return Linear CKA rather than CKA^2",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:3385-3386",
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:3497-3508",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/test_pixel_canvas.py:647-650"
+        "vgm_core/pixel_canvas.py:3385-3386",
+        "vgm_core/pixel_canvas.py:3497-3508",
+        "tools/test_pixel_canvas.py:647-650"
       ],
       "prior_math": "frob_ab = ||A_bar^T B_bar||_F^2 = tr(K_c L_c) = HSIC(K, L), and frob_aa = ||A_bar^T A_bar||_F^2 = HSIC(K, K). Returning frob_ab^2 / (frob_aa * frob_bb) yielded HSIC(K, L)^2 / (HSIC(K, K) * HSIC(L, L)) = CKA^2 (missing sqrt).",
       "fixed_math": "Compute arbitrary-precision scaled ratio cka_sq = (frob_ab^2 >> shift) / (den >> shift) and return math.sqrt(clamp(cka_sq, 0, 1)) = ||A_bar^T B_bar||_F^2 / sqrt(||A_bar^T A_bar||_F^2 * ||B_bar^T B_bar||_F^2) per Kornblith et al. (ICML 2019).",
@@ -303,8 +307,8 @@
       "subsystem": "vgm_rt_canvas_and_pixel_canvas",
       "title": "Exact closed-form dolly inscribed_orbit_zoom and near-stratum coverage in inscribed_orbit_zoom_3d",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:3902-3917",
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:6254-6259"
+        "vgm_core/pixel_canvas.py:3902-3917",
+        "vgm_core/pixel_canvas.py:6254-6259"
       ],
       "prior_math": "render_atom_field_rgb24 applies dolly zoom r_cam = R / Z. For a flat plane at the orbit pivot rotated by yaw theta, the retreating corner projects to |NDC| = cos(|theta|) / (1/Z + sin(|theta|) * tan(fov/2)), requiring Z_min = 1 / (cos|theta| - sin|theta| * tan(fov/2)). Prior code computed cos|theta| + sin|theta| * tan(fov/2) (wrong sign on quadratic term; even drops < 1.0 past theta = fov). Also inscribed_orbit_zoom_3d checked only (orbit_r, z_far_m), omitting z_near_m < orbit_r whose corners sit in front of the pivot and shift inward.",
       "fixed_math": "Set z_h = 1 / max(0.15, cos|yaw| - sin|yaw| * tan(fov_h/2)) and symmetrically z_v; included z_near_clamped = min(orbit_r, max(1.0, z_near_m)) alongside (orbit_r, z_far_m) in inscribed_orbit_zoom_3d.",
@@ -317,9 +321,9 @@
       "subsystem": "vgm_rt_canvas_and_pixel_canvas",
       "title": "8-neighbor integer Hessian witness rejecting 1x1 Bayer checkerboards and symmetric truncating lxy (C++20 + Python parity)",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_canvas.cpp:410-421",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_canvas.cpp:731-739",
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:2190-2201"
+        "tools/vgm_rt/src/vgm_rt_canvas.cpp:410-421",
+        "tools/vgm_rt/src/vgm_rt_canvas.cpp:731-739",
+        "vgm_core/pixel_canvas.py:2190-2201"
       ],
       "prior_math": "On a 1x1 Bayer checkerboard L(u,v) = 255*((u+v)&1), cardinal second differences give lxx = lyy = +-510 and lxy = 0, so det H = lxx*lyy - lxy^2 = +260,100 (global maximum elliptic curvature, contradicting the claim that K < 0 rejects Bayer checkerboards). Additionally, arithmetic right shift (br - tr - bl + tl) >> 2 floored negative values, breaking 90-deg rotational symmetry.",
       "fixed_math": "Replaced >> 2 with exact truncating /4 ((n >= 0) ? (n >> 2) : -((-n) >> 2)) and intersected cardinal det0 = lxx*lyy - lxy^2 with diagonal second-difference product diag_p = (tl - 2*mc + br)*(tr - 2*mc + bl): K = (det0 > 0 && diag_p > 0) ? min(det0, diag_p) : min(det0, 0). Applied bit-identically in IntegerStructureTensor::build, build_quadtree_streaming, and Python compute_integer_structure_tensor.",
@@ -332,7 +336,7 @@
       "subsystem": "vgm_rt_canvas_and_pixel_canvas",
       "title": "Continuous Q5 Haar sub-octave metric on ref_energy == 0 and shift-registered orbit flicker MAD",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:6566-6620"
+        "vgm_core/pixel_canvas.py:6566-6620"
       ],
       "prior_math": "When ref_energy == 0 (2x2-upsampled grid), Q5_haar branched discontinuously on out_energy < hh2 * ww2, dropping from ~0.92 straight to 0.0000 (1 - E/(E+1)) upon crossing by 1 unit. Q5_static_orbit_flicker_mad subtracted raw pixel coordinates across two different camera poses without alignment, conflating rigid camera parallax with temporal flicker.",
       "fixed_math": "Removed the discontinuous out_energy < hh2 * ww2 cliff so ref_energy == 0 always uses continuous quietness max(0, 1 - num / (hh2 * ww2 * 12)). Added coarse-to-fine integer (dx, dy) SAD rigid translation registration (within +-16 px) to align orbit_pair frames before computing top-20% gradient-edge MAD.",
@@ -345,14 +349,14 @@
       "subsystem": "vgm_rt_canvas_and_pixel_canvas",
       "title": "Guaranteed 2-bit 8bpp Bloom mask, canonical BGR555 LUT bin centers, parametric depth_scale_q in morph, non-multiple-of-8 atom emission, and anisotropy comment fix",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_canvas.hpp:89-96",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_canvas.hpp:727-729",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_canvas.cpp:2832-3145",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_canvas.cpp:3793-4003",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_canvas.cpp:4846-4860",
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:5250-5260",
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:5714-5722",
-        "/home/bill/Documents/Projects/vgm_compiler/vgm_core/pixel_canvas.py:5948-5963"
+        "tools/vgm_rt/include/vgm_rt_canvas.hpp:89-96",
+        "tools/vgm_rt/include/vgm_rt_canvas.hpp:727-729",
+        "tools/vgm_rt/src/vgm_rt_canvas.cpp:2832-3145",
+        "tools/vgm_rt/src/vgm_rt_canvas.cpp:3793-4003",
+        "tools/vgm_rt/src/vgm_rt_canvas.cpp:4846-4860",
+        "vgm_core/pixel_canvas.py:5250-5260",
+        "vgm_core/pixel_canvas.py:5714-5722",
+        "vgm_core/pixel_canvas.py:5948-5963"
       ],
       "prior_math": "(a) 8bpp palette_bloom_mask had b0 == b1 for c in {0, 16, 32, 48}, collapsing to 1-bit signatures (100% FP at c=0 whenever {64,128,192} appeared). (b) bgr555_lut_map cached nearest palette index using the first encountered 8-bit pixel instead of bin center (scan-order dependent). (c) step_predictive_matrix_morph hardcoded 100.0 / 0.01 depth scale, breaking km-scale canvases, and mislabeled anisotropy >= 0.5 as eccentricity >= 0.5 (true e >= sqrt(2/3) = 0.8165). (d) emit_structure_adaptive_atoms truncated w/8, h/8, dropping up to 7 right/bottom pixel rows/columns.",
       "fixed_math": "(a) Set b1 = (b0 + 1 + ((c*37 + (c>>6)*17) % 63)) & 63 so b1 != b0 for all 256 byte values (mirrored bit-exact in Python). (b) Quantized LUT key to canonical bit-replicated BGR555 center ((q5 << 3) | (q5 >> 2)). (c) Wired prev_canvas.depth_scale_q() / 1/d_scale in both C++20 and Python morph and corrected eccentricity comment. (d) Used ceiling tile counts (w+7)/8, (h+7)/8 with clamped [x0, x1) x [y0, y1) extents and effective half-extents across main, cliff-backdrop, and inpaint loops.",
@@ -365,9 +369,9 @@
       "subsystem": "vgm_rt_collision_and_vgm_phys",
       "title": "[Bonus surfaced by Gate 2] Canonical 2.5D HeightTexel terrain raycast for raw-vs-.vgm_phys zero-drift parity",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:1297-1340"
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:1297-1340"
       ],
-      "prior_math": "Exposed once M11 enabled terrain raycasts on horizontal/uphill bolts: raycast_segment branched on (t_grid_w_ > 0) before (hf_ptr_ != nullptr), so raw VGM3 (which populates terrain_tris) executed Möller-Trumbore triangle intersections while .vgm_phys mmap (which stores 0 triangles on 2.5D worlds) executed the 4-substep HeightTexel march — causing immediate raw-vs-.vgm_phys state hash divergence.",
+      "prior_math": "Exposed once M11 enabled terrain raycasts on horizontal/uphill bolts: raycast_segment branched on (t_grid_w_ > 0) before (hf_ptr_ != nullptr), so raw VGM3 (which populates terrain_tris) executed M\u00f6ller-Trumbore triangle intersections while .vgm_phys mmap (which stores 0 triangles on 2.5D worlds) executed the 4-substep HeightTexel march \u2014 causing immediate raw-vs-.vgm_phys state hash divergence.",
       "fixed_math": "Prioritized the canonical HeightTexel segment march whenever (hf_ptr_ != nullptr && (hf_multilayer_count_ == 0u || t_grid_w_ == 0u)) (adding immediate t = 0 underground start detection), reserving triangle CSR raycasting for genuine multilayer/cave geometry where both raw and .vgm_phys carry the exact same multilayer triangles.",
       "invariant_restored": "0-bit drift between raw VGM3 ingestion and compiled .vgm_phys mmap under active horizontal/uphill terrain ballistics.",
       "quantitative_before_vs_after": "Restored exact 3,600-tick hash equality phys1 == phys2 == raw_vgm == godot_4.7.1 == 0x2a3518be3f1f5463.",
@@ -378,11 +382,11 @@
       "subsystem": "vgm_rt_collision_and_sim",
       "title": "[Bonus surfaced by Test 6c/6e] Sub-Nyquist thin-wall (< 0.52m) and elevated 3D primitive (> gz+1.8m) guards on SDF2D projectile culling",
       "files": [
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_collision.hpp:200-202",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/include/vgm_rt_collision.hpp:441-444",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:1585-1616",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_collision.cpp:1945-1975",
-        "/home/bill/Documents/Projects/vgm_compiler/tools/vgm_rt/src/vgm_rt_sim.cpp:1306-1375"
+        "tools/vgm_rt/include/vgm_rt_collision.hpp:200-202",
+        "tools/vgm_rt/include/vgm_rt_collision.hpp:441-444",
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:1585-1616",
+        "tools/vgm_rt/src/vgm_rt_collision.cpp:1945-1975",
+        "tools/vgm_rt/src/vgm_rt_sim.cpp:1306-1375"
       ],
       "prior_math": "Two Nyquist/dimensionality limits of a ground-slice 0.5m SDF2D were exposed by Tests 6c & 6e: (a) a wall thinner than CELL_M = 0.50m straddling two grid vertices has bilinear floor (CELL_M - thickness)/2 (0.15m for a 0.20m wall), letting bolts with pr < 0.15m tunnel under SDF2D sphere-tracing alone; (b) 3D primitives outside the baked ground slice [gz, gz + 1.8m] produce sd = +32m in SDF2D, so point_far_from_walls_sdf2d falsely culled elevated walls/bridges.",
       "fixed_math": "At bake_sdf2d and load_vgm_phys_mmap time (0 ABI change, 0 hot cost), classify in-footprint primitives into two booleans: has_thin_prims_ (half_extent < 0.26m or radius < 0.26m) and has_elevated_prims_ (bmin[2] > gz + 1.8m or bmax[2] < gz). In step_projectiles, check cell_maybe_has_primitives when has_elevated_prims_ is true, and run analytical raycast_segment on !far_walls when has_thin_prims_ || has_elevated_prims_.",

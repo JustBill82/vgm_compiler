@@ -41,18 +41,13 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-REPO_ROOT = Path("/home/bill/Documents/Projects/vgm_compiler")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 import vgm_core.pixel_canvas as PC
 
-BG_IMAGE_PATH = Path(
-    "/home/bill/.t3/userdata/attachments/"
-    "e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-b4dd57d7-4cd4-4cc5-b1f0-ab5ed5fa13cb.jpg"
-)
-SATYR_IMAGE_PATH = Path(
-    "/home/bill/.t3/userdata/attachments/"
-    "e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-de2a55e8-671a-4bfa-b0a8-2a365d7b1188.png"
-)
+_IN_DIR = Path(__file__).resolve().parent / "input"
+BG_IMAGE_PATH = Path(os.environ.get("SATYR_BG_IMAGE_PATH", str(_IN_DIR / "canyon_bg.jpg")))
+SATYR_IMAGE_PATH = Path(os.environ.get("SATYR_IMAGE_PATH", str(_IN_DIR / "satyr.png")))
 
 OUT_DIR = REPO_ROOT / "out"
 OUT_MP4 = OUT_DIR / "satyr_canyon_tapdance_climb.mp4"

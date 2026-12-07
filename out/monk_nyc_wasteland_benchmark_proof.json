@@ -158,8 +158,8 @@
     "mp4_bytes": 19773068
   },
   "outputs": {
-    "mp4": "/home/bill/Documents/Projects/vgm_compiler/out/monk_nyc_akira_wasteland.mp4",
-    "contact_sheet": "/home/bill/Documents/Projects/vgm_compiler/out/monk_nyc_wasteland_proof_sheet.png",
-    "zspace_plate": "/home/bill/Documents/Projects/vgm_compiler/out/monk_nyc_wasteland_zspace_plate.png"
+    "mp4": "out/monk_nyc_akira_wasteland.mp4",
+    "contact_sheet": "out/monk_nyc_wasteland_proof_sheet.png",
+    "zspace_plate": "out/monk_nyc_wasteland_zspace_plate.png"
   }
 }

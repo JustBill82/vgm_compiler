@@ -3,7 +3,7 @@
   "audit_revision": "dragon-rollin-v1.3.0-2026-12-07",
   "document_id": "vgm-unfolding-theory-and-math",
   "title": "Deterministic Information-Theoretic Unfolding Compiler & Zero-NN Boundary-to-Volume Algebra",
-  "repository": "/home/bill/Documents/Projects/vgm_compiler",
+  "repository": ".",
   "git_base_commit": "4c5fd43",
   "hardware_roofline_reference": {
     "cpu": "AMD Ryzen 5 7600X (Zen 4, 6C/12T, 32 KB L1D/core, 1 MB L2/core, 32 MB shared L3, AVX2 + AVX-512)",

@@ -9,7 +9,7 @@
 ---
 
 ## Phase 0: Codebase Grounding & Tasklist Establishment
-- [x] **0.1** Inspect `/home/bill/Documents/Projects/vgm_compiler/tools/vgm/vgm2_godot_ext.cpp`, `tools/vgm/vgm_forge.cpp`, `Makefile`, `tools/test_vgm_engine.py`, `AGENTS.md`, and compiled Spiš Castle assets (`spis_terrain_0p5m.vgm_macro`, `spis_masonry_v1.vgm_macro`, `spis_layer2_colliders.json`).
+- [x] **0.1** Inspect `tools/vgm/vgm2_godot_ext.cpp`, `tools/vgm/vgm_forge.cpp`, `Makefile`, `tools/test_vgm_engine.py`, `AGENTS.md`, and compiled Spiš Castle assets (`spis_terrain_0p5m.vgm_macro`, `spis_masonry_v1.vgm_macro`, `spis_layer2_colliders.json`).
   - Verified exact VGM2/VGM3 binary layout (48B header + 83B cluster header + VGM3 `u32 nv` + `14B/vert` + `u16/u32` indices), dyadic decode (`ox + qx * step_m`), Z-up -> Y-up transform `(px, pz, -py)`, Godot 4.7.1 ABI (`RID` = 8B, `MULTIMESH_TRANSFORM_3D` = 1, verified `RenderingServer` method-bind hashes).
   - Verified host hardware: AMD Ryzen 5 7600X (12 threads), Vulkan 1.4.350, Godot `4.7.1.stable.fedora.a13da4feb`, VORK 0.6+, PIL + NumPy.
 - [x] **0.2** Create persistent, dependency-ordered `ENGINE_TASKLIST.md` with exact file boundaries, memory/alignment invariants, latency budgets, and falsification gates.

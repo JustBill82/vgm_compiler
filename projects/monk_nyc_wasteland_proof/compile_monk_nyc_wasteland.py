@@ -32,6 +32,7 @@ from __future__ import annotations
 import json
 import math
 import subprocess
+import os
 import sys
 import time
 from collections import deque
@@ -41,19 +42,14 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-REPO_ROOT = Path("/home/bill/Documents/Projects/vgm_compiler")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 import vgm_core.pixel_canvas as PC
 
-MONK_IMAGE_PATH = Path("/home/bill/Documents/Projects/stopmo_studio/assets/discord_cast/renders/monk.png")
-NYC_IMAGE_PATH = Path(
-    "/home/bill/.t3/userdata/attachments/"
-    "e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-a1251c2e-ece1-4882-948f-c719ef7ce44a.png"
-)
-WASTELAND_IMAGE_PATH = Path(
-    "/home/bill/.t3/userdata/attachments/"
-    "e9353c9f-538e-4ef8-9469-ab4dc26bf1ae-5435613f-aee5-4c93-a224-44cca1476ea4.png"
-)
+_IN_DIR = Path(__file__).resolve().parent / "input"
+MONK_IMAGE_PATH = Path(os.environ.get("MONK_IMAGE_PATH", str(_IN_DIR / "monk.png")))
+NYC_IMAGE_PATH = Path(os.environ.get("NYC_IMAGE_PATH", str(_IN_DIR / "nyc.png")))
+WASTELAND_IMAGE_PATH = Path(os.environ.get("WASTELAND_IMAGE_PATH", str(_IN_DIR / "wasteland.png")))
 
 OUT_DIR = REPO_ROOT / "out"
 OUT_MP4 = OUT_DIR / "monk_nyc_akira_wasteland.mp4"
