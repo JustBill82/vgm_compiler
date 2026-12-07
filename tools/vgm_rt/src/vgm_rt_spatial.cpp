@@ -221,22 +221,33 @@ void FlowField128::bake_static_world(const CollisionWorld& world,
         }
     }
 
-    // Pass 2: cliff-drop discontinuity guard (|dz| > 1.35m between cardinal neighbors -> impassable ledge)
-    // and 1-cell smooth buffer cost (= 3) next to walls so agents curve cleanly around corners!
+    // Pass 2a: cliff-drop discontinuity guard (|dz| > 1.35m between cardinal neighbors -> impassable ledge).
+    // Reads immutable z_grid only, so marking COST_BLOCKED is 100% 4-way symmetric and scan-order invariant.
     for (uint32_t y = 1u; y + 1u < STATIC_H; ++y) {
         for (uint32_t x = 1u; x + 1u < STATIC_W; ++x) {
             uint32_t idx = y * STATIC_W + x;
             if (static_cost[idx] == COST_BLOCKED) continue;
             float zc = z_grid[idx];
-            const uint32_t nb[4] = {idx - 1u, idx + 1u, idx - STATIC_W, idx + STATIC_W};
-            bool near_wall = false;
-            bool cliff = false;
-            for (int k = 0; k < 4; ++k) {
-                if (static_cost[nb[k]] == COST_BLOCKED) near_wall = true;
-                if (std::fabs(z_grid[nb[k]] - zc) > 1.35f) cliff = true;
+            if (std::fabs(z_grid[idx - 1u]       - zc) > 1.35f ||
+                std::fabs(z_grid[idx + 1u]       - zc) > 1.35f ||
+                std::fabs(z_grid[idx - STATIC_W] - zc) > 1.35f ||
+                std::fabs(z_grid[idx + STATIC_W] - zc) > 1.35f) {
+                static_cost[idx] = COST_BLOCKED;
             }
-            if (cliff) static_cost[idx] = COST_BLOCKED;
-            else if (near_wall) static_cost[idx] = 3u;
+        }
+    }
+
+    // Pass 2b: 1-cell smooth buffer cost (= 3) next to finalized walls/scarps/cliffs (never writes COST_BLOCKED).
+    for (uint32_t y = 1u; y + 1u < STATIC_H; ++y) {
+        for (uint32_t x = 1u; x + 1u < STATIC_W; ++x) {
+            uint32_t idx = y * STATIC_W + x;
+            if (static_cost[idx] == COST_BLOCKED) continue;
+            if (static_cost[idx - 1u]       == COST_BLOCKED ||
+                static_cost[idx + 1u]       == COST_BLOCKED ||
+                static_cost[idx - STATIC_W] == COST_BLOCKED ||
+                static_cost[idx + STATIC_W] == COST_BLOCKED) {
+                static_cost[idx] = 3u;
+            }
         }
     }
 }
@@ -404,8 +415,7 @@ void FlowField128::rebuild(float player_x, float player_y) noexcept {
         const uint32_t m     = (a <= b) ? a : b;
         const uint32_t delta = (a <= b) ? (b - a) : (a - b);
         uint32_t nd = eval_godunov(vc, m, delta);
-        if (nd < dv) {
-            if (nd >= INF_DIST) nd = INF_DIST - 1u;
+        if (nd < dv && nd < INF_DIST) {
             push_cell(v, static_cast<uint16_t>(nd));
         }
     };
@@ -429,13 +439,14 @@ void FlowField128::rebuild(float player_x, float player_y) noexcept {
         const uint32_t m     = (a <= b) ? a : b;
         const uint32_t delta = (a <= b) ? (b - a) : (a - b);
         uint32_t nd = eval_godunov(vc, m, delta);
-        if (nd < dv) {
-            if (nd >= INF_DIST) nd = INF_DIST - 1u;
+        if (nd < dv && nd < INF_DIST) {
             push_cell(v, static_cast<uint16_t>(nd));
         }
     };
 
-    // Coarse-bucket Dial Fast-Marching loop (visits ONLY reachable cells, 0 re-pops!)
+    // Coarse-bucket Dial Fast-Marching loop (visits ONLY reachable cells; snapshot active bucket
+    // into L1 stack buffer so same-bucket pushes can never overwrite unread items!)
+    uint16_t active_items[BUCKET_CAP];
     uint32_t cur_b = 0u;
     while (queued > 0u) {
         const uint32_t b = cur_b & DIAL_MASK;
@@ -446,10 +457,10 @@ void FlowField128::rebuild(float player_x, float player_y) noexcept {
         }
         bucket_cnt[b] = 0u;
         queued -= cnt;
-        const uint16_t* __restrict items = bucket_items + b * BUCKET_CAP;
+        std::memcpy(active_items, bucket_items + b * BUCKET_CAP, cnt * sizeof(uint16_t));
 
         for (uint32_t qi = 0u; qi < cnt; ++qi) {
-            const uint32_t u = items[qi];
+            const uint32_t u = active_items[qi];
             const uint32_t du = d_arr[u];
             if ((du >> DIAL_SHIFT) < cur_b) continue;
 
@@ -467,7 +478,9 @@ void FlowField128::rebuild(float player_x, float player_y) noexcept {
                 if (uy > 0u)     relax_edge(u - W,  ux,      uy - 1u, du);
             }
         }
-        cur_b++;
+        if (bucket_cnt[b] == 0u) {
+            cur_b++;
+        }
     }
 
     static constexpr int32_t DX[8] = { 1, -1,  0,  0,  1, -1,  1, -1};

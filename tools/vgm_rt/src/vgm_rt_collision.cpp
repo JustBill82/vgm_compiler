@@ -605,93 +605,109 @@ void CollisionWorld::build_mipmaps_() noexcept {
     mip2_ptr_ = mip2_vec_.data();
 }
 
-void CollisionWorld::build_accel(float prim_cell_m, float tri_cell_m) {
-    build_prim_csr_(prim_cell_m);
-
-    // 2) Build flat 2D CSR grid over Layer 1 terrain triangles
+void CollisionWorld::build_tri_csr_(float tri_cell_m,
+                                    float* out_mn_x, float* out_mn_y,
+                                    float* out_mx_x, float* out_mx_y,
+                                    bool update_default_z) {
     t_cell_off_.clear();
     t_cell_items_.clear();
     t_cell_median_z_.clear();
     t_cell_has_z_.clear();
     t_grid_w_ = t_grid_h_ = 0u;
 
-    if (!terrain_tris.empty()) {
-        float mn_x = 1e30f, mn_y = 1e30f, mx_x = -1e30f, mx_y = -1e30f;
-        double z_sum = 0.0;
-        for (const auto& t : terrain_tris) {
-            mn_x = std::min(mn_x, t.min_x); mx_x = std::max(mx_x, t.max_x);
-            mn_y = std::min(mn_y, t.min_y); mx_y = std::max(mx_y, t.max_y);
-            z_sum += static_cast<double>(t.v0.z + t.v1.z + t.v2.z) * (1.0 / 3.0);
-        }
+    if (terrain_tris.empty()) return;
+
+    float mn_x = 1e30f, mn_y = 1e30f, mx_x = -1e30f, mx_y = -1e30f;
+    double z_sum = 0.0;
+    for (const auto& t : terrain_tris) {
+        mn_x = std::min(mn_x, t.min_x); mx_x = std::max(mx_x, t.max_x);
+        mn_y = std::min(mn_y, t.min_y); mx_y = std::max(mx_y, t.max_y);
+        z_sum += static_cast<double>(t.v0.z + t.v1.z + t.v2.z) * (1.0 / 3.0);
+    }
+    if (update_default_z) {
         default_ground_z = static_cast<float>(z_sum / static_cast<double>(terrain_tris.size()));
+    }
+    if (out_mn_x) *out_mn_x = mn_x;
+    if (out_mn_y) *out_mn_y = mn_y;
+    if (out_mx_x) *out_mx_x = mx_x;
+    if (out_mx_y) *out_mx_y = mx_y;
 
-        float cell = std::max(tri_cell_m, 0.25f);
-        t_min_x_ = mn_x - 0.5f * cell;
-        t_min_y_ = mn_y - 0.5f * cell;
+    float cell = std::max(tri_cell_m, 0.25f);
+    t_min_x_ = mn_x - 0.5f * cell;
+    t_min_y_ = mn_y - 0.5f * cell;
+    t_inv_cell_ = 1.0f / cell;
+    float span_x = mx_x - t_min_x_ + cell;
+    float span_y = mx_y - t_min_y_ + cell;
+    if (span_x * t_inv_cell_ > 512.0f || span_y * t_inv_cell_ > 512.0f) {
+        cell = std::max(span_x, span_y) / 511.0f;
         t_inv_cell_ = 1.0f / cell;
-        float span_x = mx_x - t_min_x_ + cell;
-        float span_y = mx_y - t_min_y_ + cell;
-        if (span_x * t_inv_cell_ > 512.0f || span_y * t_inv_cell_ > 512.0f) {
-            cell = std::max(span_x, span_y) / 511.0f;
-            t_inv_cell_ = 1.0f / cell;
-        }
-        t_grid_w_ = std::clamp(static_cast<uint32_t>(std::ceil(span_x * t_inv_cell_)), 1u, 512u);
-        t_grid_h_ = std::clamp(static_cast<uint32_t>(std::ceil(span_y * t_inv_cell_)), 1u, 512u);
+    }
+    t_grid_w_ = std::clamp(static_cast<uint32_t>(std::ceil(span_x * t_inv_cell_)), 1u, 512u);
+    t_grid_h_ = std::clamp(static_cast<uint32_t>(std::ceil(span_y * t_inv_cell_)), 1u, 512u);
 
-        const uint32_t n_cells = t_grid_w_ * t_grid_h_;
-        std::vector<uint32_t> counts(n_cells, 0u);
+    const uint32_t n_cells = t_grid_w_ * t_grid_h_;
+    std::vector<uint32_t> counts(n_cells, 0u);
 
-        auto tri_range = [&](const TerrainTri& t, uint32_t& x0, uint32_t& x1, uint32_t& y0, uint32_t& y1) {
-            int ix0 = static_cast<int>(std::floor((t.min_x - t_min_x_) * t_inv_cell_));
-            int ix1 = static_cast<int>(std::floor((t.max_x - t_min_x_) * t_inv_cell_));
-            int iy0 = static_cast<int>(std::floor((t.min_y - t_min_y_) * t_inv_cell_));
-            int iy1 = static_cast<int>(std::floor((t.max_y - t_min_y_) * t_inv_cell_));
-            x0 = static_cast<uint32_t>(std::clamp(ix0, 0, static_cast<int>(t_grid_w_) - 1));
-            x1 = static_cast<uint32_t>(std::clamp(ix1, 0, static_cast<int>(t_grid_w_) - 1));
-            y0 = static_cast<uint32_t>(std::clamp(iy0, 0, static_cast<int>(t_grid_h_) - 1));
-            y1 = static_cast<uint32_t>(std::clamp(iy1, 0, static_cast<int>(t_grid_h_) - 1));
-        };
+    auto tri_range = [&](const TerrainTri& t, uint32_t& x0, uint32_t& x1, uint32_t& y0, uint32_t& y1) {
+        int ix0 = static_cast<int>(std::floor((t.min_x - t_min_x_) * t_inv_cell_));
+        int ix1 = static_cast<int>(std::floor((t.max_x - t_min_x_) * t_inv_cell_));
+        int iy0 = static_cast<int>(std::floor((t.min_y - t_min_y_) * t_inv_cell_));
+        int iy1 = static_cast<int>(std::floor((t.max_y - t_min_y_) * t_inv_cell_));
+        x0 = static_cast<uint32_t>(std::clamp(ix0, 0, static_cast<int>(t_grid_w_) - 1));
+        x1 = static_cast<uint32_t>(std::clamp(ix1, 0, static_cast<int>(t_grid_w_) - 1));
+        y0 = static_cast<uint32_t>(std::clamp(iy0, 0, static_cast<int>(t_grid_h_) - 1));
+        y1 = static_cast<uint32_t>(std::clamp(iy1, 0, static_cast<int>(t_grid_h_) - 1));
+    };
 
-        for (size_t i = 0; i < terrain_tris.size(); ++i) {
-            uint32_t x0, x1, y0, y1;
-            tri_range(terrain_tris[i], x0, x1, y0, y1);
-            for (uint32_t y = y0; y <= y1; ++y)
-                for (uint32_t x = x0; x <= x1; ++x)
-                    counts[y * t_grid_w_ + x]++;
-        }
+    for (size_t i = 0; i < terrain_tris.size(); ++i) {
+        uint32_t x0, x1, y0, y1;
+        tri_range(terrain_tris[i], x0, x1, y0, y1);
+        for (uint32_t y = y0; y <= y1; ++y)
+            for (uint32_t x = x0; x <= x1; ++x)
+                counts[y * t_grid_w_ + x]++;
+    }
 
-        t_cell_off_.assign(n_cells + 1u, 0u);
-        for (uint32_t c = 0u; c < n_cells; ++c) t_cell_off_[c + 1u] = t_cell_off_[c] + counts[c];
-        t_cell_items_.resize(t_cell_off_[n_cells]);
-        std::vector<uint32_t> cur = t_cell_off_;
+    t_cell_off_.assign(n_cells + 1u, 0u);
+    for (uint32_t c = 0u; c < n_cells; ++c) t_cell_off_[c + 1u] = t_cell_off_[c] + counts[c];
+    t_cell_items_.resize(t_cell_off_[n_cells]);
+    std::vector<uint32_t> cur = t_cell_off_;
 
-        t_cell_median_z_.assign(n_cells, default_ground_z);
-        t_cell_has_z_.assign(n_cells, 0u);
+    t_cell_median_z_.assign(n_cells, default_ground_z);
+    t_cell_has_z_.assign(n_cells, 0u);
 
-        for (size_t i = 0; i < terrain_tris.size(); ++i) {
-            uint32_t x0, x1, y0, y1;
-            tri_range(terrain_tris[i], x0, x1, y0, y1);
-            float cz = (terrain_tris[i].v0.z + terrain_tris[i].v1.z + terrain_tris[i].v2.z) * (1.0f / 3.0f);
-            bool up = terrain_tris[i].normal.z > 0.2f;
-            for (uint32_t y = y0; y <= y1; ++y) {
-                for (uint32_t x = x0; x <= x1; ++x) {
-                    uint32_t cid = y * t_grid_w_ + x;
-                    t_cell_items_[cur[cid]++] = static_cast<uint32_t>(i);
-                    if (up) {
-                        if (!t_cell_has_z_[cid]) {
-                            t_cell_median_z_[cid] = cz;
-                            t_cell_has_z_[cid] = 1u;
-                        } else {
-                            t_cell_median_z_[cid] = 0.5f * (t_cell_median_z_[cid] + cz);
-                        }
+    for (size_t i = 0; i < terrain_tris.size(); ++i) {
+        uint32_t x0, x1, y0, y1;
+        tri_range(terrain_tris[i], x0, x1, y0, y1);
+        float cz = (terrain_tris[i].v0.z + terrain_tris[i].v1.z + terrain_tris[i].v2.z) * (1.0f / 3.0f);
+        bool up = terrain_tris[i].normal.z > 0.2f;
+        for (uint32_t y = y0; y <= y1; ++y) {
+            for (uint32_t x = x0; x <= x1; ++x) {
+                uint32_t cid = y * t_grid_w_ + x;
+                t_cell_items_[cur[cid]++] = static_cast<uint32_t>(i);
+                if (up) {
+                    if (!t_cell_has_z_[cid]) {
+                        t_cell_median_z_[cid] = cz;
+                        t_cell_has_z_[cid] = 1u;
+                    } else {
+                        t_cell_median_z_[cid] = 0.5f * (t_cell_median_z_[cid] + cz);
                     }
                 }
             }
         }
+    }
+}
 
+void CollisionWorld::build_accel(float prim_cell_m, float tri_cell_m) {
+    build_prim_csr_(prim_cell_m);
+
+    // 2) Build flat 2D CSR grid over Layer 1 terrain triangles
+    float mn_x = 0.0f, mn_y = 0.0f, mx_x = 0.0f, mx_y = 0.0f;
+    build_tri_csr_(tri_cell_m, &mn_x, &mn_y, &mx_x, &mx_y, true);
+
+    if (!terrain_tris.empty() && t_grid_w_ > 0u && t_grid_h_ > 0u) {
         // 3) Bake compact 8-byte/sample L2-cache-resident height+normal field (0.5 m spacing)
-        //    Marks any cell with ceilings or vertical multi-layer separation > 1.5m as HF_MULTILAYER
-        //    so caves/overhangs automatically execute exact CSR triangle lookup while open terrain runs in ~4 ns!
+        //    Marks any cell with ceilings above lowest floor or vertical multi-floor separation > 1.5m
+        //    as HF_MULTILAYER so caves/overhangs automatically execute exact CSR triangle lookup!
         float hf_cell = 0.5f;
         hf_min_x_ = mn_x;
         hf_min_y_ = mn_y;
@@ -710,18 +726,66 @@ void CollisionWorld::build_accel(float prim_cell_m, float tri_cell_m) {
             float wy = hf_min_y_ + static_cast<float>(y) * hf_cell;
             for (uint32_t x = 0u; x < hf_w_; ++x) {
                 float wx = hf_min_x_ + static_cast<float>(x) * hf_cell;
-                GroundHit gh = query_ground_exact_csr(wx, wy, default_ground_z + 100.0f, 1000.0f);
+                // Elevation-independent column scan over CSR triangles at (wx, wy)
+                int ix = static_cast<int>(std::floor((wx - t_min_x_) * t_inv_cell_));
+                int iy = static_cast<int>(std::floor((wy - t_min_y_) * t_inv_cell_));
                 HeightTexel tx{};
-                if (gh.valid) {
-                    tx.z = gh.z;
-                    tx.nx = static_cast<int8_t>(clampf(std::round(gh.normal.x * 127.0f), -127.0f, 127.0f));
-                    tx.ny = static_cast<int8_t>(clampf(std::round(gh.normal.y * 127.0f), -127.0f, 127.0f));
-                    tx.nz = static_cast<int8_t>(clampf(std::round(gh.normal.z * 127.0f), -127.0f, 127.0f));
-                    tx.flags = HF_VALID;
-                    if (gh.on_scarp) tx.flags |= HF_SCARP;
-                    if (gh.has_ceil) {
-                        tx.flags |= HF_MULTILAYER;
-                        hf_multilayer_count_++;
+                if (ix >= 0 && ix < static_cast<int>(t_grid_w_) && iy >= 0 && iy < static_cast<int>(t_grid_h_)) {
+                    const uint32_t cid = static_cast<uint32_t>(iy) * t_grid_w_ + static_cast<uint32_t>(ix);
+                    const uint32_t tb = t_cell_off_[cid];
+                    const uint32_t te = t_cell_off_[cid + 1u];
+                    float max_floor_z = -1e30f;
+                    float min_floor_z =  1e30f;
+                    Vec3f best_floor_n = {0.0f, 0.0f, 1.0f};
+                    bool  found_floor = false;
+                    float max_ceil_z  = -1e30f;
+                    bool  found_ceil  = false;
+
+                    for (uint32_t k = tb; k < te; ++k) {
+                        const TerrainTri& tr = terrain_tris[t_cell_items_[k]];
+                        if (wx < tr.min_x - 1e-4f || wx > tr.max_x + 1e-4f ||
+                            wy < tr.min_y - 1e-4f || wy > tr.max_y + 1e-4f) {
+                            continue;
+                        }
+                        const float d0x = tr.v1.x - tr.v0.x, d0y = tr.v1.y - tr.v0.y;
+                        const float d1x = tr.v2.x - tr.v0.x, d1y = tr.v2.y - tr.v0.y;
+                        const float denom = d0x * d1y - d0y * d1x;
+                        if (std::fabs(denom) <= 1e-10f) continue;
+                        const float px = wx - tr.v0.x, py = wy - tr.v0.y;
+                        const float inv_d = 1.0f / denom;
+                        const float u = (px * d1y - py * d1x) * inv_d;
+                        if (u < -1e-4f || u > 1.0001f) continue;
+                        const float v = (d0x * py - d0y * px) * inv_d;
+                        if (v < -1e-4f || (u + v) > 1.0001f) continue;
+                        const float w = 1.0f - u - v;
+                        const float hz = w * tr.v0.z + u * tr.v1.z + v * tr.v2.z;
+
+                        if (tr.normal.z > 0.15f) {
+                            if (hz > max_floor_z) {
+                                max_floor_z = hz;
+                                best_floor_n = tr.normal;
+                            }
+                            if (hz < min_floor_z) min_floor_z = hz;
+                            found_floor = true;
+                        } else if (tr.normal.z < -0.15f) {
+                            if (hz > max_ceil_z) max_ceil_z = hz;
+                            found_ceil = true;
+                        }
+                    }
+
+                    if (found_floor) {
+                        tx.z = max_floor_z;
+                        tx.nx = static_cast<int8_t>(clampf(std::round(best_floor_n.x * 127.0f), -127.0f, 127.0f));
+                        tx.ny = static_cast<int8_t>(clampf(std::round(best_floor_n.y * 127.0f), -127.0f, 127.0f));
+                        tx.nz = static_cast<int8_t>(clampf(std::round(best_floor_n.z * 127.0f), -127.0f, 127.0f));
+                        tx.flags = HF_VALID;
+                        if (best_floor_n.z < walkable_cos_slope) tx.flags |= HF_SCARP;
+                        const bool has_overhang_ceil = found_ceil && (max_ceil_z > min_floor_z + 0.1f);
+                        const bool has_dual_floor    = (max_floor_z - min_floor_z) > 1.5f;
+                        if (has_overhang_ceil || has_dual_floor) {
+                            tx.flags |= HF_MULTILAYER;
+                            hf_multilayer_count_++;
+                        }
                     }
                 }
                 hf_texels_[static_cast<size_t>(y) * hf_w_ + x] = tx;
@@ -997,34 +1061,47 @@ uint32_t CollisionWorld::resolve_sphere_primitives(Vec3f& pos, float radius, Vec
 
 bool CollisionWorld::is_point_blocked_2d(float x, float y, float z, float clearance_r, float height_span) const noexcept {
     if (p_grid_w_ == 0u || p_grid_h_ == 0u) return false;
-    int ix = static_cast<int>(std::floor((x - p_min_x_) * p_inv_cell_));
-    int iy = static_cast<int>(std::floor((y - p_min_y_) * p_inv_cell_));
-    if (ix < 0 || ix >= static_cast<int>(p_grid_w_) || iy < 0 || iy >= static_cast<int>(p_grid_h_)) {
+    const float pad = std::max(0.0f, clearance_r);
+    int ix0 = static_cast<int>(std::floor((x - pad - p_min_x_) * p_inv_cell_));
+    int ix1 = static_cast<int>(std::floor((x + pad - p_min_x_) * p_inv_cell_));
+    int iy0 = static_cast<int>(std::floor((y - pad - p_min_y_) * p_inv_cell_));
+    int iy1 = static_cast<int>(std::floor((y + pad - p_min_y_) * p_inv_cell_));
+    if (ix1 < 0 || ix0 >= static_cast<int>(p_grid_w_) || iy1 < 0 || iy0 >= static_cast<int>(p_grid_h_)) {
         return false;
     }
-    uint32_t cid = static_cast<uint32_t>(iy) * p_grid_w_ + static_cast<uint32_t>(ix);
-    uint32_t b = p_cell_off_[cid];
-    uint32_t e = p_cell_off_[cid + 1u];
+    ix0 = std::max(ix0, 0);
+    iy0 = std::max(iy0, 0);
+    ix1 = std::min(ix1, static_cast<int>(p_grid_w_) - 1);
+    iy1 = std::min(iy1, static_cast<int>(p_grid_h_) - 1);
+
     float z_mid = z + 0.5f * height_span;
     float z_half = 0.5f * height_span;
 
-    for (uint32_t k = b; k < e; ++k) {
-        uint32_t code = p_cell_items_[k];
-        if ((code & PRIM_CYL_BIT) != 0u) {
-            const CylinderCollider& c = cylinders[code & ~PRIM_CYL_BIT];
-            if (z_mid + z_half < c.bmin[2] || z_mid - z_half > c.bmax[2]) continue;
-            float dx = x - c.center.x, dy = y - c.center.y;
-            float rr = c.radius + clearance_r;
-            if (dx * dx + dy * dy <= rr * rr) return true;
-        } else {
-            const OrientedBox& box = boxes[code];
-            if (z_mid + z_half < box.bmin[2] || z_mid - z_half > box.bmax[2]) continue;
-            float dx = x - box.center.x, dy = y - box.center.y;
-            float lx =  dx * box.cos_yaw + dy * box.sin_yaw;
-            float ly = -dx * box.sin_yaw + dy * box.cos_yaw;
-            if (std::fabs(lx) <= box.half_extents.x + clearance_r &&
-                std::fabs(ly) <= box.half_extents.y + clearance_r) {
-                return true;
+    for (int cy = iy0; cy <= iy1; ++cy) {
+        for (int cx = ix0; cx <= ix1; ++cx) {
+            uint32_t cid = static_cast<uint32_t>(cy) * p_grid_w_ + static_cast<uint32_t>(cx);
+            uint32_t b = p_cell_off_[cid];
+            uint32_t e = p_cell_off_[cid + 1u];
+
+            for (uint32_t k = b; k < e; ++k) {
+                uint32_t code = p_cell_items_[k];
+                if ((code & PRIM_CYL_BIT) != 0u) {
+                    const CylinderCollider& c = cylinders[code & ~PRIM_CYL_BIT];
+                    if (z_mid + z_half < c.bmin[2] || z_mid - z_half > c.bmax[2]) continue;
+                    float dx = x - c.center.x, dy = y - c.center.y;
+                    float rr = c.radius + clearance_r;
+                    if (dx * dx + dy * dy <= rr * rr) return true;
+                } else {
+                    const OrientedBox& box = boxes[code];
+                    if (z_mid + z_half < box.bmin[2] || z_mid - z_half > box.bmax[2]) continue;
+                    float dx = x - box.center.x, dy = y - box.center.y;
+                    float lx =  dx * box.cos_yaw + dy * box.sin_yaw;
+                    float ly = -dx * box.sin_yaw + dy * box.cos_yaw;
+                    if (std::fabs(lx) <= box.half_extents.x + clearance_r &&
+                        std::fabs(ly) <= box.half_extents.y + clearance_r) {
+                        return true;
+                    }
+                }
             }
         }
     }
@@ -1094,6 +1171,19 @@ bool CollisionWorld::raycast_cyl(const CylinderCollider& c, const Vec3f& p0, con
     float ox = p0.x - c.center.x;
     float oy = p0.y - c.center.y;
     float oz = p0.z - c.center.z;
+
+    // 0) Immediate hit at t = 0 if ray starts inside solid cylinder (matches raycast_obb!)
+    const float r2_xy = ox * ox + oy * oy;
+    if (r2_xy <= c.radius * c.radius && std::fabs(oz) <= c.half_height) {
+        out_t = 0.0f;
+        if (r2_xy > 1e-10f) {
+            const float invr = 1.0f / std::sqrt(r2_xy);
+            out_n = {ox * invr, oy * invr, 0.0f};
+        } else {
+            out_n = {0.0f, 0.0f, 1.0f};
+        }
+        return true;
+    }
 
     float best_t = t_max + 1.0f;
     Vec3f best_n = {0.0f, 0.0f, 1.0f};
@@ -1205,7 +1295,43 @@ RayHit CollisionWorld::raycast_segment(const Vec3f& p0, const Vec3f& p1, bool in
         Vec3f cur_p1 = best.hit ? (p0 + d * best.t) : p1;
         float mn_z = std::min(p0.z, cur_p1.z);
         if (!segment_strictly_above_terrain(p0.x, p0.y, cur_p1.x, cur_p1.y, mn_z)) {
-            if (t_grid_w_ > 0u && t_grid_h_ > 0u) {
+            if (hf_ptr_ != nullptr && hf_w_ >= 2u && hf_h_ >= 2u && (hf_multilayer_count_ == 0u || t_grid_w_ == 0u)) {
+                // Canonical 2.5D HeightTexel segment march (4 substeps + linear root refine):
+                // guarantees bit-exact raw VGM3 == .vgm_phys mmap parity on 2.5D terrain!
+                constexpr int NSTEPS = 4;
+                float prev_t = 0.0f;
+                GroundHit prev_gh = query_ground(p0.x, p0.y, p0.z, 5.0f);
+                float prev_diff = prev_gh.valid ? (p0.z - prev_gh.z) : 1.0f;
+                if (prev_diff <= 0.0f) {
+                    best.hit = true;
+                    best.t = 0.0f;
+                    best.normal = prev_gh.normal;
+                    best.prim_kind = 3u;
+                    best.prim_idx = 0u;
+                } else {
+                    for (int s = 1; s <= NSTEPS; ++s) {
+                        float ts = best.t * (static_cast<float>(s) / static_cast<float>(NSTEPS));
+                        Vec3f ps = p0 + d * ts;
+                        GroundHit gh = query_ground(ps.x, ps.y, ps.z, 5.0f);
+                        float diff = gh.valid ? (ps.z - gh.z) : 1.0f;
+                        if (diff <= 0.0f) {
+                            float denom = prev_diff - diff;
+                            float frac = (denom > 1e-6f) ? clampf(prev_diff / denom, 0.0f, 1.0f) : 0.0f;
+                            float thit = prev_t + (ts - prev_t) * frac;
+                            if (thit < best.t) {
+                                best.hit = true;
+                                best.t = thit;
+                                best.normal = gh.normal;
+                                best.prim_kind = 3u;
+                                best.prim_idx = 0u;
+                            }
+                            break;
+                        }
+                        prev_t = ts;
+                        prev_diff = diff;
+                    }
+                }
+            } else if (t_grid_w_ > 0u && t_grid_h_ > 0u) {
                 float mn_x = std::min(p0.x, cur_p1.x), mx_x = std::max(p0.x, cur_p1.x);
                 float mn_y = std::min(p0.y, cur_p1.y), mx_y = std::max(p0.y, cur_p1.y);
                 float mx_z = std::max(p0.z, cur_p1.z);
@@ -1252,33 +1378,6 @@ RayHit CollisionWorld::raycast_segment(const Vec3f& p0, const Vec3f& p1, bool in
                             }
                         }
                     }
-                }
-            } else if (hf_ptr_ != nullptr && hf_w_ >= 2u && hf_h_ >= 2u) {
-                // Zero-triangle .vgm_phys mmap heightfield segment march (4 substeps + linear root refine)
-                constexpr int NSTEPS = 4;
-                float prev_t = 0.0f;
-                GroundHit prev_gh = query_ground(p0.x, p0.y, p0.z, 5.0f);
-                float prev_diff = prev_gh.valid ? (p0.z - prev_gh.z) : 1.0f;
-                for (int s = 1; s <= NSTEPS; ++s) {
-                    float ts = best.t * (static_cast<float>(s) / static_cast<float>(NSTEPS));
-                    Vec3f ps = p0 + d * ts;
-                    GroundHit gh = query_ground(ps.x, ps.y, ps.z, 5.0f);
-                    float diff = gh.valid ? (ps.z - gh.z) : 1.0f;
-                    if (diff <= 0.0f) {
-                        float denom = prev_diff - diff;
-                        float frac = (denom > 1e-6f) ? clampf(prev_diff / denom, 0.0f, 1.0f) : 0.0f;
-                        float thit = prev_t + (ts - prev_t) * frac;
-                        if (thit < best.t) {
-                            best.hit = true;
-                            best.t = thit;
-                            best.normal = gh.normal;
-                            best.prim_kind = 3u;
-                            best.prim_idx = 0u;
-                        }
-                        break;
-                    }
-                    prev_t = ts;
-                    prev_diff = diff;
                 }
             }
         }
@@ -1486,28 +1585,67 @@ void CollisionWorld::bake_sdf2d(float center_x, float center_y, float ref_z) noe
     const size_t N = static_cast<size_t>(W) * H;
     sdf_vec_.assign(N, Sdf2dTexel{32000, 0, 0});
     sdf_ptr_ = sdf_vec_.data();
+    has_elevated_prims_ = false;
+    has_thin_prims_ = false;
 
     if (boxes.empty() && cylinders.empty()) return;
 
-    // Step 1: Rasterize exact zero-margin solid occupancy mask (z-aware against terrain height)
+    // Classify in-footprint primitives for elevated (> gz+1.8m) or sub-Nyquist thin (< 0.52m) flags.
+    const float sdf_max_x = sdf_min_x_ + static_cast<float>(W - 1u) * CELL_M;
+    const float sdf_max_y = sdf_min_y_ + static_cast<float>(H - 1u) * CELL_M;
+    for (const auto& b : boxes) {
+        if (b.bmax[0] < sdf_min_x_ || b.bmin[0] > sdf_max_x ||
+            b.bmax[1] < sdf_min_y_ || b.bmin[1] > sdf_max_y) continue;
+        if (b.half_extents.x < 0.26f || b.half_extents.y < 0.26f) has_thin_prims_ = true;
+        if (!has_elevated_prims_) {
+            GroundHit gh = query_ground(b.center.x, b.center.y, ref_z, 50.0f);
+            if (gh.valid || !has_terrain_mesh) {
+                const float gz = gh.valid ? gh.z : ref_z;
+                if (b.bmin[2] > gz + 1.8f || b.bmax[2] < gz) has_elevated_prims_ = true;
+            }
+        }
+    }
+    for (const auto& c : cylinders) {
+        if (c.bmax[0] < sdf_min_x_ || c.bmin[0] > sdf_max_x ||
+            c.bmax[1] < sdf_min_y_ || c.bmin[1] > sdf_max_y) continue;
+        if (c.radius < 0.26f) has_thin_prims_ = true;
+        if (!has_elevated_prims_) {
+            GroundHit gh = query_ground(c.center.x, c.center.y, ref_z, 50.0f);
+            if (gh.valid || !has_terrain_mesh) {
+                const float gz = gh.valid ? gh.z : ref_z;
+                if (c.bmin[2] > gz + 1.8f || c.bmax[2] < gz) has_elevated_prims_ = true;
+            }
+        }
+    }
+
+    // Step 1: Rasterize exact zero-margin solid occupancy (`occ`) AND half-diagonal inflated
+    // conservative thin-wall seed (`occ_seed`, r = 0.5*sqrt(2)*CELL_M) so thin walls <= 0.5 m
+    // falling strictly between grid vertices can never vanish from the EDT or narrow-band pass.
     std::vector<uint8_t> occ(N, 0u);
+    std::vector<uint8_t> occ_seed(N, 0u);
     std::vector<float> z_ref(N, ref_z);
+    const float thin_seed_r = 0.5f * CELL_M * 1.42f;
     for (uint32_t y = 0u; y < H; ++y) {
         const float wy = sdf_min_y_ + static_cast<float>(y) * CELL_M;
         for (uint32_t x = 0u; x < W; ++x) {
             const float wx = sdf_min_x_ + static_cast<float>(x) * CELL_M;
             GroundHit gh = query_ground(wx, wy, ref_z, 50.0f);
             const float gz = gh.valid ? gh.z : ref_z;
-            z_ref[static_cast<size_t>(y) * W + x] = gz;
+            const size_t idx = static_cast<size_t>(y) * W + x;
+            z_ref[idx] = gz;
             if (is_point_blocked_2d(wx, wy, gz, 0.0f, 1.8f)) {
-                occ[static_cast<size_t>(y) * W + x] = 1u;
+                occ[idx] = 1u;
+                occ_seed[idx] = 1u;
+            } else if (is_point_blocked_2d(wx, wy, gz, thin_seed_r, 1.8f)) {
+                occ_seed[idx] = 1u;
             }
         }
     }
 
-    // Step 2: Exact O(N) Felzenszwalb-Huttenlocher 2-pass squared Euclidean distance transform (outside & inside)
+    // Step 2: Exact O(N) Felzenszwalb-Huttenlocher 2-pass squared Euclidean distance transform
+    // Outside uses conservative `occ_seed` (thin-wall safe); inside uses exact `occ`.
     std::vector<float> d2_out, d2_in;
-    edt_2d_exact(occ, 1u, W, H, d2_out);
+    edt_2d_exact(occ_seed, 1u, W, H, d2_out);
     edt_2d_exact(occ, 0u, W, H, d2_in);
 
     std::vector<float> sd(N, 32.0f);
@@ -1515,18 +1653,20 @@ void CollisionWorld::bake_sdf2d(float center_x, float center_y, float ref_z) noe
     std::vector<float> ny_f(N, 0.0f);
     std::vector<uint8_t> exact_nb(N, 0u);
 
-    // Step 3: Exact analytical narrow-band refinement within +-2.0 m of walls (eliminates 0.5m grid staircasing!)
+    // Step 3: Exact analytical narrow-band refinement within +-2.25 m (plus O(1) thin-wall primitive probe)
+    // and sub-pixel -0.5*CELL_M interface shift on far-field EDT to eliminate narrow-band jump discontinuities!
     for (uint32_t y = 0u; y < H; ++y) {
         const float wy = sdf_min_y_ + static_cast<float>(y) * CELL_M;
         for (uint32_t x = 0u; x < W; ++x) {
             const size_t idx = static_cast<size_t>(y) * W + x;
             const float d_edt = (occ[idx] == 0u)
-                ? (std::sqrt(d2_out[idx]) * CELL_M)
-                : (-std::sqrt(d2_in[idx]) * CELL_M);
+                ? std::max(0.0f, (std::sqrt(d2_out[idx]) - 0.5f) * CELL_M)
+                : std::min(0.0f, -(std::sqrt(d2_in[idx]) - 0.5f) * CELL_M);
             sd[idx] = clampf(d_edt, -32.0f, 32.0f);
 
-            if (std::fabs(d_edt) <= 2.25f && p_grid_w_ > 0u && p_grid_h_ > 0u) {
-                const float wx = sdf_min_x_ + static_cast<float>(x) * CELL_M;
+            const float wx = sdf_min_x_ + static_cast<float>(x) * CELL_M;
+            const bool near_band = (std::fabs(d_edt) <= 2.25f) || cell_maybe_has_primitives(wx, wy, 2.5f);
+            if (near_band && p_grid_w_ > 0u && p_grid_h_ > 0u) {
                 const float gz = z_ref[idx];
                 const float z_lo = gz + 0.25f;
                 const float z_hi = gz + 1.8f;
@@ -1802,15 +1942,46 @@ bool CollisionWorld::load_vgm_phys_mmap(const std::string& phys_path,
         const auto* cptr = reinterpret_cast<const CylinderCollider*>(base + hdr->cyls_offset);
         cylinders.assign(cptr, cptr + hdr->num_cyls);
     }
+    has_elevated_prims_ = false;
+    has_thin_prims_ = false;
     if (!boxes.empty() || !cylinders.empty()) {
         build_prim_csr_(4.0f);
+        const float cell_m = (sdf_inv_cell_ > 0.0f) ? (1.0f / sdf_inv_cell_) : 0.5f;
+        const float sdf_max_x = (sdf_w_ > 1u) ? (sdf_min_x_ + static_cast<float>(sdf_w_ - 1u) * cell_m) : 1e30f;
+        const float sdf_max_y = (sdf_h_ > 1u) ? (sdf_min_y_ + static_cast<float>(sdf_h_ - 1u) * cell_m) : 1e30f;
+        const float sdf_lo_x  = (sdf_w_ > 1u) ? sdf_min_x_ : -1e30f;
+        const float sdf_lo_y  = (sdf_h_ > 1u) ? sdf_min_y_ : -1e30f;
+        for (const auto& b : boxes) {
+            if (b.bmax[0] < sdf_lo_x || b.bmin[0] > sdf_max_x ||
+                b.bmax[1] < sdf_lo_y || b.bmin[1] > sdf_max_y) continue;
+            if (b.half_extents.x < 0.26f || b.half_extents.y < 0.26f) has_thin_prims_ = true;
+            if (!has_elevated_prims_) {
+                GroundHit gh = query_ground(b.center.x, b.center.y, default_ground_z, 50.0f);
+                if (gh.valid || !has_terrain_mesh) {
+                    const float gz = gh.valid ? gh.z : default_ground_z;
+                    if (b.bmin[2] > gz + 1.8f || b.bmax[2] < gz) has_elevated_prims_ = true;
+                }
+            }
+        }
+        for (const auto& c : cylinders) {
+            if (c.bmax[0] < sdf_lo_x || c.bmin[0] > sdf_max_x ||
+                c.bmax[1] < sdf_lo_y || c.bmin[1] > sdf_max_y) continue;
+            if (c.radius < 0.26f) has_thin_prims_ = true;
+            if (!has_elevated_prims_) {
+                GroundHit gh = query_ground(c.center.x, c.center.y, default_ground_z, 50.0f);
+                if (gh.valid || !has_terrain_mesh) {
+                    const float gz = gh.valid ? gh.z : default_ground_z;
+                    if (c.bmin[2] > gz + 1.8f || c.bmax[2] < gz) has_elevated_prims_ = true;
+                }
+            }
+        }
     }
 
     if (hdr->num_multilayer_tris > 0u) {
         const auto* tptr = reinterpret_cast<const TerrainTri*>(base + hdr->tris_offset);
         terrain_tris.assign(tptr, tptr + hdr->num_multilayer_tris);
-        // Only build triangle CSR when cave/overhang triangles exist (0 on 2.5D worlds!)
-        build_accel(4.0f, 1.0f);
+        // Build ONLY the multilayer triangle CSR without clobbering the mmapped 2.5D heightfield & mipmaps!
+        build_tri_csr_(1.0f, nullptr, nullptr, nullptr, nullptr, false);
     }
 
     if (out_static_flow_cost && hdr->static_flow_w > 0u && hdr->static_flow_h > 0u) {

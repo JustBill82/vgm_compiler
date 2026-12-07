@@ -38,8 +38,31 @@ enum ContinuumBodyKind : uint8_t {
 };
 
 enum ContinuumNodeFlags : uint8_t {
-    CONT_NODE_PINNED = 1u << 0,
-    CONT_NODE_ACTIVE = 1u << 1,
+    CONT_NODE_PINNED   = 1u << 0,
+    CONT_NODE_ACTIVE   = 1u << 1,
+    CONT_NODE_BOUNDARY = 1u << 2, // Open boundary stitch ring of bounded patch (strict 0.0000m drift!)
+    CONT_NODE_ANCHOR   = 1u << 3, // High-confidence frozen LiDAR anchor (strict 0.0000m drift!)
+};
+
+enum ContinuumNodeMode : uint8_t {
+    CONT_MODE_FROZEN  = 0u,
+    CONT_MODE_ELASTIC = 1u,
+    CONT_MODE_CLAY    = 2u,
+    CONT_MODE_CARVE   = 3u,
+};
+
+struct MasonrySwitchStats {
+    uint32_t n_nodes    = 0u;
+    uint32_t n_tris     = 0u;
+    uint32_t n_boundary = 0u;
+    uint32_t n_frozen   = 0u;
+    uint32_t n_clay     = 0u;
+    uint32_t n_carve    = 0u;
+    uint32_t n_carved_tris = 0u;
+    float    max_boundary_drift = 0.0f;
+    float    max_anchor_drift   = 0.0f;
+    float    max_clay_disp      = 0.0f;
+    float    mean_clay_disp     = 0.0f;
 };
 
 struct ContinuumBodyDesc {
@@ -144,22 +167,37 @@ struct ContinuumWorld {
     uint32_t* body_id     = nullptr;
     uint8_t*  node_flags  = nullptr;
 
+    // Per-Point System-1 Switch & Sculpt-Gradient Columns (all L1d cache-colored in AlignedSlab!)
+    uint8_t*  node_mode     = nullptr; // ContinuumNodeMode: FROZEN / ELASTIC / CLAY / CARVE
+    float*    node_yield    = nullptr; // Local deviatoric plastic yield threshold
+    float*    sculpt_weight = nullptr; // Target sculpting potential stiffness (> 0 pulls toward target_xyz)
+    float*    target_x      = nullptr; // Target architectural course / fairing position
+    float*    target_y      = nullptr;
+    float*    target_z      = nullptr;
+    float*    raw_x         = nullptr; // Immutable raw LiDAR coordinate x_raw for exact provenance_disp
+    float*    raw_y         = nullptr;
+    float*    raw_z         = nullptr;
+
     // 1-Ring CSR Adjacency (built in-place in slab, zero heap!)
     uint32_t* nbr_off     = nullptr; // [max_nodes + 1]
     uint32_t* nbr_cnt     = nullptr; // [max_nodes] scratch
     uint32_t* nbr_idx     = nullptr; // [max_edges]
 
-    // Volumetric Tetrahedra SoA (Stable Neo-Hookean, zero log(J) singularity!)
-    uint32_t* tet_i0      = nullptr;
-    uint32_t* tet_i1      = nullptr;
-    uint32_t* tet_i2      = nullptr;
-    uint32_t* tet_i3      = nullptr;
-    float*    tet_vol     = nullptr; // Rest volume V_0
-    float*    tet_mu      = nullptr; // Lamé mu
-    float*    tet_lam     = nullptr; // Lamé lambda
-    float*    tet_dminv   = nullptr; // [max_tets * 9] row-major 3x3 D_m^{-1}
-    uint32_t* tet_body    = nullptr;
-    uint8_t*  tet_active  = nullptr;
+    // Volumetric Tetrahedra SoA (Stable Neo-Hookean + Isochoric Volumetric Clay Plasticity!)
+    uint32_t* tet_i0        = nullptr;
+    uint32_t* tet_i1        = nullptr;
+    uint32_t* tet_i2        = nullptr;
+    uint32_t* tet_i3        = nullptr;
+    float*    tet_vol       = nullptr; // Rest volume V_0
+    float*    tet_mu        = nullptr; // Lamé mu
+    float*    tet_lam       = nullptr; // Lamé lambda
+    float*    tet_dminv     = nullptr; // [max_tets * 9] row-major 3x3 D_m^{-1}
+    float*    tet_yield     = nullptr; // > 0 enables volume-preserving (det(Fp)=1) 3D clay plasticity
+    float*    tet_hard      = nullptr; // Linear isotropic hardening H
+    float*    tet_alpha     = nullptr; // Accumulated plastic strain alpha_n
+    float*    tet_dminv_det0 = nullptr; // Initial det(D_m^{-1}) for exact <1e-6 isochoric invariance
+    uint32_t* tet_body      = nullptr;
+    uint8_t*  tet_active    = nullptr;
 
     // Membrane Triangle SoA (2D StVK / Neo-Hookean + Surface Render Mesh!)
     uint32_t* tri_i0      = nullptr;
@@ -214,8 +252,29 @@ struct ContinuumWorld {
 
     // Modify per-cell material properties on an existing tet block (for 100x stiffness / 100x mass ratio tests!)
     void set_tet_material(uint32_t tet_idx, float young_pa, float poisson) noexcept;
+    void set_body_volumetric_clay(uint32_t b_idx, float yield_dev, float hardening_H) noexcept;
     void set_node_mass(uint32_t node_idx, float new_mass) noexcept;
     void recompute_body_base_stiffness(uint32_t b_idx) noexcept;
+
+    // Bound -> Switch -> Mold -> Freeze pipeline over real compiled VGM3 LiDAR masonry + Forma colliders!
+    // 1) Extract bounded OBB triangle patch from CollisionWorld::terrain_tris into slab (auto-pins open boundary loop!)
+    uint32_t spawn_bounded_lidar_patch(const std::vector<TerrainTri>& src_tris,
+                                       const Vec3f& obb_center, const Vec3f& obb_half_extents,
+                                       float obb_yaw_rad, float thickness_m,
+                                       float density_kg_m3, float young_pa, float poisson,
+                                       float bend_stiff, float yield_rad, float hardening_H,
+                                       float mu_friction = 0.50f) noexcept;
+
+    // 2) Deterministic System-1 per-point classifier (boundary loop + Forma plane distance + roughness + ground height)
+    MasonrySwitchStats classify_masonry_switches_sys1(const CollisionWorld& world, uint32_t b_idx) noexcept;
+
+    // 3) Freeze molded body back into static zero-cost pinned stone (returns exact provenance & anchor-drift audit!)
+    MasonrySwitchStats freeze_body(uint32_t b_idx) noexcept;
+
+    // Compute exact provenance displacement ||x_i - x_raw_i||_2 and volumetric det(Dm^{-1}) conservation audit
+    float node_provenance_disp(uint32_t node_idx) const noexcept;
+    double body_max_dminv_det_rel_drift(uint32_t b_idx) const noexcept;
+    MasonrySwitchStats audit_masonry_body(uint32_t b_idx) const noexcept;
 
     // Rebuild 1-ring CSR adjacency in-place inside the slab (zero heap!)
     void rebuild_csr() noexcept;

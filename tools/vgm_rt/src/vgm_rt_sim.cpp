@@ -384,6 +384,7 @@ void VgmRtWorld::step_player(const InputCommand& cmd) noexcept {
 }
 
 void VgmRtWorld::step_swarm() noexcept {
+    last_max_entity_drift_m_ = 0.0f;
     const uint32_t n = entities.active_count;
     if (n == 0u) return;
 
@@ -424,20 +425,40 @@ void VgmRtWorld::step_swarm() noexcept {
         const uint32_t cy = c_idx >> 7u;
         const uint32_t x0 = (cx > 0u) ? (cx - 1u) : 0u;
         const uint32_t x1 = (cx + 1u < SpatialHashCSR::GRID_W) ? (cx + 1u) : (SpatialHashCSR::GRID_W - 1u);
-        const uint32_t y0 = (cy > 0u) ? (cy - 1u) : 0u;
-        const uint32_t y1 = (cy + 1u < SpatialHashCSR::GRID_H) ? (cy + 1u) : (SpatialHashCSR::GRID_H - 1u);
 
-        uint32_t row_b[3], row_e[3];
+        // Symmetric per-row neighbor budgeting: own row first (never starved by South!),
+        // and South/North rows receive equal symmetric quotas (eliminates northward drift bias).
+        uint32_t row_b[3], row_e[3], row_cap[3];
         uint32_t n_rows = 0u;
-        for (uint32_t yy = y0; yy <= y1; ++yy) {
-            const uint32_t rb = cell_off[yy * SpatialHashCSR::GRID_W + x0];
-            const uint32_t re = cell_off[yy * SpatialHashCSR::GRID_W + x1 + 1u];
-            if (rb < re) {
-                row_b[n_rows] = rb;
-                row_e[n_rows] = re;
-                n_rows++;
+        const uint32_t ob = cell_off[cy * SpatialHashCSR::GRID_W + x0];
+        const uint32_t oe = cell_off[cy * SpatialHashCSR::GRID_W + x1 + 1u];
+        const uint32_t sb = (cy > 0u) ? cell_off[(cy - 1u) * SpatialHashCSR::GRID_W + x0] : 0u;
+        const uint32_t se = (cy > 0u) ? cell_off[(cy - 1u) * SpatialHashCSR::GRID_W + x1 + 1u] : 0u;
+        const uint32_t nb = (cy + 1u < SpatialHashCSR::GRID_H) ? cell_off[(cy + 1u) * SpatialHashCSR::GRID_W + x0] : 0u;
+        const uint32_t ne = (cy + 1u < SpatialHashCSR::GRID_H) ? cell_off[(cy + 1u) * SpatialHashCSR::GRID_W + x1 + 1u] : 0u;
+        const uint32_t olen = oe - ob;
+        const uint32_t slen = se - sb;
+        const uint32_t nlen = ne - nb;
+
+        uint32_t cs = std::min(slen, 2u);
+        uint32_t cn = std::min(nlen, 2u);
+        uint32_t co = std::min(olen, MAX_NEIGHBORS - cs - cn);
+        uint32_t slack = MAX_NEIGHBORS - (co + cs + cn);
+        if (slack > 0u) {
+            const uint32_t pair_add = std::min(slack >> 1u, std::min(slen - cs, nlen - cn));
+            cs += pair_add; cn += pair_add; slack -= 2u * pair_add;
+            const uint32_t o_add = std::min(slack, olen - co);
+            co += o_add; slack -= o_add;
+            if (slack > 0u) {
+                const uint32_t s_add = std::min(slack, slen - cs);
+                cs += s_add; slack -= s_add;
+                const uint32_t n_add = std::min(slack, nlen - cn);
+                cn += n_add; slack -= n_add;
             }
         }
+        if (co > 0u) { row_b[n_rows] = ob; row_e[n_rows] = oe; row_cap[n_rows] = co; n_rows++; }
+        if (cs > 0u) { row_b[n_rows] = sb; row_e[n_rows] = se; row_cap[n_rows] = cs; n_rows++; }
+        if (cn > 0u) { row_b[n_rows] = nb; row_e[n_rows] = ne; row_cap[n_rows] = cn; n_rows++; }
 
         // RH-9D/9E: Outer-`i` SIMD Poly6 (16-wide AVX-512 -> 8-wide AVX2 -> 4-wide SSE2 -> scalar).
         // Zero horizontal reduction, zero gather, strict left-to-right IEEE-754 summation!
@@ -452,13 +473,12 @@ void VgmRtWorld::step_swarm() noexcept {
                 const __m512 vr_i = _mm512_loadu_ps(rad + i);
                 __m512 vrep_x = vz;
                 __m512 vrep_y = vz;
-                uint32_t inspected = 0u;
 
-                for (uint32_t r_idx = 0u; r_idx < n_rows && inspected < MAX_NEIGHBORS; ++r_idx) {
+                for (uint32_t r_idx = 0u; r_idx < n_rows; ++r_idx) {
                     const uint32_t rb = row_b[r_idx];
                     const uint32_t re = row_e[r_idx];
                     const uint32_t rlen = re - rb;
-                    const uint32_t rem = MAX_NEIGHBORS - inspected;
+                    const uint32_t rem = row_cap[r_idx];
                     if (rlen <= rem) {
                         for (uint32_t j = rb; j < re; ++j) {
                             const __m512 dx   = _mm512_sub_ps(vx_i, _mm512_set1_ps(px[j]));
@@ -471,7 +491,6 @@ void VgmRtWorld::step_swarm() noexcept {
                             vrep_x = _mm512_add_ps(vrep_x, _mm512_mul_ps(dx, sc));
                             vrep_y = _mm512_add_ps(vrep_y, _mm512_mul_ps(dy, sc));
                         }
-                        inspected += rlen;
                     } else {
                         uint32_t off0 = (i >= rb && i < re) ? (i - rb + 1u) : (i - cb);
                         if (off0 >= rlen) off0 %= rlen;
@@ -510,7 +529,6 @@ void VgmRtWorld::step_swarm() noexcept {
                                 vrep_y = _mm512_add_ps(vrep_y, _mm512_mul_ps(dy, sc));
                             }
                         }
-                        inspected += rem;
                     }
                 }
                 _mm512_storeu_ps(rx_buf + i, vrep_x);
@@ -528,13 +546,12 @@ void VgmRtWorld::step_swarm() noexcept {
                 const __m256 vr_i = _mm256_loadu_ps(rad + i);
                 __m256 vrep_x = vz;
                 __m256 vrep_y = vz;
-                uint32_t inspected = 0u;
 
-                for (uint32_t r_idx = 0u; r_idx < n_rows && inspected < MAX_NEIGHBORS; ++r_idx) {
+                for (uint32_t r_idx = 0u; r_idx < n_rows; ++r_idx) {
                     const uint32_t rb = row_b[r_idx];
                     const uint32_t re = row_e[r_idx];
                     const uint32_t rlen = re - rb;
-                    const uint32_t rem = MAX_NEIGHBORS - inspected;
+                    const uint32_t rem = row_cap[r_idx];
                     if (rlen <= rem) {
                         for (uint32_t j = rb; j < re; ++j) {
                             const __m256 dx   = _mm256_sub_ps(vx_i, _mm256_set1_ps(px[j]));
@@ -547,7 +564,6 @@ void VgmRtWorld::step_swarm() noexcept {
                             vrep_x = _mm256_add_ps(vrep_x, _mm256_mul_ps(dx, sc));
                             vrep_y = _mm256_add_ps(vrep_y, _mm256_mul_ps(dy, sc));
                         }
-                        inspected += rlen;
                     } else {
                         uint32_t off0 = (i >= rb && i < re) ? (i - rb + 1u) : (i - cb);
                         if (off0 >= rlen) off0 %= rlen;
@@ -588,7 +604,6 @@ void VgmRtWorld::step_swarm() noexcept {
                                 vrep_y = _mm256_add_ps(vrep_y, _mm256_mul_ps(dy, sc));
                             }
                         }
-                        inspected += rem;
                     }
                 }
                 _mm256_storeu_ps(rx_buf + i, vrep_x);
@@ -606,13 +621,12 @@ void VgmRtWorld::step_swarm() noexcept {
                 const __m128 vr_i = _mm_loadu_ps(rad + i);
                 __m128 vrep_x = vz;
                 __m128 vrep_y = vz;
-                uint32_t inspected = 0u;
 
-                for (uint32_t r_idx = 0u; r_idx < n_rows && inspected < MAX_NEIGHBORS; ++r_idx) {
+                for (uint32_t r_idx = 0u; r_idx < n_rows; ++r_idx) {
                     const uint32_t rb = row_b[r_idx];
                     const uint32_t re = row_e[r_idx];
                     const uint32_t rlen = re - rb;
-                    const uint32_t rem = MAX_NEIGHBORS - inspected;
+                    const uint32_t rem = row_cap[r_idx];
                     if (rlen <= rem) {
                         for (uint32_t j = rb; j < re; ++j) {
                             const __m128 dx   = _mm_sub_ps(vx_i, _mm_set1_ps(px[j]));
@@ -625,7 +639,6 @@ void VgmRtWorld::step_swarm() noexcept {
                             vrep_x = _mm_add_ps(vrep_x, _mm_mul_ps(dx, sc));
                             vrep_y = _mm_add_ps(vrep_y, _mm_mul_ps(dy, sc));
                         }
-                        inspected += rlen;
                     } else {
                         uint32_t off0 = (i >= rb && i < re) ? (i - rb + 1u) : (i - cb);
                         if (off0 >= rlen) off0 %= rlen;
@@ -664,7 +677,6 @@ void VgmRtWorld::step_swarm() noexcept {
                                 vrep_y = _mm_add_ps(vrep_y, _mm_mul_ps(dy, sc));
                             }
                         }
-                        inspected += rem;
                     }
                 }
                 _mm_storeu_ps(rx_buf + i, vrep_x);
@@ -677,7 +689,6 @@ void VgmRtWorld::step_swarm() noexcept {
             const float y = py[i];
             const float ri = rad[i];
             float rep_x = 0.0f, rep_y = 0.0f;
-            uint32_t inspected = 0u;
 
             auto accum_poly6_span = [&](uint32_t jb, uint32_t je) __attribute__((always_inline)) {
                 for (uint32_t j = jb; j < je; ++j) {
@@ -693,14 +704,13 @@ void VgmRtWorld::step_swarm() noexcept {
                 }
             };
 
-            for (uint32_t r_idx = 0u; r_idx < n_rows && inspected < MAX_NEIGHBORS; ++r_idx) {
+            for (uint32_t r_idx = 0u; r_idx < n_rows; ++r_idx) {
                 const uint32_t rb = row_b[r_idx];
                 const uint32_t re = row_e[r_idx];
                 const uint32_t rlen = re - rb;
-                const uint32_t rem = MAX_NEIGHBORS - inspected;
+                const uint32_t rem = row_cap[r_idx];
                 if (rlen <= rem) {
                     accum_poly6_span(rb, re);
-                    inspected += rlen;
                 } else {
                     uint32_t off = (i >= rb && i < re) ? (i - rb + 1u) : (i - cb);
                     if (off >= rlen) off %= rlen;
@@ -710,7 +720,6 @@ void VgmRtWorld::step_swarm() noexcept {
                     if (second_len > 0u) {
                         accum_poly6_span(rb, rb + second_len);
                     }
-                    inspected += rem;
                 }
             }
             rx_buf[i] = rep_x;
@@ -843,8 +852,10 @@ void VgmRtWorld::step_swarm() noexcept {
         for (uint32_t i = 0u; i < n; ++i) {
             if (rad[i] > max_ent_rad) max_ent_rad = rad[i];
         }
-        const int16_t max_r_guard_mm = static_cast<int16_t>(max_ent_rad * 1000.0f) + 520;
+        const int32_t diag_mm = static_cast<int32_t>(std::ceil(1414.2136f / sdf_inv_cell)) + 2;
+        const int32_t max_r_guard_mm = static_cast<int32_t>(std::ceil(max_ent_rad * 1000.0f)) + diag_mm;
 
+        float max_drift2 = 0.0f;
         for (uint32_t i = 0u; i < n; ++i) {
             float nx = px[i];
             float ny = py[i];
@@ -864,10 +875,10 @@ void VgmRtWorld::step_swarm() noexcept {
                 if (static_cast<uint32_t>(ix) < sdf_wm1 && static_cast<uint32_t>(iy) < sdf_hm1) [[likely]] {
                     const size_t row0 = static_cast<size_t>(iy) * sdf_w + static_cast<size_t>(ix);
                     const Sdf2dTexel& s00 = sdf[row0];
-                    if (s00.dist_mm <= max_r_guard_mm) [[unlikely]] {
+                    if (static_cast<int32_t>(s00.dist_mm) <= max_r_guard_mm) [[unlikely]] {
                         const float ri = rad[i];
-                        const int16_t r_guard_mm = static_cast<int16_t>(ri * 1000.0f) + 520;
-                        if (s00.dist_mm <= r_guard_mm) {
+                        const int32_t r_guard_mm = static_cast<int32_t>(std::ceil(ri * 1000.0f)) + diag_mm;
+                        if (static_cast<int32_t>(s00.dist_mm) <= r_guard_mm) {
                             const Sdf2dTexel& s10 = sdf[row0 + 1u];
                             const Sdf2dTexel& s01 = sdf[row0 + sdf_w];
                             const Sdf2dTexel& s11 = sdf[row0 + sdf_w + 1u];
@@ -967,8 +978,14 @@ void VgmRtWorld::step_swarm() noexcept {
             px[i] = nx;
             py[i] = ny;
             pz[i] = nz;
+            const float ddx = nx - ox[i];
+            const float ddy = ny - oy[i];
+            const float dd2 = ddx * ddx + ddy * ddy;
+            if (dd2 > max_drift2) max_drift2 = dd2;
         }
+        last_max_entity_drift_m_ = std::sqrt(max_drift2);
     } else {
+        float max_drift2 = 0.0f;
         for (uint32_t i = 0u; i < n; ++i) {
             const float x = px[i];
             const float y = py[i];
@@ -1069,7 +1086,12 @@ void VgmRtWorld::step_swarm() noexcept {
             px[i] = nx;
             py[i] = ny;
             pz[i] = nz;
+            const float ddx = nx - x;
+            const float ddy = ny - y;
+            const float dd2 = ddx * ddx + ddy * ddy;
+            if (dd2 > max_drift2) max_drift2 = dd2;
         }
+        last_max_entity_drift_m_ = std::sqrt(max_drift2);
     }
 
     if (check_airborne && !still_airborne) {
@@ -1102,21 +1124,40 @@ void VgmRtWorld::step_merges() noexcept {
     const uint32_t* __restrict act_cells = spatial.active_cells;
 
     // Pass 1: Symmetric Mutual-Minimum Partner Selection directly on cell-sorted EntitySoA!
-    // Uses 3 contiguous row-slices per active cell; strict tie-breaking on immutable `entity_id`!
+    // Compute exact post-CSR entity AABB per active cell + max tier radius + single-tick drift
+    // so normal cells stay tight 3x3 while displaced/tier-1 cells seamlessly expand to cover cross-seam merges!
+    const float drift_pad = last_max_entity_drift_m_;
     for (uint32_t ac = 0u; ac < n_act; ++ac) {
         const uint32_t c_idx = act_cells[ac];
         const uint32_t cb = cell_off[c_idx];
         const uint32_t ce = cell_off[c_idx + 1u];
-        const uint32_t cx = c_idx & 127u;
-        const uint32_t cy = c_idx >> 7u;
-        const uint32_t x0 = (cx > 0u) ? (cx - 1u) : 0u;
-        const uint32_t x1 = (cx + 1u < SpatialHashCSR::GRID_W) ? (cx + 1u) : (SpatialHashCSR::GRID_W - 1u);
-        const uint32_t y0 = (cy > 0u) ? (cy - 1u) : 0u;
-        const uint32_t y1 = (cy + 1u < SpatialHashCSR::GRID_H) ? (cy + 1u) : (SpatialHashCSR::GRID_H - 1u);
 
-        uint32_t row_b[3], row_e[3];
+        float cell_mn_x =  1e30f, cell_mx_x = -1e30f;
+        float cell_mn_y =  1e30f, cell_mx_y = -1e30f;
+        float cell_max_mr = 0.0f;
+        for (uint32_t i = cb; i < ce; ++i) {
+            best_partner_[i] = INVALID_DENSE;
+            best_part_id_[i] = 0xFFFFFFFFu;
+            const EntityMeta mi = mt[i];
+            if (mi.merge_tier >= 2u || mi.iframe_ticks > 0u || (mi.flags & ENT_FLAG_PENDING_KILL) != 0u) continue;
+            const float mr = cfg.merge_radius_m + 0.25f * static_cast<float>(mi.merge_tier);
+            if (mr > cell_max_mr) cell_max_mr = mr;
+            if (px[i] < cell_mn_x) cell_mn_x = px[i];
+            if (px[i] > cell_mx_x) cell_mx_x = px[i];
+            if (py[i] < cell_mn_y) cell_mn_y = py[i];
+            if (py[i] > cell_mx_y) cell_mx_y = py[i];
+        }
+        if (cell_max_mr <= 0.0f) continue;
+
+        const float pad_m = cell_max_mr + drift_pad;
+        const uint32_t x0 = static_cast<uint32_t>(spatial.clamp_cx(cell_mn_x - pad_m));
+        const uint32_t x1 = static_cast<uint32_t>(spatial.clamp_cx(cell_mx_x + pad_m));
+        const uint32_t y0 = static_cast<uint32_t>(spatial.clamp_cy(cell_mn_y - pad_m));
+        const uint32_t y1 = static_cast<uint32_t>(spatial.clamp_cy(cell_mx_y + pad_m));
+
+        uint32_t row_b[8], row_e[8];
         uint32_t n_rows = 0u;
-        for (uint32_t yy = y0; yy <= y1; ++yy) {
+        for (uint32_t yy = y0; yy <= y1 && n_rows < 8u; ++yy) {
             uint32_t rb = cell_off[yy * SpatialHashCSR::GRID_W + x0];
             uint32_t re = cell_off[yy * SpatialHashCSR::GRID_W + x1 + 1u];
             if (rb < re) {
@@ -1127,8 +1168,6 @@ void VgmRtWorld::step_merges() noexcept {
         }
 
         for (uint32_t i = cb; i < ce; ++i) {
-            best_partner_[i] = INVALID_DENSE;
-            best_part_id_[i] = 0xFFFFFFFFu;
             const EntityMeta mi = mt[i];
             if (mi.merge_tier >= 2u || mi.iframe_ticks > 0u || (mi.flags & ENT_FLAG_PENDING_KILL) != 0u) continue;
 
@@ -1165,6 +1204,7 @@ void VgmRtWorld::step_merges() noexcept {
     }
 
     // Pass 2: Execute fusion strictly on mutual-minimum pairs (survivor = lower entity_id)
+    float max_merge_shift2 = 0.0f;
     for (uint32_t a = 0u; a < n; ++a) {
         uint32_t b = best_partner_[a];
         if (b == INVALID_DENSE) continue;
@@ -1180,8 +1220,14 @@ void VgmRtWorld::step_merges() noexcept {
         pay[a] = combine_payload(pay[a], mt[b].glyph_code, new_tier);
         mass[a] += mass[b];
 
-        float mx = 0.5f * (px[a] + px[b]);
-        float my = 0.5f * (py[a] + py[b]);
+        const float old_ax = px[a];
+        const float old_ay = py[a];
+        float mx = 0.5f * (old_ax + px[b]);
+        float my = 0.5f * (old_ay + py[b]);
+        const float shx = mx - old_ax;
+        const float shy = my - old_ay;
+        const float sh2 = shx * shx + shy * shy;
+        if (sh2 > max_merge_shift2) max_merge_shift2 = sh2;
         GroundHit gh = collision.query_ground(mx, my, 0.5f * (pz[a] + pz[b]), 2.5f);
         px[a] = mx;
         py[a] = my;
@@ -1196,6 +1242,9 @@ void VgmRtWorld::step_merges() noexcept {
             px[a], py[a], pz[a], new_tier, cfg.merge_iframe_ticks, 0u
         });
         total_merges++;
+    }
+    if (max_merge_shift2 > 0.0f) {
+        last_max_entity_drift_m_ += std::sqrt(max_merge_shift2);
     }
     // Deferred sweep: single sweep_pending_kills() runs after step_projectiles() so CSR stays valid with 0 rebuilds!
 }
@@ -1268,42 +1317,74 @@ void VgmRtWorld::step_projectiles() noexcept {
         const float seg_xy2 = seg.x * seg.x + seg.y * seg.y;
         const float seg_bound = std::fabs(seg.x) + std::fabs(seg.y) + pr;
 
-        // 1) O(1) SDF2D wall skip + (z_min, z_max) quadtree terrain horizon skip
-        const bool check_terr = (v.z < 0.0f) &&
+        // 1) O(1) SDF2D wall skip + (z_min, z_max) quadtree terrain horizon skip (horizontal & uphill included!)
+        const bool check_terr =
             !collision.segment_strictly_above_terrain(p0.x, p0.y, p1.x, p1.y, std::min(p0.z, p1.z));
-        const bool far_walls = has_sdf && collision.point_far_from_walls_sdf2d(p0.x, p0.y, seg_bound);
+        bool far_walls = has_sdf && collision.point_far_from_walls_sdf2d(p0.x, p0.y, seg_bound);
+        if (far_walls && collision.has_elevated_prims()) {
+            // Ground-slice SDF2D cannot represent elevated 3D obstacles outside [gz, gz+1.8m]; verify primitive CSR cell!
+            if (collision.cell_maybe_has_primitives(0.5f * (p0.x + p1.x), 0.5f * (p0.y + p1.y), seg_bound)) {
+                far_walls = false;
+            }
+        }
 
         RayHit world_hit{};
         if (!far_walls || check_terr) {
             if (has_sdf && !far_walls) {
-                float px1 = p1.x, py1 = p1.y;
-                if (collision.resolve_sphere_sdf2d(px1, py1, pr)) {
-                    float d1 = 0.0f, wnx = 0.0f, wny = 0.0f;
-                    collision.sample_sdf2d(p1.x, p1.y, d1, wnx, wny);
-                    float d0 = 0.0f, nx0 = 0.0f, ny0 = 0.0f;
-                    collision.sample_sdf2d(p0.x, p0.y, d0, nx0, ny0);
-                    float denom = d0 - d1;
-                    float th = (denom > 1e-5f) ? clampf((d0 - pr) / denom, 0.0f, 1.0f) : 0.0f;
-                    world_hit.hit = true;
-                    world_hit.t = th;
-                    world_hit.point = p0 + seg * th;
-                    world_hit.normal = {wnx, wny, 0.0f};
-                    world_hit.prim_kind = 1u;
+                // 1-Lipschitz SDF2D sphere-tracing along [p0, p1] -> zero thin-wall tunneling!
+                const float seg_xy_len = std::sqrt(seg_xy2);
+                float t_cur = 0.0f;
+                for (int st = 0; st < 8; ++st) {
+                    const float sx = p0.x + seg.x * t_cur;
+                    const float sy = p0.y + seg.y * t_cur;
+                    float sd = 0.0f, wnx = 0.0f, wny = 0.0f;
+                    if (!collision.sample_sdf2d(sx, sy, sd, wnx, wny)) break;
+                    if (sd <= pr) {
+                        world_hit.hit = true;
+                        world_hit.t = t_cur;
+                        world_hit.point = p0 + seg * t_cur;
+                        world_hit.normal = {wnx, wny, 0.0f};
+                        world_hit.prim_kind = 1u;
+                        break;
+                    }
+                    if (t_cur >= 1.0f || seg_xy_len <= 1e-5f) break;
+                    const float step_t = (sd - pr) / seg_xy_len;
+                    if (step_t <= 1e-4f) {
+                        world_hit.hit = true;
+                        world_hit.t = t_cur;
+                        world_hit.point = p0 + seg * t_cur;
+                        world_hit.normal = {wnx, wny, 0.0f};
+                        world_hit.prim_kind = 1u;
+                        break;
+                    }
+                    t_cur = (t_cur + step_t < 1.0f) ? (t_cur + step_t) : 1.0f;
                 }
             }
-            if (!world_hit.hit && (!has_sdf || check_terr)) {
+            if (!has_sdf) {
                 world_hit = collision.raycast_segment(p0, p1, check_terr);
+            } else if (check_terr || (!far_walls && (collision.has_thin_prims() || collision.has_elevated_prims()))) {
+                // Exact analytical OBB/Cylinder raycast only when terrain, sub-Nyquist thin (<0.52m),
+                // or elevated (> gz+1.8m) primitives exist — zero extra cost on standard 2.5D thick-wall worlds!
+                const Vec3f p_ray_end = world_hit.hit ? (p0 + seg * world_hit.t) : p1;
+                const RayHit rhit = collision.raycast_segment(p0, p_ray_end, check_terr);
+                if (rhit.hit) {
+                    const float t_global = world_hit.hit ? (rhit.t * world_hit.t) : rhit.t;
+                    if (!world_hit.hit || t_global < world_hit.t) {
+                        world_hit = rhit;
+                        world_hit.t = t_global;
+                    }
+                }
             }
         }
         const float max_t = world_hit.hit ? world_hit.t : 1.0f;
 
-        // 2) Swept segment-vs-sphere over tight 1.5m CSR row slices
+        // 2) Swept segment-vs-sphere over tight 1.5m CSR row slices (padded for post-CSR entity drift)
         uint32_t hit_dense = INVALID_DENSE;
         uint32_t hit_eid = 0xFFFFFFFFu;
         float hit_t = max_t + 1e-5f;
 
         if (n_ent > 0u) {
-            const float pad = pr + max_ent_rad;
+            const float pad = pr + max_ent_rad + last_max_entity_drift_m_;
             const float p1x = p0.x + seg.x * max_t;
             const float p1y = p0.y + seg.y * max_t;
             const int32_t cx0 = spatial.clamp_cx(((p0.x < p1x) ? p0.x : p1x) - pad);
@@ -1313,7 +1394,6 @@ void VgmRtWorld::step_projectiles() noexcept {
 
             const bool flat_seg = (seg.z == 0.0f);
             float inv_xy2 = -1.0f;
-            float inv_seg2 = -1.0f;
 
             auto test_range = [&](uint32_t b, uint32_t e) __attribute__((always_inline)) {
                 if (inv_xy2 < 0.0f) {
@@ -1339,21 +1419,38 @@ void VgmRtWorld::step_projectiles() noexcept {
                                 }
                             }
                         } else {
-                            if (inv_seg2 < 0.0f) {
-                                const float seg_len2 = seg_xy2 + seg.z * seg.z;
-                                inv_seg2 = (seg_len2 > 1e-10f) ? (1.0f / seg_len2) : 0.0f;
-                            }
+                            // Exact swept segment vs vertical cylinder interval intersection [t_xy0,t_xy1] n [t_z0,t_z1]
                             const float rz = (epz[d] + 0.9f) - p0.z;
-                            const float t_proj = clampf((rx * seg.x + ry * seg.y + rz * seg.z) * inv_seg2, 0.0f, max_t);
-                            const float dx3 = seg.x * t_proj - rx;
-                            const float dy3 = seg.y * t_proj - ry;
-                            if (dx3 * dx3 + dy3 * dy3 <= rr * rr) {
-                                const float dz3 = seg.z * t_proj - rz;
-                                if (std::fabs(dz3) <= 1.35f) {
-                                    const uint32_t cid = eeid[d];
-                                    if (t_proj < hit_t - 1e-5f || (std::fabs(t_proj - hit_t) <= 1e-5f && cid < hit_eid)) {
-                                        hit_t = t_proj; hit_dense = d; hit_eid = cid;
-                                    }
+                            float t_xy0 = 0.0f, t_xy1 = max_t;
+                            if (seg_xy2 > 1e-10f) {
+                                const float b_half = -(rx * seg.x + ry * seg.y);
+                                const float c_xy = (rx * rx + ry * ry) - rr * rr;
+                                const float disc = b_half * b_half - seg_xy2 * c_xy;
+                                if (disc < 0.0f) continue;
+                                const float sd_xy = std::sqrt(disc);
+                                t_xy0 = std::max(0.0f, (-b_half - sd_xy) * inv_xy2);
+                                t_xy1 = std::min(max_t, (-b_half + sd_xy) * inv_xy2);
+                                if (t_xy0 > t_xy1) continue;
+                            } else if (rx * rx + ry * ry > rr * rr) {
+                                continue;
+                            }
+                            float t_z0 = 0.0f, t_z1 = max_t;
+                            if (std::fabs(seg.z) > 1e-8f) {
+                                const float inv_sz = 1.0f / seg.z;
+                                float za = (rz - 1.35f) * inv_sz;
+                                float zb = (rz + 1.35f) * inv_sz;
+                                if (za > zb) std::swap(za, zb);
+                                t_z0 = std::max(0.0f, za);
+                                t_z1 = std::min(max_t, zb);
+                            } else if (std::fabs(rz) > 1.35f) {
+                                continue;
+                            }
+                            const float t_lo = (t_xy0 > t_z0) ? t_xy0 : t_z0;
+                            const float t_hi = (t_xy1 < t_z1) ? t_xy1 : t_z1;
+                            if (t_lo <= t_hi) {
+                                const uint32_t cid = eeid[d];
+                                if (t_lo < hit_t - 1e-5f || (std::fabs(t_lo - hit_t) <= 1e-5f && cid < hit_eid)) {
+                                    hit_t = t_lo; hit_dense = d; hit_eid = cid;
                                 }
                             }
                         }
@@ -1370,6 +1467,7 @@ void VgmRtWorld::step_projectiles() noexcept {
                 const int32_t step_x = (seg.x >= 0.0f) ? 1 : -1;
                 const int32_t step_y = (seg.y >= 0.0f) ? 1 : -1;
                 const float cell_m = spatial.cell_size;
+                const int32_t dda_rad = std::max<int32_t>(1, static_cast<int32_t>(std::ceil(pad * spatial.inv_cell_size)));
                 const float next_bx = spatial.origin_x + static_cast<float>(x + (step_x > 0 ? 1 : 0)) * cell_m;
                 const float next_by = spatial.origin_y + static_cast<float>(y + (step_y > 0 ? 1 : 0)) * cell_m;
                 float t_max_x = (std::fabs(seg.x) > 1e-6f) ? ((next_bx - p0.x) / seg.x) : 1e30f;
@@ -1377,10 +1475,10 @@ void VgmRtWorld::step_projectiles() noexcept {
                 const float t_dx = (std::fabs(seg.x) > 1e-6f) ? (cell_m / std::fabs(seg.x)) : 1e30f;
                 const float t_dy = (std::fabs(seg.y) > 1e-6f) ? (cell_m / std::fabs(seg.y)) : 1e30f;
                 for (int dda_iter = 0; dda_iter < 24; ++dda_iter) {
-                    const int32_t ry0 = std::max(cy0, y - 1);
-                    const int32_t ry1 = std::min(cy1, y + 1);
-                    const int32_t rx0 = std::max(cx0, x - 1);
-                    const int32_t rx1 = std::min(cx1, x + 1);
+                    const int32_t ry0 = std::max(cy0, y - dda_rad);
+                    const int32_t ry1 = std::min(cy1, y + dda_rad);
+                    const int32_t rx0 = std::max(cx0, x - dda_rad);
+                    const int32_t rx1 = std::min(cx1, x + dda_rad);
                     for (int32_t cy = ry0; cy <= ry1; ++cy) {
                         const uint32_t row = static_cast<uint32_t>(cy) * SpatialHashCSR::GRID_W;
                         const uint32_t b = cell_off[row + static_cast<uint32_t>(rx0)];
@@ -1455,9 +1553,11 @@ void VgmRtWorld::step_projectiles() noexcept {
         }
 
         if (continuum.active_nodes > 0u) {
+            // Clamp swept continuum segment to max_t so bolts cannot shoot through solid walls!
+            const Vec3f p_cont_end = world_hit.hit ? (p0 + seg * max_t) : p1;
             float c_t = 2.0f;
             Vec3f c_pt{};
-            if (continuum.apply_swept_projectile_impact(p0, p1, pr, v, pdmg[i], c_t, c_pt)) {
+            if (continuum.apply_swept_projectile_impact(p0, p_cont_end, pr, v, pdmg[i], c_t, c_pt)) {
                 ppx[i] = c_pt.x;
                 ppy[i] = c_pt.y;
                 ppz[i] = c_pt.z;

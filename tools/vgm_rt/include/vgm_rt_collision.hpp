@@ -174,19 +174,21 @@ public:
                     out.valid = true;
                     out.z = hz;
                     uint8_t any_scarp = (t00.flags | t10.flags | t01.flags | t11.flags) & HF_SCARP;
-                    if (any_scarp == 0u) {
-                        out.normal = {0.0f, 0.0f, 1.0f};
-                        out.on_scarp = false;
-                        return out;
-                    }
                     constexpr float inv127 = 1.0f / 127.0f;
                     float u1 = 1.0f - u;
                     float v1 = 1.0f - v;
                     float nx = ((t00.nx * u1 + t10.nx * u) * v1 + (t01.nx * u1 + t11.nx * u) * v) * inv127;
                     float ny = ((t00.ny * u1 + t10.ny * u) * v1 + (t01.ny * u1 + t11.ny * u) * v) * inv127;
                     float nz = ((t00.nz * u1 + t10.nz * u) * v1 + (t01.nz * u1 + t11.nz * u) * v) * inv127;
+                    const float nl2 = nx * nx + ny * ny + nz * nz;
+                    if (nl2 > 1e-6f) {
+                        const float invl = 1.0f / std::sqrt(nl2);
+                        nx *= invl; ny *= invl; nz *= invl;
+                    } else {
+                        nx = 0.0f; ny = 0.0f; nz = 1.0f;
+                    }
                     out.normal = {nx, ny, nz};
-                    out.on_scarp = (nz < walkable_cos_slope);
+                    out.on_scarp = (any_scarp != 0u) && (nz < walkable_cos_slope);
                     return out;
                 }
             }
@@ -196,6 +198,8 @@ public:
 
     // O(1) Bilinear SDF2D query (signed distance in meters + outward normal; independent of CSG part count!)
     inline bool has_sdf2d() const noexcept { return sdf_ptr_ != nullptr && sdf_w_ >= 2u && sdf_h_ >= 2u; }
+    inline bool has_elevated_prims() const noexcept { return has_elevated_prims_; }
+    inline bool has_thin_prims() const noexcept { return has_thin_prims_; }
     inline uint32_t sdf_w() const noexcept { return sdf_w_; }
     inline uint32_t sdf_h() const noexcept { return sdf_h_; }
     inline float sdf_min_x() const noexcept { return sdf_min_x_; }
@@ -246,9 +250,11 @@ public:
         if (static_cast<uint32_t>(ix) >= sdf_w_ - 1u || static_cast<uint32_t>(iy) >= sdf_h_ - 1u) return false;
         const size_t row0 = static_cast<size_t>(iy) * sdf_w_ + static_cast<size_t>(ix);
         const Sdf2dTexel& s00 = sdf_ptr_[row0];
-        // Fast conservative early-out before reading/interpolating all 4 texels!
-        const int16_t r_guard_mm = static_cast<int16_t>(radius * 1000.0f) + 520;
-        if (s00.dist_mm > r_guard_mm) return false;
+        // Sound 1-Lipschitz cell-diagonal early-out: max drop from s00 to far corner s11 is cell_m * sqrt(2)
+        // (707.1 mm for 0.5 m cells -> +710 mm guard; int32 comparison prevents int16 wrap on large radii).
+        const int32_t diag_mm = static_cast<int32_t>(std::ceil(1414.2136f / sdf_inv_cell_)) + 2;
+        const int32_t r_guard_mm = static_cast<int32_t>(std::ceil(radius * 1000.0f)) + diag_mm;
+        if (static_cast<int32_t>(s00.dist_mm) > r_guard_mm) return false;
 
         const Sdf2dTexel& s10 = sdf_ptr_[row0 + 1u];
         const Sdf2dTexel& s01 = sdf_ptr_[row0 + sdf_w_];
@@ -281,8 +287,9 @@ public:
         const int ix = fast_floor_i32((x - sdf_min_x_) * sdf_inv_cell_);
         const int iy = fast_floor_i32((y - sdf_min_y_) * sdf_inv_cell_);
         if (static_cast<uint32_t>(ix) >= sdf_w_ - 1u || static_cast<uint32_t>(iy) >= sdf_h_ - 1u) return false;
-        const int16_t guard_mm = static_cast<int16_t>(margin_m * 1000.0f) + 520;
-        return sdf_ptr_[static_cast<size_t>(iy) * sdf_w_ + static_cast<size_t>(ix)].dist_mm > guard_mm;
+        const int32_t diag_mm = static_cast<int32_t>(std::ceil(1414.2136f / sdf_inv_cell_)) + 2;
+        const int32_t guard_mm = static_cast<int32_t>(std::ceil(margin_m * 1000.0f)) + diag_mm;
+        return static_cast<int32_t>(sdf_ptr_[static_cast<size_t>(iy) * sdf_w_ + static_cast<size_t>(ix)].dist_mm) > guard_mm;
     }
 
     // O(1) Hierarchical (z_min, z_max) quadtree horizon check:
@@ -433,6 +440,8 @@ private:
     uint32_t sdf_w_ = 0u, sdf_h_ = 0u;
     std::vector<Sdf2dTexel> sdf_vec_;
     Sdf2dTexel*             sdf_ptr_ = nullptr; // Mutable (either sdf_vec_.data() or MAP_PRIVATE CoW mmap page!)
+    bool                    has_elevated_prims_ = false; // True if any in-footprint OBB/cyl lies outside ground-slice SDF2D [gz, gz+1.8m]
+    bool                    has_thin_prims_     = false; // True if any in-footprint OBB/cyl is sub-Nyquist (< 0.52m thick/diameter)
 
     // Optional MAP_PRIVATE zero-parse .vgm_phys backing region
     void*  mmap_base_ = nullptr;
@@ -443,6 +452,10 @@ private:
     std::vector<uint8_t> t_cell_has_z_;
 
     void build_prim_csr_(float prim_cell_m);
+    void build_tri_csr_(float tri_cell_m,
+                        float* out_mn_x = nullptr, float* out_mn_y = nullptr,
+                        float* out_mx_x = nullptr, float* out_mx_y = nullptr,
+                        bool update_default_z = true);
     void build_mipmaps_() noexcept;
     void unmap_phys_() noexcept;
 };

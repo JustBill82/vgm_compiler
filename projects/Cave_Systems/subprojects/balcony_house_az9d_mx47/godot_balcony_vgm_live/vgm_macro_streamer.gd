@@ -14,6 +14,7 @@ const VGM_DIR := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Syste
 const PHYSICS_JSON := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_layer23_physics_and_vigas.json"
 const ANATOMY_JSON := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_spatial_anatomy.json"
 const VIGA_GLB := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_viga.glb"
+const PHOTO_TIER0_JSON := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/balcony_photo_tier0_forest_v03.json"
 const BENCH_JSON_OUT := "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/out/godot_balcony_vgm2_bench.json"
 
 const TAU_PX := 1.4
@@ -77,9 +78,19 @@ var layer2_boxes: int = 0
 var layer2_cylinders: int = 0
 var layer2_thin_walls: int = 0
 var multimesh_viga_instances: int = 0
+var photo_tier0_root: Node3D = null
+var photo_tier0_visible: bool = true
+var tier0_photo_tris: int = 0
+var forest_tree_instances: int = 0
 
-# Exact 5 Balcony House viewpoints (Godot Y-up: x_g = x_zup, y_g = z_zup, z_g = -y_zup)
+# Exact 6 Balcony House viewpoints (Godot Y-up: x_g = x_zup, y_g = z_zup, z_g = -y_zup)
 var bookmarks := [
+	{
+		"name": "Soda Canyon Overlook (4-Tier Photo+LiDAR)",
+		"pos": Vector3(-78.12, 2.29, 20.98),
+		"look": Vector3(-2.40, 0.33, -1.58),
+		"fov": 33.7, "speed": 24.0, "lamp": false,
+	},
 	{
 		"name": "Canyon Rim Overview",
 		"pos": Vector3(-30.336, 8.025, -6.5402),
@@ -373,6 +384,199 @@ func _build_viga_multimesh(vigas: Array) -> int:
 		mm.set_instance_transform(i, Transform3D(basis, center))
 	return vigas.size()
 
+func _load_all_meshes(path: String) -> Array:
+	var out: Array = []
+	if not FileAccess.file_exists(path):
+		push_warning("Missing GLB asset: " + path)
+		return out
+	var doc := GLTFDocument.new()
+	var st := GLTFState.new()
+	if doc.append_from_file(path, st) != OK:
+		push_warning("GLTFDocument failed to read: " + path)
+		return out
+	var root_node: Node = doc.generate_scene(st)
+	if root_node == null:
+		return out
+	# Walk scene tree accumulating local Node3D transforms relative to GLB root.
+	var stack: Array = [[root_node, Transform3D.IDENTITY]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back()
+		var nd: Node = item[0] as Node
+		var xf: Transform3D = item[1] as Transform3D
+		var cur_xf: Transform3D = xf
+		if nd is Node3D and nd != root_node:
+			var n3: Node3D = nd as Node3D
+			cur_xf = xf * n3.transform
+		if nd is MeshInstance3D:
+			var mi: MeshInstance3D = nd as MeshInstance3D
+			if mi.mesh != null:
+				out.append({"mesh": mi.mesh, "xform": cur_xf})
+		for ch in nd.get_children():
+			stack.append([ch, cur_xf])
+	root_node.free()
+	return out
+
+func _load_image_texture(path: String) -> ImageTexture:
+	if not FileAccess.file_exists(path):
+		push_warning("Missing texture image: " + path)
+		return null
+	var img: Image = Image.load_from_file(path)
+	if img == null or img.is_empty():
+		push_warning("Failed to decode image: " + path)
+		return null
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+func _build_photo_tier0_and_forest() -> void:
+	var man: Dictionary = _read_json_dict(PHOTO_TIER0_JSON)
+	if man.is_empty():
+		return
+	photo_tier0_root = Node3D.new()
+	photo_tier0_root.name = "BalconyPhotoTier0AndForest"
+	add_child(photo_tier0_root)
+
+	# 1. Mount Tier 0 single-photo UV-PBR cliff + flat Chapin Mesa plateau
+	var cliff_glb: String = str(man.get("cliff_glb", ""))
+	var cliff_meshes: Array = _load_all_meshes(cliff_glb)
+	if not cliff_meshes.is_empty():
+		var c_entry: Dictionary = cliff_meshes[0] as Dictionary
+		var c_mesh: Mesh = c_entry["mesh"] as Mesh
+		var c_mat := StandardMaterial3D.new()
+		var tex_alb: ImageTexture = _load_image_texture(str(man.get("cliff_albedo_png", "")))
+		var tex_nrm: ImageTexture = _load_image_texture(str(man.get("cliff_normal_png", "")))
+		var tex_rgh: ImageTexture = _load_image_texture(str(man.get("cliff_rough_png", "")))
+		if tex_alb != null:
+			c_mat.albedo_texture = tex_alb
+		if tex_nrm != null:
+			c_mat.normal_enabled = true
+			c_mat.normal_texture = tex_nrm
+			c_mat.normal_scale = 0.85
+		if tex_rgh != null:
+			c_mat.roughness = 1.0
+			c_mat.roughness_texture = tex_rgh
+			c_mat.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+		else:
+			c_mat.roughness = 0.92
+		c_mat.metallic = 0.0
+		c_mat.metallic_specular = 0.16
+		c_mat.cull_mode = BaseMaterial3D.CULL_BACK
+
+		var c_mi := MeshInstance3D.new()
+		c_mi.name = "Tier0PhotoCliffUVPBR"
+		c_mi.mesh = c_mesh
+		c_mi.material_override = c_mat
+		c_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		photo_tier0_root.add_child(c_mi)
+		tier0_photo_tris = int(man.get("cliff_tris", 0))
+
+	# 2. Build shared alpha-scissor backlit botanical frond materials (pinyon + juniper)
+	var frond_mats: Dictionary = {}
+	var atlases: Dictionary = man.get("frond_atlases", {}) as Dictionary
+	for sp_key_var in atlases.keys():
+		var sp_key: String = str(sp_key_var)
+		var fa: Dictionary = atlases[sp_key] as Dictionary
+		var f_mat := StandardMaterial3D.new()
+		var f_rgba: ImageTexture = _load_image_texture(str(fa.get("rgba_png", "")))
+		var f_nrm: ImageTexture = _load_image_texture(str(fa.get("normal_png", "")))
+		if f_rgba != null:
+			f_mat.albedo_texture = f_rgba
+		if f_nrm != null:
+			f_mat.normal_enabled = true
+			f_mat.normal_texture = f_nrm
+			f_mat.normal_scale = 0.75
+		f_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		f_mat.alpha_scissor_threshold = 0.42
+		f_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		f_mat.roughness = 0.80
+		f_mat.metallic = 0.0
+		f_mat.metallic_specular = 0.14
+		f_mat.backlight_enabled = true
+		f_mat.backlight = Color(0.22, 0.32, 0.09) if sp_key == "pinyon" else Color(0.28, 0.34, 0.12)
+		frond_mats[sp_key] = f_mat
+
+	# 3. Group 142 watershed tree instances by archetype and mount via MultiMeshInstance3D
+	var trees: Array = _json_array(man, "trees")
+	var by_arch: Dictionary = {}
+	for t_var in trees:
+		var td: Dictionary = t_var as Dictionary
+		var aname: String = str(td.get("archetype", "juniper_mesa"))
+		if not by_arch.has(aname):
+			by_arch[aname] = []
+		var lst: Array = by_arch[aname] as Array
+		lst.append(td)
+
+	var bark_mat := StandardMaterial3D.new()
+	bark_mat.albedo_color = Color(0.32, 0.25, 0.19, 1.0)
+	bark_mat.roughness = 0.94
+	bark_mat.metallic = 0.0
+
+	var arch_defs: Dictionary = man.get("archetypes", {}) as Dictionary
+	var n_mounted_trees: int = 0
+	for aname_var in by_arch.keys():
+		var aname: String = str(aname_var)
+		if not arch_defs.has(aname):
+			continue
+		var adef: Dictionary = arch_defs[aname] as Dictionary
+		var inst_list: Array = by_arch[aname] as Array
+		if inst_list.is_empty():
+			continue
+
+		var xforms: Array = []
+		for td_var in inst_list:
+			var td: Dictionary = td_var as Dictionary
+			var pg: Array = td.get("pos_godot", [0.0, 0.0, 0.0]) as Array
+			var sg: Array = td.get("scale_godot", [1.0, 1.0, 1.0]) as Array
+			var yaw_r: float = float(td.get("yaw_rad", 0.0))
+			var b_xf: Basis = Basis(Vector3.UP, yaw_r).scaled(Vector3(float(sg[0]), float(sg[1]), float(sg[2])))
+			xforms.append(Transform3D(b_xf, Vector3(float(pg[0]), float(pg[1]), float(pg[2]))))
+		n_mounted_trees += inst_list.size()
+
+		# 3a. Multi-part gnarled Forma bark wood skeleton
+		var wood_parts: Array = _load_all_meshes(str(adef.get("wood_glb", "")))
+		for wi in range(wood_parts.size()):
+			var wp: Dictionary = wood_parts[wi] as Dictionary
+			var w_mesh: Mesh = wp["mesh"] as Mesh
+			var w_local: Transform3D = wp["xform"] as Transform3D
+			var mm_w := MultiMesh.new()
+			mm_w.transform_format = MultiMesh.TRANSFORM_3D
+			mm_w.mesh = w_mesh
+			mm_w.instance_count = xforms.size()
+			for ii in range(xforms.size()):
+				var t_inst: Transform3D = xforms[ii] as Transform3D
+				mm_w.set_instance_transform(ii, t_inst * w_local)
+			var mmi_w := MultiMeshInstance3D.new()
+			mmi_w.name = "ForestWood_%s_%02d" % [aname, wi]
+			mmi_w.multimesh = mm_w
+			mmi_w.material_override = bark_mat
+			mmi_w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			photo_tier0_root.add_child(mmi_w)
+
+		# 3b. Curved alpha-scissor needle-frond canopy
+		var frond_parts: Array = _load_all_meshes(str(adef.get("frond_glb", "")))
+		var sp_name: String = str(adef.get("frond_species", "juniper"))
+		var f_mat_use: Material = frond_mats.get(sp_name, null) as Material
+		if not frond_parts.is_empty():
+			var fp: Dictionary = frond_parts[0] as Dictionary
+			var f_mesh: Mesh = fp["mesh"] as Mesh
+			var mm_f := MultiMesh.new()
+			mm_f.transform_format = MultiMesh.TRANSFORM_3D
+			mm_f.mesh = f_mesh
+			mm_f.instance_count = xforms.size()
+			for ii in range(xforms.size()):
+				mm_f.set_instance_transform(ii, xforms[ii] as Transform3D)
+			var mmi_f := MultiMeshInstance3D.new()
+			mmi_f.name = "ForestFronds_%s" % aname
+			mmi_f.multimesh = mm_f
+			if f_mat_use != null:
+				mmi_f.material_override = f_mat_use
+			mmi_f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			photo_tier0_root.add_child(mmi_f)
+
+	forest_tree_instances = n_mounted_trees
+	print("[BALCONY_PHOTO_TIER0] cliff_tris=%d forest_trees=%d (UV-PBR + alpha-scissor Forma botany)" % [
+		tier0_photo_tris, forest_tree_instances
+	])
+
 # ---------------------------------------------------------------- atmosphere
 func _apply_sun_preset(idx: int) -> void:
 	sun_preset = idx % 4
@@ -397,8 +601,8 @@ func _apply_sun_preset(idx: int) -> void:
 	elif sun_preset == 2:
 		sun.visible = true
 		sun.light_color = Color(1.0, 0.76, 0.50)
-		sun.light_energy = 1.38
-		sun.look_at_from_position(Vector3(34.0, 30.0, -52.0), Vector3(0.0, -1.0, 0.0), Vector3.UP)
+		sun.light_energy = 1.48
+		sun.look_at_from_position(Vector3(-95.0, 26.0, 75.0), Vector3(0.0, 1.0, 4.0), Vector3.UP)
 		sky_mat.sky_top_color = Color(0.20, 0.30, 0.52)
 		sky_mat.sky_horizon_color = Color(0.82, 0.56, 0.38)
 		env_res.ambient_light_energy = 0.26
@@ -448,7 +652,7 @@ func _ready() -> void:
 
 	sun = DirectionalLight3D.new()
 	sun.shadow_enabled = not bench_mode
-	sun.directional_shadow_max_distance = 140.0
+	sun.directional_shadow_max_distance = 240.0
 	sun.shadow_bias = 0.04
 	sun.shadow_normal_bias = 1.2
 	add_child(sun)
@@ -534,6 +738,7 @@ func _ready() -> void:
 	])
 
 	_build_layer23_physics()
+	_build_photo_tier0_and_forest()
 
 	if not bench_mode:
 		var canvas := CanvasLayer.new()
@@ -653,11 +858,16 @@ func _input(ev: InputEvent) -> void:
 				hud_visible = not hud_visible
 				if hud_panel != null:
 					hud_panel.visible = hud_visible
+			KEY_T:
+				photo_tier0_visible = not photo_tier0_visible
+				if photo_tier0_root != null:
+					photo_tier0_root.visible = photo_tier0_visible
 			KEY_1: _goto_bookmark(0)
 			KEY_2: _goto_bookmark(1)
 			KEY_3: _goto_bookmark(2)
 			KEY_4: _goto_bookmark(3)
 			KEY_5: _goto_bookmark(4)
+			KEY_6: _goto_bookmark(5)
 
 # ---------------------------------------------------------------- native step
 func _step_vgm2_native() -> Dictionary:
@@ -794,6 +1004,8 @@ func _finish_bench() -> void:
 			"thin_wall_proxies": layer2_thin_walls,
 		},
 		"multimesh_viga_instances": multimesh_viga_instances,
+		"tier0_photo_tris": tier0_photo_tris,
+		"forest_tree_instances": forest_tree_instances,
 	}
 	var fa: FileAccess = FileAccess.open(BENCH_JSON_OUT, FileAccess.WRITE)
 	if fa != null:
@@ -869,11 +1081,12 @@ func _process(delta: float) -> void:
 	if hud != null and hud_visible and hud_accum_sec >= 0.10:
 		hud_accum_sec = 0.0
 		hud.text = (
-			"Balcony House az9d-mx47 VGM2 (3 tiers) | %s | Drawn: %dk tris (%d cls) | Cut: %.0f us | FPS: %d\n"
-			+ "1-5 Vistas | M Audit:%s | [/] Detail:%.2f | P SynthMask:%s | F Lamp:%s | L Sun:%s | H HUD"
+			"Balcony House az9d-mx47 4-Tier (Photo UV-PBR + 3 VGM2 LiDAR + %d Trees) | %s | LiDAR: %dk tris (%d cls) | Cut: %.0f us | FPS: %d\n"
+			+ "1-6 Vistas | T Photo+Trees:%s | M Audit:%s | [/] Detail:%.2f | P SynthMask:%s | F Lamp:%s | L Sun:%s | H HUD"
 		) % [
-			active_bookmark_name, int(st_live["drawn_tris"]) / 1000, st_live["active_cls"],
+			forest_tree_instances, active_bookmark_name, int(st_live["drawn_tris"]) / 1000, st_live["active_cls"],
 			st_live["native_cut_us"], Engine.get_frames_per_second(),
+			"ON" if photo_tier0_visible else "off",
 			AUDIT_NAMES[audit_mode], detail_strength, "HIDE" if hide_synthetic_closure else "show",
 			"ON" if head_light.visible else "off", SUN_NAMES[sun_preset],
 		]

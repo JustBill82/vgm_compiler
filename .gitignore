@@ -27,6 +27,9 @@ projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/vgm_forge
 projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/las_to_tsdf_mesh
 projects/Cave_Systems/subprojects/skull_cave/ab_vgm_experiment/trial_c/vgm_forge_c
 projects/Cave_Systems/subprojects/chavin_de_huantar/vgm_rebuild/exact_p2t_eval
+projects/dragon_proof/dragon_render_fast
+projects/barbarian_4k/barbarian_4k_render
+projects/chanson_de_roland/out/vgm_roland_sim
 *.o
 *.so
 *.dylib
@@ -54,6 +57,14 @@ projects/maya_lidar/verify/
 projects/maya_lidar/subprojects/
 projects/maya_lidar/.venv/
 projects/lovecraft_cyclopean/source/
+projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/input/
+projects/bears_ears_lidar/
+projects/hite_trachyte_lidar/
+projects/ut19_speed_lidar/
+
+# Scratch interactive HTML viewers & generated shader dumps in out/
+out/*.html
+out/*.gdshader
 
 # Large binary geospatial, scan, geometry, mesh, and render artifacts
 *.e57
@@ -69,6 +80,7 @@ projects/lovecraft_cyclopean/source/
 *.vgm_macro.zst
 *.vgm_phys
 *.vgm_replay
+*.vgmc
 *.zst
 *.glb
 *.gltf
@@ -90,6 +102,7 @@ projects/lovecraft_cyclopean/source/
 *.mp3
 *.ogg
 *.png
+*.ppm
 *.jpg
 *.jpeg
 *.webp

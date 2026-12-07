@@ -1,0 +1,2339 @@
+{
+  "schema_version": "balcony_photo_tier0_godot_v03",
+  "cliff_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/vgm_build/balcony_tier0_photo_cliff_v03.glb",
+  "cliff_verts": 349676,
+  "cliff_tris": 695303,
+  "cliff_albedo_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/cliff_albedo_v03.png",
+  "cliff_normal_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/cliff_normal_v03.png",
+  "cliff_rough_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/cliff_rough_v03.png",
+  "calibration_diag": {
+    "model": "inv_depth_irls",
+    "n_overlap_px": 347421,
+    "a": 2.05924,
+    "a_disp": 0.48562,
+    "cu": 0.004635,
+    "cv": -0.002364,
+    "b": -0.00871,
+    "median_abs_err_pre_m": 1.7822,
+    "median_abs_err_post_m": 1.1126
+  },
+  "overlook_bookmark": {
+    "name": "Soda Canyon Overlook (4-Tier Photo+LiDAR)",
+    "pos_godot": [
+      -78.12,
+      2.29,
+      20.98
+    ],
+    "look_godot": [
+      -2.4,
+      0.33,
+      -1.58
+    ],
+    "fov_deg": 33.7
+  },
+  "frond_atlases": {
+    "pinyon": {
+      "rgba_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_pinyon_rgba.png",
+      "normal_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_pinyon_normal.png"
+    },
+    "juniper": {
+      "rgba_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_juniper_rgba.png",
+      "normal_png": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/photo_vgm_exp/out/vork_v03/textures/frond_juniper_normal.png"
+    }
+  },
+  "archetypes": {
+    "pinyon_tall": {
+      "wood_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_pinyon_wood_v03.glb",
+      "frond_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_pinyon_tall_fronds_v03.glb",
+      "frond_species": "pinyon",
+      "frond_tris": 560
+    },
+    "juniper_mesa": {
+      "wood_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_wood_v03.glb",
+      "frond_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_juniper_mesa_fronds_v03.glb",
+      "frond_species": "juniper",
+      "frond_tris": 416
+    },
+    "cliff_shrub": {
+      "wood_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_shrub_wood_v03.glb",
+      "frond_glb": "/home/bill/Documents/Projects/vgm_compiler/projects/Cave_Systems/subprojects/balcony_house_az9d_mx47/forma_src/balcony_cliff_shrub_fronds_v03.glb",
+      "frond_species": "juniper",
+      "frond_tris": 224
+    }
+  },
+  "n_trees": 142,
+  "trees": [
+    {
+      "id": "crown_000",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        80.782,
+        15.99,
+        -45.621
+      ],
+      "scale_godot": [
+        3.804,
+        4.4,
+        3.804
+      ],
+      "yaw_rad": 2.9356
+    },
+    {
+      "id": "crown_001",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        76.895,
+        15.987,
+        -39.642
+      ],
+      "scale_godot": [
+        3.53,
+        4.463,
+        3.53
+      ],
+      "yaw_rad": 4.9672
+    },
+    {
+      "id": "crown_002",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        25.546,
+        15.685,
+        0.652
+      ],
+      "scale_godot": [
+        3.495,
+        5.569,
+        3.495
+      ],
+      "yaw_rad": 4.1015
+    },
+    {
+      "id": "crown_003",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        26.129,
+        15.683,
+        3.069
+      ],
+      "scale_godot": [
+        4.417,
+        4.565,
+        4.417
+      ],
+      "yaw_rad": 5.7788
+    },
+    {
+      "id": "crown_004",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        30.373,
+        15.658,
+        22.992
+      ],
+      "scale_godot": [
+        4.274,
+        5.258,
+        4.274
+      ],
+      "yaw_rad": 3.2376
+    },
+    {
+      "id": "crown_005",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        48.643,
+        15.922,
+        -26.455
+      ],
+      "scale_godot": [
+        5.04,
+        7.193,
+        5.04
+      ],
+      "yaw_rad": 2.1293
+    },
+    {
+      "id": "crown_006",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        26.429,
+        15.711,
+        -4.391
+      ],
+      "scale_godot": [
+        3.746,
+        4.772,
+        3.746
+      ],
+      "yaw_rad": 3.3039
+    },
+    {
+      "id": "crown_007",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        26.401,
+        15.677,
+        3.909
+      ],
+      "scale_godot": [
+        4.215,
+        4.963,
+        4.215
+      ],
+      "yaw_rad": 0.0803
+    },
+    {
+      "id": "crown_008",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        25.363,
+        15.554,
+        24.682
+      ],
+      "scale_godot": [
+        3.77,
+        4.882,
+        3.77
+      ],
+      "yaw_rad": 1.227
+    },
+    {
+      "id": "crown_009",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        39.984,
+        15.871,
+        -20.419
+      ],
+      "scale_godot": [
+        4.806,
+        6.399,
+        4.806
+      ],
+      "yaw_rad": 1.885
+    },
+    {
+      "id": "crown_010",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        25.23,
+        15.675,
+        -1.078
+      ],
+      "scale_godot": [
+        4.614,
+        4.728,
+        4.614
+      ],
+      "yaw_rad": 5.0108
+    },
+    {
+      "id": "crown_011",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        38.408,
+        15.79,
+        10.356
+      ],
+      "scale_godot": [
+        4.05,
+        5.568,
+        4.05
+      ],
+      "yaw_rad": 5.9498
+    },
+    {
+      "id": "crown_012",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        26.85,
+        15.707,
+        -6.512
+      ],
+      "scale_godot": [
+        4.449,
+        5.868,
+        4.449
+      ],
+      "yaw_rad": 5.6584
+    },
+    {
+      "id": "crown_013",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        77.656,
+        15.986,
+        -50.375
+      ],
+      "scale_godot": [
+        3.339,
+        4.4,
+        3.339
+      ],
+      "yaw_rad": 1.9722
+    },
+    {
+      "id": "crown_014",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        24.644,
+        15.464,
+        29.891
+      ],
+      "scale_godot": [
+        3.958,
+        4.4,
+        3.958
+      ],
+      "yaw_rad": 1.4312
+    },
+    {
+      "id": "crown_015",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        32.373,
+        15.753,
+        -16.551
+      ],
+      "scale_godot": [
+        6.4,
+        8.273,
+        6.4
+      ],
+      "yaw_rad": 1.1868
+    },
+    {
+      "id": "crown_016",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        25.14,
+        15.599,
+        -8.534
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 3.9043
+    },
+    {
+      "id": "crown_017",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        17.69,
+        15.067,
+        33.192
+      ],
+      "scale_godot": [
+        5.801,
+        7.192,
+        5.801
+      ],
+      "yaw_rad": 3.1084
+    },
+    {
+      "id": "crown_018",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        16.038,
+        15.046,
+        25.931
+      ],
+      "scale_godot": [
+        6.4,
+        8.041,
+        6.4
+      ],
+      "yaw_rad": 3.6268
+    },
+    {
+      "id": "crown_019",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        21.071,
+        15.415,
+        -3.3
+      ],
+      "scale_godot": [
+        6.251,
+        8.4,
+        6.251
+      ],
+      "yaw_rad": 4.9899
+    },
+    {
+      "id": "crown_020",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        28.041,
+        15.599,
+        -15.862
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 3.1416
+    },
+    {
+      "id": "crown_021",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        25.627,
+        15.436,
+        21.27
+      ],
+      "scale_godot": [
+        4.432,
+        4.4,
+        4.432
+      ],
+      "yaw_rad": 6.2186
+    },
+    {
+      "id": "crown_022",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        35.996,
+        15.73,
+        -24.954
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 4.5867
+    },
+    {
+      "id": "crown_023",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        19.856,
+        15.319,
+        -1.457
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 2.618
+    },
+    {
+      "id": "crown_024",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        20.037,
+        15.297,
+        1.889
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 5.5816
+    },
+    {
+      "id": "crown_025",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        41.152,
+        15.814,
+        -27.728
+      ],
+      "scale_godot": [
+        5.833,
+        8.4,
+        5.833
+      ],
+      "yaw_rad": 5.9498
+    },
+    {
+      "id": "crown_026",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        32.838,
+        15.658,
+        -23.08
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 1.7698
+    },
+    {
+      "id": "crown_027",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        14.889,
+        14.845,
+        21.879
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 0.5829
+    },
+    {
+      "id": "crown_028",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        29.126,
+        15.576,
+        -19.264
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 3.0875
+    },
+    {
+      "id": "crown_029",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        20.793,
+        15.323,
+        -7.724
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 5.5955
+    },
+    {
+      "id": "crown_030",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        11.078,
+        14.591,
+        24.412
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 5.9202
+    },
+    {
+      "id": "crown_031",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        21.185,
+        15.316,
+        -9.234
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 4.1452
+    },
+    {
+      "id": "crown_032",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        62.567,
+        15.948,
+        -49.039
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 1.4661
+    },
+    {
+      "id": "crown_033",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        29.864,
+        15.463,
+        17.31
+      ],
+      "scale_godot": [
+        4.084,
+        4.881,
+        4.084
+      ],
+      "yaw_rad": 0.8465
+    },
+    {
+      "id": "crown_034",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        17.472,
+        15.081,
+        -1.52
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 4.8136
+    },
+    {
+      "id": "crown_035",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        25.217,
+        15.375,
+        8.261
+      ],
+      "scale_godot": [
+        4.4,
+        4.601,
+        4.4
+      ],
+      "yaw_rad": 5.3843
+    },
+    {
+      "id": "crown_036",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        16.998,
+        14.962,
+        3.591
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 4.1207
+    },
+    {
+      "id": "crown_037",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        18.335,
+        15.009,
+        20.441
+      ],
+      "scale_godot": [
+        4.794,
+        5.455,
+        4.794
+      ],
+      "yaw_rad": 0.8063
+    },
+    {
+      "id": "crown_038",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        20.707,
+        15.209,
+        -11.235
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 0.5271
+    },
+    {
+      "id": "crown_039",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        16.482,
+        14.955,
+        -0.31
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 3.2428
+    },
+    {
+      "id": "crown_040",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        12.531,
+        14.603,
+        32.347
+      ],
+      "scale_godot": [
+        4.286,
+        5.129,
+        4.286
+      ],
+      "yaw_rad": 2.2305
+    },
+    {
+      "id": "crown_041",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        16.296,
+        14.937,
+        -3.994
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 0.74
+    },
+    {
+      "id": "crown_042",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        16.462,
+        14.944,
+        -5.034
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 2.9723
+    },
+    {
+      "id": "crown_043",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        8.192,
+        14.349,
+        26.869
+      ],
+      "scale_godot": [
+        3.74,
+        4.4,
+        3.74
+      ],
+      "yaw_rad": 4.3912
+    },
+    {
+      "id": "crown_044",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        9.927,
+        14.408,
+        29.963
+      ],
+      "scale_godot": [
+        3.537,
+        4.4,
+        3.537
+      ],
+      "yaw_rad": 1.3561
+    },
+    {
+      "id": "crown_045",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        54.891,
+        15.898,
+        -59.4
+      ],
+      "scale_godot": [
+        4.959,
+        6.19,
+        4.959
+      ],
+      "yaw_rad": 5.2918
+    },
+    {
+      "id": "crown_046",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        35.578,
+        15.643,
+        -29.688
+      ],
+      "scale_godot": [
+        4.837,
+        5.483,
+        4.837
+      ],
+      "yaw_rad": 3.7978
+    },
+    {
+      "id": "crown_047",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        43.854,
+        15.768,
+        -40.877
+      ],
+      "scale_godot": [
+        4.094,
+        5.701,
+        4.094
+      ],
+      "yaw_rad": 2.2183
+    },
+    {
+      "id": "crown_048",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        4.605,
+        13.667,
+        22.287
+      ],
+      "scale_godot": [
+        6.15,
+        8.4,
+        6.15
+      ],
+      "yaw_rad": 0.7138
+    },
+    {
+      "id": "crown_049",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        23.117,
+        15.124,
+        -19.841
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 1.679
+    },
+    {
+      "id": "crown_050",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        5.152,
+        13.717,
+        20.779
+      ],
+      "scale_godot": [
+        6.397,
+        8.4,
+        6.397
+      ],
+      "yaw_rad": 3.6809
+    },
+    {
+      "id": "crown_051",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        14.601,
+        14.577,
+        -8.431
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 0.8029
+    },
+    {
+      "id": "crown_052",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        23.397,
+        15.055,
+        -22.883
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 1.1537
+    },
+    {
+      "id": "crown_053",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        12.63,
+        14.361,
+        -1.725
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 2.7524
+    },
+    {
+      "id": "crown_054",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        7.259,
+        13.966,
+        19.261
+      ],
+      "scale_godot": [
+        3.518,
+        4.4,
+        3.518
+      ],
+      "yaw_rad": 2.2951
+    },
+    {
+      "id": "crown_055",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        8.707,
+        13.838,
+        4.511
+      ],
+      "scale_godot": [
+        6.4,
+        7.664,
+        6.4
+      ],
+      "yaw_rad": 0.192
+    },
+    {
+      "id": "crown_056",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        10.138,
+        14.074,
+        5.958
+      ],
+      "scale_godot": [
+        5.686,
+        6.329,
+        5.686
+      ],
+      "yaw_rad": 1.3055
+    },
+    {
+      "id": "crown_057",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        31.729,
+        15.442,
+        -32.557
+      ],
+      "scale_godot": [
+        4.259,
+        4.985,
+        4.259
+      ],
+      "yaw_rad": 6.0179
+    },
+    {
+      "id": "crown_058",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        21.263,
+        14.919,
+        -19.695
+      ],
+      "scale_godot": [
+        5.364,
+        8.4,
+        5.364
+      ],
+      "yaw_rad": 5.3617
+    },
+    {
+      "id": "crown_059",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        32.558,
+        15.441,
+        -37.135
+      ],
+      "scale_godot": [
+        4.933,
+        5.063,
+        4.933
+      ],
+      "yaw_rad": 1.8623
+    },
+    {
+      "id": "crown_060",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        31.199,
+        15.398,
+        -34.429
+      ],
+      "scale_godot": [
+        4.261,
+        5.433,
+        4.261
+      ],
+      "yaw_rad": 5.3442
+    },
+    {
+      "id": "crown_061",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        21.773,
+        14.837,
+        -25.98
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 3.9479
+    },
+    {
+      "id": "crown_062",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        10.119,
+        13.924,
+        -5.422
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 4.1661
+    },
+    {
+      "id": "crown_063",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        9.32,
+        13.763,
+        0.09
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 3.4523
+    },
+    {
+      "id": "crown_064",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        11.186,
+        14.069,
+        -2.776
+      ],
+      "scale_godot": [
+        6.067,
+        7.404,
+        6.067
+      ],
+      "yaw_rad": 4.0335
+    },
+    {
+      "id": "crown_065",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        17.357,
+        14.657,
+        -14.257
+      ],
+      "scale_godot": [
+        5.257,
+        5.927,
+        5.257
+      ],
+      "yaw_rad": 1.117
+    },
+    {
+      "id": "crown_066",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        10.215,
+        13.789,
+        -8.703
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 4.866
+    },
+    {
+      "id": "crown_067",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        0.438,
+        12.946,
+        27.455
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 4.6775
+    },
+    {
+      "id": "crown_068",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        3.912,
+        12.862,
+        3.231
+      ],
+      "scale_godot": [
+        6.4,
+        8.4,
+        6.4
+      ],
+      "yaw_rad": 0.4922
+    },
+    {
+      "id": "crown_069",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        1.907,
+        13.042,
+        16.378
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 5.5257
+    },
+    {
+      "id": "crown_070",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -2.129,
+        12.342,
+        22.421
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 1.6511
+    },
+    {
+      "id": "crown_071",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        6.77,
+        13.198,
+        -6.101
+      ],
+      "scale_godot": [
+        4.675,
+        6.711,
+        4.675
+      ],
+      "yaw_rad": 1.7698
+    },
+    {
+      "id": "crown_072",
+      "archetype": "pinyon_tall",
+      "zone": "mesa_top",
+      "pos_godot": [
+        1.078,
+        12.373,
+        5.929
+      ],
+      "scale_godot": [
+        6.4,
+        6.784,
+        6.4
+      ],
+      "yaw_rad": 3.6949
+    },
+    {
+      "id": "crown_073",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        8.011,
+        13.435,
+        -7.116
+      ],
+      "scale_godot": [
+        4.032,
+        4.642,
+        4.032
+      ],
+      "yaw_rad": 3.098
+    },
+    {
+      "id": "crown_074",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -0.347,
+        12.416,
+        14.478
+      ],
+      "scale_godot": [
+        3.368,
+        4.416,
+        3.368
+      ],
+      "yaw_rad": 2.6459
+    },
+    {
+      "id": "crown_075",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -3.264,
+        12.091,
+        19.268
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 6.1313
+    },
+    {
+      "id": "crown_076",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        16.958,
+        14.298,
+        -25.279
+      ],
+      "scale_godot": [
+        3.27,
+        4.4,
+        3.27
+      ],
+      "yaw_rad": 0.096
+    },
+    {
+      "id": "crown_077",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        9.069,
+        13.515,
+        -9.131
+      ],
+      "scale_godot": [
+        3.603,
+        4.4,
+        3.603
+      ],
+      "yaw_rad": 3.5779
+    },
+    {
+      "id": "crown_078",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        1.327,
+        12.565,
+        10.439
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 1.8553
+    },
+    {
+      "id": "crown_079",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        3.382,
+        12.587,
+        1.472
+      ],
+      "scale_godot": [
+        3.366,
+        4.706,
+        3.366
+      ],
+      "yaw_rad": 2.7349
+    },
+    {
+      "id": "crown_080",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -7.958,
+        11.178,
+        29.487
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 6.243
+    },
+    {
+      "id": "crown_081",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -1.183,
+        12.081,
+        12.222
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 0.1571
+    },
+    {
+      "id": "crown_082",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -4.19,
+        11.734,
+        15.527
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 0.74
+    },
+    {
+      "id": "crown_083",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -3.08,
+        11.508,
+        8.583
+      ],
+      "scale_godot": [
+        4.278,
+        4.4,
+        4.278
+      ],
+      "yaw_rad": 1.0193
+    },
+    {
+      "id": "crown_084",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -1.3,
+        11.769,
+        5.716
+      ],
+      "scale_godot": [
+        3.34,
+        4.4,
+        3.34
+      ],
+      "yaw_rad": 3.9078
+    },
+    {
+      "id": "crown_085",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -3.964,
+        11.332,
+        10.678
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 5.8678
+    },
+    {
+      "id": "crown_086",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -6.189,
+        10.743,
+        12.51
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 6.2012
+    },
+    {
+      "id": "crown_087",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -11.788,
+        8.946,
+        28.867
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 4.9358
+    },
+    {
+      "id": "crown_088",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -10.425,
+        8.899,
+        25.604
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 3.2358
+    },
+    {
+      "id": "crown_089",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -12.298,
+        7.849,
+        26.939
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 3.4086
+    },
+    {
+      "id": "crown_090",
+      "archetype": "juniper_mesa",
+      "zone": "mesa_top",
+      "pos_godot": [
+        -9.54,
+        8.609,
+        16.037
+      ],
+      "scale_godot": [
+        3.2,
+        4.4,
+        3.2
+      ],
+      "yaw_rad": 6.2797
+    },
+    {
+      "id": "crown_091",
+      "archetype": "cliff_shrub",
+      "zone": "cliff_ledge",
+      "pos_godot": [
+        -11.145,
+        7.972,
+        22.209
+      ],
+      "scale_godot": [
+        1.6,
+        1.8,
+        1.6
+      ],
+      "yaw_rad": 3.7158
+    },
+    {
+      "id": "crown_092",
+      "archetype": "cliff_shrub",
+      "zone": "cliff_ledge",
+      "pos_godot": [
+        -14.951,
+        6.281,
+        27.568
+      ],
+      "scale_godot": [
+        1.728,
+        1.868,
+        1.728
+      ],
+      "yaw_rad": 2.0804
+    },
+    {
+      "id": "crown_093",
+      "archetype": "cliff_shrub",
+      "zone": "cliff_ledge",
+      "pos_godot": [
+        -12.745,
+        6.29,
+        20.462
+      ],
+      "scale_godot": [
+        2.087,
+        2.16,
+        2.087
+      ],
+      "yaw_rad": 1.0734
+    },
+    {
+      "id": "crown_094",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        4.405,
+        -2.924,
+        -48.455
+      ],
+      "scale_godot": [
+        2.85,
+        3.25,
+        2.85
+      ],
+      "yaw_rad": 5.5798
+    },
+    {
+      "id": "crown_095",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -0.899,
+        -3.763,
+        -27.29
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 6.1802
+    },
+    {
+      "id": "crown_096",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -3.211,
+        -4.244,
+        -12.976
+      ],
+      "scale_godot": [
+        3.62,
+        4.719,
+        3.62
+      ],
+      "yaw_rad": 2.6215
+    },
+    {
+      "id": "crown_097",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -1.287,
+        -4.431,
+        -30.083
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 2.707
+    },
+    {
+      "id": "crown_098",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -4.13,
+        -6.304,
+        -19.067
+      ],
+      "scale_godot": [
+        2.604,
+        3.97,
+        2.604
+      ],
+      "yaw_rad": 0.7051
+    },
+    {
+      "id": "crown_099",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -2.813,
+        -7.83,
+        -26.303
+      ],
+      "scale_godot": [
+        2.677,
+        3.239,
+        2.677
+      ],
+      "yaw_rad": 4.4471
+    },
+    {
+      "id": "crown_100",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -5.456,
+        -7.833,
+        -10.266
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 0.0576
+    },
+    {
+      "id": "crown_101",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -7.375,
+        -10.06,
+        -9.951
+      ],
+      "scale_godot": [
+        2.4,
+        3.692,
+        2.4
+      ],
+      "yaw_rad": 2.0106
+    },
+    {
+      "id": "crown_102",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -7.22,
+        -11.437,
+        -11.849
+      ],
+      "scale_godot": [
+        2.887,
+        4.276,
+        2.887
+      ],
+      "yaw_rad": 2.8833
+    },
+    {
+      "id": "crown_103",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -8.391,
+        -10.148,
+        6.024
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 5.2901
+    },
+    {
+      "id": "crown_104",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -10.21,
+        -11.289,
+        5.988
+      ],
+      "scale_godot": [
+        2.458,
+        3.2,
+        2.458
+      ],
+      "yaw_rad": 5.3861
+    },
+    {
+      "id": "crown_105",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -15.333,
+        -10.634,
+        15.419
+      ],
+      "scale_godot": [
+        2.531,
+        3.253,
+        2.531
+      ],
+      "yaw_rad": 3.3039
+    },
+    {
+      "id": "crown_106",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -18.527,
+        -10.099,
+        17.608
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 5.2866
+    },
+    {
+      "id": "crown_107",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -20.664,
+        -9.192,
+        20.112
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 4.4401
+    },
+    {
+      "id": "crown_108",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -11.95,
+        -12.162,
+        12.849
+      ],
+      "scale_godot": [
+        3.04,
+        3.987,
+        3.04
+      ],
+      "yaw_rad": 1.9809
+    },
+    {
+      "id": "crown_109",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -3.351,
+        -15.636,
+        -23.641
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 5.1313
+    },
+    {
+      "id": "crown_110",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -3.864,
+        -17.367,
+        -29.08
+      ],
+      "scale_godot": [
+        5.6,
+        9.2,
+        5.6
+      ],
+      "yaw_rad": 2.5045
+    },
+    {
+      "id": "crown_111",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -9.046,
+        -15.618,
+        -12.122
+      ],
+      "scale_godot": [
+        3.145,
+        4.41,
+        3.145
+      ],
+      "yaw_rad": 2.5237
+    },
+    {
+      "id": "crown_112",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -10.086,
+        -14.823,
+        -6.956
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 6.0353
+    },
+    {
+      "id": "crown_113",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -9.92,
+        -15.122,
+        -1.59
+      ],
+      "scale_godot": [
+        3.218,
+        4.65,
+        3.218
+      ],
+      "yaw_rad": 5.7072
+    },
+    {
+      "id": "crown_114",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -11.627,
+        -14.792,
+        2.545
+      ],
+      "scale_godot": [
+        3.791,
+        4.44,
+        3.791
+      ],
+      "yaw_rad": 4.6565
+    },
+    {
+      "id": "crown_115",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -9.997,
+        -15.487,
+        -4.625
+      ],
+      "scale_godot": [
+        2.921,
+        4.096,
+        2.921
+      ],
+      "yaw_rad": 1.2654
+    },
+    {
+      "id": "crown_116",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -5.314,
+        -18.592,
+        -31.309
+      ],
+      "scale_godot": [
+        3.532,
+        4.006,
+        3.532
+      ],
+      "yaw_rad": 0.9407
+    },
+    {
+      "id": "crown_117",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -14.869,
+        -14.131,
+        13.974
+      ],
+      "scale_godot": [
+        3.876,
+        6.722,
+        3.876
+      ],
+      "yaw_rad": 2.5901
+    },
+    {
+      "id": "crown_118",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -13.16,
+        -14.164,
+        12.773
+      ],
+      "scale_godot": [
+        2.75,
+        3.2,
+        2.75
+      ],
+      "yaw_rad": 1.8396
+    },
+    {
+      "id": "crown_119",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -7.39,
+        -19.475,
+        -31.998
+      ],
+      "scale_godot": [
+        3.532,
+        5.223,
+        3.532
+      ],
+      "yaw_rad": 3.2411
+    },
+    {
+      "id": "crown_120",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -12.197,
+        -16.761,
+        1.317
+      ],
+      "scale_godot": [
+        5.16,
+        8.478,
+        5.16
+      ],
+      "yaw_rad": 4.8817
+    },
+    {
+      "id": "crown_121",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -7.744,
+        -18.256,
+        -17.925
+      ],
+      "scale_godot": [
+        2.511,
+        3.417,
+        2.511
+      ],
+      "yaw_rad": 2.3928
+    },
+    {
+      "id": "crown_122",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -7.884,
+        -18.771,
+        -19.507
+      ],
+      "scale_godot": [
+        2.4,
+        4.093,
+        2.4
+      ],
+      "yaw_rad": 6.2448
+    },
+    {
+      "id": "crown_123",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -7.81,
+        -19.372,
+        -23.372
+      ],
+      "scale_godot": [
+        2.978,
+        3.887,
+        2.978
+      ],
+      "yaw_rad": 0.5882
+    },
+    {
+      "id": "crown_124",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -10.873,
+        -17.857,
+        -12.488
+      ],
+      "scale_godot": [
+        2.993,
+        4.712,
+        2.993
+      ],
+      "yaw_rad": 6.0476
+    },
+    {
+      "id": "crown_125",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -24.855,
+        -11.856,
+        25.721
+      ],
+      "scale_godot": [
+        3.145,
+        3.44,
+        3.145
+      ],
+      "yaw_rad": 2.2585
+    },
+    {
+      "id": "crown_126",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -11.822,
+        -17.532,
+        -5.138
+      ],
+      "scale_godot": [
+        2.825,
+        3.421,
+        2.825
+      ],
+      "yaw_rad": 0.1902
+    },
+    {
+      "id": "crown_127",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -9.306,
+        -20.401,
+        -27.794
+      ],
+      "scale_godot": [
+        4.122,
+        5.87,
+        4.122
+      ],
+      "yaw_rad": 0.3054
+    },
+    {
+      "id": "crown_128",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -11.853,
+        -17.481,
+        -1.309
+      ],
+      "scale_godot": [
+        2.539,
+        3.687,
+        2.539
+      ],
+      "yaw_rad": 1.5621
+    },
+    {
+      "id": "crown_129",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -13.323,
+        -16.927,
+        4.364
+      ],
+      "scale_godot": [
+        3.363,
+        5.276,
+        3.363
+      ],
+      "yaw_rad": 0.9687
+    },
+    {
+      "id": "crown_130",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -12.211,
+        -19.263,
+        -12.122
+      ],
+      "scale_godot": [
+        3.248,
+        5.166,
+        3.248
+      ],
+      "yaw_rad": 3.7629
+    },
+    {
+      "id": "crown_131",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -13.425,
+        -18.606,
+        2.111
+      ],
+      "scale_godot": [
+        5.865,
+        7.545,
+        5.865
+      ],
+      "yaw_rad": 4.2848
+    },
+    {
+      "id": "crown_132",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -19.999,
+        -14.717,
+        18.054
+      ],
+      "scale_godot": [
+        2.81,
+        3.302,
+        2.81
+      ],
+      "yaw_rad": 3.8834
+    },
+    {
+      "id": "crown_133",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -16.462,
+        -16.659,
+        14.347
+      ],
+      "scale_godot": [
+        3.878,
+        6.153,
+        3.878
+      ],
+      "yaw_rad": 1.5952
+    },
+    {
+      "id": "crown_134",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -9.852,
+        -22.163,
+        -33.126
+      ],
+      "scale_godot": [
+        2.523,
+        3.953,
+        2.523
+      ],
+      "yaw_rad": 0.3438
+    },
+    {
+      "id": "crown_135",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -13.028,
+        -18.726,
+        -0.346
+      ],
+      "scale_godot": [
+        2.455,
+        3.849,
+        2.455
+      ],
+      "yaw_rad": 4.5256
+    },
+    {
+      "id": "crown_136",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -10.643,
+        -21.193,
+        -18.871
+      ],
+      "scale_godot": [
+        2.954,
+        3.272,
+        2.954
+      ],
+      "yaw_rad": 1.3456
+    },
+    {
+      "id": "crown_137",
+      "archetype": "pinyon_tall",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -25.831,
+        -13.734,
+        25.847
+      ],
+      "scale_godot": [
+        3.828,
+        5.407,
+        3.828
+      ],
+      "yaw_rad": 4.3319
+    },
+    {
+      "id": "crown_138",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -13.52,
+        -20.378,
+        -11.091
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 4.7822
+    },
+    {
+      "id": "crown_139",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -11.006,
+        -23.247,
+        -25.691
+      ],
+      "scale_godot": [
+        2.62,
+        4.288,
+        2.62
+      ],
+      "yaw_rad": 3.5867
+    },
+    {
+      "id": "crown_140",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -13.118,
+        -20.343,
+        -1.813
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 3.8537
+    },
+    {
+      "id": "crown_141",
+      "archetype": "juniper_mesa",
+      "zone": "canyon_floor",
+      "pos_godot": [
+        -14.573,
+        -19.221,
+        7.611
+      ],
+      "scale_godot": [
+        2.4,
+        3.2,
+        2.4
+      ],
+      "yaw_rad": 1.4573
+    }
+  ]
+}

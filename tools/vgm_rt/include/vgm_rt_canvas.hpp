@@ -86,11 +86,13 @@ struct alignas(16) VgmcPyramidNode {
 static_assert(sizeof(VgmcPyramidNode) == 16 && alignof(VgmcPyramidNode) == 16,
               "VgmcPyramidNode must be exactly 16 bytes aligned to 16");
 
-// Exact 1-hot for 4bpp (16 colors) and 2-hash Bloom bitmask for 8bpp (256 colors) inside 64 bits!
+// Exact 1-hot for 4bpp (16 colors) and guaranteed-distinct 2-hash Bloom bitmask for 8bpp (256 colors) inside 64 bits!
 inline constexpr uint64_t palette_bloom_mask(uint8_t c, uint8_t bpp) noexcept {
     if (bpp == 4u) return 1ull << (c & 15u);
-    const uint32_t b0 = static_cast<uint32_t>(c) & 63u;
-    const uint32_t b1 = (static_cast<uint32_t>(c) * 37u + (static_cast<uint32_t>(c) >> 6u) * 17u) & 63u;
+    const uint32_t ci = static_cast<uint32_t>(c);
+    const uint32_t b0 = ci & 63u;
+    const uint32_t delta = 1u + ((ci * 37u + (ci >> 6u) * 17u) % 63u);
+    const uint32_t b1 = (b0 + delta) & 63u;
     return (1ull << b0) | (1ull << b1);
 }
 
@@ -723,6 +725,7 @@ public:
     float    origin_x() const noexcept { return cfg_.origin_x; }
     float    origin_y() const noexcept { return cfg_.origin_y; }
     float    pixel_size_m() const noexcept { return cfg_.pixel_size_m; }
+    float    depth_scale_q() const noexcept { return (cfg_.depth_scale_q > 0.0f) ? cfg_.depth_scale_q : 100.0f; }
     uint64_t seed() const noexcept { return cfg_.seed; }
     size_t   packed_bytes() const noexcept { return packed_bytes_; }
     size_t   slab_bytes() const noexcept { return slab_bytes_; }

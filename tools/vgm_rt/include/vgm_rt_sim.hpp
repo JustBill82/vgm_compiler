@@ -112,6 +112,7 @@ private:
     float*    rep_x_          = nullptr; // [entities.capacity] — RH-9 symmetric Newton's 3rd Law repulsion buffer
     float*    rep_y_          = nullptr; // [entities.capacity]
     uint32_t* dead_bolts_     = nullptr; // [projectiles.capacity] — deferred bolt sweep-compact (0 mid-loop swap stalls!)
+    float     last_max_entity_drift_m_ = 0.0f; // Max post-CSR displacement in step_swarm/step_merges (guards stale CSR!)
 
     void sweep_pending_kills() noexcept;
     void step_player(const InputCommand& cmd) noexcept;

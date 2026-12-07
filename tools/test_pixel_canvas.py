@@ -644,8 +644,9 @@ def test_audit_regressions(tmp: Path) -> None:
     nn = len(p_small)
     ga_ref = -(nn * nn) * d2a_o + nn * np.sum(d2a_o, axis=1, keepdims=True) + nn * np.sum(d2a_o, axis=0, keepdims=True) - int(np.sum(d2a_o))
     gb_ref = -(nn * nn) * d2b_o + nn * np.sum(d2b_o, axis=1, keepdims=True) + nn * np.sum(d2b_o, axis=0, keepdims=True) - int(np.sum(d2b_o))
+    import math as _math
     num_ref = int(np.sum(ga_ref * gb_ref))
-    cka_ref = float((num_ref * num_ref) / (int(np.sum(ga_ref * ga_ref)) * int(np.sum(gb_ref * gb_ref))))
+    cka_ref = float(_math.sqrt((num_ref * num_ref) / (int(np.sum(ga_ref * ga_ref)) * int(np.sum(gb_ref * gb_ref)))))
     assert abs(cka_p_fast - cka_ref) < 1e-14, f"Rank-D CKA ({cka_p_fast}) != O(N^2) ref ({cka_ref})"
 
     # D2: 2-pass 2D maximal-rectangle coalescing (vertical merge collapses 4 stacked 16x16 strips into 1 macro-quad!)
@@ -840,11 +841,54 @@ def test_audit_regressions(tmp: Path) -> None:
     assert q_res["Q2_tier_salience_monotonicity"], f"Q2 non-monotonic: {q_res}"
     assert q_res["Q3_clear_color_interior_hole_pct"] == 0.0 and q_res["Q4_border_void_pct"] == 0.0
 
+    # Math delta roll-in falsifiers (#14-#18):
+    # #14 Linear CKA returns sqrt(CKA^2) (exact 1/sqrt(2) on 1 shared + 1 orthogonal axis, not 0.5)
+    cka_a = np.array([[0, 0], [100, 0], [0, 100], [100, 100]], dtype=np.int64)
+    cka_b = np.array([[0, 0], [100, 0], [0, 0], [100, 0]], dtype=np.int64)
+    assert abs(PC.integer_gram_cka(cka_a, cka_b) - (1.0 / _math.sqrt(2.0))) < 1e-12
+    # #15 Exact dolly inscribed_orbit_zoom formula: 1 / (cos|theta| - sin|theta| * tan(fov/2))
+    z_25 = PC.inscribed_orbit_zoom(25.0, 0.0, 54.0, margin=1.0)
+    z_25_ref = 1.0 / (_math.cos(_math.radians(25.0)) - _math.sin(_math.radians(25.0)) * _math.tan(_math.radians(27.0)))
+    assert abs(z_25 - z_25_ref) < 1e-9, f"Dolly orbit zoom mismatch: {z_25} vs {z_25_ref}"
+    # #16 8-neighbor Hessian strictly rejects 1x1 Bayer checkerboards while passing 1px specular dot
+    chk = np.zeros((16, 16, 4), dtype=np.uint8)
+    chk[..., 3] = 255
+    yy_c, xx_c = np.indices((16, 16))
+    chk[(yy_c + xx_c) % 2 == 1, :3] = 255
+    h_chk = PC.compute_integer_structure_tensor(chk)["hessian_det"]
+    assert int(h_chk[1:-1, 1:-1].max()) <= 0, f"1x1 Bayer checkerboard falsely triggered Hessian: max={h_chk[1:-1,1:-1].max()}"
+    dot_img = np.zeros((16, 16, 4), dtype=np.uint8)
+    dot_img[..., 3] = 255
+    dot_img[8, 8, :3] = 255
+    assert int(PC.compute_integer_structure_tensor(dot_img)["hessian_det"][8, 8]) == 260100
+    # #17 Continuous Q5 Haar on ref_energy==0 + shift-registered Q5_static_orbit_flicker_mad
+    up_ref = np.repeat(np.repeat(q_img[:32, :48], 2, axis=0), 2, axis=1)
+    up_out = up_ref.copy()
+    up_out[0::2, 0::2] = np.clip(up_out[0::2, 0::2].astype(np.int32) + 3, 0, 255).astype(np.uint8)
+    q5_cont = PC.evaluate_compilation_granularity_and_quality(up_ref, up_out, q_em["atoms"], hud_bar_px=0)
+    assert q5_cont["Q5_haar_per_level"][0] > 0.75, f"Q5 Haar cliff regression: {q5_cont['Q5_haar_per_level']}"
+    shifted_b = np.roll(q_img, 4, axis=1)
+    shifted_b[:, :4] = q_img[:, :4]
+    q5_reg = PC.evaluate_compilation_granularity_and_quality(q_img, q_img, q_em["atoms"], orbit_pair=(q_img, shifted_b), hud_bar_px=0)
+    assert q5_reg["Q5_static_orbit_flicker_mad"] < 1.0, f"Unregistered orbit flicker: {q5_reg['Q5_static_orbit_flicker_mad']}"
+    # #18 8bpp Bloom mask 2-bit uniqueness, non-multiple-of-8 atom emission, km-scale morph depth_scale_q
+    for c_idx in range(256):
+        assert bin(PC._palette_bloom_mask_py(c_idx, 8)).count("1") == 2, f"8bpp Bloom collapse at c={c_idx}"
+    em_odd = PC.emit_structure_adaptive_atoms(q_img[:29, :37], q_z[:29, :37], q_sal[:29, :37], emit_inpaint_bg=False)
+    assert float(em_odd["atoms"]["u0"].max()) > 32.0 and float(em_odd["atoms"]["v0"].max()) > 24.0
+    km0 = PC.PixelBitCanvas(width=16, height=16, bpp=4, seed=7, depth_scale_q=10.0)
+    km1 = PC.PixelBitCanvas(width=16, height=16, bpp=4, seed=7, depth_scale_q=10.0)
+    km0.indices[4:12, 4:12] = 5; km1.indices[4:12, 4:12] = 5
+    km0.depth = np.full((16, 16), 1500.0, dtype=np.float32)
+    km1.depth = np.full((16, 16), 1500.0, dtype=np.float32)
+    km_m = PC.step_predictive_matrix_morph(km0, km1, None, None, {"matches": [], "birth_mask": 0, "death_mask": 0}, 128)
+    assert km_m["canvas"].depth is not None and abs(float(km_m["canvas"].depth[0, 0]) - 1500.0) < 0.2
+
     print(
         f"[PASS] Gate 5: Audit regressions verified (mutual_knn={ov_mutual:.2f} vs dir={ov_dir:.2f}, "
         f"KD_2K={dt_k2k_ms:.2f} ms, KD_16K={dt_k16k_ms:.1f} ms, uint_hash_shader+bank=OK, neg_homotopy=OK, "
         f"2D_adapt_rect=64x64->1quad, CKA_4096={c_4k:.4f} in {dt_4k_ms:.2f} ms, CKA_112K={c_112k:.4f} in {dt_112k_ms:.1f} ms, "
-        f"rotor30_IoU={iou_rot:.3f}>{iou_lin:.3f}, R1-R6_v1.3+v1.4_Q1Q5=OK)"
+        f"rotor30_IoU={iou_rot:.3f}>{iou_lin:.3f}, R1-R6_v1.3+v1.4_Q1Q5+MathDeltas14-18=OK)"
     )
 
 

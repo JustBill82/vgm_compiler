@@ -273,6 +273,173 @@ int run_invariant_self_tests() {
                     d, px, d_bar, 30.0f, w2.projectiles.vel_x[0]);
     }
 
+    // Test 6: Math Delta Roll-In Falsifiers (#1 dihedral sign, #2 alpha_g free-fall, #5 sloped normal,
+    //         #7/#9 thin-wall SDF2D + cyl interior raycast, #8 <100m cave multilayer, #11 horizontal terrain hit, #12 wall occlusion)
+    {
+        // 6a) Dihedral restoring sign (#1): elastic pinned sheet pulled out-of-plane must restore toward y=0
+        {
+            WorldConfig cfg{};
+            cfg.max_entities = 16u; cfg.max_projectiles = 16u; cfg.max_pickups = 8u;
+            cfg.max_continuum_nodes = 128u; cfg.max_continuum_tets = 32u;
+            cfg.max_continuum_tris = 128u; cfg.max_continuum_hinges = 128u;
+            VgmRtWorld w;
+            if (!w.init(cfg)) return 30;
+            w.collision.has_terrain_mesh = false;
+            w.collision.default_ground_z = -20.0f;
+            w.continuum.cfg.gravity_z = 0.0f;
+            uint32_t b = w.continuum.spawn_shell_sheet({-1.0f, 0.0f, 1.0f}, 2.0f, 2.0f,
+                                                       2u, 2u, 0.04f,
+                                                       250.0f, 4.0e3f, 0.30f,
+                                                       25.0f, 10.0f, 0.0f,
+                                                       0.0f, 0.0f, true, true);
+            const uint32_t nb0 = w.continuum.bodies[b].node_begin;
+            // Pin all 4 corners, pull center node (idx 4) to y = +0.25m
+            for (uint32_t ci : {0u, 2u, 6u, 8u}) {
+                w.continuum.node_flags[nb0 + ci] |= CONT_NODE_PINNED;
+                w.continuum.inv_mass[nb0 + ci] = 0.0f;
+            }
+            w.continuum.pos_y[nb0 + 4u] = 0.25f;
+            w.continuum.prev_y[nb0 + 4u] = 0.25f;
+            for (int s = 0; s < 30; ++s) w.continuum.step(w.collision, FIXED_DT, 10u);
+            if (!(std::fabs(w.continuum.pos_y[nb0 + 4u]) < 0.18f)) {
+                std::fprintf(stderr, "FAIL 6a: Dihedral bending did not restore (center_y=%.4f >= 0.18)\n",
+                             w.continuum.pos_y[nb0 + 4u]);
+                return 31;
+            }
+        }
+        // 6b) Free-fall gravity continuity under Rayleigh damping (#2): must NOT stall at 0.16m / tick 12!
+        {
+            WorldConfig cfg{};
+            cfg.max_entities = 16u; cfg.max_projectiles = 16u; cfg.max_pickups = 8u;
+            cfg.max_continuum_nodes = 128u; cfg.max_continuum_tets = 128u;
+            cfg.max_continuum_tris = 128u; cfg.max_continuum_hinges = 64u;
+            VgmRtWorld w;
+            if (!w.init(cfg)) return 32;
+            w.collision.has_terrain_mesh = false;
+            w.collision.default_ground_z = -100.0f;
+            uint32_t b = w.continuum.spawn_tet_block({-0.25f, -0.25f, 20.0f}, {0.5f, 0.5f, 0.5f},
+                                                     1u, 1u, 1u, 300.0f, 5.0e4f, 0.30f, 0.3f, 0.0f);
+            w.continuum.bodies[b].damping_rayleigh = 0.02f;
+            const float z0 = w.continuum.body_centroid(b).z;
+            for (int s = 0; s < 60; ++s) w.continuum.step(w.collision, FIXED_DT, 10u);
+            const float drop = z0 - w.continuum.body_centroid(b).z;
+            const float ag0 = w.continuum.alpha_g[w.continuum.bodies[b].node_begin];
+            if (drop < 2.5f || ag0 < 0.85f) {
+                std::fprintf(stderr, "FAIL 6b: Free-fall gravity stalled under damping (drop=%.3fm, alpha_g=%.3f)\n",
+                             drop, ag0);
+                return 33;
+            }
+        }
+        // 6c) Thin wall (0.20m) SDF2D + zero tunneling + cyl interior raycast (#7, #9)
+        {
+            WorldConfig cfg{};
+            cfg.max_entities = 16u; cfg.max_projectiles = 16u; cfg.max_pickups = 8u;
+            VgmRtWorld w;
+            if (!w.init(cfg)) return 34;
+            // Thin 0.20m wall centered at x = 5.25 (strictly between 0.5m SDF vertices 5.0 and 5.5!)
+            w.collision.add_oriented_box({5.25f, 0.0f, 1.0f}, {0.10f, 4.0f, 2.0f}, 0.0f, 1u);
+            w.collision.add_cylinder({0.0f, 12.0f, 1.0f}, 1.5f, 2.0f, 2u);
+            w.finalize_world_geometry();
+            // Exact vertex SDF at x=5.0 is +0.15m (was 32.0m when thin wall vanished from EDT!);
+            // bilinear midpoint at x=5.25 is bounded by Nyquist floor (CELL_M - thickness)/2 = 0.15m.
+            float sd = 10.0f, nx = 0.0f, ny = 0.0f;
+            if (!w.collision.sample_sdf2d(5.0f, 0.0f, sd, nx, ny) || std::fabs(sd - 0.15f) > 0.02f) {
+                std::fprintf(stderr, "FAIL 6c: Thin 0.20m wall vanished from SDF2D (sd_at_5.0=%.4f, expected 0.150)\n", sd);
+                return 35;
+            }
+            // Fire fast small bolt (pr=0.12m < Nyquist floor 0.15m) across thin wall: p0=(4.6,0,1) -> p1=(5.8,0,1)
+            w.spawn_projectile({4.6f, 0.0f, 1.0f}, {72.0f, 0.0f, 0.0f}, 10.0f, 0.12f, 1.0f, 0u, 0u);
+            w.step_tick(InputCommand{});
+            if (w.projectiles.active_count > 0u && w.projectiles.pos_x[0] > 5.3f) {
+                std::fprintf(stderr, "FAIL 6c: Fast bolt tunneled through thin 0.20m wall (px=%.3f)\n",
+                             w.projectiles.pos_x[0]);
+                return 36;
+            }
+            // Raycast starting inside cylinder must return hit at t=0
+            RayHit ch = w.collision.raycast_segment({0.0f, 12.0f, 1.0f}, {3.0f, 12.0f, 1.0f}, false);
+            if (!ch.hit || ch.t > 1e-4f) {
+                std::fprintf(stderr, "FAIL 6c: Interior cylinder raycast missed (hit=%d t=%.4f)\n",
+                             ch.hit ? 1 : 0, ch.t);
+                return 37;
+            }
+        }
+        // 6d) Sloped walkable ground (<49.5 deg) normal preservation (#5) + <100m cave multilayer (#8) + horizontal terrain hit (#11)
+        {
+            WorldConfig cfg{};
+            cfg.max_entities = 16u; cfg.max_projectiles = 16u; cfg.max_pickups = 8u;
+            VgmRtWorld w;
+            if (!w.init(cfg)) return 38;
+            // Build 26.6 deg tilted ramp (slope dz/dx = 0.5 -> nz = 0.8944 > 0.65 non-scarp!) over x in [-4, 12], y in [-4, 4]
+            auto add_tri = [&](Vec3f a, Vec3f b, Vec3f c) {
+                TerrainTri t{};
+                t.v0 = a; t.v1 = b; t.v2 = c;
+                Vec3f n = cross3(b - a, c - a);
+                float nl = std::sqrt(n.x * n.x + n.y * n.y + n.z * n.z);
+                t.normal = (nl > 1e-8f) ? Vec3f{n.x / nl, n.y / nl, n.z / nl} : Vec3f{0.0f, 0.0f, 1.0f};
+                t.min_x = std::min({a.x, b.x, c.x}); t.max_x = std::max({a.x, b.x, c.x});
+                t.min_y = std::min({a.y, b.y, c.y}); t.max_y = std::max({a.y, b.y, c.y});
+                t.min_z = std::min({a.z, b.z, c.z}); t.max_z = std::max({a.z, b.z, c.z});
+                w.collision.terrain_tris.push_back(t);
+            };
+            add_tri({-4.0f, -4.0f, -2.0f}, {12.0f, -4.0f, 6.0f}, {12.0f, 4.0f, 6.0f});
+            add_tri({-4.0f, -4.0f, -2.0f}, {12.0f,  4.0f, 6.0f}, {-4.0f, 4.0f, -2.0f});
+            // Add a cave ceiling at z = +4.0m (far below +100.1m!) over x in [-3, 1], y in [-3, 3] (normal.z = -1)
+            add_tri({-3.0f, -3.0f, 4.0f}, {1.0f, 3.0f, 4.0f}, {1.0f, -3.0f, 4.0f});
+            add_tri({-3.0f, -3.0f, 4.0f}, {-3.0f, 3.0f, 4.0f}, {1.0f, 3.0f, 4.0f});
+            w.collision.has_terrain_mesh = true;
+            w.finalize_world_geometry();
+
+            if (w.collision.multilayer_texel_count() == 0u) {
+                std::fprintf(stderr, "FAIL 6d: Cave ceiling at z=+4m failed to trigger HF_MULTILAYER!\n");
+                return 39;
+            }
+            // Query walkable ramp outside cave at (6.0, 0.0): must preserve real normal (-0.447, 0, +0.894), NOT (0,0,1)!
+            GroundHit gh = w.collision.query_ground(6.0f, 0.0f, 3.5f, 5.0f);
+            if (!gh.valid || gh.normal.x > -0.35f) {
+                std::fprintf(stderr, "FAIL 6d: Walkable ramp normal erased (n=(%.3f,%.3f,%.3f))\n",
+                             gh.normal.x, gh.normal.y, gh.normal.z);
+                return 40;
+            }
+            // Fire horizontal bolt (vz = 0) at z = 2.0 from x = 3.2 toward rising ramp (hits terrain at x = 4.0)
+            w.spawn_projectile({3.2f, 0.0f, 2.0f}, {60.0f, 0.0f, 0.0f}, 10.0f, 0.1f, 1.0f, 0u, 0u);
+            w.step_tick(InputCommand{});
+            if (w.projectiles.active_count != 0u) {
+                std::fprintf(stderr, "FAIL 6d: Horizontal bolt skipped rising terrain collision!\n");
+                return 41;
+            }
+        }
+        // 6e) Solid wall occludes continuum body behind it (#12)
+        {
+            WorldConfig cfg{};
+            cfg.max_entities = 16u; cfg.max_projectiles = 16u; cfg.max_pickups = 8u;
+            cfg.max_continuum_nodes = 128u; cfg.max_continuum_tets = 32u;
+            cfg.max_continuum_tris = 128u; cfg.max_continuum_hinges = 128u;
+            VgmRtWorld w;
+            if (!w.init(cfg)) return 42;
+            w.collision.has_terrain_mesh = false;
+            w.collision.default_ground_z = -10.0f;
+            w.continuum.cfg.gravity_z = 0.0f;
+            w.collision.add_oriented_box({0.0f, -0.4f, 2.0f}, {2.0f, 0.25f, 2.0f}, 0.0f, 1u);
+            w.finalize_world_geometry();
+            w.continuum.spawn_shell_sheet({-1.0f, 0.5f, 1.0f}, 2.0f, 2.0f,
+                                          2u, 2u, 0.04f,
+                                          250.0f, 4.0e4f, 0.30f,
+                                          4.0f, 0.12f, 0.20f,
+                                          0.3f, 0.0f, true, true);
+            w.spawn_projectile({0.0f, -1.0f, 2.0f}, {0.0f, 120.0f, 0.0f}, 80.0f, 0.15f, 0.25f, 0u, 0u);
+            w.step_tick(InputCommand{});
+            float max_vy = 0.0f;
+            for (uint32_t i = 0u; i < w.continuum.active_nodes; ++i) {
+                max_vy = std::max(max_vy, std::fabs(w.continuum.vel_y[i]));
+            }
+            if (max_vy > 1e-4f) {
+                std::fprintf(stderr, "FAIL 6e: Bolt shot through solid wall into continuum sheet (max_vy=%.4f)\n", max_vy);
+                return 43;
+            }
+        }
+        std::printf("[MATH DELTAS PASS] #1 dihedral-restore, #2 freefall-gravity, #5 sloped-normal, #7/#9 thin-wall+cyl, #8 <100m-cave, #11 horiz-terrain, #12 wall-occlusion\n");
+    }
+
     std::printf("[INVARIANTS PASS] i-frame 0.0 dmg, swept deflection, ABA generational reject, 3-way merge conservation (mass=3->3, count=3->2, tier=1, ifr=24, hp=108.0), overflow=0\n");
     return 0;
 }
@@ -642,6 +809,330 @@ int run_continuum_falsification_gates(const std::string& phys_mmap_path, const s
     return 0;
 }
 
+int run_masonry_clay_falsification_gate(const std::string& phys_mmap_path,
+                                        const std::string& masonry_vgm_path,
+                                        const std::string& colliders_path,
+                                        const Vec3f& obb_center,
+                                        const Vec3f& obb_half_extents,
+                                        float obb_yaw_rad,
+                                        uint32_t masonry_ticks,
+                                        const std::string& gate_json_path,
+                                        const std::string& export_sculpt_json_path) {
+    // =========================================================================
+    // GATE G8a: Isochoric 3D Volumetric Clay Hold & Exact Volume Conservation
+    // =========================================================================
+    double g8a_plastic_disp = 0.0;
+    double g8a_vol_rel_err  = 1.0;
+    double g8a_dminv_drift  = 1.0;
+    double g8a_lateral_bulge = 0.0;
+    uint64_t g8a_yields = 0u;
+    {
+        WorldConfig cfg{};
+        cfg.max_entities = 32u; cfg.max_projectiles = 32u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 256u; cfg.max_continuum_tets = 512u;
+        cfg.max_continuum_tris = 512u; cfg.max_continuum_hinges = 256u;
+        cfg.continuum_iters = 10u;
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 180;
+        w.collision.has_terrain_mesh = false;
+        w.collision.default_ground_z = 0.0f;
+        w.continuum.cfg.gravity_z = 0.0f;
+
+        uint32_t b = w.continuum.spawn_tet_block({-0.5f, -0.5f, 0.05f}, {1.0f, 1.0f, 1.0f},
+                                                 2u, 2u, 2u, 400.0f, 8.0e4f, 0.44f, 0.12f, 0.0f);
+        if (b == INVALID_DENSE) return 181;
+        w.continuum.set_body_volumetric_clay(b, 0.055f, 0.08f);
+
+        const ContinuumBodyDesc& bd = w.continuum.bodies[b];
+        const double v_rest = w.continuum.body_rest_volume(b);
+        double init_mid_span = 0.0;
+        {
+            float xmin = 1e9f, xmax = -1e9f;
+            for (uint32_t i = bd.node_begin; i < bd.node_end; ++i) {
+                const bool is_bottom_center =
+                    (w.continuum.raw_z[i] < 0.07f) &&
+                    (std::fabs(w.continuum.raw_x[i]) < 0.05f) &&
+                    (std::fabs(w.continuum.raw_y[i]) < 0.05f);
+                if (is_bottom_center) {
+                    w.continuum.node_flags[i] |= CONT_NODE_PINNED;
+                    w.continuum.inv_mass[i] = 0.0f;
+                } else if (w.continuum.raw_z[i] > 1.03f) {
+                    w.continuum.target_x[i] = w.continuum.raw_x[i] + 0.14f;
+                    w.continuum.target_y[i] = w.continuum.raw_y[i];
+                    w.continuum.target_z[i] = w.continuum.raw_z[i] - 0.34f;
+                    w.continuum.sculpt_weight[i] = 18000.0f;
+                } else if (w.continuum.raw_z[i] > 0.07f) {
+                    if (w.continuum.raw_x[i] < xmin) xmin = w.continuum.raw_x[i];
+                    if (w.continuum.raw_x[i] > xmax) xmax = w.continuum.raw_x[i];
+                }
+            }
+            init_mid_span = static_cast<double>(xmax - xmin);
+        }
+
+        // Phase 1: Mold clay block under compressive + shear sculpt load for 45 ticks (base rests on DAT slab z=0!)
+        for (uint32_t s = 0u; s < 45u; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 10u);
+            if (w.continuum.has_any_non_finite()) {
+                std::fprintf(stderr, "FAIL G8a: NaN/Inf during clay molding tick %u\n", s);
+                return 182;
+            }
+        }
+        // Phase 2: Release load completely & relax 90 ticks -> verify permanent 3D hold + isochoric volume (<0.2%)!
+        for (uint32_t i = bd.node_begin; i < bd.node_end; ++i) {
+            w.continuum.sculpt_weight[i] = 0.0f;
+            w.continuum.vel_x[i] = w.continuum.vel_y[i] = w.continuum.vel_z[i] = 0.0f;
+        }
+        for (uint32_t s = 0u; s < 90u; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 12u);
+            if (w.continuum.has_any_non_finite()) {
+                std::fprintf(stderr, "FAIL G8a: NaN/Inf during clay release tick %u\n", s);
+                return 183;
+            }
+        }
+
+        double top_disp_sum = 0.0;
+        uint32_t top_cnt = 0u;
+        float xmin = 1e9f, xmax = -1e9f;
+        for (uint32_t i = bd.node_begin; i < bd.node_end; ++i) {
+            if (w.continuum.raw_z[i] > 1.03f) {
+                top_disp_sum += static_cast<double>(w.continuum.node_provenance_disp(i));
+                top_cnt++;
+            } else if (w.continuum.raw_z[i] > 0.07f) {
+                if (w.continuum.pos_x[i] < xmin) xmin = w.continuum.pos_x[i];
+                if (w.continuum.pos_x[i] > xmax) xmax = w.continuum.pos_x[i];
+            }
+        }
+        g8a_plastic_disp  = (top_cnt > 0u) ? (top_disp_sum / static_cast<double>(top_cnt)) : 0.0;
+        g8a_lateral_bulge = static_cast<double>(xmax - xmin) - init_mid_span;
+        const double v_after = w.continuum.body_signed_volume(b);
+        g8a_vol_rel_err   = std::fabs(v_after - v_rest) / v_rest;
+        g8a_dminv_drift   = w.continuum.body_max_dminv_det_rel_drift(b);
+        g8a_yields        = w.continuum.total_plastic_yields;
+
+        if (g8a_plastic_disp <= 0.15 || g8a_vol_rel_err >= 0.002 || g8a_dminv_drift >= 1e-6 ||
+            w.arena_overflow_allocs() != 0u) {
+            std::fprintf(stderr,
+                         "FAIL G8a: Isochoric 3D clay failed (plastic_disp=%.4fm >0.15, vol_err=%.5f%% <0.2%%, dminv_drift=%.3e <1e-6, ovf=%llu)\n",
+                         g8a_plastic_disp, g8a_vol_rel_err * 100.0, g8a_dminv_drift,
+                         static_cast<unsigned long long>(w.arena_overflow_allocs()));
+            return 184;
+        }
+    }
+    std::printf("[MASONRY G8a PASS] Isochoric 3D Clay: plastic_hold=%.4fm (>0.15m), lateral_bulge=+%.4fm, vol_err=%.4f%% (<0.2%%), det(Dm^-1)_drift=%.2e (<1e-6), yields=%llu\n",
+                g8a_plastic_disp, g8a_lateral_bulge, g8a_vol_rel_err * 100.0, g8a_dminv_drift,
+                static_cast<unsigned long long>(g8a_yields));
+
+    // =========================================================================
+    // GATE G8b: Bounded Real LiDAR Masonry "Bound -> Switch -> Mold -> Freeze"
+    // =========================================================================
+    if (phys_mmap_path.empty() || masonry_vgm_path.empty()) {
+        std::fprintf(stderr, "FAIL G8b: --phys-mmap and --masonry-vgm are required for bounded LiDAR masonry gate!\n");
+        return 185;
+    }
+
+    // Load raw VGM3 masonry bubble once (zero modification to runtime .vgm_phys mmap!)
+    CollisionWorld vgm_loader;
+    const float load_radius = std::sqrt(obb_half_extents.x * obb_half_extents.x +
+                                        obb_half_extents.y * obb_half_extents.y +
+                                        obb_half_extents.z * obb_half_extents.z) + 3.0f;
+    if (!vgm_loader.load_vgm_bubble(masonry_vgm_path, obb_center, load_radius, 0u) ||
+        vgm_loader.terrain_tris.empty()) {
+        std::fprintf(stderr, "FAIL G8b: Failed to load VGM3 bubble from %s\n", masonry_vgm_path.c_str());
+        return 186;
+    }
+
+    struct PatchRunResult {
+        MasonrySwitchStats pre_st{};
+        MasonrySwitchStats post_st{};
+        double sculpt_wall_ms = 0.0;
+        uint64_t state_hash = 0u;
+        uint64_t world_pens = 0u;
+        uint64_t overflow_allocs = 0u;
+        uint64_t plastic_yields = 0u;
+        uint64_t fractures = 0u;
+        uint32_t slab_used_bytes = 0u;
+    };
+
+    auto run_patch_once = [&](bool write_export, PatchRunResult& res) -> int {
+        WorldConfig cfg{};
+        cfg.max_entities = 64u; cfg.max_projectiles = 64u; cfg.max_pickups = 16u;
+        cfg.max_continuum_nodes = 1024u; cfg.max_continuum_tets = 64u;
+        cfg.max_continuum_tris = 2048u; cfg.max_continuum_hinges = 2048u;
+        cfg.continuum_iters = 6u;
+
+        VgmRtWorld w;
+        if (!w.init(cfg)) return 187;
+        if (!w.load_compiled_phys(phys_mmap_path)) return 188;
+        if (w.collision.boxes.empty() && !colliders_path.empty()) {
+            w.collision.load_forma_colliders_json(colliders_path, &obb_center, load_radius + 10.0f);
+        }
+
+        uint32_t b = w.continuum.spawn_bounded_lidar_patch(
+            vgm_loader.terrain_tris, obb_center, obb_half_extents, obb_yaw_rad,
+            0.14f, 180.0f, 3.2e4f, 0.28f, 18.0f, 0.08f, 0.15f, 0.50f);
+        if (b == INVALID_DENSE) return 189;
+
+        res.pre_st = w.continuum.classify_masonry_switches_sys1(w.collision, b);
+        const ContinuumBodyDesc& bd = w.continuum.bodies[b];
+        const uint32_t nn = bd.node_end - bd.node_begin;
+
+        std::vector<uint8_t> pre_modes(nn), pre_flags(nn);
+        std::vector<float> pre_tx(nn), pre_ty(nn), pre_tz(nn);
+        if (write_export) {
+            for (uint32_t k = 0u; k < nn; ++k) {
+                const uint32_t i = bd.node_begin + k;
+                pre_modes[k] = w.continuum.node_mode[i];
+                pre_flags[k] = w.continuum.node_flags[i];
+                pre_tx[k] = w.continuum.target_x[i];
+                pre_ty[k] = w.continuum.target_y[i];
+                pre_tz[k] = w.continuum.target_z[i];
+            }
+        }
+
+        auto t0 = std::chrono::steady_clock::now();
+        for (uint32_t s = 0u; s < masonry_ticks; ++s) {
+            w.continuum.step(w.collision, FIXED_DT, 6u);
+            if (w.continuum.has_any_non_finite()) {
+                std::fprintf(stderr, "FAIL G8b: NaN/Inf at masonry sculpt tick %u\n", s);
+                return 190;
+            }
+        }
+        res.post_st = w.continuum.freeze_body(b);
+
+        // Stamp frozen sculpted masonry centroid back into mmapped .vgm_phys SDF2D + flowfield
+        Vec3f cen = w.continuum.body_centroid(b);
+        w.stamp_dynamic_obstacle(cen.x, cen.y, 0.35f);
+        auto t1 = std::chrono::steady_clock::now();
+
+        res.sculpt_wall_ms  = std::chrono::duration<double, std::milli>(t1 - t0).count();
+        res.state_hash      = w.compute_state_hash();
+        res.world_pens      = w.continuum.total_world_penetrations;
+        res.overflow_allocs = w.arena_overflow_allocs();
+        res.plastic_yields  = w.continuum.total_plastic_yields;
+        res.fractures       = w.continuum.total_fractures;
+        res.slab_used_bytes = static_cast<uint32_t>(w.slab.used_bytes);
+
+        if (write_export && !export_sculpt_json_path.empty()) {
+            std::ofstream ofs(export_sculpt_json_path);
+            ofs << std::fixed << std::setprecision(5);
+            ofs << "{\n"
+                << "  \"obb_center\": [" << obb_center.x << "," << obb_center.y << "," << obb_center.z << "],\n"
+                << "  \"obb_half_extents\": [" << obb_half_extents.x << "," << obb_half_extents.y << "," << obb_half_extents.z << "],\n"
+                << "  \"obb_yaw_rad\": " << obb_yaw_rad << ",\n"
+                << "  \"ticks\": " << masonry_ticks << ",\n"
+                << "  \"sculpt_wall_ms\": " << res.sculpt_wall_ms << ",\n"
+                << "  \"n_nodes\": " << nn << ",\n"
+                << "  \"n_tris\": " << (bd.tri_end - bd.tri_begin) << ",\n"
+                << "  \"nodes\": [";
+            for (uint32_t k = 0u; k < nn; ++k) {
+                const uint32_t i = bd.node_begin + k;
+                if (k > 0u) ofs << ",";
+                ofs << "["
+                    << w.continuum.raw_x[i] << "," << w.continuum.raw_y[i] << "," << w.continuum.raw_z[i] << ","
+                    << w.continuum.pos_x[i] << "," << w.continuum.pos_y[i] << "," << w.continuum.pos_z[i] << ","
+                    << pre_tx[k] << "," << pre_ty[k] << "," << pre_tz[k] << ","
+                    << static_cast<int>(pre_modes[k]) << "," << static_cast<int>(pre_flags[k]) << ","
+                    << w.continuum.node_provenance_disp(i) << "]";
+            }
+            ofs << "],\n  \"tris\": [";
+            for (uint32_t f = bd.tri_begin; f < bd.tri_end; ++f) {
+                if (f > bd.tri_begin) ofs << ",";
+                ofs << "["
+                    << (w.continuum.tri_i0[f] - bd.node_begin) << ","
+                    << (w.continuum.tri_i1[f] - bd.node_begin) << ","
+                    << (w.continuum.tri_i2[f] - bd.node_begin) << ","
+                    << static_cast<int>(w.continuum.tri_active[f]) << "]";
+            }
+            ofs << "],\n  \"forma_boxes\": [";
+            bool first_b = true;
+            for (size_t bi = 0u; bi < w.collision.boxes.size(); ++bi) {
+                const OrientedBox& bx = w.collision.boxes[bi];
+                const float dx = bx.center.x - obb_center.x;
+                const float dy = bx.center.y - obb_center.y;
+                if (dx * dx + dy * dy > 22.0f * 22.0f) continue;
+                if (!first_b) ofs << ",";
+                first_b = false;
+                ofs << "[" << bx.center.x << "," << bx.center.y << "," << bx.center.z << ","
+                    << bx.half_extents.x << "," << bx.half_extents.y << "," << bx.half_extents.z << ","
+                    << bx.cos_yaw << "," << bx.sin_yaw << "]";
+            }
+            ofs << "]\n}\n";
+        }
+        return 0;
+    };
+
+    PatchRunResult r1{}, r2{};
+    int rc1 = run_patch_once(true, r1);
+    if (rc1 != 0) return rc1;
+    int rc2 = run_patch_once(false, r2);
+    if (rc2 != 0) return rc2;
+
+    const bool hash_match = (r1.state_hash == r2.state_hash);
+    if (!hash_match ||
+        r1.pre_st.n_nodes < 30u || r1.pre_st.n_boundary == 0u || r1.pre_st.n_clay == 0u ||
+        r1.post_st.max_boundary_drift != 0.0f || r1.post_st.max_anchor_drift != 0.0f ||
+        r1.post_st.max_clay_disp <= 0.05f ||
+        r1.world_pens != 0u || r1.overflow_allocs != 0u || r1.sculpt_wall_ms >= 25.0) {
+        std::fprintf(stderr,
+                     "FAIL G8b: Bounded LiDAR Masonry failed! nodes=%u bnd=%u frozen=%u clay=%u carve=%u carved_tris=%u "
+                     "bnd_drift=%.6fm anc_drift=%.6fm max_clay_disp=%.4fm pens=%llu wall_ms=%.2f hash_match=%d ovf=%llu\n",
+                     r1.pre_st.n_nodes, r1.pre_st.n_boundary, r1.pre_st.n_frozen, r1.pre_st.n_clay,
+                     r1.pre_st.n_carve, r1.post_st.n_carved_tris,
+                     r1.post_st.max_boundary_drift, r1.post_st.max_anchor_drift,
+                     r1.post_st.max_clay_disp,
+                     static_cast<unsigned long long>(r1.world_pens),
+                     r1.sculpt_wall_ms, hash_match ? 1 : 0,
+                     static_cast<unsigned long long>(r1.overflow_allocs));
+        return 191;
+    }
+
+    std::printf(
+        "[MASONRY G8b PASS] Bounded Spis Patch: nodes=%u tris=%u (bnd=%u frozen=%u clay=%u carve=%u carved_tris=%u) | "
+        "bnd_drift=0.0000m anchor_drift=0.0000m max_clay_disp=%.3fm mean_clay_disp=%.3fm | "
+        "pens=0 wall=%.2fms (<25ms) hash=0x%016llx (2x bit-exact!)\n",
+        r1.pre_st.n_nodes, r1.pre_st.n_tris, r1.pre_st.n_boundary, r1.pre_st.n_frozen,
+        r1.pre_st.n_clay, r1.pre_st.n_carve, r1.post_st.n_carved_tris,
+        r1.post_st.max_clay_disp, r1.post_st.mean_clay_disp,
+        r1.sculpt_wall_ms, static_cast<unsigned long long>(r1.state_hash));
+
+    if (!gate_json_path.empty()) {
+        std::ofstream ofs(gate_json_path);
+        ofs << std::fixed << std::setprecision(6);
+        ofs << "{\n"
+            << "  \"g8a_isochoric_clay\": {\n"
+            << "    \"plastic_hold_m\": " << g8a_plastic_disp << ",\n"
+            << "    \"lateral_bulge_m\": " << g8a_lateral_bulge << ",\n"
+            << "    \"vol_rel_err\": " << g8a_vol_rel_err << ",\n"
+            << "    \"dminv_det_rel_drift\": " << std::scientific << g8a_dminv_drift << std::fixed << ",\n"
+            << "    \"plastic_yields\": " << g8a_yields << "\n"
+            << "  },\n"
+            << "  \"g8b_bounded_masonry\": {\n"
+            << "    \"n_nodes\": " << r1.pre_st.n_nodes << ",\n"
+            << "    \"n_tris\": " << r1.pre_st.n_tris << ",\n"
+            << "    \"n_boundary\": " << r1.pre_st.n_boundary << ",\n"
+            << "    \"n_frozen_pre\": " << r1.pre_st.n_frozen << ",\n"
+            << "    \"n_clay_pre\": " << r1.pre_st.n_clay << ",\n"
+            << "    \"n_carve_pre\": " << r1.pre_st.n_carve << ",\n"
+            << "    \"n_carved_tris\": " << r1.post_st.n_carved_tris << ",\n"
+            << "    \"n_frozen_post\": " << r1.post_st.n_frozen << ",\n"
+            << "    \"max_boundary_drift_m\": " << r1.post_st.max_boundary_drift << ",\n"
+            << "    \"max_anchor_drift_m\": " << r1.post_st.max_anchor_drift << ",\n"
+            << "    \"max_clay_disp_m\": " << r1.post_st.max_clay_disp << ",\n"
+            << "    \"mean_clay_disp_m\": " << r1.post_st.mean_clay_disp << ",\n"
+            << "    \"ticks\": " << masonry_ticks << ",\n"
+            << "    \"sculpt_wall_ms\": " << r1.sculpt_wall_ms << ",\n"
+            << "    \"world_penetrations\": " << r1.world_pens << ",\n"
+            << "    \"arena_overflow_allocs\": " << r1.overflow_allocs << ",\n"
+            << "    \"plastic_yields\": " << r1.plastic_yields << ",\n"
+            << "    \"fractures\": " << r1.fractures << ",\n"
+            << "    \"hash_match_2x\": " << (hash_match ? "true" : "false") << ",\n"
+            << "    \"state_hash_hex\": \"0x" << std::hex << std::setw(16) << std::setfill('0') << r1.state_hash << "\"\n"
+            << "  }\n"
+            << "}\n";
+    }
+    return 0;
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -659,8 +1150,10 @@ int main(int argc, char** argv) {
     bool sustain_swarm = false;
     bool run_invariants = false;
     bool run_continuum_gates = false;
+    bool run_masonry_clay_gate = false;
     bool continuum_demo = false;
     std::string vgm_path;
+    std::string masonry_vgm_path;
     std::string colliders_path;
     std::string compile_phys_path;
     std::string phys_mmap_path;
@@ -668,7 +1161,13 @@ int main(int argc, char** argv) {
     std::string play_replay_path;
     std::string json_out_path;
     std::string continuum_gate_json_path;
+    std::string masonry_gate_json_path;
+    std::string export_sculpt_json_path;
     std::string snapshot_out_path;
+    Vec3f masonry_obb_center{0.0f, 0.0f, 0.0f};
+    Vec3f masonry_obb_half{4.0f, 4.0f, 4.0f};
+    float masonry_obb_yaw = 0.0f;
+    uint32_t masonry_ticks = 90u;
 
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
@@ -681,8 +1180,23 @@ int main(int argc, char** argv) {
         };
         if (a == "--test-invariants") run_invariants = true;
         else if (a == "--test-continuum-gates") run_continuum_gates = true;
+        else if (a == "--test-masonry-clay-gate") run_masonry_clay_gate = true;
         else if (a == "--continuum-demo") continuum_demo = true;
         else if (a == "--continuum-gate-json") continuum_gate_json_path = next_val("--continuum-gate-json");
+        else if (a == "--masonry-vgm") masonry_vgm_path = next_val("--masonry-vgm");
+        else if (a == "--masonry-gate-json") masonry_gate_json_path = next_val("--masonry-gate-json");
+        else if (a == "--export-sculpt-json") export_sculpt_json_path = next_val("--export-sculpt-json");
+        else if (a == "--masonry-ticks") masonry_ticks = static_cast<uint32_t>(std::strtoul(next_val("--masonry-ticks"), nullptr, 10));
+        else if (a == "--masonry-obb") {
+            const char* s = next_val("--masonry-obb");
+            if (std::sscanf(s, "%f,%f,%f,%f,%f,%f,%f",
+                            &masonry_obb_center.x, &masonry_obb_center.y, &masonry_obb_center.z,
+                            &masonry_obb_half.x, &masonry_obb_half.y, &masonry_obb_half.z,
+                            &masonry_obb_yaw) != 7) {
+                std::fprintf(stderr, "Invalid --masonry-obb (expected cx,cy,cz,hx,hy,hz,yaw_rad): %s\n", s);
+                return 2;
+            }
+        }
         else if (a == "--arena-vgm") vgm_path = next_val("--arena-vgm");
         else if (a == "--colliders") colliders_path = next_val("--colliders");
         else if (a == "--compile-phys") compile_phys_path = next_val("--compile-phys");
@@ -707,10 +1221,18 @@ int main(int argc, char** argv) {
     if (run_invariants) {
         int rc = run_invariant_self_tests();
         if (rc != 0) return rc;
-        if (!run_continuum_gates && n_ticks == 0u) return 0;
+        if (!run_continuum_gates && !run_masonry_clay_gate && n_ticks == 0u) return 0;
     }
     if (run_continuum_gates) {
         int rc = run_continuum_falsification_gates(phys_mmap_path, continuum_gate_json_path);
+        if (rc != 0) return rc;
+        if (!run_masonry_clay_gate && n_ticks == 0u) return 0;
+    }
+    if (run_masonry_clay_gate) {
+        int rc = run_masonry_clay_falsification_gate(
+            phys_mmap_path, masonry_vgm_path, colliders_path,
+            masonry_obb_center, masonry_obb_half, masonry_obb_yaw,
+            masonry_ticks, masonry_gate_json_path, export_sculpt_json_path);
         if (rc != 0) return rc;
         if (n_ticks == 0u) return 0;
     }

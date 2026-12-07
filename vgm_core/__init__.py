@@ -2,7 +2,7 @@
 
 import importlib
 
-__all__ = ["forma_engine", "photo_sensor", "vgm_engine", "vork_engine"]
+__all__ = ["forma_engine", "http_polite", "photo_sensor", "vgm_engine", "vork_engine"]
 
 
 def __getattr__(name: str):

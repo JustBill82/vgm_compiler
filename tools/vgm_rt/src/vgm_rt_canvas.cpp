@@ -407,11 +407,18 @@ void IntegerStructureTensor::build(
             gx_luma[pi] = static_cast<int32_t>(gx);
             gy_luma[pi] = static_cast<int32_t>(gy);
 
-            // 2-Jet exact integer Hessian Gaussian curvature witness K = Lxx*Lyy - Lxy^2 (fits in int32_t!)
+            // 2-Jet exact integer 8-neighbor Hessian witness (truncating /4 preserves 90-deg symmetry;
+            // intersecting cardinal det0 = Lxx*Lyy - Lxy^2 with diagonal curvature Ld1*Ld2 strictly
+            // rejects 1x1 Bayer checkerboards, 2x2 X-junctions, and 45-deg edges while passing true corners!)
             const int32_t lxx = mr - 2 * mc + ml;
             const int32_t lyy = bc - 2 * mc + tc;
-            const int32_t lxy = (br - tr - bl + tl) >> 2;
-            hessian_det[pi] = lxx * lyy - lxy * lxy;
+            const int32_t lxy_num = br - tr - bl + tl;
+            const int32_t lxy = (lxy_num >= 0) ? (lxy_num >> 2) : -((-lxy_num) >> 2);
+            const int32_t det0 = lxx * lyy - lxy * lxy;
+            const int32_t ld1 = tl - 2 * mc + br;
+            const int32_t ld2 = tr - 2 * mc + bl;
+            const int32_t diag_p = ld1 * ld2;
+            hessian_det[pi] = (det0 > 0 && diag_p > 0) ? ((det0 < diag_p) ? det0 : diag_p) : ((det0 < 0) ? det0 : 0);
 
             int64_t jxx = gx * gx;
             int64_t jxy = gx * gy;
@@ -723,8 +730,13 @@ void IntegerStructureTensor::build_quadtree_streaming(
 
                     const int32_t lxx = mr - 2 * mc + ml;
                     const int32_t lyy = bc - 2 * mc + tc;
-                    const int32_t lxy = (br - tr - bl + tl) >> 2;
-                    t_hess[ti] = lxx * lyy - lxy * lxy;
+                    const int32_t lxy_num = br - tr - bl + tl;
+                    const int32_t lxy = (lxy_num >= 0) ? (lxy_num >> 2) : -((-lxy_num) >> 2);
+                    const int32_t det0 = lxx * lyy - lxy * lxy;
+                    const int32_t ld1 = tl - 2 * mc + br;
+                    const int32_t ld2 = tr - 2 * mc + bl;
+                    const int32_t diag_p = ld1 * ld2;
+                    t_hess[ti] = (det0 > 0 && diag_p > 0) ? ((det0 < diag_p) ? det0 : diag_p) : ((det0 < 0) ? det0 : 0);
 
                     int64_t jxx = gx * gx;
                     int64_t jxy = gx * gy;
@@ -2819,6 +2831,8 @@ bool step_predictive_matrix_morph(
     std::vector<uint8_t> written(npix, 0u);
     std::vector<int32_t> best_z(npix, 1000000000);
     const bool has_d = prev_canvas.has_depth() && next_canvas.has_depth();
+    const float d_scale = prev_canvas.depth_scale_q();
+    const float inv_d_scale = 1.0f / d_scale;
 
     auto sample_cl0 = [&](uint32_t x, uint32_t y) noexcept -> uint8_t {
         if (prev_cluster_map) return prev_cluster_map[static_cast<size_t>(y) * w + x];
@@ -2863,7 +2877,7 @@ bool step_predictive_matrix_morph(
             if (tr <= 0) return false;
             const __int128 diff = vxx - vyy;
             const __int128 aniso2 = diff * diff + static_cast<__int128>(4) * vxy * vxy;
-            return static_cast<__int128>(4) * aniso2 >= tr * tr; // Eccentricity >= 0.5 (aspect >= sqrt(3))
+            return static_cast<__int128>(4) * aniso2 >= tr * tr; // Anisotropy (l1-l2)/(l1+l2) >= 0.5 (e >= sqrt(2/3), aspect >= sqrt(3))
         };
         for (size_t mi = 0; mi < corr.matches.size(); ++mi) {
             const int32_t dth = static_cast<int32_t>(corr.matches[mi].d_theta_q10);
@@ -2893,7 +2907,7 @@ bool step_predictive_matrix_morph(
                 cur_idx[i] = (u < 128) ? prev_canvas.get_pixel(x, y) : next_canvas.get_pixel(x, y);
                 if (has_d) {
                     const float bd = (u < 128) ? prev_canvas.get_depth(x, y) : next_canvas.get_depth(x, y);
-                    best_z[i] = static_cast<int32_t>(quantize_depth_i16(bd, 100.0f));
+                    best_z[i] = static_cast<int32_t>(quantize_depth_i16(bd, d_scale));
                 }
             }
         }
@@ -2921,7 +2935,7 @@ bool step_predictive_matrix_morph(
             if (cid == 0u || cid >= 64u) continue;
             const uint8_t col = prev_canvas.get_pixel(x, y);
             if (col == 0u) continue;
-            const int32_t qz0 = has_d ? static_cast<int32_t>(quantize_depth_i16(prev_canvas.get_depth(x, y), 100.0f)) : 1000;
+            const int32_t qz0 = has_d ? static_cast<int32_t>(quantize_depth_i16(prev_canvas.get_depth(x, y), d_scale)) : 1000;
 
             const int32_t midx = src_motion_idx[cid];
             if (midx >= 0) {
@@ -2973,7 +2987,7 @@ bool step_predictive_matrix_morph(
             if (cid == 0u || cid >= 64u) continue;
             const uint8_t col = next_canvas.get_pixel(x, y);
             if (col == 0u) continue;
-            const int32_t qz1 = has_d ? static_cast<int32_t>(quantize_depth_i16(next_canvas.get_depth(x, y), 100.0f)) : 1000;
+            const int32_t qz1 = has_d ? static_cast<int32_t>(quantize_depth_i16(next_canvas.get_depth(x, y), d_scale)) : 1000;
 
             const int32_t midx = dst_motion_idx[cid];
             if (midx >= 0) {
@@ -3122,11 +3136,11 @@ bool step_predictive_matrix_morph(
             const size_t i = static_cast<size_t>(y) * w + x;
             out_canvas.set_pixel(x, y, cur_idx[i]);
             if (out_canvas.has_depth()) {
-                out_canvas.set_depth(x, y, (best_z[i] < 999999999) ? (static_cast<float>(best_z[i]) * 0.01f) : 0.0f);
+                out_canvas.set_depth(x, y, (best_z[i] < 999999999) ? (static_cast<float>(best_z[i]) * inv_d_scale) : 0.0f);
             }
         }
     }
-    out_canvas.rebuild_pyramid();
+    out_canvas.rebuild_pyramid(d_scale);
     if (out_healed_pixels) *out_healed_pixels = healed;
     return true;
 }
@@ -3776,8 +3790,8 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
     const uint8_t* t2_p = rgb_t2 ? rgb_t2 : t1_p;
     const uint8_t* t3_p = rgb_t3 ? rgb_t3 : t2_p;
 
-    const uint32_t bx_n = w / 8u;
-    const uint32_t by_n = h / 8u;
+    const uint32_t bx_n = (w + 7u) / 8u;
+    const uint32_t by_n = (h + 7u) / 8u;
     out_atoms.reserve(static_cast<size_t>(w) * static_cast<size_t>(h) / 2u);
 
     auto sample_rgb = [](const uint8_t* img, uint32_t iw, uint32_t x, uint32_t y, uint8_t dst[3]) noexcept {
@@ -3789,18 +3803,20 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
 
     for (uint32_t by = 0u; by < by_n; ++by) {
         const uint32_t y0 = by * 8u;
+        const uint32_t y1 = std::min(h, y0 + 8u);
         for (uint32_t bx = 0u; bx < bx_n; ++bx) {
             const uint32_t x0 = bx * 8u;
+            const uint32_t x1 = std::min(w, x0 + 8u);
             uint8_t smax = 0u;
             bool has_hero = false;
             bool all_hero = (hero_mask != nullptr);
-            for (uint32_t dy = 0u; dy < 8u; ++dy) {
-                const size_t row = static_cast<size_t>(y0 + dy) * w + x0;
-                for (uint32_t dx = 0u; dx < 8u; ++dx) {
-                    const uint8_t sv = salience[row + dx];
+            for (uint32_t yy = y0; yy < y1; ++yy) {
+                const size_t row = static_cast<size_t>(yy) * w;
+                for (uint32_t xx = x0; xx < x1; ++xx) {
+                    const uint8_t sv = salience[row + xx];
                     if (sv > smax) smax = sv;
                     if (hero_mask) {
-                        const bool hm = (hero_mask[row + dx] != 0u);
+                        const bool hm = (hero_mask[row + xx] != 0u);
                         if (hm) has_hero = true;
                         else all_hero = false;
                     }
@@ -3820,13 +3836,16 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
                 step = 4u; tier_id = 1u;
             }
 
-            const float hw_base = static_cast<float>(step) * 0.5f;
             const bool do_cliff = (cfg.depth_cliff_thresh_m > 0.0f);
-            for (uint32_t sy = y0; sy < y0 + 8u; sy += step) {
-                const uint32_t cy = sy + (step >> 1u);
-                const float v_c = static_cast<float>(sy) + hw_base;
-                for (uint32_t sx = x0; sx < x0 + 8u; sx += step) {
-                    const uint32_t cx = sx + (step >> 1u);
+            for (uint32_t sy = y0; sy < y1; sy += step) {
+                const uint32_t sh_eff = std::min(step, y1 - sy);
+                const uint32_t cy = sy + (sh_eff >> 1u);
+                const float hh_base = static_cast<float>(sh_eff) * 0.5f;
+                const float v_c = static_cast<float>(sy) + hh_base;
+                for (uint32_t sx = x0; sx < x1; sx += step) {
+                    const uint32_t sw_eff = std::min(step, x1 - sx);
+                    const uint32_t cx = sx + (sw_eff >> 1u);
+                    const float hw_base = static_cast<float>(sw_eff) * 0.5f;
                     const float u_c = static_cast<float>(sx) + hw_base;
                     const size_t pi = static_cast<size_t>(cy) * w + cx;
                     const uint8_t is_h = (hero_mask && hero_mask[pi] != 0u) ? 1u : 0u;
@@ -3840,7 +3859,7 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
                     // v1.4.0: Multi-strata depth-cliff lip overlap & perimeter guard (prevents white sky pinholes
                     // through dark foreground architecture while avoiding vertical side-curtains at image perimeter!)
                     float hw = hw_base;
-                    float hh = hw_base;
+                    float hh = hh_base;
                     float max_far_z = zm;
                     uint32_t far_cx = cx, far_cy = cy;
                     const bool interior = (cx >= 4u && cx + 4u < w && cy >= 4u && cy + 4u < h);
@@ -3869,7 +3888,7 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
                             const float lip_x = std::min(0.95f, cfg.depth_cliff_lip_scale * (cliff_term + slope_x * 14.0f));
                             const float lip_y = std::min(0.85f, cfg.depth_cliff_lip_scale * (cliff_term * 0.75f + slope_y * 12.0f));
                             hw = hw_base * (1.0f + lip_x);
-                            hh = hw_base * (1.0f + lip_y);
+                            hh = hh_base * (1.0f + lip_y);
                         }
                     }
 
@@ -3884,7 +3903,7 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
                     if (do_subpx) {
                         static constexpr float kQOff[2] = {-0.25f, 0.25f};
                         const float sub_hw = 0.35f * (hw / std::max(0.25f, hw_base));
-                        const float sub_hh = 0.35f * (hh / std::max(0.25f, hw_base));
+                        const float sub_hh = 0.35f * (hh / std::max(0.25f, hh_base));
                         for (int qy = 0; qy < 2; ++qy) {
                             for (int qx = 0; qx < 2; ++qx) {
                                 const float su = u_c + kQOff[qx];
@@ -3939,7 +3958,7 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
                         VgmAdaptiveAtom bk{};
                         bk.u0 = u_c; bk.v0 = v_c;
                         bk.half_w = std::max(1.25f, hw_base * 1.15f);
-                        bk.half_h = std::max(1.25f, hw_base * 1.15f);
+                        bk.half_h = std::max(1.25f, hh_base * 1.15f);
                         bk.z_m = max_far_z;
                         bk.aux_f = 0.0f;
                         bk.tier = tier_id; bk.layer_id = 0u; bk.group_sign = 0; bk.cluster_id = 0u;
@@ -3956,16 +3975,19 @@ void emit_structure_adaptive_atoms(const uint8_t* rgb_src,
             }
 
             if (has_hero && cfg.emit_inpaint_bg != 0u && rgb_inpaint != nullptr) {
-                for (uint32_t sy = y0; sy < y0 + 8u; sy += 2u) {
-                    for (uint32_t sx = x0; sx < x0 + 8u; sx += 2u) {
-                        const uint32_t cy = sy + 1u;
-                        const uint32_t cx = sx + 1u;
+                for (uint32_t sy = y0; sy < y1; sy += 2u) {
+                    const uint32_t sh_in = std::min<uint32_t>(2u, y1 - sy);
+                    const uint32_t cy = std::min(y1 - 1u, sy + (sh_in >> 1u));
+                    for (uint32_t sx = x0; sx < x1; sx += 2u) {
+                        const uint32_t sw_in = std::min<uint32_t>(2u, x1 - sx);
+                        const uint32_t cx = std::min(x1 - 1u, sx + (sw_in >> 1u));
                         const size_t pi = static_cast<size_t>(cy) * w + cx;
                         if (hero_mask[pi] == 0u) continue;
                         VgmAdaptiveAtom a{};
-                        a.u0 = static_cast<float>(sx) + 1.0f;
-                        a.v0 = static_cast<float>(sy) + 1.0f;
-                        a.half_w = 1.0f; a.half_h = 1.0f;
+                        a.u0 = static_cast<float>(sx) + static_cast<float>(sw_in) * 0.5f;
+                        a.v0 = static_cast<float>(sy) + static_cast<float>(sh_in) * 0.5f;
+                        a.half_w = static_cast<float>(sw_in) * 0.5f;
+                        a.half_h = static_cast<float>(sh_in) * 0.5f;
                         a.z_m = world_z[pi];
                         a.aux_f = 0.0f;
                         a.tier = 1u; a.layer_id = 2u; a.group_sign = 0; a.cluster_id = 0u;
@@ -4825,9 +4847,14 @@ void bgr555_lut_map(const uint8_t* px_rgb,
                             | (static_cast<uint32_t>(g8 >> 3u) << 5u)
                             | static_cast<uint32_t>(b8 >> 3u);
         if (!valid[code]) {
-            const float rf = static_cast<float>(r8);
-            const float gf = static_cast<float>(g8);
-            const float bf = static_cast<float>(b8);
+            // Evaluate nearest palette entry at the canonical bit-replicated BGR555 bin center
+            // so the 32 KB LUT is 100% scan-order invariant on non-snapped 8-bit inputs!
+            const uint32_t r5 = static_cast<uint32_t>(r8 >> 3u);
+            const uint32_t g5 = static_cast<uint32_t>(g8 >> 3u);
+            const uint32_t b5 = static_cast<uint32_t>(b8 >> 3u);
+            const float rf = static_cast<float>((r5 << 3u) | (r5 >> 2u));
+            const float gf = static_cast<float>((g5 << 3u) | (g5 >> 2u));
+            const float bf = static_cast<float>((b5 << 3u) | (b5 >> 2u));
             float best_d = 1e30f;
             uint8_t best_k = 0u;
             for (uint32_t k = 0u; k < np; ++k) {

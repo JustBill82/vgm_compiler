@@ -13,8 +13,10 @@ Enforces all 6 deterministic gates with exit code 0:
 from __future__ import annotations
 
 import json
+import math
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -700,14 +702,222 @@ func _ready() -> void:
     }
 
 
+def _bake_sculpted_masonry_glb(sculpt_data: dict, out_glb: Path) -> dict:
+    """Bake frozen sculpted masonry patch to a standard glTF 2.0 .glb with provenance_disp in COLOR_0.a."""
+    nodes = sculpt_data["nodes"]
+    tris = [t for t in sculpt_data["tris"] if t[3] == 1]
+    assert len(nodes) > 0 and len(tris) > 0, "Cannot bake empty sculpted patch"
+
+    # Convert Z-up world meters (x, y, z) -> glTF Y-up meters (x, z, -y)
+    pos_yup = [(float(n[3]), float(n[5]), -float(n[4])) for n in nodes]
+    nrm = [[0.0, 0.0, 0.0] for _ in nodes]
+    for a, b, c, _ in tris:
+        ax, ay, az = pos_yup[a]
+        bx, by, bz = pos_yup[b]
+        cx, cy, cz = pos_yup[c]
+        e1x, e1y, e1z = bx - ax, by - ay, bz - az
+        e2x, e2y, e2z = cx - ax, cy - ay, cz - az
+        nx = e1y * e2z - e1z * e2y
+        ny = e1z * e2x - e1x * e2z
+        nz = e1x * e2y - e1y * e2x
+        for vi in (a, b, c):
+            nrm[vi][0] += nx
+            nrm[vi][1] += ny
+            nrm[vi][2] += nz
+    for vi in range(len(nrm)):
+        l = math.sqrt(nrm[vi][0] ** 2 + nrm[vi][1] ** 2 + nrm[vi][2] ** 2)
+        if l > 1e-9:
+            nrm[vi] = [nrm[vi][0] / l, nrm[vi][1] / l, nrm[vi][2] / l]
+        else:
+            nrm[vi] = [0.0, 1.0, 0.0]
+
+    pos_buf = bytearray()
+    nrm_buf = bytearray()
+    col_buf = bytearray()
+    pmin = [1e30, 1e30, 1e30]
+    pmax = [-1e30, -1e30, -1e30]
+    max_prov = 0.0
+    for i, n in enumerate(nodes):
+        px, py, pz = pos_yup[i]
+        pmin[0] = min(pmin[0], px); pmin[1] = min(pmin[1], py); pmin[2] = min(pmin[2], pz)
+        pmax[0] = max(pmax[0], px); pmax[1] = max(pmax[1], py); pmax[2] = max(pmax[2], pz)
+        pos_buf.extend(struct.pack("<fff", px, py, pz))
+        nrm_buf.extend(struct.pack("<fff", nrm[i][0], nrm[i][1], nrm[i][2]))
+        prov = float(n[11])
+        max_prov = max(max_prov, prov)
+        # Subtle warm lime-mortar stone tint blended with provenance_disp in alpha channel!
+        t_p = min(1.0, prov / 0.75)
+        r_c = 0.62 * (1.0 - t_p) + 0.76 * t_p
+        g_c = 0.59 * (1.0 - t_p) + 0.68 * t_p
+        b_c = 0.54 * (1.0 - t_p) + 0.56 * t_p
+        a_c = min(1.0, max(0.0, prov))
+        col_buf.extend(struct.pack("<ffff", r_c, g_c, b_c, a_c))
+
+    idx_buf = bytearray()
+    for a, b, c, _ in tris:
+        idx_buf.extend(struct.pack("<III", int(a), int(b), int(c)))
+
+    def _pad4(b: bytearray, pad_byte: bytes = b"\x00") -> None:
+        while len(b) % 4 != 0:
+            b.extend(pad_byte)
+
+    bin_chunk = bytearray()
+    off_pos = len(bin_chunk); bin_chunk.extend(pos_buf); _pad4(bin_chunk)
+    off_nrm = len(bin_chunk); bin_chunk.extend(nrm_buf); _pad4(bin_chunk)
+    off_col = len(bin_chunk); bin_chunk.extend(col_buf); _pad4(bin_chunk)
+    off_idx = len(bin_chunk); bin_chunk.extend(idx_buf); _pad4(bin_chunk)
+
+    gltf = {
+        "asset": {
+            "version": "2.0",
+            "generator": "vgm_rt_continuum Bound->Switch->Mold->Freeze Baker",
+            "extras": {
+                "provenance_channel": "COLOR_0.a (meters clamped [0,1])",
+                "max_provenance_disp_m": round(max_prov, 5),
+                "sculpt_wall_ms": sculpt_data["sculpt_wall_ms"],
+                "ticks": sculpt_data["ticks"],
+            },
+        },
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": [{"name": "spis_rampart_w11_s7_sculpted_patch", "mesh": 0}],
+        "materials": [
+            {
+                "name": "spis_limestone_provenance",
+                "doubleSided": True,
+                "pbrMetallicRoughness": {
+                    "baseColorFactor": [1.0, 1.0, 1.0, 1.0],
+                    "metallicFactor": 0.0,
+                    "roughnessFactor": 0.88,
+                },
+            }
+        ],
+        "meshes": [
+            {
+                "name": "sculpted_masonry_patch",
+                "primitives": [
+                    {
+                        "attributes": {"POSITION": 0, "NORMAL": 1, "COLOR_0": 2},
+                        "indices": 3,
+                        "material": 0,
+                    }
+                ],
+            }
+        ],
+        "buffers": [{"byteLength": len(bin_chunk)}],
+        "bufferViews": [
+            {"buffer": 0, "byteOffset": off_pos, "byteLength": len(pos_buf), "target": 34962},
+            {"buffer": 0, "byteOffset": off_nrm, "byteLength": len(nrm_buf), "target": 34962},
+            {"buffer": 0, "byteOffset": off_col, "byteLength": len(col_buf), "target": 34962},
+            {"buffer": 0, "byteOffset": off_idx, "byteLength": len(idx_buf), "target": 34963},
+        ],
+        "accessors": [
+            {"bufferView": 0, "componentType": 5126, "count": len(nodes), "type": "VEC3", "min": pmin, "max": pmax},
+            {"bufferView": 1, "componentType": 5126, "count": len(nodes), "type": "VEC3"},
+            {"bufferView": 2, "componentType": 5126, "count": len(nodes), "type": "VEC4"},
+            {"bufferView": 3, "componentType": 5125, "count": len(tris) * 3, "type": "SCALAR"},
+        ],
+    }
+    json_bytes = bytearray(json.dumps(gltf, separators=(",", ":")).encode("utf-8"))
+    _pad4(json_bytes, b" ")
+
+    total_len = 12 + 8 + len(json_bytes) + 8 + len(bin_chunk)
+    out_glb.parent.mkdir(parents=True, exist_ok=True)
+    with out_glb.open("wb") as f:
+        f.write(struct.pack("<4sII", b"glTF", 2, total_len))
+        f.write(struct.pack("<I4s", len(json_bytes), b"JSON"))
+        f.write(json_bytes)
+        f.write(struct.pack("<I4s", len(bin_chunk), b"BIN\x00"))
+        f.write(bin_chunk)
+    return {
+        "glb_path": str(out_glb),
+        "glb_bytes": out_glb.stat().st_size,
+        "baked_vertices": len(nodes),
+        "baked_active_tris": len(tris),
+        "max_provenance_disp_m": round(max_prov, 5),
+    }
+
+
+def gate_8_masonry_clay_sculpting(tmp: Path) -> dict:
+    """Gate 8: Isochoric 3D Clay Plasticity + Bounded Spis LiDAR Masonry 'Bound -> Switch -> Mold -> Freeze'."""
+    phys_path = _ensure_compiled_phys()
+    g8_json = tmp / "masonry_clay_gate.json"
+    sculpt_export_path = ROOT / "out" / "spis_masonry_sculpt_export.json"
+    sculpt_glb_path = ROOT / "out" / "spis_masonry_sculpted_patch.glb"
+    # Real Spis Castle rampart_w11_s7 OBB inside out/spis_lower_bailey.vgm_phys
+    rampart_obb = "-105.437,-140.352,21.0,4.5,3.5,6.0,0.97005"
+
+    cp = subprocess.run(
+        [
+            str(BIN_HEADLESS),
+            "--test-masonry-clay-gate",
+            "--phys-mmap", str(phys_path),
+            "--masonry-vgm", str(DEFAULT_TERRAIN_VGM),
+            "--colliders", str(DEFAULT_COLLIDERS),
+            "--masonry-obb", rampart_obb,
+            "--masonry-ticks", "90",
+            "--masonry-gate-json", str(g8_json),
+            "--export-sculpt-json", str(sculpt_export_path),
+            "--ticks", "0",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert cp.returncode == 0 and "[MASONRY G8a PASS]" in cp.stdout and "[MASONRY G8b PASS]" in cp.stdout, (
+        f"Gate 8 Masonry Clay sculpting failed:\n{cp.stdout}\n{cp.stderr}"
+    )
+
+    g8 = json.loads(g8_json.read_text())
+    g8a = g8["g8a_isochoric_clay"]
+    g8b = g8["g8b_bounded_masonry"]
+
+    # G8a falsifiers: permanent 3D clay hold, exact isochoric volume conservation
+    assert g8a["plastic_hold_m"] > 0.15, f"Insufficient 3D clay plastic hold: {g8a}"
+    assert g8a["vol_rel_err"] < 0.002, f"3D clay volume drift >= 0.2%: {g8a}"
+    assert g8a["dminv_det_rel_drift"] < 1e-6, f"det(Dm^-1) drift >= 1e-6: {g8a}"
+
+    # G8b falsifiers: 0.0000m epistemic anchor & boundary drift, 0 penetrations, < 25ms, bit-exact 2x parity
+    assert g8b["max_boundary_drift_m"] == 0.0, f"Watertight boundary crack detected: {g8b}"
+    assert g8b["max_anchor_drift_m"] == 0.0, f"Frozen LiDAR anchor drifted: {g8b}"
+    assert g8b["max_clay_disp_m"] > 0.05, f"Insufficient clay molding displacement: {g8b}"
+    assert g8b["n_carve_pre"] > 0 and g8b["n_carved_tris"] > 0, f"Expected carved LiDAR spikes: {g8b}"
+    assert g8b["world_penetrations"] == 0, f"DAT penetration detected during masonry molding: {g8b}"
+    assert g8b["arena_overflow_allocs"] == 0, f"Arena overflow during masonry molding: {g8b}"
+    assert g8b["sculpt_wall_ms"] < 25.0, f"90-tick sculpt exceeded 25ms budget: {g8b['sculpt_wall_ms']:.2f}ms"
+    assert g8b["hash_match_2x"] is True, f"Masonry sculpt nondeterministic across runs: {g8b}"
+
+    # Bake frozen sculpted patch to glTF 2.0 .glb with provenance_disp in COLOR_0.a
+    sculpt_data = json.loads(sculpt_export_path.read_text())
+    glb_meta = _bake_sculpted_masonry_glb(sculpt_data, sculpt_glb_path)
+    assert sculpt_glb_path.is_file() and glb_meta["glb_bytes"] > 1024
+    assert sculpt_glb_path.read_bytes()[:4] == b"glTF"
+
+    print(
+        f"  [PASS GATE 8] Bounded LiDAR Masonry Clay Pipeline (G8a+G8b): "
+        f"3D clay hold={g8a['plastic_hold_m']:.3f}m, vol_err={g8a['vol_rel_err']*100:.4f}% (<0.2%), "
+        f"det(Dm^-1)_drift={g8a['dminv_det_rel_drift']:.2e} | "
+        f"Spis patch: {g8b['n_nodes']} nodes/{g8b['n_tris']} tris (bnd={g8b['n_boundary']}, "
+        f"anchors={g8b['n_frozen_pre']-g8b['n_boundary']}, clay={g8b['n_clay_pre']}, carve={g8b['n_carve_pre']}), "
+        f"bnd_drift=0.0000m, anc_drift=0.0000m, pens=0, wall={g8b['sculpt_wall_ms']:.2f}ms (<25ms), "
+        f"hash={g8b['state_hash_hex']} (2x bit-exact), baked={glb_meta['glb_bytes']}B GLB"
+    )
+    return {
+        "g8a_isochoric_clay": g8a,
+        "g8b_bounded_masonry": g8b,
+        "baked_glb": glb_meta,
+    }
+
+
 def main() -> None:
-    print("=== vgm_runtime Falsification & Regression Gate (7 Gates) ===")
+    print("=== vgm_runtime Falsification & Regression Gate (8 Gates) ===")
     g1 = gate_1_zero_warning_build()
     with tempfile.TemporaryDirectory(prefix="vgm_rt_gate_") as td:
         tmp = Path(td)
         g235 = gate_2_and_3_and_5_headless_and_cross_runner(tmp)
         g46 = gate_4_and_6_godot_integrated_frame_budget(tmp)
         g7 = gate_7_continuum_falsification_and_cross_runner(tmp)
+        g8 = gate_8_masonry_clay_sculpting(tmp)
 
     OUT_REPORT.parent.mkdir(parents=True, exist_ok=True)
     report = {
@@ -724,10 +934,11 @@ def main() -> None:
         "gate_2_3_5_headless_and_determinism": g235,
         "gate_4_6_godot_integrated_300f": g46,
         "gate_7_continuum_kernel": g7,
+        "gate_8_masonry_clay_sculpting": g8,
         "all_gates_passed": True,
     }
     OUT_REPORT.write_text(json.dumps(report, indent=2) + "\n")
-    print(f"\n[ALL 7 VGM_RT ENGINE GATES PASSED] Report -> {OUT_REPORT}")
+    print(f"\n[ALL 8 VGM_RT ENGINE GATES PASSED] Report -> {OUT_REPORT}")
 
 
 if __name__ == "__main__":

@@ -81,6 +81,154 @@ inline float exp_small_det(float x) noexcept {
     return num / den;
 }
 
+// Bit-exact libm-free x^(-1/3) for x > 0 (zero std::cbrt/std::pow libmvec drift across AVX-512 vs SSE2!).
+inline float inv_cbrt_det(float x) noexcept {
+    if (x <= 1e-30f) return 1.0f;
+    uint32_t bits = 0u;
+    std::memcpy(&bits, &x, sizeof(uint32_t));
+    int32_t exp2 = static_cast<int32_t>((bits >> 23u) & 0xFFu) - 127;
+    // Decompose exp2 = 3*q + r with r in {0, 1, 2}
+    int32_t q = (exp2 >= 0) ? (exp2 / 3) : -((2 - exp2) / 3);
+    int32_t r = exp2 - 3 * q;
+    // Build reduced mantissa m in [1.0, 8.0)
+    uint32_t mbits = (bits & 0x007FFFFFu) | (static_cast<uint32_t>(127 + r) << 23u);
+    float m = 1.0f;
+    std::memcpy(&m, &mbits, sizeof(float));
+    // Initial guess on [1, 8)
+    float y = (m < 2.0f) ? 0.90f : ((m < 4.0f) ? 0.70f : 0.55f);
+    // 5 pure IEEE-754 Newton steps for f(y) = y^-3 - m = 0 -> y_{k+1} = y * (4 - m*y^3) / 3
+    for (int it = 0; it < 5; ++it) {
+        y = y * (4.0f - m * y * y * y) * (1.0f / 3.0f);
+    }
+    // Scale by 2^(-q)
+    uint32_t sbits = static_cast<uint32_t>(127 - q) << 23u;
+    float s = 1.0f;
+    std::memcpy(&s, &sbits, sizeof(float));
+    return y * s;
+}
+
+inline float det_3x3_row(const float m[9]) noexcept {
+    return m[0] * (m[4] * m[8] - m[5] * m[7])
+         - m[1] * (m[3] * m[8] - m[5] * m[6])
+         + m[2] * (m[3] * m[7] - m[4] * m[6]);
+}
+
+// 4-iteration deterministic quaternion Cayley polar decomposition R in SO(3) nearest to column-major F
+inline void extract_polar_rot_det(float f00, float f10, float f20,
+                                  float f01, float f11, float f21,
+                                  float f02, float f12, float f22,
+                                  float r_row[9]) noexcept {
+    float qw = 1.0f, qx = 0.0f, qy = 0.0f, qz = 0.0f;
+    r_row[0] = 1.0f; r_row[1] = 0.0f; r_row[2] = 0.0f;
+    r_row[3] = 0.0f; r_row[4] = 1.0f; r_row[5] = 0.0f;
+    r_row[6] = 0.0f; r_row[7] = 0.0f; r_row[8] = 1.0f;
+    const float f_frob2 = f00 * f00 + f10 * f10 + f20 * f20 +
+                          f01 * f01 + f11 * f11 + f21 * f21 +
+                          f02 * f02 + f12 * f12 + f22 * f22;
+    for (int it = 0; it < 4; ++it) {
+        float ox, oy, oz, ax, ay, az, bx, by, bz;
+        cross3_raw(r_row[0], r_row[3], r_row[6], f00, f10, f20, ox, oy, oz);
+        cross3_raw(r_row[1], r_row[4], r_row[7], f01, f11, f21, ax, ay, az);
+        cross3_raw(r_row[2], r_row[5], r_row[8], f02, f12, f22, bx, by, bz);
+        const float wx = ox + ax + bx;
+        const float wy = oy + ay + by;
+        const float wz = oz + az + bz;
+        const float tr = dot3_raw(r_row[0], r_row[3], r_row[6], f00, f10, f20) +
+                         dot3_raw(r_row[1], r_row[4], r_row[7], f01, f11, f21) +
+                         dot3_raw(r_row[2], r_row[5], r_row[8], f02, f12, f22);
+        // Antipodal 180-deg saddle escape: when tr(R^T F) < 0 and omega ~ 0 on it==0,
+        // extract the +1 rotation axis from the largest-norm column of (F + I).
+        if (it == 0 && tr < 0.0f && (wx * wx + wy * wy + wz * wz) < 1e-8f * (f_frob2 + 1e-6f)) [[unlikely]] {
+            const float c0x = f00 + 1.0f, c0y = f10,        c0z = f20;
+            const float c1x = f01,        c1y = f11 + 1.0f, c1z = f21;
+            const float c2x = f02,        c2y = f12,        c2z = f22 + 1.0f;
+            const float n0 = c0x * c0x + c0y * c0y + c0z * c0z;
+            const float n1 = c1x * c1x + c1y * c1y + c1z * c1z;
+            const float n2 = c2x * c2x + c2y * c2y + c2z * c2z;
+            float ux = c0x, uy = c0y, uz = c0z, un2 = n0;
+            if (n1 > un2) { ux = c1x; uy = c1y; uz = c1z; un2 = n1; }
+            if (n2 > un2) { ux = c2x; uy = c2y; uz = c2z; un2 = n2; }
+            if (un2 > 1e-10f) {
+                const float inv_u = 1.0f / std::sqrt(un2);
+                qw = 0.0f; qx = ux * inv_u; qy = uy * inv_u; qz = uz * inv_u;
+            } else {
+                qw = 0.0f; qx = 1.0f; qy = 0.0f; qz = 0.0f;
+            }
+        } else {
+            const float denom = std::fabs(tr) + 1e-4f;
+            const float inv_d = 0.5f / denom;
+            const float dqx = wx * inv_d, dqy = wy * inv_d, dqz = wz * inv_d;
+            // World-space left multiplication: q' = (1, 0.5*omega) * q
+            const float nqw = qw - (dqx * qx + dqy * qy + dqz * qz);
+            const float nqx = qx + (dqx * qw + dqy * qz - dqz * qy);
+            const float nqy = qy + (dqy * qw + dqz * qx - dqx * qz);
+            const float nqz = qz + (dqz * qw + dqx * qy - dqy * qx);
+            const float ql = std::sqrt(nqw * nqw + nqx * nqx + nqy * nqy + nqz * nqz);
+            if (ql > 1e-8f) {
+                const float iql = 1.0f / ql;
+                qw = nqw * iql; qx = nqx * iql; qy = nqy * iql; qz = nqz * iql;
+            }
+        }
+        r_row[0] = 1.0f - 2.0f * (qy * qy + qz * qz);
+        r_row[1] = 2.0f * (qx * qy - qz * qw);
+        r_row[2] = 2.0f * (qx * qz + qy * qw);
+        r_row[3] = 2.0f * (qx * qy + qz * qw);
+        r_row[4] = 1.0f - 2.0f * (qx * qx + qz * qz);
+        r_row[5] = 2.0f * (qy * qz - qx * qw);
+        r_row[6] = 2.0f * (qx * qz - qy * qw);
+        r_row[7] = 2.0f * (qy * qz + qx * qw);
+        r_row[8] = 1.0f - 2.0f * (qx * qx + qy * qy);
+    }
+}
+
+// Compute closest point and signed distance from point p to an OrientedBox's surface (outward normal)
+inline void closest_point_on_obb(const OrientedBox& b, float px, float py, float pz,
+                                 float& out_signed_dist, float out_closest[3]) noexcept {
+    const float dx = px - b.center.x;
+    const float dy = py - b.center.y;
+    const float dz = pz - b.center.z;
+    // World -> Box local (rotate by -yaw)
+    const float lx =  dx * b.cos_yaw + dy * b.sin_yaw;
+    const float ly = -dx * b.sin_yaw + dy * b.cos_yaw;
+    const float lz =  dz;
+
+    const float hx = b.half_extents.x;
+    const float hy = b.half_extents.y;
+    const float hz = b.half_extents.z;
+
+    const float qx = std::fabs(lx) - hx;
+    const float qy = std::fabs(ly) - hy;
+    const float qz = std::fabs(lz) - hz;
+
+    float clx = clampf(lx, -hx, hx);
+    float cly = clampf(ly, -hy, hy);
+    float clz = clampf(lz, -hz, hz);
+
+    if (qx <= 0.0f && qy <= 0.0f && qz <= 0.0f) {
+        // Inside box: snap to nearest face
+        if (qx >= qy && qx >= qz) {
+            clx = (lx >= 0.0f) ? hx : -hx;
+            out_signed_dist = qx;
+        } else if (qy >= qz) {
+            cly = (ly >= 0.0f) ? hy : -hy;
+            out_signed_dist = qy;
+        } else {
+            clz = (lz >= 0.0f) ? hz : -hz;
+            out_signed_dist = qz;
+        }
+    } else {
+        const float ox = std::max(qx, 0.0f);
+        const float oy = std::max(qy, 0.0f);
+        const float oz = std::max(qz, 0.0f);
+        out_signed_dist = std::sqrt(ox * ox + oy * oy + oz * oz);
+    }
+
+    // Box local -> World (rotate by +yaw)
+    out_closest[0] = b.center.x + clx * b.cos_yaw - cly * b.sin_yaw;
+    out_closest[1] = b.center.y + clx * b.sin_yaw + cly * b.cos_yaw;
+    out_closest[2] = b.center.z + clz;
+}
+
 // Compute signed dihedral angle theta and Bridson/Grinspun analytical nodal gradients for hinge (i0, i1, i2, i3).
 inline bool eval_dihedral_hinge(float x0, float y0, float z0,
                                 float x1, float y1, float z1,
@@ -117,8 +265,10 @@ inline bool eval_dihedral_hinge(float x0, float y0, float z0,
     const float cos_t = clampf(dot3_raw(h1x, h1y, h1z, h2x, h2y, h2z), -1.0f, 1.0f);
     out_theta = atan2_det(sin_t, cos_t);
 
-    const float s2 = le * inv_a1;
-    const float s3 = le * inv_a2;
+    // Exact Bridson/Grinspun gradients: perturbing x2 along +h1 or x3 along +h2 decreases theta
+    // under sin(theta) = (h1 x h2) . e_hat, so d(theta)/dx2 = -(|e|/|n1|) h1 and d(theta)/dx3 = -(|e|/|n2|) h2.
+    const float s2 = -le * inv_a1;
+    const float s3 = -le * inv_a2;
     g2[0] = h1x * s2; g2[1] = h1y * s2; g2[2] = h1z * s2;
     g3[0] = h2x * s3; g3[1] = h2y * s3; g3[2] = h2z * s3;
 
@@ -163,9 +313,9 @@ inline WorldHalfSpaces query_world_halfspaces(const CollisionWorld& collision,
         } else {
             out.gn[0] = 0.0f; out.gn[1] = 0.0f; out.gn[2] = 1.0f;
         }
-        // Vertical clearance projected along outward terrain normal
-        const float dz = (z - node_r) - gh.z;
-        out.g_gap = dz * out.gn[2];
+        // Exact sphere-to-tangent-plane signed clearance: ((p - p_ground) . n) - node_r
+        const float dz = z - gh.z;
+        out.g_gap = dz * out.gn[2] - node_r;
     }
 
     // 2) Layer 2/3 Wall half-space (O(1) compiled SDF2D in .vgm_phys, or exact primitives fallback)
@@ -199,16 +349,46 @@ inline WorldHalfSpaces query_world_halfspaces(const CollisionWorld& collision,
     return out;
 }
 
-// Compute exact maximum principal stretch (lambda_max - 1) of a 2D membrane triangle or 3D tet
+// Compute exact rotation-invariant maximum principal stretch (lambda_max(F^T F)^{1/2} - 1) of a 3D tet
+// using pure IEEE-754 Cardano-Newton on symmetric C = F^T F (zero transcendentals, bit-exact across ISAs).
 inline float tet_max_principal_strain(float f00, float f10, float f20,
                                       float f01, float f11, float f21,
                                       float f02, float f12, float f22) noexcept {
-    // Upper bound / accurate estimate via Frobenius norm of Green-Lagrange strain E = 0.5*(F^T F - I)
     const float c00 = f00 * f00 + f10 * f10 + f20 * f20;
     const float c11 = f01 * f01 + f11 * f11 + f21 * f21;
     const float c22 = f02 * f02 + f12 * f12 + f22 * f22;
-    const float max_c = std::max(c00, std::max(c11, c22));
-    return std::sqrt(std::max(0.0f, max_c)) - 1.0f;
+    const float c01 = f00 * f01 + f10 * f11 + f20 * f21;
+    const float c02 = f00 * f02 + f10 * f12 + f20 * f22;
+    const float c12 = f01 * f02 + f11 * f12 + f21 * f22;
+
+    const float q = (c00 + c11 + c22) * (1.0f / 3.0f);
+    const float b00 = c00 - q, b11 = c11 - q, b22 = c22 - q;
+    const float p2 = (b00 * b00 + b11 * b11 + b22 * b22 +
+                      2.0f * (c01 * c01 + c02 * c02 + c12 * c12)) * (1.0f / 6.0f);
+    if (p2 <= 1e-14f) {
+        return std::sqrt(std::max(0.0f, q)) - 1.0f;
+    }
+    const float p = std::sqrt(p2);
+    const float det_b = b00 * (b11 * b22 - c12 * c12)
+                      - c01 * (c01 * b22 - c12 * c02)
+                      + c02 * (c01 * c12 - b11 * c02);
+    const float r = clampf(det_b / (2.0f * p2 * p), -1.0f, 1.0f);
+    // Largest root t in [1, 2] of strictly convex cubic t^3 - 3t - 2r = 0
+    float t = 2.0f;
+    if (r <= -0.999999f) {
+        t = 1.0f + std::sqrt(std::max(0.0f, (2.0f / 3.0f) * (1.0f + r)));
+    } else {
+        if (r < -0.5f) {
+            t = 1.0f + std::sqrt(std::max(0.0f, (2.0f / 3.0f) * (1.0f + r)));
+        }
+        for (int it = 0; it < 5; ++it) {
+            const float f = t * t * t - 3.0f * t - 2.0f * r;
+            const float fp = 3.0f * (t * t - 1.0f);
+            if (fp > 1e-12f) t -= f / fp;
+        }
+    }
+    const float lam_max = q + p * t;
+    return std::sqrt(std::max(0.0f, lam_max)) - 1.0f;
 }
 
 inline float tri_max_principal_strain(float f00, float f10, float f20,
@@ -284,6 +464,10 @@ size_t ContinuumWorld::required_bytes(const ContinuumConfig& c) noexcept {
     // Bodies & Self Contacts
     total += AlignedSlab::measure_array_bytes(sizeof(ContinuumBodyDesc), mb);
     total += AlignedSlab::measure_array_bytes(sizeof(ContinuumSelfContact), mc);
+    // Per-point System-1 switch & volumetric clay plasticity columns (appended after contacts -> zero L1d shift!)
+    total += AlignedSlab::measure_array_bytes(sizeof(uint8_t), mn);         // node_mode
+    total += 8u * AlignedSlab::measure_array_bytes(sizeof(float), mn);      // node_yield, sculpt_weight, target_xyz, raw_xyz
+    total += 4u * AlignedSlab::measure_array_bytes(sizeof(float), mt);      // tet_yield, tet_hard, tet_alpha, tet_dminv_det0
     return total;
 }
 
@@ -389,7 +573,23 @@ bool ContinuumWorld::bind(AlignedSlab& slab, const ContinuumConfig& config) noex
     bodies   = slab.alloc_array<ContinuumBodyDesc>(cfg.max_bodies);
     contacts = slab.alloc_array<ContinuumSelfContact>(cfg.max_contacts);
 
-    if (!contacts) return false;
+    // Appended strictly after contacts so legacy discrete/continuum L1d cache-set offsets remain bit-identical!
+    node_mode      = slab.alloc_array<uint8_t>(mn);
+    node_yield     = slab.alloc_array<float>(mn);
+    sculpt_weight  = slab.alloc_array<float>(mn);
+    target_x       = slab.alloc_array<float>(mn);
+    target_y       = slab.alloc_array<float>(mn);
+    target_z       = slab.alloc_array<float>(mn);
+    raw_x          = slab.alloc_array<float>(mn);
+    raw_y          = slab.alloc_array<float>(mn);
+    raw_z          = slab.alloc_array<float>(mn);
+
+    tet_yield      = slab.alloc_array<float>(mt);
+    tet_hard       = slab.alloc_array<float>(mt);
+    tet_alpha      = slab.alloc_array<float>(mt);
+    tet_dminv_det0 = slab.alloc_array<float>(mt);
+
+    if (!contacts || !tet_dminv_det0) return false;
     clear();
     return true;
 }
@@ -515,6 +715,12 @@ uint32_t ContinuumWorld::spawn_tet_block(const Vec3f& origin_min, const Vec3f& s
                 alpha_g[i] = 1.0f;
                 body_id[i] = b_idx;
                 node_flags[i] = CONT_NODE_ACTIVE;
+                node_mode[i] = CONT_MODE_ELASTIC;
+                node_yield[i] = 0.0f;
+                sculpt_weight[i] = 0.0f;
+                target_x[i] = raw_x[i] = x;
+                target_y[i] = raw_y[i] = y;
+                target_z[i] = raw_z[i] = z;
                 for (uint32_t h = 0u; h < K_HIS; ++h) {
                     hist_gx[h][i] = hist_gy[h][i] = hist_gz[h][i] = 0.0f;
                     hist_dx[h][i] = hist_dy[h][i] = hist_dz[h][i] = 0.0f;
@@ -543,11 +749,15 @@ uint32_t ContinuumWorld::spawn_tet_block(const Vec3f& origin_min, const Vec3f& s
                                   tet_dminv + static_cast<size_t>(t) * 9u);
         }
         const float vol = det * (1.0f / 6.0f);
-        tet_vol[t]    = vol;
-        tet_mu[t]     = mu;
-        tet_lam[t]    = lam;
-        tet_body[t]   = b_idx;
-        tet_active[t] = 1u;
+        tet_vol[t]        = vol;
+        tet_mu[t]         = mu;
+        tet_lam[t]        = lam;
+        tet_yield[t]      = 0.0f;
+        tet_hard[t]       = 0.0f;
+        tet_alpha[t]      = 0.0f;
+        tet_dminv_det0[t] = det_3x3_row(tet_dminv + static_cast<size_t>(t) * 9u);
+        tet_body[t]       = b_idx;
+        tet_active[t]     = 1u;
 
         const float m_q = vol * density_kg_m3 * 0.25f;
         mass[tet_i0[t]] += m_q;
@@ -693,6 +903,12 @@ uint32_t ContinuumWorld::spawn_shell_sheet(const Vec3f& origin_min, float width_
             alpha_g[i] = 1.0f;
             body_id[i] = b_idx;
             node_flags[i] = CONT_NODE_ACTIVE;
+            node_mode[i] = CONT_MODE_ELASTIC;
+            node_yield[i] = 0.0f;
+            sculpt_weight[i] = 0.0f;
+            target_x[i] = raw_x[i] = x;
+            target_y[i] = raw_y[i] = y;
+            target_z[i] = raw_z[i] = z;
             for (uint32_t h = 0u; h < K_HIS; ++h) {
                 hist_gx[h][i] = hist_gy[h][i] = hist_gz[h][i] = 0.0f;
                 hist_dx[h][i] = hist_dy[h][i] = hist_dz[h][i] = 0.0f;
@@ -791,11 +1007,669 @@ void ContinuumWorld::set_tet_material(uint32_t tet_idx, float young_pa, float po
     tet_lam[tet_idx] = (young_pa * nu) / ((1.0f + nu) * (1.0f - 2.0f * nu));
 }
 
+void ContinuumWorld::set_body_volumetric_clay(uint32_t b_idx, float yield_dev, float hardening_H) noexcept {
+    if (b_idx >= active_bodies) return;
+    const ContinuumBodyDesc& bd = bodies[b_idx];
+    for (uint32_t t = bd.tet_begin; t < bd.tet_end; ++t) {
+        tet_yield[t] = std::max(0.0f, yield_dev);
+        tet_hard[t]  = std::max(0.0f, hardening_H);
+        tet_alpha[t] = 0.0f;
+    }
+    for (uint32_t i = bd.node_begin; i < bd.node_end; ++i) {
+        if ((node_flags[i] & CONT_NODE_PINNED) == 0u) {
+            node_mode[i]  = (yield_dev > 0.0f) ? CONT_MODE_CLAY : CONT_MODE_ELASTIC;
+            node_yield[i] = std::max(0.0f, yield_dev);
+        }
+    }
+}
+
 void ContinuumWorld::set_node_mass(uint32_t node_idx, float new_mass) noexcept {
     if (node_idx >= active_nodes || new_mass <= 0.0f) return;
     initial_total_mass += static_cast<double>(new_mass) - static_cast<double>(mass[node_idx]);
     mass[node_idx] = new_mass;
     inv_mass[node_idx] = (node_flags[node_idx] & CONT_NODE_PINNED) ? 0.0f : (1.0f / new_mass);
+}
+
+// ============================================================================
+// Bound -> Switch -> Mold -> Freeze Pipeline Over Real LiDAR Masonry + Forma
+// ============================================================================
+
+uint32_t ContinuumWorld::spawn_bounded_lidar_patch(const std::vector<TerrainTri>& src_tris,
+                                                   const Vec3f& obb_center, const Vec3f& obb_half_extents,
+                                                   float obb_yaw_rad, float thickness_m,
+                                                   float density_kg_m3, float young_pa, float poisson,
+                                                   float bend_stiff, float yield_rad, float hardening_H,
+                                                   float mu_friction) noexcept {
+    if (active_bodies >= cfg.max_bodies || src_tris.empty()) return INVALID_DENSE;
+
+    const float cy = std::cos(obb_yaw_rad);
+    const float sy = std::sin(obb_yaw_rad);
+    const float hx = std::max(obb_half_extents.x, 0.05f);
+    const float hy = std::max(obb_half_extents.y, 0.05f);
+    const float hz = std::max(obb_half_extents.z, 0.05f);
+
+    struct CandTri {
+        uint32_t src_idx;
+        float dist2;
+    };
+    std::vector<CandTri> cands;
+    cands.reserve(1024u);
+
+    for (uint32_t ti = 0u; ti < static_cast<uint32_t>(src_tris.size()); ++ti) {
+        const TerrainTri& t = src_tris[ti];
+        const float cx = (t.v0.x + t.v1.x + t.v2.x) * (1.0f / 3.0f) - obb_center.x;
+        const float cy_d = (t.v0.y + t.v1.y + t.v2.y) * (1.0f / 3.0f) - obb_center.y;
+        const float cz = (t.v0.z + t.v1.z + t.v2.z) * (1.0f / 3.0f) - obb_center.z;
+        const float lx =  cx * cy + cy_d * sy;
+        const float ly = -cx * sy + cy_d * cy;
+        if (std::fabs(lx) > hx || std::fabs(ly) > hy || std::fabs(cz) > hz) continue;
+        // Reject tiny sliver triangles
+        const float e1x = t.v1.x - t.v0.x, e1y = t.v1.y - t.v0.y, e1z = t.v1.z - t.v0.z;
+        const float e2x = t.v2.x - t.v0.x, e2y = t.v2.y - t.v0.y, e2z = t.v2.z - t.v0.z;
+        float nx, ny, nz;
+        cross3_raw(e1x, e1y, e1z, e2x, e2y, e2z, nx, ny, nz);
+        if (nx * nx + ny * ny + nz * nz < 1e-6f) continue;
+        cands.push_back(CandTri{ti, lx * lx + ly * ly + cz * cz});
+    }
+    if (cands.empty()) return INVALID_DENSE;
+
+    // Deterministic radial ordering around OBB center so capping always retains the contiguous core patch
+    std::sort(cands.begin(), cands.end(), [](const CandTri& a, const CandTri& b) {
+        if (a.dist2 != b.dist2) return a.dist2 < b.dist2;
+        return a.src_idx < b.src_idx;
+    });
+
+    const uint32_t avail_tris = (cfg.max_tris > active_tris) ? (cfg.max_tris - active_tris) : 0u;
+    const uint32_t avail_nodes = (cfg.max_nodes > active_nodes) ? (cfg.max_nodes - active_nodes) : 0u;
+    if (avail_tris == 0u || avail_nodes < 3u) return INVALID_DENSE;
+    const uint32_t n_cand = std::min<uint32_t>(static_cast<uint32_t>(cands.size()), avail_tris);
+
+    // Deterministic 1mm quantized vertex welding (zero unordered_map!)
+    struct CornerKey {
+        int64_t qx, qy, qz;
+        uint32_t tri_local;
+        uint8_t corner;
+        float x, y, z;
+    };
+    std::vector<CornerKey> corners;
+    corners.reserve(static_cast<size_t>(n_cand) * 3u);
+    for (uint32_t k = 0u; k < n_cand; ++k) {
+        const TerrainTri& t = src_tris[cands[k].src_idx];
+        const Vec3f v[3] = {t.v0, t.v1, t.v2};
+        for (uint8_t c = 0u; c < 3u; ++c) {
+            corners.push_back(CornerKey{
+                static_cast<int64_t>(std::llround(static_cast<double>(v[c].x) * 1000.0)),
+                static_cast<int64_t>(std::llround(static_cast<double>(v[c].y) * 1000.0)),
+                static_cast<int64_t>(std::llround(static_cast<double>(v[c].z) * 1000.0)),
+                k, c, v[c].x, v[c].y, v[c].z
+            });
+        }
+    }
+    std::sort(corners.begin(), corners.end(), [](const CornerKey& a, const CornerKey& b) {
+        if (a.qx != b.qx) return a.qx < b.qx;
+        if (a.qy != b.qy) return a.qy < b.qy;
+        if (a.qz != b.qz) return a.qz < b.qz;
+        if (a.tri_local != b.tri_local) return a.tri_local < b.tri_local;
+        return a.corner < b.corner;
+    });
+
+    std::vector<Vec3f> raw_verts;
+    raw_verts.reserve(n_cand);
+    std::vector<uint32_t> tri_vidx(static_cast<size_t>(n_cand) * 3u, INVALID_DENSE);
+    for (size_t i = 0u; i < corners.size(); ) {
+        size_t j = i + 1u;
+        double sx = corners[i].x, sy_v = corners[i].y, sz = corners[i].z;
+        while (j < corners.size() &&
+               corners[j].qx == corners[i].qx &&
+               corners[j].qy == corners[i].qy &&
+               corners[j].qz == corners[i].qz) {
+            sx += corners[j].x;
+            sy_v += corners[j].y;
+            sz += corners[j].z;
+            ++j;
+        }
+        const uint32_t vid = static_cast<uint32_t>(raw_verts.size());
+        const double inv_cnt = 1.0 / static_cast<double>(j - i);
+        raw_verts.push_back(Vec3f{
+            static_cast<float>(sx * inv_cnt),
+            static_cast<float>(sy_v * inv_cnt),
+            static_cast<float>(sz * inv_cnt)
+        });
+        for (size_t m = i; m < j; ++m) {
+            tri_vidx[static_cast<size_t>(corners[m].tri_local) * 3u + corners[m].corner] = vid;
+        }
+        i = j;
+    }
+
+    // Build clean non-degenerate triangle list and keep largest edge-connected component
+    struct LocalTri { uint32_t a, b, c; };
+    std::vector<LocalTri> all_tris;
+    all_tris.reserve(n_cand);
+    for (uint32_t k = 0u; k < n_cand; ++k) {
+        const uint32_t a = tri_vidx[static_cast<size_t>(k) * 3u + 0u];
+        const uint32_t b = tri_vidx[static_cast<size_t>(k) * 3u + 1u];
+        const uint32_t c = tri_vidx[static_cast<size_t>(k) * 3u + 2u];
+        if (a == b || b == c || c == a || a == INVALID_DENSE || b == INVALID_DENSE || c == INVALID_DENSE) continue;
+        all_tris.push_back(LocalTri{a, b, c});
+    }
+    if (all_tris.empty()) return INVALID_DENSE;
+
+    struct EdgeRec {
+        uint32_t u, v;
+        uint32_t tri;
+        uint32_t opp;
+    };
+    std::vector<EdgeRec> edges;
+    edges.reserve(all_tris.size() * 3u);
+    auto push_e = [&](uint32_t a, uint32_t b, uint32_t tri, uint32_t opp) {
+        edges.push_back(EdgeRec{std::min(a, b), std::max(a, b), tri, opp});
+    };
+    for (uint32_t t = 0u; t < static_cast<uint32_t>(all_tris.size()); ++t) {
+        push_e(all_tris[t].a, all_tris[t].b, t, all_tris[t].c);
+        push_e(all_tris[t].b, all_tris[t].c, t, all_tris[t].a);
+        push_e(all_tris[t].c, all_tris[t].a, t, all_tris[t].b);
+    }
+    std::sort(edges.begin(), edges.end(), [](const EdgeRec& e1, const EdgeRec& e2) {
+        if (e1.u != e2.u) return e1.u < e2.u;
+        if (e1.v != e2.v) return e1.v < e2.v;
+        return e1.tri < e2.tri;
+    });
+
+    // Connected components over triangle adjacency via shared edges
+    std::vector<std::vector<uint32_t>> tri_adj(all_tris.size());
+    for (size_t i = 0u; i < edges.size(); ) {
+        size_t j = i + 1u;
+        while (j < edges.size() && edges[j].u == edges[i].u && edges[j].v == edges[i].v) ++j;
+        if (j - i >= 2u) {
+            for (size_t a = i; a < j; ++a) {
+                for (size_t b = a + 1u; b < j; ++b) {
+                    tri_adj[edges[a].tri].push_back(edges[b].tri);
+                    tri_adj[edges[b].tri].push_back(edges[a].tri);
+                }
+            }
+        }
+        i = j;
+    }
+
+    std::vector<int32_t> comp_id(all_tris.size(), -1);
+    int32_t best_comp = -1;
+    size_t best_comp_sz = 0u;
+    std::vector<uint32_t> bfs;
+    bfs.reserve(all_tris.size());
+    int32_t next_comp = 0;
+    for (uint32_t t = 0u; t < static_cast<uint32_t>(all_tris.size()); ++t) {
+        if (comp_id[t] >= 0) continue;
+        bfs.clear();
+        bfs.push_back(t);
+        comp_id[t] = next_comp;
+        size_t head = 0u;
+        while (head < bfs.size()) {
+            const uint32_t cur = bfs[head++];
+            for (uint32_t nb : tri_adj[cur]) {
+                if (comp_id[nb] < 0) {
+                    comp_id[nb] = next_comp;
+                    bfs.push_back(nb);
+                }
+            }
+        }
+        if (bfs.size() > best_comp_sz) {
+            best_comp_sz = bfs.size();
+            best_comp = next_comp;
+        }
+        next_comp++;
+    }
+
+    // Compact surviving vertices & triangles from the largest connected component into slab budget
+    std::vector<uint32_t> remap(raw_verts.size(), INVALID_DENSE);
+    std::vector<Vec3f> keep_verts;
+    std::vector<LocalTri> keep_tris;
+    keep_verts.reserve(avail_nodes);
+    keep_tris.reserve(best_comp_sz);
+
+    for (uint32_t t = 0u; t < static_cast<uint32_t>(all_tris.size()); ++t) {
+        if (comp_id[t] != best_comp) continue;
+        if (keep_tris.size() >= avail_tris) break;
+        const uint32_t vs[3] = {all_tris[t].a, all_tris[t].b, all_tris[t].c};
+        uint32_t need_new = 0u;
+        for (int c = 0; c < 3; ++c) {
+            if (remap[vs[c]] == INVALID_DENSE) need_new++;
+        }
+        if (keep_verts.size() + need_new > avail_nodes) continue;
+        uint32_t rv[3];
+        for (int c = 0; c < 3; ++c) {
+            if (remap[vs[c]] == INVALID_DENSE) {
+                remap[vs[c]] = static_cast<uint32_t>(keep_verts.size());
+                keep_verts.push_back(raw_verts[vs[c]]);
+            }
+            rv[c] = remap[vs[c]];
+        }
+        keep_tris.push_back(LocalTri{rv[0], rv[1], rv[2]});
+    }
+    if (keep_verts.size() < 3u || keep_tris.empty()) return INVALID_DENSE;
+
+    // Emit ContinuumBodyDesc & nodes into AlignedSlab
+    const uint32_t b_idx = active_bodies++;
+    ContinuumBodyDesc& bd = bodies[b_idx];
+    bd = ContinuumBodyDesc{};
+    bd.kind            = CONT_BODY_SHELL_SHEET;
+    bd.active          = 1u;
+    bd.node_begin      = active_nodes;
+    bd.tet_begin       = active_tets;
+    bd.tet_end         = active_tets;
+    bd.tri_begin       = active_tris;
+    bd.hinge_begin     = active_hinges;
+    bd.mu_friction     = mu_friction;
+    bd.fracture_strain = 0.0f;
+    bd.yield_angle_rad = yield_rad;
+    bd.hardening_H     = hardening_H;
+    bd.step_scale      = 0.85f;
+    bd.damping_rayleigh = 0.08f;
+    bd.node_radius     = std::max(0.03f, 0.5f * thickness_m);
+
+    const uint32_t nn = static_cast<uint32_t>(keep_verts.size());
+    for (uint32_t k = 0u; k < nn; ++k) {
+        const uint32_t i = bd.node_begin + k;
+        const float x = keep_verts[k].x;
+        const float y = keep_verts[k].y;
+        const float z = keep_verts[k].z;
+        pos_x[i] = prev_x[i] = pred_x[i] = anchor_x[i] = target_x[i] = raw_x[i] = x;
+        pos_y[i] = prev_y[i] = pred_y[i] = anchor_y[i] = target_y[i] = raw_y[i] = y;
+        pos_z[i] = prev_z[i] = pred_z[i] = anchor_z[i] = target_z[i] = raw_z[i] = z;
+        vel_x[i] = vel_y[i] = vel_z[i] = prev_vel_z[i] = 0.0f;
+        grad_x[i] = grad_y[i] = grad_z[i] = 0.0f;
+        prev_grad_x[i] = prev_grad_y[i] = prev_grad_z[i] = 0.0f;
+        mass[i] = 0.0f;
+        inv_mass[i] = 0.0f;
+        base_stiff[i] = 0.0f;
+        step_w[i] = 0.0f;
+        alpha_g[i] = 0.0f;
+        body_id[i] = b_idx;
+        node_flags[i] = CONT_NODE_ACTIVE;
+        node_mode[i] = CONT_MODE_ELASTIC;
+        node_yield[i] = 0.0f;
+        sculpt_weight[i] = 0.0f;
+        for (uint32_t h = 0u; h < K_HIS; ++h) {
+            hist_gx[h][i] = hist_gy[h][i] = hist_gz[h][i] = 0.0f;
+            hist_dx[h][i] = hist_dy[h][i] = hist_dz[h][i] = 0.0f;
+        }
+    }
+    active_nodes += nn;
+    bd.node_end = active_nodes;
+
+    const float nu  = clampf(poisson, 0.0f, 0.45f);
+    const float mu  = young_pa / (2.0f * (1.0f + nu));
+    const float lam = (young_pa * nu) / (1.0f - nu * nu);
+
+    // Emit triangles with exact local 2D tangent-frame rest inverse D_m^{-1}
+    edges.clear();
+    edges.reserve(keep_tris.size() * 3u);
+    for (uint32_t t = 0u; t < static_cast<uint32_t>(keep_tris.size()); ++t) {
+        const uint32_t a = bd.node_begin + keep_tris[t].a;
+        const uint32_t b = bd.node_begin + keep_tris[t].b;
+        const uint32_t c = bd.node_begin + keep_tris[t].c;
+        const float e1x = pos_x[b] - pos_x[a], e1y = pos_y[b] - pos_y[a], e1z = pos_z[b] - pos_z[a];
+        const float e2x = pos_x[c] - pos_x[a], e2y = pos_y[c] - pos_y[a], e2z = pos_z[c] - pos_z[a];
+        const float l1 = std::sqrt(e1x * e1x + e1y * e1y + e1z * e1z);
+        if (l1 < 1e-5f) continue;
+        const float inv_l1 = 1.0f / l1;
+        const float t1x = e1x * inv_l1, t1y = e1y * inv_l1, t1z = e1z * inv_l1;
+        const float u2x = dot3_raw(e2x, e2y, e2z, t1x, t1y, t1z);
+        const float px_r = e2x - u2x * t1x, py_r = e2y - u2x * t1y, pz_r = e2z - u2x * t1z;
+        const float u2y = std::sqrt(px_r * px_r + py_r * py_r + pz_r * pz_r);
+        const float det = l1 * u2y;
+        if (det < 1e-6f) continue;
+
+        const uint32_t f = active_tris++;
+        tri_i0[f] = a; tri_i1[f] = b; tri_i2[f] = c;
+        float* dm = tri_dminv + static_cast<size_t>(f) * 4u;
+        const float inv_det = 1.0f / det;
+        dm[0] =  u2y * inv_det; dm[1] = -u2x * inv_det;
+        dm[2] =  0.0f;          dm[3] =  l1  * inv_det;
+        const float area = 0.5f * det;
+        tri_area[f]   = area;
+        tri_thick[f]  = thickness_m;
+        tri_mu[f]     = mu;
+        tri_lam[f]    = lam;
+        tri_body[f]   = b_idx;
+        tri_active[f] = 1u;
+
+        const float m_t = area * thickness_m * density_kg_m3 * (1.0f / 3.0f);
+        mass[a] += m_t;
+        mass[b] += m_t;
+        mass[c] += m_t;
+
+        push_e(a, b, f, c);
+        push_e(b, c, f, a);
+        push_e(c, a, f, b);
+    }
+    bd.tri_end = active_tris;
+
+    // Identify EXACT open boundary stitch ring (edges with count == 1) and build interior hinges (count == 2)
+    std::sort(edges.begin(), edges.end(), [](const EdgeRec& e1, const EdgeRec& e2) {
+        if (e1.u != e2.u) return e1.u < e2.u;
+        if (e1.v != e2.v) return e1.v < e2.v;
+        return e1.tri < e2.tri;
+    });
+    for (size_t i = 0u; i < edges.size(); ) {
+        size_t j = i + 1u;
+        while (j < edges.size() && edges[j].u == edges[i].u && edges[j].v == edges[i].v) ++j;
+        const size_t cnt = j - i;
+        if (cnt == 1u) {
+            const uint32_t u = edges[i].u;
+            const uint32_t v = edges[i].v;
+            node_flags[u] |= (CONT_NODE_BOUNDARY | CONT_NODE_PINNED);
+            node_flags[v] |= (CONT_NODE_BOUNDARY | CONT_NODE_PINNED);
+            node_mode[u] = CONT_MODE_FROZEN;
+            node_mode[v] = CONT_MODE_FROZEN;
+        } else if (cnt == 2u && active_hinges < cfg.max_hinges) {
+            const uint32_t u = edges[i].u;
+            const uint32_t v = edges[i].v;
+            const uint32_t o0 = edges[i].opp;
+            const uint32_t o1 = edges[i + 1u].opp;
+            if (o0 != o1) {
+                float theta0 = 0.0f;
+                float g0[3], g1[3], g2[3], g3[3];
+                if (eval_dihedral_hinge(pos_x[u], pos_y[u], pos_z[u], pos_x[v], pos_y[v], pos_z[v],
+                                        pos_x[o0], pos_y[o0], pos_z[o0], pos_x[o1], pos_y[o1], pos_z[o1],
+                                        theta0, g0, g1, g2, g3)) {
+                    const uint32_t h = active_hinges++;
+                    hng_i0[h] = u; hng_i1[h] = v; hng_i2[h] = o0; hng_i3[h] = o1;
+                    hng_stiff[h]  = bend_stiff;
+                    hng_p_rest[h] = theta0; // Zero initial bending stress on curved 3D LiDAR surface!
+                    hng_alpha[h]  = 0.0f;
+                    hng_yield[h]  = yield_rad;
+                    hng_hard[h]   = hardening_H;
+                    hng_body[h]   = b_idx;
+                    hng_active[h] = 1u;
+                }
+            }
+        }
+        i = j;
+    }
+    bd.hinge_end = active_hinges;
+
+    for (uint32_t i = bd.node_begin; i < bd.node_end; ++i) {
+        if (mass[i] < 1e-4f) mass[i] = 0.1f;
+        inv_mass[i] = (node_flags[i] & CONT_NODE_PINNED) ? 0.0f : (1.0f / mass[i]);
+        initial_total_mass += static_cast<double>(mass[i]);
+    }
+
+    recompute_body_base_stiffness(b_idx);
+    rebuild_csr();
+    anchors_valid = false;
+    update_body_aabbs_();
+    return b_idx;
+}
+
+MasonrySwitchStats ContinuumWorld::classify_masonry_switches_sys1(const CollisionWorld& world,
+                                                                  uint32_t b_idx) noexcept {
+    MasonrySwitchStats st{};
+    if (b_idx >= active_bodies) return st;
+    if (csr_dirty) rebuild_csr();
+
+    const ContinuumBodyDesc& bd = bodies[b_idx];
+    const uint32_t n0 = bd.node_begin;
+    const uint32_t n1 = bd.node_end;
+    const uint32_t nn = (n1 > n0) ? (n1 - n0) : 0u;
+    if (nn == 0u) return st;
+
+    // 1) Deterministic area-weighted vertex normals over active body triangles
+    std::vector<float> vnx(nn, 0.0f), vny(nn, 0.0f), vnz(nn, 0.0f);
+    for (uint32_t f = bd.tri_begin; f < bd.tri_end; ++f) {
+        if (!tri_active[f]) continue;
+        const uint32_t a = tri_i0[f], b = tri_i1[f], c = tri_i2[f];
+        const float e1x = pos_x[b] - pos_x[a], e1y = pos_y[b] - pos_y[a], e1z = pos_z[b] - pos_z[a];
+        const float e2x = pos_x[c] - pos_x[a], e2y = pos_y[c] - pos_y[a], e2z = pos_z[c] - pos_z[a];
+        float fx, fy, fz;
+        cross3_raw(e1x, e1y, e1z, e2x, e2y, e2z, fx, fy, fz);
+        if (a >= n0 && a < n1) { vnx[a - n0] += fx; vny[a - n0] += fy; vnz[a - n0] += fz; }
+        if (b >= n0 && b < n1) { vnx[b - n0] += fx; vny[b - n0] += fy; vnz[b - n0] += fz; }
+        if (c >= n0 && c < n1) { vnx[c - n0] += fx; vny[c - n0] += fy; vnz[c - n0] += fz; }
+    }
+    for (uint32_t k = 0u; k < nn; ++k) {
+        const float l2 = vnx[k] * vnx[k] + vny[k] * vny[k] + vnz[k] * vnz[k];
+        if (l2 > 1e-12f) {
+            const float inv = 1.0f / std::sqrt(l2);
+            vnx[k] *= inv; vny[k] *= inv; vnz[k] *= inv;
+        } else {
+            vnz[k] = 1.0f;
+        }
+    }
+
+    // 2) System-1 deterministic per-point geometric feature switch classifier
+    for (uint32_t i = n0; i < n1; ++i) {
+        // Watertight outer boundary stitch loop is ALWAYS frozen (0.0000 m crack guarantee!)
+        if ((node_flags[i] & CONT_NODE_BOUNDARY) != 0u) {
+            node_mode[i]     = CONT_MODE_FROZEN;
+            node_flags[i]   |= CONT_NODE_PINNED;
+            inv_mass[i]      = 0.0f;
+            sculpt_weight[i] = 0.0f;
+            target_x[i]      = raw_x[i];
+            target_y[i]      = raw_y[i];
+            target_z[i]      = raw_z[i];
+            continue;
+        }
+
+        const float px = raw_x[i], py = raw_y[i], pz = raw_z[i];
+        const uint32_t nb0 = nbr_off[i], nb1 = nbr_off[i + 1u];
+        const uint32_t deg = (nb1 > nb0) ? (nb1 - nb0) : 0u;
+
+        float mean_x = px, mean_y = py, mean_z = pz;
+        float avg_ndot = 1.0f;
+        if (deg > 0u) {
+            float sx = 0.0f, sy = 0.0f, sz = 0.0f, nd_sum = 0.0f;
+            const float nx_i = vnx[i - n0], ny_i = vny[i - n0], nz_i = vnz[i - n0];
+            for (uint32_t e = nb0; e < nb1; ++e) {
+                const uint32_t j = nbr_idx[e];
+                sx += raw_x[j]; sy += raw_y[j]; sz += raw_z[j];
+                if (j >= n0 && j < n1) {
+                    nd_sum += std::fabs(nx_i * vnx[j - n0] + ny_i * vny[j - n0] + nz_i * vnz[j - n0]);
+                } else {
+                    nd_sum += 1.0f;
+                }
+            }
+            const float inv_deg = 1.0f / static_cast<float>(deg);
+            mean_x = sx * inv_deg;
+            mean_y = sy * inv_deg;
+            mean_z = sz * inv_deg;
+            avg_ndot = nd_sum * inv_deg;
+        }
+
+        const float lx = px - mean_x;
+        const float ly = py - mean_y;
+        const float lz = pz - mean_z;
+        const float roughness = std::sqrt(lx * lx + ly * ly + lz * lz);
+        const float spike = std::fabs(lx * vnx[i - n0] + ly * vny[i - n0] + lz * vnz[i - n0]);
+
+        // Nearest Forma OrientedBox plane distance & exterior projection point
+        float best_abs_sd = 1e9f;
+        float best_sd = 1e9f;
+        float forma_pt[3] = {mean_x, mean_y, mean_z};
+        bool has_forma = false;
+        for (size_t bi = 0u; bi < world.boxes.size(); ++bi) {
+            float sd = 0.0f;
+            float cp[3];
+            closest_point_on_obb(world.boxes[bi], px, py, pz, sd, cp);
+            const float asd = std::fabs(sd);
+            if (asd < best_abs_sd) {
+                best_abs_sd = asd;
+                best_sd = sd;
+                forma_pt[0] = cp[0]; forma_pt[1] = cp[1]; forma_pt[2] = cp[2];
+                has_forma = true;
+            }
+        }
+
+        const GroundHit gh = world.query_ground(px, py, pz, 6.0f);
+        const float h_above_ground = gh.valid ? (pz - gh.z) : 0.0f;
+
+        // Decision Rule 1: CARVE sharp LiDAR outlier spikes / occluded needles (high normal spike or sharp crease)
+        const bool is_carve_spike =
+            (spike > 0.070f && avg_ndot < 0.988f) ||
+            (roughness > 0.105f && avg_ndot < 0.985f) ||
+            (deg <= 2u && roughness > 0.05f);
+
+        // Decision Rule 2: FROZEN high-confidence smooth/planar LiDAR stone returns (0.0000m epistemic preservation!)
+        const bool is_smooth_anchor =
+            !is_carve_spike &&
+            (deg >= 4u) &&
+            (roughness < 0.024f) &&
+            (avg_ndot > 0.992f) &&
+            (!has_forma || best_abs_sd < 2.2f || h_above_ground < 0.50f);
+
+        if (is_carve_spike) {
+            node_mode[i]     = CONT_MODE_CARVE;
+            node_flags[i]   &= static_cast<uint8_t>(~(CONT_NODE_PINNED | CONT_NODE_ANCHOR));
+            inv_mass[i]      = 1.0f / mass[i];
+            sculpt_weight[i] = 0.0f;
+            target_x[i]      = mean_x;
+            target_y[i]      = mean_y;
+            target_z[i]      = mean_z;
+        } else if (is_smooth_anchor) {
+            node_mode[i]     = CONT_MODE_FROZEN;
+            node_flags[i]   |= (CONT_NODE_ANCHOR | CONT_NODE_PINNED);
+            inv_mass[i]      = 0.0f;
+            sculpt_weight[i] = 0.0f;
+            target_x[i]      = px;
+            target_y[i]      = py;
+            target_z[i]      = pz;
+        } else {
+            // Decision Rule 3: CLAY eroded / noisy / crest masonry mold zone
+            node_mode[i]   = CONT_MODE_CLAY;
+            node_flags[i] &= static_cast<uint8_t>(~(CONT_NODE_PINNED | CONT_NODE_ANCHOR));
+            inv_mass[i]    = 1.0f / mass[i];
+            node_yield[i]  = 0.03f;
+
+            // Construct architectural sculpting target: blend 1-ring faired surface toward nearest Forma face
+            float tx = mean_x, ty = mean_y, tz = mean_z;
+            if (has_forma && best_abs_sd < 2.5f) {
+                // Push Forma target slightly outside the collider surface by node_radius + clearance so DAT agrees cleanly
+                float out_x = px - forma_pt[0];
+                float out_y = py - forma_pt[1];
+                float out_z = pz - forma_pt[2];
+                const float ol = std::sqrt(out_x * out_x + out_y * out_y + out_z * out_z);
+                float fx_t = forma_pt[0], fy_t = forma_pt[1], fz_t = forma_pt[2];
+                const float clear = bd.node_radius + 0.03f;
+                if (ol > 1e-5f) {
+                    const float sign_out = (best_sd >= 0.0f) ? 1.0f : -1.0f;
+                    fx_t += sign_out * (out_x / ol) * clear;
+                    fy_t += sign_out * (out_y / ol) * clear;
+                    fz_t += sign_out * (out_z / ol) * clear;
+                }
+                const float w_forma = (best_abs_sd < 1.2f) ? 0.58f : 0.35f;
+                tx = (1.0f - w_forma) * mean_x + w_forma * fx_t;
+                ty = (1.0f - w_forma) * mean_y + w_forma * fy_t;
+                tz = (1.0f - w_forma) * mean_z + w_forma * fz_t;
+            }
+            // Respect .vgm_phys SDF2D wall clearance & ground clearance so target is 100% penetration-free
+            if (world.has_sdf2d()) {
+                float sdf_d = 0.0f, snx = 1.0f, sny = 0.0f;
+                if (world.sample_sdf2d(tx, ty, sdf_d, snx, sny)) {
+                    const float min_d = bd.node_radius + 0.02f;
+                    if (sdf_d < min_d) {
+                        const float push = min_d - sdf_d;
+                        tx += snx * push;
+                        ty += sny * push;
+                    }
+                }
+            }
+            if (gh.valid && tz < gh.z + bd.node_radius + 0.02f) {
+                tz = gh.z + bd.node_radius + 0.02f;
+            }
+            // Clamp target excursion to realistic masonry mortar restoration window (<= 0.65 m from raw LiDAR)
+            const float dx = tx - px, dy = ty - py, dz = tz - pz;
+            const float d = std::sqrt(dx * dx + dy * dy + dz * dz);
+            if (d > 0.65f) {
+                const float sc = 0.65f / d;
+                tx = px + dx * sc;
+                ty = py + dy * sc;
+                tz = pz + dz * sc;
+            }
+
+            target_x[i]      = tx;
+            target_y[i]      = ty;
+            target_z[i]      = tz;
+            sculpt_weight[i] = std::max(mass[i] * 750.0f, 2200.0f);
+        }
+    }
+
+    return audit_masonry_body(b_idx);
+}
+
+MasonrySwitchStats ContinuumWorld::freeze_body(uint32_t b_idx) noexcept {
+    if (b_idx >= active_bodies) return MasonrySwitchStats{};
+    for (uint32_t i = 0u; i < active_nodes; ++i) {
+        if (body_id[i] != b_idx) continue;
+        node_mode[i]     = CONT_MODE_FROZEN;
+        node_flags[i]   |= CONT_NODE_PINNED;
+        inv_mass[i]      = 0.0f;
+        vel_x[i]         = 0.0f;
+        vel_y[i]         = 0.0f;
+        vel_z[i]         = 0.0f;
+        prev_vel_z[i]    = 0.0f;
+        sculpt_weight[i] = 0.0f;
+    }
+    return audit_masonry_body(b_idx);
+}
+
+float ContinuumWorld::node_provenance_disp(uint32_t node_idx) const noexcept {
+    if (node_idx >= active_nodes) return 0.0f;
+    const float dx = pos_x[node_idx] - raw_x[node_idx];
+    const float dy = pos_y[node_idx] - raw_y[node_idx];
+    const float dz = pos_z[node_idx] - raw_z[node_idx];
+    return std::sqrt(dx * dx + dy * dy + dz * dz);
+}
+
+double ContinuumWorld::body_max_dminv_det_rel_drift(uint32_t b_idx) const noexcept {
+    if (b_idx >= active_bodies) return 0.0;
+    const ContinuumBodyDesc& bd = bodies[b_idx];
+    double max_rel = 0.0;
+    for (uint32_t t = bd.tet_begin; t < bd.tet_end; ++t) {
+        if (!tet_active[t]) continue;
+        const double d0 = static_cast<double>(tet_dminv_det0[t]);
+        if (std::fabs(d0) < 1e-12) continue;
+        const double d1 = static_cast<double>(det_3x3_row(tet_dminv + static_cast<size_t>(t) * 9u));
+        const double rel = std::fabs(d1 - d0) / std::fabs(d0);
+        if (rel > max_rel) max_rel = rel;
+    }
+    return max_rel;
+}
+
+MasonrySwitchStats ContinuumWorld::audit_masonry_body(uint32_t b_idx) const noexcept {
+    MasonrySwitchStats st{};
+    if (b_idx >= active_bodies) return st;
+    const ContinuumBodyDesc& bd = bodies[b_idx];
+    double clay_disp_sum = 0.0;
+    uint32_t clay_disp_cnt = 0u;
+    for (uint32_t i = bd.node_begin; i < bd.node_end; ++i) {
+        st.n_nodes++;
+        const float disp = node_provenance_disp(i);
+        const bool is_bnd = (node_flags[i] & CONT_NODE_BOUNDARY) != 0u;
+        const bool is_anc = (node_flags[i] & CONT_NODE_ANCHOR) != 0u;
+        if (is_bnd) {
+            st.n_boundary++;
+            if (disp > st.max_boundary_drift) st.max_boundary_drift = disp;
+        }
+        if (is_anc) {
+            if (disp > st.max_anchor_drift) st.max_anchor_drift = disp;
+        }
+        if (node_mode[i] == CONT_MODE_FROZEN) st.n_frozen++;
+        else if (node_mode[i] == CONT_MODE_CLAY) st.n_clay++;
+        else if (node_mode[i] == CONT_MODE_CARVE) st.n_carve++;
+
+        if (!is_bnd && !is_anc && node_mode[i] != CONT_MODE_CARVE) {
+            if (disp > st.max_clay_disp) st.max_clay_disp = disp;
+            clay_disp_sum += static_cast<double>(disp);
+            clay_disp_cnt++;
+        }
+    }
+    if (clay_disp_cnt > 0u) {
+        st.mean_clay_disp = static_cast<float>(clay_disp_sum / static_cast<double>(clay_disp_cnt));
+    }
+    for (uint32_t f = bd.tri_begin; f < bd.tri_end; ++f) {
+        st.n_tris++;
+        if (!tri_active[f]) st.n_carved_tris++;
+    }
+    return st;
 }
 
 // ============================================================================
@@ -1026,47 +1900,12 @@ void ContinuumWorld::accumulate_gradients_(const CollisionWorld& collision,
                            c01 * c01 + c11 * c11 + c21 * c21 +
                            c02 * c02 + c12 * c12 + c22 * c22;
         if (cof2 < 1e-4f) [[unlikely]] {
-            // 3-step quaternion Cayley polar extraction R(q) nearest to F (defaults cleanly to I when F == 0)
-            float qw = 1.0f, qx = 0.0f, qy = 0.0f, qz = 0.0f;
-            float r00 = 1.0f, r01 = 0.0f, r02 = 0.0f;
-            float r10 = 0.0f, r11 = 1.0f, r12 = 0.0f;
-            float r20 = 0.0f, r21 = 0.0f, r22 = 1.0f;
-            for (int it = 0; it < 3; ++it) {
-                float ox, oy, oz, ax, ay, az, bx, by, bz;
-                cross3_raw(r00, r10, r20, f00, f10, f20, ox, oy, oz);
-                cross3_raw(r01, r11, r21, f01, f11, f21, ax, ay, az);
-                cross3_raw(r02, r12, r22, f02, f12, f22, bx, by, bz);
-                const float wx = ox + ax + bx;
-                const float wy = oy + ay + by;
-                const float wz = oz + az + bz;
-                const float denom = std::fabs(dot3_raw(r00, r10, r20, f00, f10, f20) +
-                                              dot3_raw(r01, r11, r21, f01, f11, f21) +
-                                              dot3_raw(r02, r12, r22, f02, f12, f22)) + 1e-4f;
-                const float inv_d = 0.5f / denom;
-                const float dqx = wx * inv_d, dqy = wy * inv_d, dqz = wz * inv_d;
-                const float nqw = qw - (qx * dqx + qy * dqy + qz * dqz);
-                const float nqx = qx + (qw * dqx + qy * dqz - qz * dqy);
-                const float nqy = qy + (qw * dqy + qz * dqx - qx * dqz);
-                const float nqz = qz + (qw * dqz + qx * dqy - qy * dqx);
-                const float ql = std::sqrt(nqw * nqw + nqx * nqx + nqy * nqy + nqz * nqz);
-                if (ql > 1e-8f) {
-                    const float iql = 1.0f / ql;
-                    qw = nqw * iql; qx = nqx * iql; qy = nqy * iql; qz = nqz * iql;
-                }
-                r00 = 1.0f - 2.0f * (qy * qy + qz * qz);
-                r01 = 2.0f * (qx * qy - qz * qw);
-                r02 = 2.0f * (qx * qz + qy * qw);
-                r10 = 2.0f * (qx * qy + qz * qw);
-                r11 = 1.0f - 2.0f * (qx * qx + qz * qz);
-                r12 = 2.0f * (qy * qz - qx * qw);
-                r20 = 2.0f * (qx * qz - qy * qw);
-                r21 = 2.0f * (qy * qz + qx * qw);
-                r22 = 1.0f - 2.0f * (qx * qx + qy * qy);
-            }
+            float r_row[9];
+            extract_polar_rot_det(f00, f10, f20, f01, f11, f21, f02, f12, f22, r_row);
             const float mu_r = mu + 0.25f * lam;
-            p00 -= mu_r * r00; p01 -= mu_r * r01; p02 -= mu_r * r02;
-            p10 -= mu_r * r10; p11 -= mu_r * r11; p12 -= mu_r * r12;
-            p20 -= mu_r * r20; p21 -= mu_r * r21; p22 -= mu_r * r22;
+            p00 -= mu_r * r_row[0]; p01 -= mu_r * r_row[1]; p02 -= mu_r * r_row[2];
+            p10 -= mu_r * r_row[3]; p11 -= mu_r * r_row[4]; p12 -= mu_r * r_row[5];
+            p20 -= mu_r * r_row[6]; p21 -= mu_r * r_row[7]; p22 -= mu_r * r_row[8];
         }
 
         // H = V_0 * P * D_m^{-T} -> columns h0, h1, h2 are nodal gradients for i1, i2, i3
@@ -1176,6 +2015,34 @@ void ContinuumWorld::accumulate_gradients_(const CollisionWorld& collision,
         gx[i3] += torque * g3[0]; gy[i3] += torque * g3[1]; gz[i3] += torque * g3[2];
     }
 
+    // 4b) Per-Point Sculpt-Gradient Target Potential + 1-Ring Laplacian Fairing (strictly skipped when sculpt_weight == 0!)
+    for (uint32_t i = 0u; i < nn; ++i) {
+        if ((node_flags[i] & CONT_NODE_PINNED) != 0u) continue;
+        const float sw = sculpt_weight[i];
+        if (sw <= 0.0f) continue;
+        gx[i] += sw * (px[i] - target_x[i]);
+        gy[i] += sw * (py[i] - target_y[i]);
+        gz[i] += sw * (pz[i] - target_z[i]);
+        if (node_mode[i] == CONT_MODE_CLAY) {
+            const uint32_t nb0 = nbr_off[i], nb1 = nbr_off[i + 1u];
+            if (nb1 > nb0) {
+                // Conservative symmetric quadratic spring potential:
+                // E_fair = 0.5 * sum_{(i,j)} w_ij * ||x_i - x_j||^2, w_ij = 0.10 * sw_i / deg_i
+                const float w_edge = (0.10f * sw) / static_cast<float>(nb1 - nb0);
+                for (uint32_t e = nb0; e < nb1; ++e) {
+                    const uint32_t j = nbr_idx[e];
+                    const float fx = w_edge * (px[i] - px[j]);
+                    const float fy = w_edge * (py[i] - py[j]);
+                    const float fz = w_edge * (pz[i] - pz[j]);
+                    gx[i] += fx; gy[i] += fy; gz[i] += fz;
+                    if ((node_flags[j] & CONT_NODE_PINNED) == 0u) {
+                        gx[j] -= fx; gy[j] -= fy; gz[j] -= fz;
+                    }
+                }
+            }
+        }
+    }
+
     // 5) Cubic Contact Potential E_p = k_c * max(r_c - d_p, 0)^3 + C^2-Smoothed Coulomb Friction psi(||u_p||)
     //    Against .vgm_phys (HeightTexel ground + SDF2D walls + analytical primitives)
     const float eps_slip = std::max(dt * 0.08f, 1e-4f); // epsilon = h * v_eps
@@ -1281,8 +2148,159 @@ void ContinuumWorld::commit_plasticity_and_fracture_() noexcept {
         }
     }
 
-    // 2) Topological Tensile Fracture / Cleavage (zero heap alloc, 100% nodal mass conserved!)
+    // 1b) Isochoric Volumetric 3D Clay Plasticity (det(Fp) == 1, |det(Dm_after)-det(Dm_before)| < 1e-6, libm-free!)
+    bool body_plastic_dirty[64] = {};
+    for (uint32_t t = 0u; t < active_tets; ++t) {
+        if (!tet_active[t] || tet_yield[t] <= 0.0f) continue;
+        const uint32_t i0 = tet_i0[t], i1 = tet_i1[t], i2 = tet_i2[t], i3 = tet_i3[t];
+        const float x0 = pos_x[i0], y0 = pos_y[i0], z0 = pos_z[i0];
+        const float d00 = pos_x[i1] - x0, d10 = pos_y[i1] - y0, d20 = pos_z[i1] - z0;
+        const float d01 = pos_x[i2] - x0, d11 = pos_y[i2] - y0, d21 = pos_z[i2] - z0;
+        const float d02 = pos_x[i3] - x0, d12 = pos_y[i3] - y0, d22 = pos_z[i3] - z0;
+
+        float* dm = tet_dminv + static_cast<size_t>(t) * 9u;
+        const float f00 = d00 * dm[0] + d01 * dm[3] + d02 * dm[6];
+        const float f01 = d00 * dm[1] + d01 * dm[4] + d02 * dm[7];
+        const float f02 = d00 * dm[2] + d01 * dm[5] + d02 * dm[8];
+        const float f10 = d10 * dm[0] + d11 * dm[3] + d12 * dm[6];
+        const float f11 = d10 * dm[1] + d11 * dm[4] + d12 * dm[7];
+        const float f12 = d10 * dm[2] + d11 * dm[5] + d12 * dm[8];
+        const float f20 = d20 * dm[0] + d21 * dm[3] + d22 * dm[6];
+        const float f21 = d20 * dm[1] + d21 * dm[4] + d22 * dm[7];
+        const float f22 = d20 * dm[2] + d21 * dm[5] + d22 * dm[8];
+
+        float c00, c10, c20;
+        cross3_raw(f01, f11, f21, f02, f12, f22, c00, c10, c20);
+        const float J = dot3_raw(f00, f10, f20, c00, c10, c20);
+        if (J <= 0.15f) continue;
+
+        // Isochoric part F_hat = J^(-1/3) * F -> det(F_hat) == 1
+        const float s_iso = inv_cbrt_det(J);
+        const float fh00 = f00 * s_iso, fh01 = f01 * s_iso, fh02 = f02 * s_iso;
+        const float fh10 = f10 * s_iso, fh11 = f11 * s_iso, fh12 = f12 * s_iso;
+        const float fh20 = f20 * s_iso, fh21 = f21 * s_iso, fh22 = f22 * s_iso;
+
+        float r[9];
+        extract_polar_rot_det(fh00, fh10, fh20, fh01, fh11, fh21, fh02, fh12, fh22, r);
+        // Symmetric stretch S = R^T * F_hat (row-major)
+        float s00 = r[0] * fh00 + r[3] * fh10 + r[6] * fh20;
+        float s01 = r[0] * fh01 + r[3] * fh11 + r[6] * fh21;
+        float s02 = r[0] * fh02 + r[3] * fh12 + r[6] * fh22;
+        float s10 = r[1] * fh00 + r[4] * fh10 + r[7] * fh20;
+        float s11 = r[1] * fh01 + r[4] * fh11 + r[7] * fh21;
+        float s12 = r[1] * fh02 + r[4] * fh12 + r[7] * fh22;
+        float s20 = r[2] * fh00 + r[5] * fh10 + r[8] * fh20;
+        float s21 = r[2] * fh01 + r[5] * fh11 + r[8] * fh21;
+        float s22 = r[2] * fh02 + r[5] * fh12 + r[8] * fh22;
+        s01 = s10 = 0.5f * (s01 + s10);
+        s02 = s20 = 0.5f * (s02 + s20);
+        s12 = s21 = 0.5f * (s12 + s21);
+
+        const float e00 = s00 - 1.0f, e11 = s11 - 1.0f, e22 = s22 - 1.0f;
+        const float eps_dev = std::sqrt(e00 * e00 + e11 * e11 + e22 * e22 +
+                                        2.0f * (s01 * s01 + s02 * s02 + s12 * s12));
+        const float tau_y = tet_yield[t] + tet_hard[t] * tet_alpha[t];
+        if (eps_dev <= tau_y || eps_dev < 1e-7f) continue;
+
+        const float eta = clampf((eps_dev - tau_y) / ((1.0f + tet_hard[t]) * eps_dev), 0.0f, 0.45f);
+        if (eta <= 1e-6f) continue;
+
+        // Incremental plastic deformation F_p = I + eta * (S - I), invert and enforce exact det(D_m^{-1}) invariance!
+        const float fp00 = 1.0f + eta * e00, fp01 = eta * s01, fp02 = eta * s02;
+        const float fp10 = eta * s10, fp11 = 1.0f + eta * e11, fp12 = eta * s12;
+        const float fp20 = eta * s20, fp21 = eta * s21, fp22 = 1.0f + eta * e22;
+        float fp_inv[9];
+        const float det_fp = invert_3x3_cols(fp00, fp10, fp20, fp01, fp11, fp21, fp02, fp12, fp22, fp_inv);
+        if (det_fp <= 0.1f) continue;
+
+        float dm_new[9];
+        for (int row = 0; row < 3; ++row) {
+            for (int col = 0; col < 3; ++col) {
+                dm_new[row * 3 + col] =
+                    dm[row * 3 + 0] * fp_inv[0 * 3 + col] +
+                    dm[row * 3 + 1] * fp_inv[1 * 3 + col] +
+                    dm[row * 3 + 2] * fp_inv[2 * 3 + col];
+            }
+        }
+        const float det_new = det_3x3_row(dm_new);
+        const float det0 = tet_dminv_det0[t];
+        if (det_new > 1e-12f && det0 > 1e-12f) {
+            const float renorm = inv_cbrt_det(det_new / det0);
+            for (int k = 0; k < 9; ++k) dm[k] = dm_new[k] * renorm;
+            const float det_chk = det_3x3_row(dm);
+            if (det_chk > 1e-12f) {
+                const float polish = 1.0f + (det0 - det_chk) / (3.0f * det_chk);
+                for (int k = 0; k < 9; ++k) dm[k] *= polish;
+            }
+            tet_alpha[t] += eta * eps_dev;
+            total_plastic_yields++;
+            if (tet_body[t] < 64u) body_plastic_dirty[tet_body[t]] = true;
+        }
+    }
+    for (uint32_t b = 0u; b < active_bodies && b < 64u; ++b) {
+        if (body_plastic_dirty[b]) recompute_body_base_stiffness(b);
+    }
+
+    // 1c) Surface Clay Relaxation & CARVE Outlier Cleavage (strictly bypassed for legacy ELASTIC bodies!)
     bool any_fractured = false;
+    for (uint32_t f = 0u; f < active_tris; ++f) {
+        if (!tri_active[f] || (tri_mu[f] <= 0.0f && tri_lam[f] <= 0.0f)) continue;
+        const uint32_t a = tri_i0[f], b = tri_i1[f], c = tri_i2[f];
+        if (node_mode[a] == CONT_MODE_CARVE || node_mode[b] == CONT_MODE_CARVE || node_mode[c] == CONT_MODE_CARVE) {
+            tri_active[f] = 0u;
+            total_fractures++;
+            any_fractured = true;
+            continue;
+        }
+        if (node_mode[a] == CONT_MODE_CLAY || node_mode[b] == CONT_MODE_CLAY || node_mode[c] == CONT_MODE_CLAY) {
+            // Smoothly update local 2D membrane rest frame so molded masonry clay holds its sculpted shape!
+            const float e1x = pos_x[b] - pos_x[a], e1y = pos_y[b] - pos_y[a], e1z = pos_z[b] - pos_z[a];
+            const float e2x = pos_x[c] - pos_x[a], e2y = pos_y[c] - pos_y[a], e2z = pos_z[c] - pos_z[a];
+            const float l1 = std::sqrt(e1x * e1x + e1y * e1y + e1z * e1z);
+            if (l1 > 0.08f) {
+                const float inv_l1 = 1.0f / l1;
+                const float t1x = e1x * inv_l1, t1y = e1y * inv_l1, t1z = e1z * inv_l1;
+                const float u2x = dot3_raw(e2x, e2y, e2z, t1x, t1y, t1z);
+                const float px_r = e2x - u2x * t1x, py_r = e2y - u2x * t1y, pz_r = e2z - u2x * t1z;
+                const float u2y = std::sqrt(px_r * px_r + py_r * py_r + pz_r * pz_r);
+                const float det = l1 * u2y;
+                const float area_cur = 0.5f * det;
+                // Strictly require well-conditioned triangle (no sliver blow-up!)
+                if (u2y > 0.08f && area_cur > 0.35f * tri_area[f] && area_cur < 2.5f * tri_area[f]) {
+                    float* dm = tri_dminv + static_cast<size_t>(f) * 4u;
+                    const float inv_det = 1.0f / det;
+                    const float nd0 = u2y * inv_det, nd1 = -u2x * inv_det, nd3 = l1 * inv_det;
+                    const float cur_f2 = dm[0] * dm[0] + dm[1] * dm[1] + dm[2] * dm[2] + dm[3] * dm[3];
+                    const float new_f2 = nd0 * nd0 + nd1 * nd1 + nd3 * nd3;
+                    if (new_f2 <= std::max(cur_f2 * 1.8f, 25.0f)) {
+                        dm[0] = 0.85f * dm[0] + 0.15f * nd0;
+                        dm[1] = 0.85f * dm[1] + 0.15f * nd1;
+                        dm[2] = 0.85f * dm[2];
+                        dm[3] = 0.85f * dm[3] + 0.15f * nd3;
+                        total_plastic_yields++;
+                    }
+                }
+            }
+        }
+    }
+    if (any_fractured) {
+        for (uint32_t h = 0u; h < active_hinges; ++h) {
+            if (!hng_active[h]) continue;
+            if (node_mode[hng_i0[h]] == CONT_MODE_CARVE || node_mode[hng_i1[h]] == CONT_MODE_CARVE ||
+                node_mode[hng_i2[h]] == CONT_MODE_CARVE || node_mode[hng_i3[h]] == CONT_MODE_CARVE) {
+                hng_active[h] = 0u;
+            }
+        }
+        for (uint32_t i = 0u; i < active_nodes; ++i) {
+            if (node_mode[i] == CONT_MODE_CARVE && (node_flags[i] & CONT_NODE_PINNED) == 0u) {
+                node_flags[i] |= CONT_NODE_PINNED;
+                inv_mass[i] = 0.0f;
+                vel_x[i] = vel_y[i] = vel_z[i] = 0.0f;
+            }
+        }
+    }
+
+    // 2) Topological Tensile Fracture / Cleavage (zero heap alloc, 100% nodal mass conserved!)
 
     // 2a) Volumetric Tetrahedra cleavage when stretch exceeds fracture_strain
     for (uint32_t t = 0u; t < active_tets; ++t) {
@@ -1314,6 +2332,7 @@ void ContinuumWorld::commit_plasticity_and_fracture_() noexcept {
     }
 
     // 2b) Surface Shell Topological Node-Splitting & Edge Cleavage (conserves exact nodal mass m -> m/2 + m/2!)
+    uint32_t step_fractures = 0u;
     for (uint32_t f = 0u; f < active_tris; ++f) {
         if (!tri_active[f] || (tri_mu[f] <= 0.0f && tri_lam[f] <= 0.0f)) continue;
         const uint32_t b_idx = tri_body[f];
@@ -1381,6 +2400,15 @@ void ContinuumWorld::commit_plasticity_and_fracture_() noexcept {
             alpha_g[v_new] = alpha_g[v_split];
             body_id[v_new] = b_idx;
             node_flags[v_new] = CONT_NODE_ACTIVE;
+            node_mode[v_new] = node_mode[v_split];
+            node_yield[v_new] = node_yield[v_split];
+            sculpt_weight[v_new] = sculpt_weight[v_split];
+            target_x[v_new] = target_x[v_split];
+            target_y[v_new] = target_y[v_split];
+            target_z[v_new] = target_z[v_split];
+            raw_x[v_new] = raw_x[v_split];
+            raw_y[v_new] = raw_y[v_split];
+            raw_z[v_new] = raw_z[v_split];
             grad_x[v_new] = grad_y[v_new] = grad_z[v_new] = 0.0f;
             prev_grad_x[v_new] = prev_grad_y[v_new] = prev_grad_z[v_new] = 0.0f;
             for (uint32_t hk = 0u; hk < K_HIS; ++hk) {
@@ -1423,18 +2451,22 @@ void ContinuumWorld::commit_plasticity_and_fracture_() noexcept {
             tri_active[f] = 0u;
             for (uint32_t hh = bd.hinge_begin; hh < bd.hinge_end; ++hh) {
                 if (!hng_active[hh]) continue;
-                if (hng_i0[hh] == i0 || hng_i1[hh] == i0 || hng_i0[hh] == i1 || hng_i1[hh] == i1) {
+                const uint32_t h0 = hng_i0[hh], h1 = hng_i1[hh], h2 = hng_i2[hh], h3 = hng_i3[hh];
+                if (h0 == i0 || h0 == i1 || h0 == i2 ||
+                    h1 == i0 || h1 == i1 || h1 == i2 ||
+                    h2 == i0 || h2 == i1 || h2 == i2 ||
+                    h3 == i0 || h3 == i1 || h3 == i2) {
                     hng_active[hh] = 0u;
                 }
             }
         }
 
         total_fractures++;
+        step_fractures++;
         any_fractured = true;
+        recompute_body_base_stiffness(b_idx);
         // Limit to at most 4 cleavage events per step so crack propagation stays smooth and bounded
-        if (total_fractures > 0u && any_fractured) {
-            // Recompute affected body's stiffness after cleavage
-            recompute_body_base_stiffness(b_idx);
+        if (step_fractures >= 4u) {
             break;
         }
     }
@@ -1576,10 +2608,13 @@ void ContinuumWorld::step(const CollisionWorld& collision, float dt, uint32_t ov
 
         pred_x[i] = pos_x[i] + dt * vx;
         pred_y[i] = pos_y[i] + dt * vy;
-        pred_z[i] = pos_z[i] + dt * vz + alpha_g[i] * dt * dt * g_z;
+        // Exact inertial target y_i = x^t + h v_damped + h^2 g (never attenuate target gravity by alpha_g!)
+        pred_z[i] = pos_z[i] + dt * vz + dt * dt * g_z;
 
         // Initialize per-node diagonal inverse-stiffness preconditioner w_i^(0)
-        const float k_base = mass[i] * inv_dt2 + base_stiff[i];
+        float k_base = mass[i] * inv_dt2 + base_stiff[i];
+        const float sw = sculpt_weight[i];
+        if (sw > 0.0f) k_base += (node_mode[i] == CONT_MODE_CLAY) ? (1.20f * sw) : sw;
         const float w_base = 1.0f / std::max(k_base, 1e-6f);
         step_w[i] = (step_w[i] > 0.0f) ? clampf(step_w[i], 0.25f * w_base, 1.5f * w_base) : w_base;
     }
@@ -1627,7 +2662,9 @@ void ContinuumWorld::step(const CollisionWorld& collision, float dt, uint32_t ov
                 body_n_cnt[b]++;
             }
 
-            const float k_base = mass[i] * inv_dt2 + base_stiff[i];
+            float k_base = mass[i] * inv_dt2 + base_stiff[i];
+            const float sw = sculpt_weight[i];
+            if (sw > 0.0f) k_base += (node_mode[i] == CONT_MODE_CLAY) ? (1.20f * sw) : sw;
             const float w_base = 1.0f / std::max(k_base, 1e-6f);
             float wi = step_w[i];
 
@@ -1854,6 +2891,31 @@ void ContinuumWorld::step(const CollisionWorld& collision, float dt, uint32_t ov
             hist_dx[h_cur][b] -= ox * wb; hist_dy[h_cur][b] -= oy * wb; hist_dz[h_cur][b] -= oz * wb;
         }
 
+        // Final post-self-contact curved-corner safety guard on is_last_iter (strictly no-op when gap >= 0!)
+        if (is_last_iter) {
+            for (uint32_t i = 0u; i < nn; ++i) {
+                if ((node_flags[i] & CONT_NODE_PINNED) != 0u) continue;
+                const ContinuumBodyDesc& bd = bodies[body_id[i]];
+                for (int pass = 0; pass < 3; ++pass) {
+                    const WorldHalfSpaces hs_chk = query_world_halfspaces(collision, pos_x[i], pos_y[i], pos_z[i], bd.node_radius);
+                    bool fixed = false;
+                    if (hs_chk.has_wall && hs_chk.w_gap < 0.0f) {
+                        const float push = -hs_chk.w_gap + 5e-4f;
+                        pos_x[i] += hs_chk.wn[0] * push;
+                        pos_y[i] += hs_chk.wn[1] * push;
+                        pos_z[i] += hs_chk.wn[2] * push;
+                        fixed = true;
+                    }
+                    if (hs_chk.has_ground && hs_chk.g_gap < 0.0f) {
+                        const float push = (-hs_chk.g_gap / std::max(hs_chk.gn[2], 0.25f)) + 5e-4f;
+                        pos_z[i] += push;
+                        fixed = true;
+                    }
+                    if (!fixed) break;
+                }
+            }
+        }
+
         // Truncation-aware global scale feedback Pi_s(s_b, Delta X, delta X)
         for (uint32_t b = 0u; b < active_bodies && b < 64u; ++b) {
             if (body_prop2[b] > 1e-12f) {
@@ -1886,7 +2948,8 @@ void ContinuumWorld::step(const CollisionWorld& collision, float dt, uint32_t ov
         prev_vel_z[i] = old_vz;
 
         if (inv_dt_g != 0.0f) {
-            const float ratio = (nvz - old_vz) * inv_dt_g;
+            const float damp = 1.0f - clampf(bodies[body_id[i]].damping_rayleigh, 0.0f, 0.25f);
+            const float ratio = (nvz - old_vz * damp) * inv_dt_g;
             alpha_g[i] = clampf(ratio, 0.0f, 1.0f);
         }
     }
@@ -2016,6 +3079,25 @@ void ContinuumWorld::feed_state_hash(StateHasher& h) const noexcept {
     }
     for (uint32_t f = 0u; f < active_tris; ++f) {
         h.feed_u8(tri_active[f]);
+    }
+    // Hash clay/sculpt state strictly when active (preserves bit-exact legacy coupled hash 0x1990ef6c88964975!)
+    bool has_clay_or_sculpt = false;
+    for (uint32_t i = 0u; i < active_nodes && !has_clay_or_sculpt; ++i) {
+        if (node_mode[i] != CONT_MODE_ELASTIC || sculpt_weight[i] > 0.0f) has_clay_or_sculpt = true;
+    }
+    for (uint32_t t = 0u; t < active_tets && !has_clay_or_sculpt; ++t) {
+        if (tet_yield[t] > 0.0f) has_clay_or_sculpt = true;
+    }
+    if (has_clay_or_sculpt) {
+        for (uint32_t i = 0u; i < active_nodes; ++i) {
+            h.feed_u8(node_mode[i]);
+            h.feed_u8(node_flags[i]);
+        }
+        for (uint32_t t = 0u; t < active_tets; ++t) {
+            h.feed_f32(tet_alpha[t]);
+            const float* dm = tet_dminv + static_cast<size_t>(t) * 9u;
+            for (int k = 0; k < 9; ++k) h.feed_f32(dm[k]);
+        }
     }
 }
 

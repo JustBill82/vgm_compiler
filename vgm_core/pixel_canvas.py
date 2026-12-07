@@ -2187,11 +2187,18 @@ def compute_integer_structure_tensor(
         + 3 * (lp[2:, 2:] - lp[:-2, 2:])
     ).astype(np.int64)
 
-    # 2-Jet exact integer Hessian Gaussian curvature witness K = Lxx*Lyy - Lxy^2 (fits in int32!)
+    # 2-Jet exact integer 8-neighbor Hessian witness (matches C++20 IntegerStructureTensor::build bit-exact!):
+    # truncating /4 preserves 90-deg symmetry; intersecting cardinal det0 with diagonal curvature Ld1*Ld2
+    # strictly rejects 1x1 Bayer checkerboards, 2x2 X-junctions, and 45-deg edges while passing true corners.
     lxx = (lp[1:-1, 2:] - 2 * luma + lp[1:-1, :-2]).astype(np.int32)
     lyy = (lp[2:, 1:-1] - 2 * luma + lp[:-2, 1:-1]).astype(np.int32)
-    lxy = ((lp[2:, 2:] - lp[:-2, 2:] - lp[2:, :-2] + lp[:-2, :-2]) >> 2).astype(np.int32)
-    hessian_det = (lxx * lyy - lxy * lxy).astype(np.int32)
+    lxy_num = (lp[2:, 2:] - lp[:-2, 2:] - lp[2:, :-2] + lp[:-2, :-2]).astype(np.int32)
+    lxy = np.where(lxy_num >= 0, lxy_num >> 2, -((-lxy_num) >> 2)).astype(np.int32)
+    det0 = (lxx * lyy - lxy * lxy).astype(np.int32)
+    ld1 = (lp[:-2, :-2] - 2 * luma + lp[2:, 2:]).astype(np.int32)
+    ld2 = (lp[:-2, 2:] - 2 * luma + lp[2:, :-2]).astype(np.int32)
+    diag_p = (ld1 * ld2).astype(np.int32)
+    hessian_det = np.where((det0 > 0) & (diag_p > 0), np.minimum(det0, diag_p), np.minimum(det0, 0)).astype(np.int32)
 
     jxx = gx * gx
     jxy = gx * gy
@@ -3376,7 +3383,7 @@ def integer_gram_cka(
       `H = I - (1/N) 1 1^T` annihilates the rank-1 norm vectors identically:
           `-N^2 H D_A H == 2 * A_bar @ A_bar^T`,  where `A_bar = N * A - 1 (1^T A) in Z^{N x D_a}`.
       By cyclic trace invariance `tr((A_bar A_bar^T)(B_bar B_bar^T)) == ||A_bar^T B_bar||_F^2`, so:
-          `CKA(A, B) = (||A_bar^T B_bar||_F^2)^2 / (||A_bar^T A_bar||_F^2 * ||B_bar^T B_bar||_F^2)`.
+          `CKA(A, B) = ||A_bar^T B_bar||_F^2 / sqrt(||A_bar^T A_bar||_F^2 * ||B_bar^T B_bar||_F^2)`.
       This evaluates only `D_a x D_b` (9 for 3D) exact inner products in O(N) time and O(N) RAM,
       enabling zero-subsampling full-canvas evaluation (`N > 100K` in ~50 ms)!
 
@@ -3489,12 +3496,17 @@ def integer_gram_cka(
 
     if frob_aa <= 0 or frob_bb <= 0:
         return 1.0 if (frob_aa == 0 and frob_bb == 0) else 0.0
+    # Standard Linear CKA (Kornblith et al. 2019):
+    #   CKA(A, B) = ||A_bar^T B_bar||_F^2 / sqrt(||A_bar^T A_bar||_F^2 * ||B_bar^T B_bar||_F^2)
+    # Computed via arbitrary-precision scaled ratio + sqrt to avoid float overflow on huge coordinates.
     num2 = frob_ab * frob_ab
     den = frob_aa * frob_bb
     shift = max(0, max(num2.bit_length(), den.bit_length()) - 1000)
     if shift > 0:
-        return float((num2 >> shift) / (den >> shift))
-    return float(num2 / den)
+        cka_sq = float((num2 >> shift) / (den >> shift))
+    else:
+        cka_sq = float(num2 / den)
+    return float(math.sqrt(max(0.0, min(1.0, cka_sq))))
 
 
 def mutual_knn_overlap(
@@ -3887,17 +3899,19 @@ def inscribed_orbit_zoom(
     aspect: float = 16.0 / 9.0,
     margin: float = 1.02,
 ) -> float:
-    """Closed-form minimum camera zoom guaranteeing 0 black border bars under oblique orbit (R4).
+    """Closed-form minimum dolly zoom guaranteeing 0 black border bars under oblique orbit (R4).
 
-    For a flat reference plane rotated by (yaw, pitch) within pinhole horizontal FOV `fov_h_deg`,
-    returns `max(1.0, max(z_h, z_v) * margin)` where `z_h = cos(|yaw|) + sin(|yaw|) * tan(fov_h / 2)`.
+    For a flat reference plane at the orbit pivot rotated by (yaw, pitch) within pinhole horizontal FOV
+    `fov_h_deg` and dolly radius `r_cam = R / zoom`, the retreating edge projects to
+    |NDC| = cos(|theta|) / (1/zoom + sin(|theta|) * tan(fov/2)), yielding exact minimum zoom:
+    `z_min = 1 / (cos(|theta|) - sin(|theta|) * tan(fov/2))`.
     """
     th_h = math.radians(abs(float(yaw_deg)))
     th_v = math.radians(abs(float(pitch_deg)))
     tan_half_h = math.tan(0.5 * math.radians(max(5.0, min(140.0, float(fov_h_deg)))))
     tan_half_v = tan_half_h / max(0.25, float(aspect))
-    z_h = math.cos(th_h) + math.sin(th_h) * tan_half_h
-    z_v = math.cos(th_v) + math.sin(th_v) * tan_half_v
+    z_h = 1.0 / max(0.15, math.cos(th_h) - math.sin(th_h) * tan_half_h)
+    z_v = 1.0 / max(0.15, math.cos(th_v) - math.sin(th_v) * tan_half_v)
     return float(max(1.0, max(z_h, z_v) * max(1.0, float(margin))))
 
 
@@ -5242,7 +5256,8 @@ def _palette_bloom_mask_py(c: int, bpp: int) -> int:
     if bpp == 4:
         return 1 << (ci & 15)
     b0 = ci & 63
-    b1 = (ci * 37 + (ci >> 6) * 17) & 63
+    delta = 1 + ((ci * 37 + (ci >> 6) * 17) % 63)
+    b1 = (b0 + delta) & 63
     return (1 << b0) | (1 << b1)
 
 
@@ -5698,8 +5713,10 @@ def step_predictive_matrix_morph(
         else (next_canvas.indices != 0).astype(np.uint8)
     )
     has_d = (prev_canvas.depth is not None) and (next_canvas.depth is not None)
-    qz0_arr = _quantize_depth_i16_arr(prev_canvas.depth, 100.0).astype(np.int32) if has_d and prev_canvas.depth is not None else None
-    qz1_arr = _quantize_depth_i16_arr(next_canvas.depth, 100.0).astype(np.int32) if has_d and next_canvas.depth is not None else None
+    d_scale = float(prev_canvas.depth_scale_q) if float(getattr(prev_canvas, "depth_scale_q", 100.0)) > 0.0 else 100.0
+    inv_d_scale = np.float32(1.0 / d_scale)
+    qz0_arr = _quantize_depth_i16_arr(prev_canvas.depth, d_scale).astype(np.int32) if has_d and prev_canvas.depth is not None else None
+    qz1_arr = _quantize_depth_i16_arr(next_canvas.depth, d_scale).astype(np.int32) if has_d and next_canvas.depth is not None else None
 
     u = int(u_i)
     w_inv = 256 - u
@@ -5932,7 +5949,7 @@ def step_predictive_matrix_morph(
 
     out_depth = None
     if prev_canvas.depth is not None:
-        out_depth = np.where(best_z < 999999999, best_z.astype(np.float32) * np.float32(0.01), np.float32(0.0)).astype(np.float32)
+        out_depth = np.where(best_z < 999999999, best_z.astype(np.float32) * inv_d_scale, np.float32(0.0)).astype(np.float32)
 
     out_canvas = PixelBitCanvas(
         width=w,
@@ -5945,6 +5962,7 @@ def step_predictive_matrix_morph(
         indices=cur_idx,
         palette=prev_canvas.palette.copy(),
         depth=out_depth,
+        depth_scale_q=d_scale,
     )
     return {
         "canvas": out_canvas,
@@ -6233,9 +6251,10 @@ def inscribed_orbit_zoom_3d(
         right[0] * fwd[1] - right[1] * fwd[0],
     )
 
-    # Check coverage at BOTH the pivot stratum (orbit_r) and the far stratum (z_far_m),
-    # because far-plane corners shift furthest inward during orbit while near foreground stays outside!
-    z_check = (orbit_r, max(orbit_r, float(z_far_m)))
+    # Check coverage across ALL THREE depth strata (near foreground z_near_m, pivot orbit_r, and far z_far_m):
+    # points with z_near < orbit_r sit in front of the orbit pivot and shift INWARD on the retreating side!
+    z_near_clamped = min(orbit_r, max(1.0, float(z_near_m)))
+    z_check = (z_near_clamped, orbit_r, max(orbit_r, float(z_far_m)))
 
     def covers_far(z_val: float) -> bool:
         r_cam = orbit_r / max(0.25, z_val)
@@ -6544,8 +6563,9 @@ def evaluate_compilation_granularity_and_quality(
         num = int(np.sum(np.abs(dx_o - dx_r)) + np.sum(np.abs(dy_o - dy_r)) + np.sum(np.abs(dxy_o - dxy_r)))
         ref_energy = int(np.sum(np.abs(dx_r)) + np.sum(np.abs(dy_r)) + np.sum(np.abs(dxy_r)))
         out_energy = int(np.sum(np.abs(dx_o)) + np.sum(np.abs(dy_o)) + np.sum(np.abs(dxy_o)))
-        if ref_energy == 0 and out_energy < (hh2 * ww2):
-            # Reference is an exact 2x2-upsampled pixel grid (zero sub-octave energy); measure exact sub-octave quietness
+        if ref_energy == 0:
+            # Reference is an exact 2x2-upsampled pixel grid (zero sub-octave energy): continuous quietness metric
+            # with no discontinuous cliff at out_energy == hh2 * ww2!
             haar_levels.append(max(0.0, 1.0 - float(num) / float(max(1, hh2 * ww2 * 12))))
         else:
             haar_levels.append(max(0.0, 1.0 - float(num) / float(ref_energy + out_energy + 1)))
@@ -6559,11 +6579,54 @@ def evaluate_compilation_granularity_and_quality(
         f1 = _load_rgb_u8(orbit_pair[1])[:h_eff]
         l0 = (0.299 * f0[..., 0] + 0.587 * f0[..., 1] + 0.114 * f0[..., 2]).astype(np.float32)
         l1 = (0.299 * f1[..., 0] + 0.587 * f1[..., 1] + 0.114 * f1[..., 2]).astype(np.float32)
-        # Edge mask on frame 0 (top 20% gradient edges)
-        p0 = np.pad(l0, 1, mode="edge")
+        # Register global rigid orbit shift (dx, dy) via coarse-to-fine SAD before measuring edge flicker,
+        # so camera parallax translation is not conflated with temporal pixel flicker!
+        hh_f, ww_f = l0.shape
+        max_sx = min(16, max(0, ww_f // 8))
+        max_sy = min(16, max(0, hh_f // 8))
+        best_dx, best_dy = 0, 0
+        best_sad = float("inf")
+        # Coarse search (stride 4) then fine refinement (+-3 px)
+        for dy_c in range(-max_sy, max_sy + 1, 4):
+            y0a, y0b = max(0, -dy_c), min(hh_f, hh_f - dy_c)
+            y1a, y1b = y0a + dy_c, y0b + dy_c
+            if y0b - y0a < 8:
+                continue
+            for dx_c in range(-max_sx, max_sx + 1, 4):
+                x0a, x0b = max(0, -dx_c), min(ww_f, ww_f - dx_c)
+                x1a, x1b = x0a + dx_c, x0b + dx_c
+                if x0b - x0a < 8:
+                    continue
+                sad = float(np.mean(np.abs(l1[y1a:y1b:2, x1a:x1b:2] - l0[y0a:y0b:2, x0a:x0b:2])))
+                if sad < best_sad:
+                    best_sad = sad
+                    best_dx, best_dy = dx_c, dy_c
+        cdx, cdy = best_dx, best_dy
+        for dy_f in range(max(-max_sy, cdy - 3), min(max_sy, cdy + 3) + 1):
+            y0a, y0b = max(0, -dy_f), min(hh_f, hh_f - dy_f)
+            y1a, y1b = y0a + dy_f, y0b + dy_f
+            if y0b - y0a < 8:
+                continue
+            for dx_f in range(max(-max_sx, cdx - 3), min(max_sx, cdx + 3) + 1):
+                x0a, x0b = max(0, -dx_f), min(ww_f, ww_f - dx_f)
+                x1a, x1b = x0a + dx_f, x0b + dx_f
+                if x0b - x0a < 8:
+                    continue
+                sad = float(np.mean(np.abs(l1[y1a:y1b, x1a:x1b] - l0[y0a:y0b, x0a:x0b])))
+                if sad < best_sad:
+                    best_sad = sad
+                    best_dx, best_dy = dx_f, dy_f
+        y0a, y0b = max(0, -best_dy), min(hh_f, hh_f - best_dy)
+        y1a, y1b = y0a + best_dy, y0b + best_dy
+        x0a, x0b = max(0, -best_dx), min(ww_f, ww_f - best_dx)
+        x1a, x1b = x0a + best_dx, x0b + best_dx
+        l0_reg = l0[y0a:y0b, x0a:x0b]
+        l1_reg = l1[y1a:y1b, x1a:x1b]
+        # Edge mask on registered frame 0 (top 20% gradient edges)
+        p0 = np.pad(l0_reg, 1, mode="edge")
         eg = np.hypot(p0[1:-1, 2:] - p0[1:-1, :-2], p0[2:, 1:-1] - p0[:-2, 1:-1])
         em = eg >= float(np.percentile(eg, 80.0))
-        q5_flicker_mad = float(np.mean(np.abs(l1[em] - l0[em]))) if np.any(em) else 0.0
+        q5_flicker_mad = float(np.mean(np.abs(l1_reg[em] - l0_reg[em]))) if np.any(em) else 0.0
 
     return {
         "Q1_salience_detail_retention": round(q1_score, 4),
