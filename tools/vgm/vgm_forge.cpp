@@ -388,7 +388,7 @@ static bool loadVmh1(const std::string& path, MeshData& m, uint32_t defaultAtomI
 }
 
 // Pure-C++ spatial-hash vertex welding (eliminates Blender for Forma split-vertex exports!)
-static void weldVertices(MeshData& m, float eps) {
+static void weldVertices(MeshData& m, float eps, bool nearestColor = false) {
     if (eps <= 0.0f || m.pos.empty()) return;
     const size_t nvOld = m.pos.size();
     const double invE = 1.0 / eps;
@@ -432,7 +432,7 @@ static void weldVertices(MeshData& m, float eps) {
             nNorm[nid] += m.norm[i];
             nCav[nid] += m.cav[i];
             nInt[nid] += m.inten[i];
-            nRgb[nid] += m.rgb[i];
+            if (!nearestColor) nRgb[nid] += m.rgb[i];
             nHasRgb[nid] |= m.hasRgb[i];
             nCnt[nid]++;
         }
@@ -442,7 +442,7 @@ static void weldVertices(MeshData& m, float eps) {
         float invC = 1.0f / static_cast<float>(nCnt[i]);
         nCav[i] *= invC;
         nInt[i] *= invC;
-        nRgb[i] = nRgb[i] * invC;
+        if (!nearestColor) nRgb[i] = nRgb[i] * invC;
     }
     for (auto& idx : m.tris) idx = remap[idx];
     // Remove degenerate triangles created by weld
@@ -468,7 +468,7 @@ static void weldVertices(MeshData& m, float eps) {
 }
 
 // Exact post-snap vertex weld keyed on packed signed-int16 dyadic lattice coordinates (zero float eps ambiguity!)
-static void weldSnappedLattice(MeshData& m, const DyadicLattice& lat) {
+static void weldSnappedLattice(MeshData& m, const DyadicLattice& lat, bool nearestColor = false) {
     const size_t nvOld = m.pos.size();
     if (nvOld == 0) return;
     const double invStep = 1.0 / lat.stepM;
@@ -512,7 +512,7 @@ static void weldSnappedLattice(MeshData& m, const DyadicLattice& lat) {
             nNorm[nid] += m.norm[i];
             nCav[nid] += m.cav[i];
             nInt[nid] += m.inten[i];
-            nRgb[nid] += m.rgb[i];
+            if (!nearestColor) nRgb[nid] += m.rgb[i];
             nHasRgb[nid] |= m.hasRgb[i];
             nCnt[nid]++;
         }
@@ -522,7 +522,7 @@ static void weldSnappedLattice(MeshData& m, const DyadicLattice& lat) {
         float invC = 1.0f / static_cast<float>(nCnt[i]);
         nCav[i] *= invC;
         nInt[i] *= invC;
-        nRgb[i] = nRgb[i] * invC;
+        if (!nearestColor) nRgb[i] = nRgb[i] * invC;
     }
     for (auto& idx : m.tris) idx = remap[idx];
     std::vector<uint32_t> cleanTris;
@@ -974,6 +974,7 @@ static std::vector<std::vector<uint32_t>> groupClusters(
 
 enum class FemMode { BrokenP1, ContinuousP1, NaiveQem };
 enum class ErrorMetric { Qem, Hausdorff1, Hausdorff2 };
+enum class ColorMode { L2, Nearest };
 
 struct SimplifiedOut {
     std::vector<Vec3> newPos;
@@ -1225,7 +1226,8 @@ static SimplifiedOut simplifyGroupBrokenP1(
     float targetRatio,
     float creaseCos,
     FemMode femMode,
-    ErrorMetric errMetric
+    ErrorMetric errMetric,
+    ColorMode colorMode = ColorMode::L2
 ) {
     SimplifiedOut out;
     const uint32_t nt = static_cast<uint32_t>(inGlobalTris.size() / 3);
@@ -1563,7 +1565,11 @@ static SimplifiedOut simplifyGroupBrokenP1(
             verts[v].norm = normalize(verts[v].norm * (1.0f - tB) + verts[u].norm * tB);
             verts[v].cav = verts[v].cav * (1.0f - tB) + verts[u].cav * tB;
             verts[v].inten = verts[v].inten * (1.0f - tB) + verts[u].inten * tB;
-            verts[v].rgb = verts[v].rgb * (1.0f - tB) + verts[u].rgb * tB;
+            if (colorMode == ColorMode::Nearest) {
+                verts[v].rgb = (tB < 0.5f) ? verts[v].rgb : verts[u].rgb;
+            } else {
+                verts[v].rgb = verts[v].rgb * (1.0f - tB) + verts[u].rgb * tB;
+            }
             verts[v].hasRgb |= verts[u].hasRgb;
             verts[v].onCrease |= verts[u].onCrease;
             verts[v].globalId = 0xFFFFFFFFu;
@@ -2025,11 +2031,13 @@ static SimplifiedOut simplifyGroupBrokenP1(
                 double invW = 1.0 / vW[lv];
                 verts[lv].cav = static_cast<float>(std::clamp(vCavA[lv] * invW, 0.0, 1.0));
                 verts[lv].inten = static_cast<float>(std::clamp(vIntA[lv] * invW, 0.0, 1.0));
-                verts[lv].rgb = {
-                    static_cast<float>(std::clamp(vRA[lv] * invW, 0.0, 1.0)),
-                    static_cast<float>(std::clamp(vGA[lv] * invW, 0.0, 1.0)),
-                    static_cast<float>(std::clamp(vBA[lv] * invW, 0.0, 1.0))
-                };
+                if (colorMode != ColorMode::Nearest) {
+                    verts[lv].rgb = {
+                        static_cast<float>(std::clamp(vRA[lv] * invW, 0.0, 1.0)),
+                        static_cast<float>(std::clamp(vGA[lv] * invW, 0.0, 1.0)),
+                        static_cast<float>(std::clamp(vBA[lv] * invW, 0.0, 1.0))
+                    };
+                }
             }
         }
     }
@@ -2329,6 +2337,7 @@ int main(int argc, char** argv) {
     float creaseDeg = 30.0f;
     FemMode femMode = FemMode::BrokenP1;
     ErrorMetric errMetric = ErrorMetric::Hausdorff1;
+    ColorMode colorMode = ColorMode::L2;
     bool indexedArchive = true; // Default: VGM3 (v2.1 indexed 14B/vert + u16 indices); --archive-format vgm2 for legacy soup
     uint32_t atomId = 101;
     int maxLods = 12;
@@ -2378,6 +2387,14 @@ int main(int argc, char** argv) {
             else if (af == "vgm2" || af == "soup") indexedArchive = false;
             else {
                 std::cerr << "[ERROR] Unknown --archive-format '" << af << "' (expected vgm3|vgm2)\n";
+                return 1;
+            }
+        } else if (a == "--color-mode" && i + 1 < argc) {
+            std::string cm = argv[++i];
+            if (cm == "l2" || cm == "smooth") colorMode = ColorMode::L2;
+            else if (cm == "nearest" || cm == "palette") colorMode = ColorMode::Nearest;
+            else {
+                std::cerr << "[ERROR] Unknown --color-mode '" << cm << "' (expected l2|nearest|palette)\n";
                 return 1;
             }
         }
@@ -2466,7 +2483,8 @@ int main(int argc, char** argv) {
                 errLabel, indexedArchive ? "VGM3" : "VGM2",
                 clusterTris, groupSize, dyadicDepth);
 
-    if (weldEps > 0.0f) weldVertices(mesh, weldEps);
+    const bool nearestCol = (colorMode == ColorMode::Nearest);
+    if (weldEps > 0.0f) weldVertices(mesh, weldEps, nearestCol);
     if (pruneIslands > 0) pruneTinyIslands(mesh, pruneIslands);
     if (!trimList.empty()) trimBoxes(mesh, trimList);
     if (femMode == FemMode::BrokenP1 && weldEps > 0.0f) {
@@ -2500,7 +2518,7 @@ int main(int argc, char** argv) {
     }
     for (auto& p : mesh.pos) p = lat.snap(p);
     // CRITICAL TOPOLOGICAL INVARIANT: Weld vertices that snapped onto the exact same dyadic lattice node!
-    weldSnappedLattice(mesh, lat);
+    weldSnappedLattice(mesh, lat, nearestCol);
     std::printf("[Dyadic Lattice] depth=%d step=%.4f mm | bbox=(%.2f..%.2f, %.2f..%.2f, %.2f..%.2f)\n",
                 lat.depth, lat.stepM * 1000.0, mn.x, mx.x, mn.y, mx.y, mn.z, mx.z);
 
@@ -2595,7 +2613,7 @@ int main(int argc, char** argv) {
                 gCN.insert(gCN.end(), cur[cid].cornerNorm.begin(), cur[cid].cornerNorm.end());
             }
             simpRes[gi] = simplifyGroupBrokenP1(
-                mesh, gTris, gCN, vLocked, lat, targetRatio, creaseCos, femMode, errMetric);
+                mesh, gTris, gCN, vLocked, lat, targetRatio, creaseCos, femMode, errMetric, colorMode);
         }
 
         // Phase A: serial vertex append + group metadata calculation
